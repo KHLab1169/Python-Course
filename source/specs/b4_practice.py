@@ -135,6 +135,22 @@ ex("2.1", "First and last letters",
    ["Positions start at 0, so the first character is word[0].", "word[-1] is the last character, whatever the length.", "print() with two values puts one space between them."],
    "Negative indices count from the end, so word[-1] works for any length. word[len(word)] would be one past the end and raise an IndexError.")
 
+ex("2.2", "The year from a date",
+   "A warm-up for the next problem: cut one piece out of a string with a slice.\n\n"
+   "Write a program that reads a date written as YYYY-MM-DD and prints only the year.\n\n"
+   "Input: one line such as 2026-12-04.\n\n"
+   "Output: the four digits of the year.\n\n"
+   "Examples:\n- input 2026-12-04 → output 2026\n- input 1999-01-31 → output 1999\n\n"
+   "Edge cases: 0007-05-05 prints 0007 (it is text, so the zeros stay).",
+   'date = input("Date: ")\nprint(date[:4])\n',
+   [case("A date this year", "2026-12-04\n", "2026"), case("Last century", "1999-01-31\n", "1999"), case("Leading zeros stay", "0007-05-05\n", "0007")],
+   ['date = input()\nprint(date[0:3])\n', 'date = input()\nprint(date[:5])\n', 'date = input()\nprint(int(date[:4]))\n'],
+   ["Number the marks between the characters, starting at 0: in 2026-12-04 the year sits between mark 0 and mark 4.",
+    "A slice takes what lies between two marks: date[0:4]. Leaving out the start means \"from the beginning\", so date[:4] is the same.",
+    "print(date[:4]). The animation in this lesson shows a slice as the part between two marks."],
+   "date[:4] runs from the start up to mark 4, so it holds 4 characters, the year. Keep it as text: int() would turn 0007 into 7. The next problem cuts out the month and the day the same way and glues the pieces back together in a new order.",
+   eid="2.2w", label="Warm-up: ")
+
 ex("2.2", "Reformat a date",
    "Write a program that reads a date written as YYYY-MM-DD and prints it as DD/MM/YYYY, using slices.\n\n"
    "Input: one line such as 2026-11-20.\n\n"
@@ -244,6 +260,22 @@ ex("3.4", "Make a slug",
    ["split() with no argument splits on any run of spaces and ignores spaces at the ends.", "\"-\".join(words) puts a dash between the words.", "lower() can come before or after splitting."],
    "split() without an argument is the robust choice: it never produces empty strings, unlike split(\" \") or replace(), which turn double spaces into double dashes.")
 
+ex("3.5", "Remove the spaces",
+   "A warm-up for the next problem: clean up text with replace.\n\n"
+   "Write a program that reads a line and prints it with every space removed.\n\n"
+   "Input: one line, for example a phone number typed with spaces.\n\n"
+   "Output: the same text with no spaces.\n\n"
+   "Examples:\n- input 555 123 4567 → output 5551234567\n- input a b c → output abc\n\n"
+   "Edge cases: text without spaces is printed unchanged; spaces at the start and end go too.",
+   'raw = input("Text: ")\nprint(raw.replace(" ", ""))\n',
+   [case("A phone number", "555 123 4567\n", "5551234567"), case("Letters", "a b c\n", "abc"), case("No spaces", "hello\n", "hello"), case("Spaces around", "  12 3  \n", "123")],
+   ['raw = input()\nprint(raw.strip())\n', 'raw = input()\nprint(raw.replace(" ", "-"))\n', 'raw = input()\nprint(raw.replace(" ", "", 1))\n'],
+   ["replace swaps one piece of text for another everywhere it appears: text.replace(old, new).",
+    "To remove something, replace it with the empty string \"\": raw.replace(\" \", \"\").",
+    "print(raw.replace(\" \", \"\")). strip() is not enough: it only removes spaces at the two ends."],
+   "replace returns a new string with every match swapped; the original is unchanged, because strings never change in place. The next problem chains two replace calls, for spaces and dashes, then checks what is left.",
+   eid="3.5w", label="Warm-up: ")
+
 ex("3.5", "A valid phone number?",
    "Write a program that reads a phone number, removes spaces and dashes, and prints True if what remains is exactly 10 digits, otherwise False.\n\n"
    "Input: one line of text.\n\n"
@@ -280,6 +312,22 @@ ex("4.2", "An order confirmation",
    ['o = {"name": input(), "cups": input()}\nprint("{name} ordered {cups} cups".format_map(o))\n', 'o = {"name": input(), "cups": input()}\nprint("{cups} ordered {name} cups.".format_map(o))\n'],
    ["Build the dictionary with the two input() calls as values.", "In the template, {name} and {cups} name the keys.", "Mind the full stop at the end of the sentence."],
    "format_map fills each named placeholder from the dictionary, which keeps templates readable when there are many values. The output must match exactly, full stop included.")
+
+ex("4.3", "Add one to a count",
+   "A warm-up for the next problem: add 1 to a count in a dictionary, even when the key isn't there yet.\n\n"
+   "The program starts with stock = {\"apple\": 3, \"pear\": 0}. It reads a fruit name, adds one of that fruit to stock, and prints the new count for that fruit.\n\n"
+   "Input: one line with a fruit name.\n\n"
+   "Output: the fruit's count after adding one.\n\n"
+   "Examples:\n- input apple → output 4\n- input pear → output 1\n\n"
+   "Edge cases: a fruit that isn't in stock yet, such as kiwi, starts from 0, so it prints 1.",
+   'stock = {"apple": 3, "pear": 0}\nfruit = input("Fruit: ")\nstock[fruit] = stock.get(fruit, 0) + 1\nprint(stock[fruit])\n',
+   [case("Apples", "apple\n", "4"), case("Pears", "pear\n", "1"), case("A new fruit", "kiwi\n", "1")],
+   ['stock = {"apple": 3, "pear": 0}\nfruit = input()\nstock[fruit] = 1\nprint(stock[fruit])\n', 'stock = {"apple": 3, "pear": 0}\nfruit = input()\nprint(stock.get(fruit, 0))\n', 'stock = {"apple": 3, "pear": 0}\nfruit = input()\nstock[fruit] = stock.get(fruit, 1) + 1\nprint(stock[fruit])\n'],
+   ["stock[fruit] on its own fails with a KeyError when fruit isn't a key yet. stock.get(fruit, 0) gives 0 instead.",
+    "Work out the new count first: stock.get(fruit, 0) + 1. For apple that is 3 + 1.",
+    "Store it back under the same key, then print it: stock[fruit] = stock.get(fruit, 0) + 1 and print(stock[fruit])."],
+   "stock.get(fruit, 0) + 1 reads the count with a safe default, adds one, and the assignment stores it, creating the key if needed. That one line is the whole trick of counting with a dictionary; the next problem repeats it for four fruits.",
+   eid="4.3w", label="Warm-up: ")
 
 ex("4.3", "Count four fruits",
    "Write a program that reads four fruit names and counts them in a dictionary using get, then prints the dictionary.\n\n"
@@ -331,6 +379,22 @@ ex("5.3", "Letter grades",
    ["Check the invalid range first, so later branches only see valid scores.", "Then go from the highest grade down with elif, using >=.", "Only the first true branch runs, so 95 stops at A."],
    "Ordering the branches from the most specific (invalid) and then the highest grade down means each condition only needs a lower bound. Using > instead of >= is the off-by-one bug the boundary tests catch.")
 
+ex("5.4", "Divisible by 4?",
+   "A warm-up for the next problem: test whether one number divides another with %.\n\n"
+   "Write a program that reads a year and prints True if it divides exactly by 4, otherwise False.\n\n"
+   "Input: one line with a whole number.\n\n"
+   "Output: True or False.\n\n"
+   "Examples:\n- input 2024 → output True\n- input 2023 → output False\n\n"
+   "Edge cases: 1900 prints True (it divides by 4, even though the next problem shows it is not a leap year).",
+   'year = int(input("Year: "))\nprint(year % 4 == 0)\n',
+   [case("Divisible", "2024\n", "True"), case("Not divisible", "2023\n", "False"), case("A century year", "1900\n", "True"), case("Zero", "0\n", "True")],
+   ['year = int(input())\nprint(year / 4 == 0)\n', 'year = int(input())\nprint(year % 4 == 1)\n', 'year = int(input())\nprint(year // 4 == 0)\n'],
+   ["% gives what is left over after division. When nothing is left over, the number divides exactly.",
+    "So \"year divides by 4\" is year % 4 == 0. That comparison is already True or False.",
+    "print(year % 4 == 0). Remember == compares, while = assigns."],
+   "year % 4 is 0, 1, 2 or 3, and only 0 means it divides exactly. The comparison gives a bool you can print or combine with and/or, which is exactly what the leap-year rule needs: divisible by 4, but not by 100 unless also by 400.",
+   eid="5.4w", label="Warm-up: ")
+
 ex("5.4", "Leap years",
    "Write a program that reads a year and prints leap if it is a leap year, otherwise not leap. A year is a leap year if it is divisible by 4 but not by 100, unless it is also divisible by 400.\n\n"
    "Input: one line with a whole number.\n\n"
@@ -354,6 +418,21 @@ ex("5.5", "Multiplication table",
    ['n = int(input())\nfor i in range(1, 10):\n    print(n, "x", i, "=", n * i)\n', 'n = int(input())\nfor i in range(10):\n    print(n, "x", i, "=", n * i)\n'],
    ["range(1, 11) gives 1 to 10: the end is not included.", "print with several values separates them with spaces, which matches the format.", "Compute n * i inside the loop."],
    "range stops before its end value, so the table needs range(1, 11). Off-by-one ranges are among the most common loop bugs, and the first and last rows are what the tests check.")
+
+ex("5.6", "Count until done",
+   "A warm-up for the next problem: keep reading lines until a stop word, then use break.\n\n"
+   "Write a program that reads lines one at a time until it reads done, then prints how many lines came before done.\n\n"
+   "Input: any number of lines, then a line with done.\n\n"
+   "Output: how many lines came before done.\n\n"
+   "Examples:\n- input apple, pear, done (one per line) → output 2\n- input done → output 0",
+   'count = 0\nwhile True:\n    line = input("Line: ")\n    if line == "done":\n        break\n    count += 1\nprint(count)\n',
+   [case("Two lines", "apple\npear\ndone\n", "2"), case("Nothing before done", "done\n", "0"), case("Numbers count too", "1\n2\n3\n4\ndone\n", "4")],
+   ['count = 0\nwhile True:\n    line = input()\n    count += 1\n    if line == "done":\n        break\nprint(count)\n', 'count = 1\nwhile True:\n    line = input()\n    if line == "done":\n        break\n    count += 1\nprint(count)\n', 'count = 0\nwhile True:\n    line = input()\n    if line == "done":\n        break\n    count = 1\nprint(count)\n'],
+   ["while True: repeats forever, so something inside the loop has to stop it.",
+    "Read a line at the top of the loop. If it is \"done\", break leaves the loop straight away.",
+    "Only after that check, add 1 to count. print(count) goes after the loop, not inside it."],
+   "Checking for done before counting keeps done itself out of the count. This read, check, then work pattern is the core of the next problem, which adds up numbers and skips lines that aren't numbers with continue.",
+   eid="5.6w", label="Warm-up: ")
 
 ex("5.6", "Total until done",
    "Write a program that reads lines until one of them is done, adds up the lines that are whole numbers, skips any other line with continue, and prints the total.\n\n"
