@@ -1,0 +1,23 @@
+name: Check the course
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"   # the version the page runs in the browser
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Model answers, wrong answers and page structure
+        run: python3 source/check_all.py
+      - name: Install a browser for the smoke test
+        run: npm install --no-save playwright@1.55.0 && npx playwright install --with-deps chromium
+      - name: Browser smoke test
+        run: node source/smoke.js 8765 1.2,1.3,2.2,5.5

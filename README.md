@@ -86,6 +86,12 @@ Your browser opens at **http://127.0.0.1:8765**. Keep the small window open whil
   between computers or browsers, or between this app and the online page.
 - To back up progress to GitHub: export, save the file over `progress.json`, commit and push.
 
+## Checks
+
+`python3 source/check_all.py` checks every autograded exercise (the model answer passes, planted wrong answers
+fail) and that the page hangs together. `node source/smoke.js` opens the app in a browser and plays the
+animations. GitHub runs both on every push (see the Actions tab).
+
 ## Source
 
 The expanded lessons (the idea, worked examples 2 and 3, common mistakes, key points) are in

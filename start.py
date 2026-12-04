@@ -63,7 +63,8 @@ def main():
     courseapp.write_pid(HERE)
     print(f"Python Course is running at {url}")
     print("Leave this window open while you study. Press Ctrl+C to stop.")
-    threading.Timer(0.8, webbrowser.open, args=(url,)).start()
+    if "--no-browser" not in sys.argv:  # the automatic checks start it without a browser
+        threading.Timer(0.8, webbrowser.open, args=(url,)).start()
     try:
         server.serve_forever()
     except KeyboardInterrupt:
