@@ -31,7 +31,9 @@ def case(name, stdin, *want, argv=None):
 
 # ---------------------------------------------------------------- chapter 1
 ex("1.1", "Minutes in some days",
-   "Write a program that reads a whole number of days and prints how many minutes that is.\n\n"
+   "The first line of the program is written for you: it reads a whole number of days. "
+   "(Lesson 1.3 explains input() and int(); for now, use the line as it is.) "
+   "Add the line that prints how many minutes that is.\n\n"
    "Input: one line with a whole number of days.\n\n"
    "Output: the number of minutes, alone on the last line.\n\n"
    "Examples:\n- input 365 → output 525600\n- input 1 → output 1440\n\n"
@@ -39,11 +41,16 @@ ex("1.1", "Minutes in some days",
    'days = int(input("Days: "))\nprint(days * 24 * 60)\n',
    [case("365 days", "365\n", "525600"), case("1 day", "1\n", "1440"), case("0 days", "0\n", "0")],
    ['days = input("Days: ")\nprint(days * 24 * 60)\n', 'days = int(input("Days: "))\nprint(days * 24)\n'],
-   ["input() gives text: convert it with int() before doing arithmetic.", "A day has 24 hours and an hour has 60 minutes.", "Print only the number, so it ends up on the last line."],
-   "int() turns the typed text into a number, then one multiplication does the work. Forgetting int() is the classic mistake: \"365\" * 1440 repeats the text instead of multiplying.")
+   ["The starter's first line already gives you days as a number. A day has 24 hours and an hour has 60 minutes.",
+    "Multiply them all: days * 24 * 60.",
+    "print(days * 24 * 60). Print only the number, so it ends up on the last line."],
+   "int() turns the typed text into a number, then one multiplication does the work. Forgetting int() is the classic mistake: \"365\" * 1440 repeats the text instead of multiplying.",
+   starter='# This line reads the number of days you type, as a whole number.\n# Lesson 1.3 explains input() and int(); for now, use it as it is.\ndays = int(input("Days: "))\n\n# Your turn: print how many minutes that is.\n')
 
 ex("1.2", "Pack the eggs",
-   "Write a program that reads a number of eggs and a box size, then prints how many full boxes you can fill and how many eggs are left over.\n\n"
+   "The first two lines are written for you: they read a number of eggs and a box size. "
+   "(Lesson 1.3 explains input() and int(); for now, use the lines as they are.) "
+   "Add the line that prints how many full boxes you can fill and how many eggs are left over.\n\n"
    "Input: two lines, the number of eggs and then the box size, both whole numbers.\n\n"
    "Output: one line in exactly this form: 4 boxes, 2 left over\n\n"
    "Examples:\n- 50 and 12 print 4 boxes, 2 left over\n- 24 and 6 print 4 boxes, 0 left over\n\n"
@@ -53,7 +60,8 @@ ex("1.2", "Pack the eggs",
    ['eggs = int(input())\nsize = int(input())\nprint(eggs / size, "boxes,", eggs % size, "left over")\n',
     'eggs = int(input())\nsize = int(input())\nprint(eggs // size, "boxes,", size % eggs, "left over")\n'],
    ["// gives the number of whole boxes; % gives what is left.", "print() with several values puts a space between them, which matches the format.", "Check 5 eggs and boxes of 12: 5 // 12 is 0 and 5 % 12 is 5."],
-   "Floor division and remainder are a pair: (eggs // size) * size + eggs % size always gives back the eggs you started with. Using / would print 4.166666 boxes, which you cannot fill.")
+   "Floor division and remainder are a pair: (eggs // size) * size + eggs % size always gives back the eggs you started with. Using / would print 4.166666 boxes, which you cannot fill.",
+   starter='# These lines read the numbers you type, as whole numbers.\n# Lesson 1.3 explains input() and int(); for now, use them as they are.\neggs = int(input("Eggs: "))\nsize = int(input("Box size: "))\n\n# Your turn: print the full boxes and the eggs left over.\n')
 
 ex("1.3", "An 18% tip",
    "Write a program that reads a restaurant bill and prints an 18% tip, rounded to 2 decimal places with round().\n\n"
