@@ -137,7 +137,7 @@ ex("7.2", "A tally counter class",
     ("Independent objects", "a, b = Tally(), Tally()\na.add(5)\nassert b.value == 0, 'Each Tally has its own value'")],
    ['class Tally:\n    value = 0\n    def __init__(self, start=0):\n        Tally.value = start\n    def add(self, n=1):\n        if n < 0:\n            raise ValueError\n        Tally.value += n\n        return Tally.value\n    def reset(self):\n        Tally.value = 0\n',
     'class Tally:\n    def __init__(self, start=0):\n        self.value = start\n    def add(self, n=1):\n        self.value += n\n        return self.value\n    def reset(self):\n        self.value = 0\n'],
-   ["Store the count on self in __init__: self.value = start.", "Check for a negative n before changing anything.", "Methods change self.value; using the class name instead would share one value between all tallies."],
+   ["Store the count on self in __init__: self.value = start.", "Check for a negative n before changing anything: raise ValueError(\"cannot add a negative amount\") stops the method with an error message. Chapter 8 explains raise in full.", "Methods change self.value; using the class name instead would share one value between all tallies."],
    "Attributes set on self belong to each object, so two tallies count independently. Validating before changing state means a refused call leaves the object exactly as it was.",
    'class Tally:\n    """A counter that only goes up, until it is reset."""\n\n    def __init__(self, start=0):\n        pass\n')
 
@@ -154,7 +154,7 @@ ex("7.3", "A wallet that protects its balance",
     ("Private attribute", "w = Wallet('Eve')\nw.deposit(5)\nassert w._balance == 5, 'Keep the balance in self._balance'")],
    ['class Wallet:\n    def __init__(self, owner):\n        self.owner = owner\n        self._balance = 0\n    def deposit(self, amount):\n        self._balance += amount\n    def withdraw(self, amount):\n        if amount > self._balance:\n            raise ValueError\n        self._balance -= amount\n    def balance(self):\n        return self._balance\n',
     'class Wallet:\n    def __init__(self, owner):\n        self.owner = owner\n        self._balance = 0\n    def deposit(self, amount):\n        if amount <= 0:\n            raise ValueError\n        self._balance += amount\n    def withdraw(self, amount):\n        if amount <= 0:\n            raise ValueError\n        self._balance -= amount\n        if self._balance < 0:\n            raise ValueError\n    def balance(self):\n        return self._balance\n'],
-   ["The leading underscore says \"internal: use the methods\".", "Validate first, then change _balance, so a refused call changes nothing.", "balance() is a method that simply returns self._balance."],
+   ["The leading underscore says \"internal: use the methods\".", "Validate first, then change _balance, so a refused call changes nothing: raise ValueError(\"...\") stops the method before anything changes. Chapter 8 explains raise in full.", "balance() is a method that simply returns self._balance."],
    "Keeping the balance behind methods means every change goes through the same checks. The order matters: subtracting first and checking afterwards would leave a negative balance behind when the error is raised.",
    'class Wallet:\n    """Money in, money out, never below zero."""\n\n    def __init__(self, owner):\n        pass\n')
 
