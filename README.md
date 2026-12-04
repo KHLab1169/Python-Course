@@ -98,7 +98,9 @@ answers that must fail; `harness.py specs/<file>.py` checks both. `practice_add.
 and needs Python 3.14 for its t-string examples. The page features are layered on by small
 idempotent scripts: `map_add.py`, `theme_add.py`, `learn_add.py` (flashcards, mistakes notebook),
 `pytest_add.py` (download tests), `tryit_add.py` (run worked examples), `quizmix_add.py` (mixes the
-order of quiz options), `a11y_add.py` and `runtime_add.py` (if a browser blocks the
+order of quiz options), `a11y_add.py`, `runtime_add.py`, `figure_add.py` (pictures inside a lesson, first used in 1.2),
+`warmup_apply.py` (warm-up 1.5w and the 1.2 change-making example) and `gaps_apply.py` (exercises that
+leaned on tools not yet taught; `gap_audit.py` finds them) (if a browser blocks the
 background Python runner, Python loads inside the page instead). `sync_standalone.sh` then runs
 `speed_pub.py` (course content as a JSON block, which parses faster) and `vendorize.py` (local
 fonts and highlight.js) to build this app's `index.html`. These are authoring scripts: they

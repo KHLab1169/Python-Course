@@ -26,7 +26,7 @@ def main():
     for m in mods:
         for eid, meta in m.META.items():
             lid = meta["lesson"]
-            practice.setdefault(lid, []).append([meta["title"], meta["prompt"]])
+            practice.setdefault(lid, []).append([meta["title"], meta["prompt"], eid])
             d["lessons"][lid]["exercises"][eid] = {"hints": meta["hints"], "lang": "python",
                                                    "solution": m.SOLUTIONS[eid], "explain": meta["explain"]}
             d["grade"][eid] = m.SPECS[eid]
@@ -39,8 +39,10 @@ def main():
         page = re.sub(r"var PRACTICE=.*?;\n(?=function L\()", lambda _: line, page, count=1, flags=re.S)
     else:
         page = page.replace("function L(id,t,min,learn,exs,kind){", line + "function L(id,t,min,learn,exs,kind){", 1)
+    page = page.replace('ex:exs.concat(PRACTICE[id]||[]).map(function(e,i){return {id:id+"abcd"[i],t:e[0],p:e[1]};})};',
+                        'ex:exs.concat(PRACTICE[id]||[]).map(function(e,i){return {id:e[2]||id+"abcd"[i],t:e[0],p:e[1]};})};')
     page = page.replace('ex:exs.map(function(e,i){return {id:id+"abc"[i],t:e[0],p:e[1]};})};',
-                        'ex:exs.concat(PRACTICE[id]||[]).map(function(e,i){return {id:id+"abcd"[i],t:e[0],p:e[1]};})};')
+                        'ex:exs.concat(PRACTICE[id]||[]).map(function(e,i){return {id:e[2]||id+"abcd"[i],t:e[0],p:e[1]};})};')
     assert 'exs.concat(PRACTICE[id]||[])' in page
 
     i = page.find("window.PYCC_CONTENT=") + len("window.PYCC_CONTENT=")

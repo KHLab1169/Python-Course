@@ -14,12 +14,12 @@ def TAIL(stdin, *want):
             "assert last_lines == want, 'The last line' + ('s' if len(want) > 1 else '') + ' printed should be: ' + ' / '.join(want) + '. Your last line' + ('s' if len(want) > 1 else '') + ' printed: ' + (' / '.join(last_lines) or '(nothing)')\n")
 
 
-def ex(lid, title, prompt, solution, cases, bad, hints, explain, main=True, starter=""):
-    eid = lid + ("d" if lid == "6.6" else "c")
+def ex(lid, title, prompt, solution, cases, bad, hints, explain, main=True, starter="", eid=None, label="Practice: "):
+    eid = eid or lid + ("d" if lid == "6.6" else "c")
     SOLUTIONS[eid] = solution
     SPECS[eid] = {"main": main, "starter": starter, "cases": [dict(c) for c in cases]}
     BAD[eid] = bad
-    META[eid] = {"lesson": lid, "title": "Practice: " + title, "prompt": prompt, "hints": hints, "explain": explain}
+    META[eid] = {"lesson": lid, "title": label + title, "prompt": prompt, "hints": hints, "explain": explain}
 
 
 def case(name, stdin, *want, argv=None):
@@ -79,6 +79,23 @@ ex("1.4", "Area of a circle",
    ["import math at the top gives you math.pi.", "The area is pi times the radius squared: radius ** 2.", "Use math.pi, not 3.14: the tests expect the exact value rounded."],
    "math.pi is far more precise than 3.14, which would give 28.26 instead of 28.27 for a radius of 3. ** 2 squares the radius; * 2 would compute part of the circumference instead.")
 
+ex("1.5", "Seconds to minutes and seconds",
+   "A warm-up for the next problem: split one number into full groups and what is left over.\n\n"
+   "Write a program that reads a number of seconds and prints how many full minutes that is and how many seconds are left over.\n\n"
+   "Input: one line with a whole number of seconds.\n\n"
+   "Output: one line in exactly this form: 1 min 1 s\n\n"
+   "Examples:\n- input 61 → output 1 min 1 s\n- input 125 → output 2 min 5 s\n\n"
+   "Edge cases: 59 prints 0 min 59 s; 180 prints 3 min 0 s.\n\n"
+   "Think of marbles packed into bags of 60: // counts the full bags, % counts the marbles left over.",
+   'total = int(input("Seconds: "))\nminutes = total // 60\nseconds = total % 60\nprint(minutes, "min", seconds, "s")\n',
+   [case("61 seconds", "61\n", "1 min 1 s"), case("125 seconds", "125\n", "2 min 5 s"), case("Under a minute", "59\n", "0 min 59 s"), case("Exactly 3 minutes", "180\n", "3 min 0 s")],
+   ['total = int(input())\nprint(total // 60, "min", total // 60, "s")\n', 'total = int(input())\nprint(total % 60, "min", total // 60, "s")\n', 'total = int(input())\nprint(total / 60, "min", total % 60, "s")\n'],
+   ["Picture the seconds as marbles packed into bags of 60. How many full bags? That is total // 60.",
+    "How many marbles are left over after filling the bags? That is total % 60.",
+    "Store each answer in a variable, then print them with commas between the pieces: print(minutes, \"min\", seconds, \"s\")."],
+   "// answers \"how many full groups?\" and % answers \"how many are left over?\". 125 seconds is 2 full minutes (120 seconds) with 5 left over. Using / instead of // gives 2.0833..., a fraction of a minute instead of whole minutes.",
+   eid="1.5w", label="Warm-up: ")
+
 ex("1.5", "Seconds to hours, minutes and seconds",
    "Write a program that reads a number of seconds and prints it as hours, minutes and seconds.\n\n"
    "Input: one line with a whole number of seconds.\n\n"
@@ -88,7 +105,9 @@ ex("1.5", "Seconds to hours, minutes and seconds",
    'total = int(input("Seconds: "))\nhours = total // 3600\nminutes = total % 3600 // 60\nseconds = total % 60\nprint(hours, "h", minutes, "min", seconds, "s")\n',
    [case("3661 seconds", "3661\n", "1 h 1 min 1 s"), case("59 seconds", "59\n", "0 h 0 min 59 s"), case("Just under a day", "86399\n", "23 h 59 min 59 s"), case("Zero", "0\n", "0 h 0 min 0 s")],
    ['total = int(input())\nprint(total // 3600, "h", total // 60, "min", total % 60, "s")\n', 'total = int(input())\nprint(total // 3600, "h", total % 60 // 60, "min", total % 60, "s")\n'],
-   ["An hour is 3600 seconds: total // 3600 gives the hours.", "What is left after the hours is total % 3600; divide that by 60 for the minutes.", "The seconds are simply total % 60."],
+   ["Same two questions as the warm-up, asked twice. First with hours: how many full hours fit? total // 3600. What is left over? left = total % 3600. For 3661 that is 1 hour and 61 seconds left.",
+    "Now ask the same two questions about the leftover, with minutes: minutes = left // 60 and seconds = left % 60. For 61 that is 1 minute and 1 second.",
+    "Only the leftover moves down to the next step. Then print(hours, \"h\", minutes, \"min\", seconds, \"s\"). Lesson 1.2 has a picture of this ladder."],
    "Each unit comes from the remainder of the bigger one. The common mistake is total // 60 for the minutes, which counts all the minutes (61) instead of the minutes after the last full hour (1).")
 
 ex("1.6", "A framed word",
@@ -173,7 +192,7 @@ ex("2.6", "A point as a tuple",
    'point = (int(input("x: ")), int(input("y: ")))\nprint(point)\nprint(round((point[0] ** 2 + point[1] ** 2) ** 0.5, 2))\n',
    [case("3 and 4", "3\n4\n", "(3, 4)", "5.0"), case("1 and 1", "1\n1\n", "(1, 1)", "1.41"), case("Negative x", "-6\n8\n", "(-6, 8)", "10.0")],
    ['p = [int(input()), int(input())]\nprint(p)\nprint(round((p[0] ** 2 + p[1] ** 2) ** 0.5, 2))\n', 'p = (int(input()), int(input()))\nprint(p)\nprint(round((p[0] + p[1]) ** 0.5, 2))\n'],
-   ["Parentheses with a comma make a tuple: (x, y).", "The distance is the square root of x squared plus y squared.", "** 0.5 takes a square root."],
+   ["Parentheses with a comma make a tuple: (x, y).", "The distance is the square root of x squared plus y squared.", "** 0.5 takes a square root, and round(value, 2) keeps two decimals (lesson 1.3)."],
    "A tuple fits a point well: two values that belong together and should not change. Squaring before adding matters because negative coordinates would otherwise reduce the distance.")
 
 # ---------------------------------------------------------------- chapter 3
@@ -268,7 +287,7 @@ ex("4.3", "Count four fruits",
    "Output: the dictionary, with keys in the order they first appeared.\n\n"
    "Examples:\n- apple, pear, apple, fig print {'apple': 2, 'pear': 1, 'fig': 1}\n\n"
    "Edge cases: four identical names print {'kiwi': 4}.",
-   'counts = {}\nfor _ in range(4):\n    fruit = input("Fruit: ")\n    counts[fruit] = counts.get(fruit, 0) + 1\nprint(counts)\n',
+   'counts = {}\n\nfruit = input("Fruit: ")\ncounts[fruit] = counts.get(fruit, 0) + 1\nfruit = input("Fruit: ")\ncounts[fruit] = counts.get(fruit, 0) + 1\nfruit = input("Fruit: ")\ncounts[fruit] = counts.get(fruit, 0) + 1\nfruit = input("Fruit: ")\ncounts[fruit] = counts.get(fruit, 0) + 1\n\nprint(counts)\n# Chapter 5 shows how a loop repeats those two lines for you.\n',
    [case("Mixed", "apple\npear\napple\nfig\n", "{'apple': 2, 'pear': 1, 'fig': 1}"), case("All the same", "kiwi\nkiwi\nkiwi\nkiwi\n", "{'kiwi': 4}"), case("All different", "a\nb\nc\nd\n", "{'a': 1, 'b': 1, 'c': 1, 'd': 1}")],
    ['c = {}\nfor _ in range(4):\n    f = input()\n    c[f] = 1\nprint(c)\n', 'c = {}\nfor _ in range(4):\n    f = input()\n    c[f] = c.get(f, 1) + 1\nprint(c)\n'],
    ["Start with an empty dictionary.", "counts.get(fruit, 0) is the count so far, or 0 the first time.", "You can repeat the same two lines four times, or use a loop if you already know one."],
@@ -357,7 +376,7 @@ ex("5.7", "Squares of even numbers",
    'numbers = [int(x) for x in input("Numbers: ").split()]\nprint([n * n for n in numbers if n % 2 == 0])\n',
    [case("1 2 3 4", "1 2 3 4\n", "[4, 16]"), case("With zero", "10 7 0\n", "[100, 0]"), case("Empty line", "\n", "[]"), case("Negative", "-2 -3\n", "[4]")],
    ['ns = [int(x) for x in input().split()]\nprint([n * 2 for n in ns if n % 2 == 0])\n', 'ns = [int(x) for x in input().split()]\nprint([n * n for n in ns if n % 2 == 1])\n'],
-   ["input().split() gives the pieces; int() turns each into a number.", "The filter goes at the end of the comprehension: if n % 2 == 0.", "n * n (or n ** 2) is the square."],
+   ["input().split() gives the pieces (lesson 4.1); int() turns each into a number.", "The filter goes at the end of the comprehension: if n % 2 == 0.", "n * n (or n ** 2) is the square."],
    "A comprehension with a condition filters and transforms in one readable line. Note that 0 is even, and -2 % 2 is 0 in Python, so both are kept.")
 
 for _eid, _bads in BAD.items():
