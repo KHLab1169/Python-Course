@@ -42,11 +42,15 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path.split("?")[0] == "/api/progress":
             return courseapp.progress_get(self, HERE)
+        if self.path.split("?")[0] == "/api/ta":
+            return courseapp.ta_get(self)
         return super().do_GET()
 
     def do_POST(self):
         if self.path.split("?")[0] == "/api/progress":
             return courseapp.progress_post(self, HERE, PORT)
+        if self.path.split("?")[0] == "/api/ta":
+            return courseapp.ta_post(self, PORT)
         return courseapp.send_json(self, 404, {"error": "not found"})
 
 
