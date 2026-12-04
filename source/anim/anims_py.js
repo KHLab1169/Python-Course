@@ -204,42 +204,42 @@ function anCells(H, vals, cls) {
 ANIM.def("2.4", {
   title: "Two names, one list",
   dur: 30,
-  chaps: [[0, "b = a"], [10, "b.append(4)"], [19, "a.copy()"]],
+  chaps: [[0, "b = a"], [10, "b[0] = 99"], [19, "a[:]"]],
   checks: [
-    {t: 14.9, q: "<code>b.append(4)</code> ran. What does <code>print(a)</code> show?", opts: ["[1, 2, 3, 4]", "[1, 2, 3]", "An error"], a: 0, why: "a and b are two labels on the same list, so a change through b is a change to a."},
-    {t: 25.9, q: "c is a copy, and <code>c.append(5)</code> ran. What is a now?", opts: ["[1, 2, 3, 4]", "[1, 2, 3, 4, 5]"], a: 0, why: "copy() made a separate list, so changing c leaves a alone."}],
+    {t: 14.9, q: "<code>b[0] = 99</code> ran. What does <code>print(a)</code> show?", opts: ["[99, 2, 3]", "[1, 2, 3]", "An error"], a: 0, why: "a and b are two labels on the same list, so a change through b is a change to a."},
+    {t: 25.9, q: "c is a copy made with <code>a[:]</code>, and <code>c[0] = 1</code> ran. What is a now?", opts: ["[99, 2, 3]", "[1, 2, 3]"], a: 0, why: "a[:] made a separate list, so changing c leaves a alone."}],
   caps: [[0, "Watch the labels and the list"],
     [2, "<code>a = [1, 2, 3]</code> makes a list and sticks the label a on it"],
     [6, "<code>b = a</code> sticks a second label on the same list. Nothing is copied."],
-    [10, "<code>b.append(4)</code> changes the list itself, so it changes for both labels"],
-    [15, "<code>print(a)</code> shows [1, 2, 3, 4], even though only b was used"],
-    [19, "<code>a.copy()</code> makes a second, separate list"],
+    [10, "<code>b[0] = 99</code> changes the list itself, so it changes for both labels"],
+    [15, "<code>print(a)</code> shows [99, 2, 3], even though only b was used"],
+    [19, "<code>a[:]</code> is a slice of the whole list: a second, separate list"],
     [22.5, "Now changing c leaves a alone"],
-    [27, "Assignment shares a list; copy() makes a new one"]],
+    [27, "Assignment shares a list; a[:] makes a new one"]],
   build: function (stage, H) {
     var put = H.put, prog = H.prog, lerp = H.lerp;
-    var code = anCode(H, ["a = [1, 2, 3]", "b = a", "b.append(4)", "print(a)", "c = a.copy()", "c.append(5)"], 40, 24, 24);
+    var code = anCode(H, ["a = [1, 2, 3]", "b = a", "b[0] = 99", "print(a)", "c = a[:]", "c[0] = 1"], 40, 24, 24);
     var L1 = H.el("an-lrow", ""), L2 = H.el("an-lrow", "");
     var ta = H.el("an-name b", "a"), tb = H.el("an-name", "b"), tc = H.el("an-name", "c");
     var out = H.el("an-out", "");
-    function cells(el, vals, newIdx, p) {
-      el.innerHTML = vals.map(function (v, i) { return "<span" + (i === newIdx ? " style=\"opacity:" + p + ";transform:scale(" + (0.6 + 0.4 * p) + ")\"" : "") + ">" + v + "</span>"; }).join("");
+    function cells(el, vals, hot, p) {
+      el.innerHTML = vals.map(function (v, i) { return "<span" + (i === hot && p > 0 && p < 1 ? " style=\"background:var(--an-hl)\"" : "") + ">" + v + "</span>"; }).join("");
     }
     return function (t) {
       put(code, 40, 24, 1);
       anHi(code, anSpan(t, [[2, 6], [6, 10], [10, 15], [15, 19], [19, 22.5], [22.5, 27]]));
-      var p4 = prog(t, 11, 12);
-      cells(L1, t >= 11 ? [1, 2, 3, 4] : [1, 2, 3], 3, p4);
+      var p1 = prog(t, 11, 12.5);
+      cells(L1, [t >= 11.6 ? 99 : 1, 2, 3], 0, p1);
       put(L1, 220, 430, prog(t, 2.4, 2.9));
       L1.style.boxShadow = (t >= 11 && t < 14) ? "0 0 0 9px var(--blue-soft)" : "none";
       put(ta, 230, 374, prog(t, 3, 3.4));
       var pb = prog(t, 7, 8.5);
       put(tb, lerp(40, 300, pb), lerp(300, 374, pb), prog(t, 6.4, 6.8));
-      var p5 = prog(t, 23.5, 24.5);
-      cells(L2, t >= 23.5 ? [1, 2, 3, 4, 5] : [1, 2, 3, 4], 4, p5);
+      var p2 = prog(t, 23.5, 25);
+      cells(L2, [t >= 24.1 ? 1 : 99, 2, 3], 0, p2);
       put(L2, 220, 580, prog(t, 20, 20.6));
       put(tc, 230, 524, prog(t, 20.6, 21));
-      out.innerHTML = "<span>Output</span>[1, 2, 3, 4]";
+      out.innerHTML = "<span>Output</span>[99, 2, 3]";
       put(out, 40, 670, prog(t, 15.4, 15.9) * (t < 19 ? 1 : .55));
     };
   }

@@ -97,65 +97,66 @@ ex("6.6", "Flatten any nesting",
    "Specification:\n- Only lists count as nesting; strings, tuples and numbers are values.\n- Return a new list.\n\n"
    "Examples:\n- flatten([1, [2, [3, 4]], 5]) returns [1, 2, 3, 4, 5]\n- flatten([[], [[]]]) returns []\n\n"
    "Edge cases: flatten([\"ab\", (1, 2)]) returns [\"ab\", (1, 2)]; flatten([]) returns [].",
-   'def flatten(items):\n    """Return the non-list values of a nested list, in order."""\n    flat = []\n    for item in items:\n        if isinstance(item, list):\n            flat.extend(flatten(item))\n        else:\n            flat.append(item)\n    return flat\n',
+   'def flatten(items):\n    """Return the non-list values of a nested list, in order."""\n    flat = []\n    for item in items:\n        if type(item) == list:\n            flat.extend(flatten(item))\n        else:\n            flat.append(item)\n    return flat\n',
    [("Nested numbers", "assert flatten([1, [2, [3, 4]], 5]) == [1, 2, 3, 4, 5]"),
     ("Empty lists vanish", "assert flatten([[], [[]]]) == [] and flatten([]) == []"),
     ("Strings and tuples are values", "assert flatten(['ab', (1, 2)]) == ['ab', (1, 2)], 'Only lists are flattened; strings and tuples stay as values'"),
     ("Deep nesting", "assert flatten([[[[[7]]]], 8]) == [7, 8]")],
    ['def flatten(items):\n    flat = []\n    for item in items:\n        if isinstance(item, list):\n            flat.extend(item)\n        else:\n            flat.append(item)\n    return flat\n',
     'def flatten(items):\n    flat = []\n    for item in items:\n        if hasattr(item, "__iter__"):\n            flat.extend(flatten(list(item)))\n        else:\n            flat.append(item)\n    return flat\n'],
-   ["The base case is a value that is not a list: append it.", "For a list, call flatten on it and extend with the result.", "Check with isinstance(item, list), so strings and tuples are not taken apart."],
+   ["The base case is a value that is not a list: append it.", "For a list, call flatten on it and extend with the result.", "Check with type(item) == list, so strings and tuples are not taken apart."],
    "Recursion matches the shape of the data: a nested list is a list of values and smaller nested lists. Checking specifically for lists keeps strings intact; treating anything iterable as nesting would split \"ab\" into letters.",
    'def flatten(items):\n    """Return the non-list values of a nested list, in order."""\n    pass\n')
 
 # ---------------------------------------------------------------- chapter 7
 ex("7.1", "Sizes of anything",
-   "Write sizes(things) that returns a list of strings describing each object's type name and length, using duck typing.\n\n"
-   "Specification:\n- For each object, if len() works on it, produce \"typename: length\" (for example \"list: 3\").\n- If len() raises a TypeError, produce \"typename: no length\".\n- Use type(obj).__name__ for the type name.\n\n"
-   "Examples:\n- sizes([\"abc\", [1, 2], {\"a\": 1}]) returns [\"str: 3\", \"list: 2\", \"dict: 1\"]\n- sizes([42]) returns [\"int: no length\"]\n\n"
-   "Edge cases: objects of your own classes with __len__ work too.",
-   'def sizes(things):\n    """Describe each object as \'typename: length\'."""\n    result = []\n    for thing in things:\n        name = type(thing).__name__\n        try:\n            result.append(f"{name}: {len(thing)}")\n        except TypeError:\n            result.append(f"{name}: no length")\n    return result\n',
+   "Write sizes(things) that returns a list of strings describing each object's type name and length.\n\n"
+   "Specification:\n- For each object produce \"typename: length\" (for example \"list: 3\").\n- Use type(obj).__name__ for the type name.\n- Every object you are given has a length.\n\n"
+   "Examples:\n- sizes([\"abc\", [1, 2], {\"a\": 1}]) returns [\"str: 3\", \"list: 2\", \"dict: 1\"]\n- sizes([\"\", (1, 2, 3)]) returns [\"str: 0\", \"tuple: 3\"]\n\n"
+   "Edge cases: objects of other types that have a length, such as range(4) or a class written by someone else, work too, without any change to your code.",
+   'def sizes(things):\n    """Describe each object as \'typename: length\'."""\n    result = []\n    for thing in things:\n        result.append(f"{type(thing).__name__}: {len(thing)}")\n    return result\n',
    [("Built-in types", "assert sizes(['abc', [1, 2], {'a': 1}]) == ['str: 3', 'list: 2', 'dict: 1']"),
-    ("No length", "assert sizes([42, None]) == ['int: no length', 'NoneType: no length']"),
-    ("Your own class", "class Box:\n    def __len__(self):\n        return 7\nassert sizes([Box(), range(4)]) == ['Box: 7', 'range: 4'], 'Any object with __len__ works'")],
-   ['def sizes(things):\n    out = []\n    for t in things:\n        if isinstance(t, (str, list, dict)):\n            out.append(f"{type(t).__name__}: {len(t)}")\n        else:\n            out.append(f"{type(t).__name__}: no length")\n    return out\n',
-    'def sizes(things):\n    return [f"{type(t).__name__}: {len(t)}" if hasattr(t, "__len__") else "no length" for t in things]\n'],
-   ["Duck typing means trying len() rather than checking the type first.", "Catch TypeError, which is what len() raises for objects without a length.", "type(thing).__name__ gives names like str, list and Box."],
-   "Trying the operation and handling the failure works for every type, including ones written later, while a list of known types misses them. That is duck typing: it matters what an object can do, not what it is.",
+    ("Empty strings and tuples", "assert sizes(['', (1, 2, 3)]) == ['str: 0', 'tuple: 3']"),
+    ("Any object with a length", "class Box:\n    def __len__(self):\n        return 7\nassert sizes([Box(), range(4)]) == ['Box: 7', 'range: 4'], 'Any object that has a length works, whatever its type'")],
+   ['def sizes(things):\n    out = []\n    for t in things:\n        if type(t) in (str, list, dict):\n            out.append(f"{type(t).__name__}: {len(t)}")\n        else:\n            out.append(f"{type(t).__name__}: ?")\n    return out\n',
+    'def sizes(things):\n    return [f"{type(t).__name__}: {len(t) - 1}" for t in things]\n'],
+   ["len() works on anything that has a length: strings, lists, dictionaries, tuples, ranges, and objects of other classes too.", "type(thing).__name__ gives the type's name, such as str, list or Box.", "Build each string with an f-string, f\"{name}: {len(thing)}\", and append it to a result list."],
+   "The function never checks what type it was given: it just asks for len(). That is polymorphism (and duck typing): it matters what an object can do, not what it is, so types written later work too. Chapter 8 shows how to cope with objects that have no length at all.",
    'def sizes(things):\n    """Describe each object as \'typename: length\'."""\n    pass\n')
 
 ex("7.2", "A tally counter class",
    "Write a class Tally that counts things.\n\n"
-   "Specification:\n- Tally() starts at 0; Tally(5) starts at 5.\n- add(n=1) adds n and returns the new value. A negative n raises ValueError.\n- reset() sets the value back to 0.\n- The current count is in the attribute value.\n\n"
+   "Specification:\n- Tally() starts at 0; Tally(5) starts at 5.\n- add(n=1) adds n and returns the new value. A negative n is refused: the value stays as it was, and add returns it unchanged.\n- reset() sets the value back to 0.\n- The current count is in the attribute value.\n\n"
    "Examples:\n- t = Tally(); t.add(); t.add(3) leaves t.value at 4\n- Tally(5).add(2) returns 7\n\n"
    "Edge cases: each Tally keeps its own value; add(0) is allowed.",
-   'class Tally:\n    """A counter that only goes up, until it is reset."""\n\n    def __init__(self, start=0):\n        self.value = start\n\n    def add(self, n=1):\n        if n < 0:\n            raise ValueError("cannot add a negative amount")\n        self.value += n\n        return self.value\n\n    def reset(self):\n        self.value = 0\n',
+   'class Tally:\n    """A counter that only goes up, until it is reset."""\n\n    def __init__(self, start=0):\n        self.value = start\n\n    def add(self, n=1):\n        if n >= 0:              # a negative amount is refused\n            self.value += n\n        return self.value\n\n    def reset(self):\n        self.value = 0\n',
    [("Counts up", "t = Tally()\nt.add()\nassert t.add(3) == 4 and t.value == 4, 'After add() and add(3) the value should be 4'"),
     ("Starting value", "assert Tally(5).add(2) == 7"),
     ("Reset", "t = Tally(9)\nt.reset()\nassert t.value == 0"),
-    ("Negative raises", "t = Tally()\ntry:\n    t.add(-1)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('add(-1) should raise ValueError')\nassert t.value == 0, 'A refused add must not change the value'"),
+    ("Negative is refused", "t = Tally(2)\nassert t.add(-1) == 2 and t.value == 2, 'add(-1) should leave the value unchanged and return it'"),
     ("Independent objects", "a, b = Tally(), Tally()\na.add(5)\nassert b.value == 0, 'Each Tally has its own value'")],
-   ['class Tally:\n    value = 0\n    def __init__(self, start=0):\n        Tally.value = start\n    def add(self, n=1):\n        if n < 0:\n            raise ValueError\n        Tally.value += n\n        return Tally.value\n    def reset(self):\n        Tally.value = 0\n',
+   ['class Tally:\n    value = 0\n    def __init__(self, start=0):\n        Tally.value = start\n    def add(self, n=1):\n        if n >= 0:\n            Tally.value += n\n        return Tally.value\n    def reset(self):\n        Tally.value = 0\n',
     'class Tally:\n    def __init__(self, start=0):\n        self.value = start\n    def add(self, n=1):\n        self.value += n\n        return self.value\n    def reset(self):\n        self.value = 0\n'],
-   ["Store the count on self in __init__: self.value = start.", "Check for a negative n before changing anything: raise ValueError(\"cannot add a negative amount\") stops the method with an error message. Chapter 8 explains raise in full.", "Methods change self.value; using the class name instead would share one value between all tallies."],
-   "Attributes set on self belong to each object, so two tallies count independently. Validating before changing state means a refused call leaves the object exactly as it was.",
+   ["Store the count on self in __init__: self.value = start.", "Check n before changing anything: only add when n >= 0, so a refused call leaves the value as it was. Return self.value either way.", "Methods change self.value; using the class name instead would share one value between all tallies."],
+   "Attributes set on self belong to each object, so two tallies count independently. Checking before changing state means a refused call leaves the object exactly as it was. Chapter 8 shows a stronger way to refuse: raising an error that the caller can't ignore.",
    'class Tally:\n    """A counter that only goes up, until it is reset."""\n\n    def __init__(self, start=0):\n        pass\n')
 
 ex("7.3", "A wallet that protects its balance",
    "Write a class Wallet that keeps its balance in a private attribute _balance.\n\n"
-   "Specification:\n- Wallet(owner) starts with a balance of 0; the owner is stored in the attribute owner.\n- deposit(amount) adds money; withdraw(amount) removes it. Both raise ValueError if amount is not positive.\n- withdraw raises ValueError if the amount is more than the balance, and leaves the balance unchanged.\n- balance() returns the current balance.\n\n"
+   "Specification:\n- Wallet(owner) starts with a balance of 0; the owner is stored in the attribute owner.\n- deposit(amount) adds money; withdraw(amount) removes it. Each returns True when it worked and False when it was refused.\n- Both refuse an amount that is not positive, and withdraw refuses an amount bigger than the balance. A refused call leaves the balance unchanged.\n- balance() returns the current balance.\n\n"
    "Examples:\n- w = Wallet(\"Ada\"); w.deposit(50); w.withdraw(20); w.balance() returns 30\n\n"
    "Edge cases: withdrawing exactly the balance is allowed and leaves 0.",
-   'class Wallet:\n    """Money in, money out, never below zero."""\n\n    def __init__(self, owner):\n        self.owner = owner\n        self._balance = 0\n\n    def deposit(self, amount):\n        if amount <= 0:\n            raise ValueError("amount must be positive")\n        self._balance += amount\n\n    def withdraw(self, amount):\n        if amount <= 0:\n            raise ValueError("amount must be positive")\n        if amount > self._balance:\n            raise ValueError("not enough money")\n        self._balance -= amount\n\n    def balance(self):\n        return self._balance\n',
+   'class Wallet:\n    """Money in, money out, never below zero."""\n\n    def __init__(self, owner):\n        self.owner = owner\n        self._balance = 0\n\n    def deposit(self, amount):\n        if amount <= 0:\n            return False        # refused: nothing changes\n        self._balance += amount\n        return True\n\n    def withdraw(self, amount):\n        if amount <= 0 or amount > self._balance:\n            return False        # refused: nothing changes\n        self._balance -= amount\n        return True\n\n    def balance(self):\n        return self._balance\n',
    [("Deposit and withdraw", "w = Wallet('Ada')\nw.deposit(50)\nw.withdraw(20)\nassert w.balance() == 30 and w.owner == 'Ada'"),
-    ("Cannot overdraw", "w = Wallet('Ben')\nw.deposit(10)\ntry:\n    w.withdraw(11)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('Withdrawing more than the balance should raise ValueError')\nassert w.balance() == 10, 'A refused withdrawal leaves the balance unchanged'"),
+    ("Cannot overdraw", "w = Wallet('Ben')\nw.deposit(10)\nassert w.withdraw(11) is False, 'Withdrawing more than the balance should return False'\nassert w.balance() == 10, 'A refused withdrawal leaves the balance unchanged'"),
     ("Exact balance", "w = Wallet('Cy')\nw.deposit(10)\nw.withdraw(10)\nassert w.balance() == 0"),
-    ("Positive amounts only", "w = Wallet('Dee')\nfor bad in (0, -5):\n    for method in (w.deposit, w.withdraw):\n        try:\n            method(bad)\n        except ValueError:\n            continue\n        raise AssertionError(f'{method.__name__}({bad}) should raise ValueError')"),
+    ("Positive amounts only", "w = Wallet('Dee')\nfor bad in (0, -5):\n    for method in (w.deposit, w.withdraw):\n        assert method(bad) is False, f'{method.__name__}({bad}) should return False'\nassert w.balance() == 0"),
+    ("Reports success", "w = Wallet('Fay')\nassert w.deposit(5) is True and w.withdraw(5) is True, 'A deposit or withdrawal that works returns True'"),
     ("Private attribute", "w = Wallet('Eve')\nw.deposit(5)\nassert w._balance == 5, 'Keep the balance in self._balance'")],
-   ['class Wallet:\n    def __init__(self, owner):\n        self.owner = owner\n        self._balance = 0\n    def deposit(self, amount):\n        self._balance += amount\n    def withdraw(self, amount):\n        if amount > self._balance:\n            raise ValueError\n        self._balance -= amount\n    def balance(self):\n        return self._balance\n',
-    'class Wallet:\n    def __init__(self, owner):\n        self.owner = owner\n        self._balance = 0\n    def deposit(self, amount):\n        if amount <= 0:\n            raise ValueError\n        self._balance += amount\n    def withdraw(self, amount):\n        if amount <= 0:\n            raise ValueError\n        self._balance -= amount\n        if self._balance < 0:\n            raise ValueError\n    def balance(self):\n        return self._balance\n'],
-   ["The leading underscore says \"internal: use the methods\".", "Validate first, then change _balance, so a refused call changes nothing: raise ValueError(\"...\") stops the method before anything changes. Chapter 8 explains raise in full.", "balance() is a method that simply returns self._balance."],
-   "Keeping the balance behind methods means every change goes through the same checks. The order matters: subtracting first and checking afterwards would leave a negative balance behind when the error is raised.",
+   ['class Wallet:\n    def __init__(self, owner):\n        self.owner = owner\n        self._balance = 0\n    def deposit(self, amount):\n        self._balance += amount\n        return True\n    def withdraw(self, amount):\n        if amount > self._balance:\n            return False\n        self._balance -= amount\n        return True\n    def balance(self):\n        return self._balance\n',
+    'class Wallet:\n    def __init__(self, owner):\n        self.owner = owner\n        self._balance = 0\n    def deposit(self, amount):\n        if amount <= 0:\n            return False\n        self._balance += amount\n        return True\n    def withdraw(self, amount):\n        if amount <= 0:\n            return False\n        self._balance -= amount\n        if self._balance < 0:\n            return False\n        return True\n    def balance(self):\n        return self._balance\n'],
+   ["The leading underscore says \"internal: use the methods\".", "Check first, then change _balance, so a refused call changes nothing: return False before touching it, and True after a change that worked.", "balance() is a method that simply returns self._balance."],
+   "Keeping the balance behind methods means every change goes through the same checks. The order matters: subtracting first and checking afterwards would leave a negative balance behind. Chapter 8 shows raising an error instead of returning False, which a caller can't accidentally ignore.",
    'class Wallet:\n    """Money in, money out, never below zero."""\n\n    def __init__(self, owner):\n        pass\n')
 
 ex("7.4", "Shapes with inheritance",
@@ -163,7 +164,7 @@ ex("7.4", "Shapes with inheritance",
    "Specification:\n- Shape has a method describe() that returns f\"{name} with area {area}\", where name is the class name and area comes from self.area(), rounded to 2 decimals.\n- Rectangle(width, height) defines area().\n- Square(side) is a Rectangle whose width and height are both side; call super().__init__ instead of repeating code.\n\n"
    "Examples:\n- Rectangle(3, 4).describe() returns \"Rectangle with area 12\"\n- Square(2.5).describe() returns \"Square with area 6.25\"\n\n"
    "Edge cases: isinstance(Square(1), Rectangle) and isinstance(Square(1), Shape) are both True.",
-   'class Shape:\n    def area(self):\n        raise NotImplementedError\n\n    def describe(self):\n        return f"{type(self).__name__} with area {round(self.area(), 2)}"\n\n\nclass Rectangle(Shape):\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n\n    def area(self):\n        return self.width * self.height\n\n\nclass Square(Rectangle):\n    def __init__(self, side):\n        super().__init__(side, side)\n',
+   'class Shape:\n    def area(self):\n        return 0            # a plain Shape has no size; subclasses replace this\n\n    def describe(self):\n        return f"{type(self).__name__} with area {round(self.area(), 2)}"\n\n\nclass Rectangle(Shape):\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n\n    def area(self):\n        return self.width * self.height\n\n\nclass Square(Rectangle):\n    def __init__(self, side):\n        super().__init__(side, side)\n',
    [("Rectangle", "assert Rectangle(3, 4).describe() == 'Rectangle with area 12'"),
     ("Square", "assert Square(2.5).describe() == 'Square with area 6.25', 'The name comes from the class: Square'"),
     ("Inheritance", "s = Square(1)\nassert isinstance(s, Rectangle) and isinstance(s, Shape), 'A Square is a Rectangle, which is a Shape'\nassert s.width == 1 and s.height == 1"),
@@ -413,21 +414,21 @@ ex("10.4", "Top scores with heapq",
    "A tuple key handles two ordering rules at once: negating the score makes higher come first, and the name decides ties. heapq finds the top n efficiently, which matters for big inputs.",
    'import heapq\n\n\ndef top_n(scores, n):\n    """Return the names with the n highest scores, ties alphabetical."""\n    pass\n')
 
-ex("10.5", "Save and load scores as JSON",
-   "Write save_scores(scores, path) and load_scores(path).\n\n"
-   "Specification:\n- save_scores writes the dictionary to path as JSON, with indent=2 and sort_keys=True, using UTF-8.\n- load_scores returns the dictionary read from path, or an empty dictionary if the file does not exist.\n\n"
-   "Examples:\n- save_scores({\"ben\": 3, \"ada\": 5}, \"s.json\") writes a file whose text starts with {, then a line with   \"ada\": 5,\n- load_scores(\"s.json\") returns {\"ada\": 5, \"ben\": 3}\n\n"
-   "Edge cases: load_scores(\"missing.json\") returns {}; names with accents such as \"Zoé\" survive the round trip.",
-   'import json\n\n\ndef save_scores(scores, path):\n    with open(path, "w", encoding="utf-8") as f:\n        json.dump(scores, f, indent=2, sort_keys=True, ensure_ascii=False)\n\n\ndef load_scores(path):\n    try:\n        with open(path, encoding="utf-8") as f:\n            return json.load(f)\n    except FileNotFoundError:\n        return {}\n',
-   [("Round trip", "save_scores({'ben': 3, 'ada': 5}, 's.json')\nassert load_scores('s.json') == {'ada': 5, 'ben': 3}"),
-    ("Sorted and indented", "save_scores({'ben': 3, 'ada': 5}, 's.json')\ntext = open('s.json', encoding='utf-8').read()\nassert text.splitlines()[:2] == ['{', '  \"ada\": 5,'], 'Use indent=2 and sort_keys=True'"),
-    ("Missing file", "assert load_scores('missing.json') == {}, 'A missing file gives an empty dictionary'"),
-    ("Accents survive", "save_scores({'Zoé': 1}, 'z.json')\nassert load_scores('z.json') == {'Zoé': 1}")],
-   ['import json\ndef save_scores(scores, path):\n    with open(path, "w") as f:\n        json.dump(scores, f)\ndef load_scores(path):\n    with open(path) as f:\n        return json.load(f)\n',
-    'import json\ndef save_scores(scores, path):\n    with open(path, "w", encoding="utf-8") as f:\n        json.dump(scores, f, indent=2)\ndef load_scores(path):\n    try:\n        with open(path, encoding="utf-8") as f:\n            return json.load(f)\n    except FileNotFoundError:\n        return {}\n'],
-   ["json.dump(obj, file, indent=2, sort_keys=True) writes readable, stable JSON.", "Open files with encoding=\"utf-8\" for both writing and reading.", "Catch FileNotFoundError in load_scores and return {}."],
-   "Sorted keys and indentation make the file readable and stable, so it diffs cleanly in version control. Treating a missing file as \"no scores yet\" makes the first run of a program work without setup.",
-   'import json\n\n\ndef save_scores(scores, path):\n    pass\n\n\ndef load_scores(path):\n    pass\n')
+ex("10.5", "Scores as JSON text",
+   "Write scores_to_json(scores) and scores_from_json(text).\n\n"
+   "Specification:\n- scores_to_json returns the dictionary as JSON text, with indent=2, sort_keys=True and ensure_ascii=False.\n- scores_from_json returns the dictionary in the JSON text, or an empty dictionary when the text is empty (or only spaces).\n\n"
+   "Examples:\n- scores_to_json({\"ben\": 3, \"ada\": 5}) gives text whose first lines are { and then   \"ada\": 5,\n- scores_from_json(\"{\\\"ada\\\": 5}\") returns {\"ada\": 5}\n\n"
+   "Edge cases: scores_from_json(\"\") returns {}; names with accents such as \"Zoé\" survive the round trip and stay readable in the text.",
+   'import json\n\n\ndef scores_to_json(scores):\n    return json.dumps(scores, indent=2, sort_keys=True, ensure_ascii=False)\n\n\ndef scores_from_json(text):\n    if not text.strip():\n        return {}\n    return json.loads(text)\n',
+   [("Round trip", "t = scores_to_json({'ben': 3, 'ada': 5})\nassert scores_from_json(t) == {'ada': 5, 'ben': 3}"),
+    ("Sorted and indented", "t = scores_to_json({'ben': 3, 'ada': 5})\nassert t.splitlines()[:2] == ['{', '  \"ada\": 5,'], 'Use indent=2 and sort_keys=True'"),
+    ("Empty text", "assert scores_from_json('') == {} and scores_from_json('   ') == {}, 'Empty text gives an empty dictionary'"),
+    ("Accents survive", "t = scores_to_json({'Zoé': 1})\nassert 'Zoé' in t, 'Use ensure_ascii=False so accents stay readable'\nassert scores_from_json(t) == {'Zoé': 1}")],
+   ['import json\ndef scores_to_json(scores):\n    return json.dumps(scores)\ndef scores_from_json(text):\n    return json.loads(text)\n',
+    'import json\ndef scores_to_json(scores):\n    return json.dumps(scores, indent=2, sort_keys=True)\ndef scores_from_json(text):\n    return json.loads(text)\n'],
+   ["json.dumps(obj, indent=2, sort_keys=True, ensure_ascii=False) gives readable, stable JSON text.", "json.loads(text) turns JSON text back into a dictionary.", "json.loads fails on empty text, so check text.strip() first and return {} when it is empty."],
+   "Sorted keys and indentation make the text readable and stable, so two saves of the same scores are identical. ensure_ascii=False keeps accented names readable instead of escaping them. Chapter 11 writes this text to a file, so the scores survive between runs.",
+   'import json\n\n\ndef scores_to_json(scores):\n    pass\n\n\ndef scores_from_json(text):\n    pass\n')
 
 ex("10.6", "Find the email addresses",
    "Write find_emails(text) that returns every email address in text, in order, using the re module.\n\n"
@@ -466,14 +467,14 @@ ex("11.1", "Append and count lines",
    "Specification:\n- append_line adds text and a newline to the end of the file, creating it if needed, using UTF-8.\n- count_lines returns the number of lines in the file, or 0 if the file does not exist.\n\n"
    "Examples:\n- after append_line(\"log.txt\", \"one\") and append_line(\"log.txt\", \"two\"), count_lines(\"log.txt\") is 2 and the file contains one\\ntwo\\n\n\n"
    "Edge cases: count_lines(\"missing.txt\") is 0; appending never erases earlier lines.",
-   'def append_line(path, text):\n    with open(path, "a", encoding="utf-8") as f:\n        f.write(text + "\\n")\n\n\ndef count_lines(path):\n    try:\n        with open(path, encoding="utf-8") as f:\n            return sum(1 for _ in f)\n    except FileNotFoundError:\n        return 0\n',
+   'def append_line(path, text):\n    f = open(path, "a", encoding="utf-8")\n    f.write(text + "\\n")\n    f.close()\n\n\ndef count_lines(path):\n    try:\n        f = open(path, encoding="utf-8")\n    except FileNotFoundError:\n        return 0\n    text = f.read()\n    f.close()\n    return text.count("\\n")\n',
    [("Appends", "append_line('log.txt', 'one')\nappend_line('log.txt', 'two')\nassert open('log.txt', encoding='utf-8').read() == 'one\\ntwo\\n'\nassert count_lines('log.txt') == 2"),
     ("Missing file", "assert count_lines('missing.txt') == 0"),
     ("Keeps earlier lines", "open('notes.txt', 'w', encoding='utf-8').write('keep me\\n')\nappend_line('notes.txt', 'added ✔')\nassert open('notes.txt', encoding='utf-8').read() == 'keep me\\nadded ✔\\n', 'Open with mode \"a\" so earlier lines stay'")],
    ['def append_line(path, text):\n    with open(path, "w", encoding="utf-8") as f:\n        f.write(text + "\\n")\ndef count_lines(path):\n    try:\n        with open(path, encoding="utf-8") as f:\n            return len(f.readlines())\n    except FileNotFoundError:\n        return 0\n',
     'def append_line(path, text):\n    with open(path, "a", encoding="utf-8") as f:\n        f.write(text)\ndef count_lines(path):\n    with open(path, encoding="utf-8") as f:\n        return len(f.readlines())\n'],
-   ["Mode \"a\" appends and creates the file if needed; mode \"w\" would erase it.", "Write text + \"\\n\" so each call adds one line.", "Count lines by looping over the file, and catch FileNotFoundError."],
-   "The file mode decides everything here: \"a\" keeps what is there, \"w\" empties the file first. Looping over the file object counts lines without loading the whole file into memory.",
+   ["Mode \"a\" appends and creates the file if needed; mode \"w\" would erase it.", "Write text + \"\\n\" so each call adds one line.", "Read the whole file with read() and count the newline characters with count(\"\\n\"). Catch FileNotFoundError and return 0."],
+   "The file mode decides everything here: \"a\" keeps what is there, \"w\" empties the file first. Closing each file when you are done makes sure the text is really written; the next lesson shows with, which closes it for you.",
    'def append_line(path, text):\n    pass\n\n\ndef count_lines(path):\n    pass\n')
 
 ex("11.2", "The longest line",
