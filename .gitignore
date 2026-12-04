@@ -1,2 +1,6 @@
 .DS_Store
 __pycache__/
+my-progress.json
+my-progress.bak.json
+my-progress.json.tmp
+.server.pid

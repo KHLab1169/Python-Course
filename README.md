@@ -66,6 +66,11 @@ You need Python 3 installed (nothing else, and no internet once downloaded).
 | Windows | Double-click `start-windows.bat` |
 | macOS / Linux | Double-click `start-mac-linux.command` (or run `python3 start.py`) |
 
+**Linux app menu:** run `sh install-linux.sh` once in this folder. The course then appears in your app menu
+with its own icon and starts without a terminal window; its menu also has **Stop the course**
+(or run `python3 start.py --stop`). Starting it while it is already running just opens the browser.
+`sh install-linux.sh --remove` takes it out of the menu again.
+
 Your browser opens at **http://127.0.0.1:8765**. Keep the small window open while you study.
 
 > Opening `index.html` directly by double-clicking won't work: browsers block the Python
@@ -73,8 +78,10 @@ Your browser opens at **http://127.0.0.1:8765**. Keep the small window open whil
 
 ## Progress
 
-- Progress saves in your browser automatically.
-- On first launch the app loads `progress.json` (a snapshot of my progress from the online version).
+- Progress saves in your browser automatically, **and** in `my-progress.json` in this folder
+  (the previous copy is kept as `my-progress.bak.json`). When the two differ, the newer one wins, so
+  clearing browser data loses nothing, and copying the whole folder carries your progress to another machine.
+- On first launch, with no `my-progress.json` yet, the app loads `progress.json` (a snapshot of my progress from the online version).
 - **Grades → Back up your progress** exports or imports a progress file. Use it to move
   between computers or browsers, or between this app and the online page.
 - To back up progress to GitHub: export, save the file over `progress.json`, commit and push.

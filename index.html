@@ -982,6 +982,12 @@ html.focusing details.item.focused .ibody{padding-left:0;padding-right:0}
 @media (max-width:480px){.fg-table th:nth-child(4),.fg-table td:nth-child(4){display:none}.fg-table th,.fg-table td{padding:6px 8px}.fg-ladder li{grid-template-columns:1fr}.fg-n{grid-row:auto}}
 .fg-q+.fg-q b{color:var(--warn)}
 /* FIGURE:END */
+/* SKEL-CSS:BEGIN */
+.skel{margin-top:10px;padding:12px 14px;border:1px dashed var(--line);border-radius:var(--r-md,12px);display:grid;gap:8px}
+.skel h4{margin:0}
+.skel .note{margin:0}
+.skel .row{display:flex;gap:8px;flex-wrap:wrap}
+/* SKEL-CSS:END */
 /* ANIM:BEGIN */
 .anim{--an-lo:var(--warn);--an-lo-soft:color-mix(in srgb,var(--an-lo) 18%,transparent);--an-hl:color-mix(in srgb,var(--blue) 20%,transparent);--an-bad:color-mix(in srgb,#E11D48 82%,currentColor);--an-good:color-mix(in srgb,#059669 82%,currentColor);
   margin:14px 0 6px;padding:14px 16px 16px;border:1px solid var(--line);border-radius:var(--r-lg,16px);background:var(--surface);display:grid;gap:10px;max-width:760px}
@@ -1065,6 +1071,17 @@ html.focusing details.item.focused .ibody{padding-left:0;padding-right:0}
 .an-out{font-family:var(--font-mono,ui-monospace,monospace);font-size:28px}
 .an-out span{color:var(--muted);font-family:var(--font-body,inherit);font-size:22px;font-weight:600;margin-right:12px}
 @media (max-width:480px){.anim{margin-left:-14px;margin-right:-14px;padding:12px 0 14px;border-radius:0;border-left:0;border-right:0}.an-head,.an-cap,.an-ctl,.an-chap,.an-try{padding-left:12px;padding-right:12px}.an-box{border-radius:0;border-left:0;border-right:0}.an-cap{font-size:.95rem}.an-ctl .an-time{display:none}}
+.an-quiz{border:2px solid var(--blue);border-radius:12px;padding:12px 14px;display:grid;gap:10px;background:var(--surface)}
+.an-qq{margin:0;font-size:1.02rem}
+.an-qf{margin:0}
+.an-qf:empty{display:none}
+.an-opts{display:flex;flex-wrap:wrap;gap:8px}
+.an-opts button,.an-qrow button{font:inherit;font-weight:600;font-size:.92rem;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--raised);color:inherit;cursor:pointer}
+.an-opts button.right{border:2px solid var(--an-good)}
+.an-opts button.wrong{border:2px solid var(--an-bad)}
+.an-opts button:disabled{cursor:default}
+.an-qrow .an-skipq{background:none;border:0;padding:4px 0;color:var(--muted);text-decoration:underline;font-weight:500}
+.an-qrow .an-cont{background:var(--blue);border-color:var(--blue);color:var(--surface)}
 /* ANIM:END */
 </style>
 
@@ -1097,10 +1114,11 @@ html.focusing details.item.focused .ibody{padding-left:0;padding-right:0}
 /* ANIM player: step-by-step animated explainers inside a lesson's "The idea" section.
    ANIM.def(id, spec) registers one; deepIntro adds <div class="anim" data-anim="ID">, and the
    player mounts it when it appears. spec = {title, dur, caps:[[t,html]], chaps:[[t,label]],
-   build(stage, H) -> render(t), tryit?: {label, value, run(text) -> html}}.
+   build(stage, H) -> render(t), tryit?: {label, value, run(text) -> html},
+   checks?: [{t, q, opts, a, why}]}: playing pauses at t and asks the question first.
    The stage is 800 x 720 units and scales to the column, so text stays large on a phone. */
 var ANIM = (function () {
-  var defs = {}, pos = {};
+  var defs = {}, pos = {}, done = {};
   function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function ease(x) { x = clamp(x); return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
   var H = {
@@ -1135,6 +1153,7 @@ var ANIM = (function () {
     host.innerHTML =
       "<div class=\"an-head\"><span class=\"an-tag\">Watch it</span><b>" + H.esc(spec.title) + "</b></div>" +
       "<div class=\"an-box\"><div class=\"an-stage\" aria-hidden=\"true\"></div><button type=\"button\" class=\"an-big\" aria-label=\"Play the animation\"><span></span></button></div>" +
+      "<div class=\"an-quiz\" hidden></div>" +
       "<p class=\"an-cap\" aria-live=\"polite\"></p>" +
       "<div class=\"an-ctl\"><button type=\"button\" class=\"an-play\">Play</button>" +
       "<button type=\"button\" class=\"an-prev\" aria-label=\"Previous step\">&#9664; Step</button>" +
@@ -1152,6 +1171,29 @@ var ANIM = (function () {
     var render = spec.build(stage, hs);
     var steps = spec.caps.map(function (c) { return c[0]; });
     var T = pos[id] || 0, playing = false, last = 0;
+    var quiz = q(".an-quiz"), checks = spec.checks || [], skipQ = false;
+    function closeQuiz() { quiz.hidden = true; quiz.innerHTML = ""; }
+    function openQuiz(k) {
+      var c = checks[k], order = c.opts.map(function (_, i) { return i; }).sort(function () { return Math.random() - .5; });
+      quiz.hidden = false;
+      quiz.innerHTML = "<p class=\"an-qq\"><b>Predict:</b> " + c.q + "</p><div class=\"an-opts\">" +
+        order.map(function (i) { return "<button type=\"button\" data-i=\"" + i + "\">" + c.opts[i] + "</button>"; }).join("") +
+        "</div><p class=\"an-qf\" aria-live=\"polite\"></p><div class=\"an-qrow\"><button type=\"button\" class=\"an-skipq\">Skip the questions</button></div>";
+      quiz.querySelectorAll(".an-opts button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var i = Number(b.dataset.i), ok = i === c.a;
+          done[id + "|" + k] = true;
+          quiz.querySelectorAll(".an-opts button").forEach(function (x) { x.disabled = true; if (Number(x.dataset.i) === c.a) x.classList.add("right"); });
+          if (!ok) b.classList.add("wrong");
+          quiz.querySelector(".an-qf").innerHTML = (ok ? "<span class=\"an-ok\">Right.</span> " : "<span class=\"an-no\">Not quite.</span> ") + c.why;
+          var row = quiz.querySelector(".an-qrow"); row.innerHTML = "<button type=\"button\" class=\"an-cont\">Continue &#9654;</button>";
+          row.querySelector("button").addEventListener("click", function () { closeQuiz(); setPlay(true); });
+          row.querySelector("button").focus();
+        });
+      });
+      quiz.querySelector(".an-skipq").addEventListener("click", function () { skipQ = true; closeQuiz(); setPlay(true); });
+      var first = quiz.querySelector(".an-opts button"); if (first) first.focus({ preventScroll: true });
+    }
     function fit() { var w = box.clientWidth; if (w) stage.style.transform = "scale(" + (w / H.W) + ")"; }
     try { new ResizeObserver(fit).observe(box); } catch (e) { window.addEventListener("resize", fit); }
     fit();
@@ -1166,16 +1208,20 @@ var ANIM = (function () {
       [].forEach.call(chap.children, function (b, k) { b.setAttribute("aria-current", k === cur ? "true" : "false"); });
       big.hidden = playing || (T > 0 && T < spec.dur);
     }
-    function seek(t) { T = Math.max(0, Math.min(spec.dur, t)); show(); }
+    function seek(t) { closeQuiz(); T = Math.max(0, Math.min(spec.dur, t)); show(); }
     function setPlay(v) {
       playing = v;
-      if (v) { if (T >= spec.dur) T = 0; last = performance.now(); requestAnimationFrame(tick); }
+      if (v) { closeQuiz(); if (T >= spec.dur) { T = 0; } last = performance.now(); requestAnimationFrame(tick); }
       play.textContent = v ? "Pause" : (T >= spec.dur ? "Replay" : "Play"); show();
     }
     function tick(now) {
       if (!playing) return;
       if (!host.isConnected) { playing = false; return; }
-      T += Math.min(.1, (now - last) / 1000) * Number(speed.value); last = now;
+      var nT = T + Math.min(.1, (now - last) / 1000) * Number(speed.value); last = now;
+      if (!skipQ) for (var ck = 0; ck < checks.length; ck++) {
+        if (!done[id + "|" + ck] && checks[ck].t > T && checks[ck].t <= nT) { T = checks[ck].t; setPlay(false); openQuiz(ck); return; }
+      }
+      T = nT;
       if (T >= spec.dur) { T = spec.dur; setPlay(false); return; }
       show(); requestAnimationFrame(tick);
     }
@@ -1214,6 +1260,9 @@ function ANIM_DIVMOD(cfg) {
   return {
     title: "Full groups and leftovers: " + op + " and %",
     dur: 50,
+    checks: [
+      {t: 9.3, q: "14 marbles in bags of 4. How many <b>full</b> bags?", opts: ["3", "4", "2"], a: 0, why: "3 bags hold 12 marbles. A fourth bag would need 16."},
+      {t: 33.7, q: "Hours are done. What moves down to the minutes step?", opts: ["The leftover, 61", "All 3661 seconds", "The 1 hour"], a: 0, why: "Only what is left after the full hours still needs splitting."}],
     chaps: [[0, "Marbles"], [16, "61 seconds"], [28, "3661 seconds"], [41, "The code"]],
     caps: [[0, "14 marbles, and each bag holds 4. How many full bags, and how many are left?"],
       [3.6, "Fill the bags one at a time…"],
@@ -1347,6 +1396,9 @@ ANIM.def("1.2", ANIM_DIVMOD({op: "//", lang: "Python", code: [
 ANIM.def("1.3", {
   title: "Variables are labels on values",
   dur: 34,
+  checks: [
+    {t: 7.9, q: "<code>cost = price</code>. What happens?", opts: ["A second label goes on the same 4.5", "4.5 is copied into a new value", "price is renamed to cost"], a: 0, why: "Assignment sticks a name on a value. Nothing is copied."},
+    {t: 20.9, q: "What does <code>print(cost)</code> show?", opts: ["4.5", "9.0", "An error"], a: 0, why: "Only the label price moved to 9.0. cost is still on 4.5."}],
   chaps: [[0, "price = 4.5"], [7, "cost = price"], [13, "price = price * 2"], [21, "print(cost)"]],
   caps: [[0, "Watch what each line does to the names and the values"],
     [2, "<code>price = 4.5</code> makes the value 4.5 and sticks the label <code>price</code> on it"],
@@ -1388,6 +1440,9 @@ ANIM.def("1.3", {
 ANIM.def("2.2", {
   title: "Slices cut between marks",
   dur: 36,
+  checks: [
+    {t: 11.4, q: "What is <code>s[1:4]</code>?", opts: ["'YTH'", "'PYTH'", "'YTHO'"], a: 0, why: "Between mark 1 and mark 4 are Y, T and H. The end mark is not included."},
+    {t: 26.4, q: "What is <code>s[-2:]</code>?", opts: ["'ON'", "'N'", "'HO'"], a: 0, why: "Mark -2 is two marks from the end, so the slice holds the last two letters."}],
   chaps: [[0, "The marks"], [8, "s[1:4]"], [16, "s[:3] + s[3:]"], [24, "Negative marks"]],
   caps: [[0, "<code>s = 'PYTHON'</code> has 6 letters"],
     [1.2, "Number the marks <b>between</b> the letters, not the letters: 0 to 6"],
@@ -1448,6 +1503,9 @@ ANIM.def("2.2", {
 ANIM.def("5.5", {
   title: "A for loop, one item at a time",
   dur: 34,
+  checks: [
+    {t: 17.3, q: "total is 3 and n is 1. What is total after the indented line?", opts: ["4", "1", "3"], a: 0, why: "total = total + n is 3 + 1."},
+    {t: 28.9, q: "What does <code>print(total)</code> show?", opts: ["8", "4", "3, 1, 4"], a: 0, why: "3 + 1 + 4 is 8, and print runs once, after the loop."}],
   chaps: [[0, "Start"], [6, "Round 1"], [13, "Round 2"], [20, "Round 3"], [27, "After the loop"]],
   caps: [[0, "A for loop gives each item of the list a name, one at a time"],
     [3, "<code>total = 0</code> starts the running total at 0"],
@@ -1879,6 +1937,7 @@ function setSync(k){
 function save(){
   S.ts=Date.now();
   try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
+  if(typeof DISK!=="undefined"&&DISK)diskSoon();
   if(ref){setSync("syncing");clearTimeout(saveTimer);saveTimer=setTimeout(push,700);}
 }
 async function push(){
@@ -1991,6 +2050,48 @@ function exTag(e){
   if(!S.ex[e.id])return "";
   return S.peek[e.id]?"<span class=\"tag peek\">used solution</span>":"<span class=\"tag ok\">solved unaided</span>";
 }
+/* SKEL:BEGIN */
+function skelLine(l,lang){
+  var m=/^(\s*)(.*?)\s*$/.exec(l),ind=m[1],s=m[2],B="___",r;
+  if(!s||/^(#|\/\/)/.test(s))return l;
+  s=s.replace(lang==="rust"?/\s+\/\/.*$/:/\s+#(?![^"']*["']\s*[),]).*$/,"");
+  if(lang==="rust"){
+    if((r=/^(.*?=>\s*|.*?=\s*)(match|if|while)\s+.+?(\s*\{)$/.exec(s))&&!/^(for|if|while|match)\b/.test(s))return ind+r[1]+r[2]+" "+B+r[3];
+    if((r=/^(let\s+.+?=\s*).+?(\s+else\s*\{)$/.exec(s)))return ind+r[1]+B+r[2];
+    if(/^(pub(\([^)]*\))?\s+)?(fn|struct|enum|impl|trait|mod|use|type|const|static)\b/.test(s)&&!/^(pub\s+)?(const|static)\b.*=/.test(s))return l;
+    if(/^#\[|^[{}()\];,]+$|^\}\s*else\s*\{$|^loop\s*\{$|^else\s*\{$/.test(s))return l;
+    if(/^(pub\s+)?\w+\s*:\s*[^=]+,$/.test(s))return l;
+    if((r=/^(for\s+.+?\s+in\s+)(.+?)(\s*\{)$/.exec(s)))return ind+r[1]+B+r[3];
+    if((r=/^((?:\}\s*else\s+)?(?:if|while|match)(?:\s+let\s+.+?=)?\s+)(.+?)(\s*\{)$/.exec(s)))return ind+r[1]+B+r[3];
+    if((r=/^((?:pub\s+)?(?:let|const|static)\s+(?:mut\s+)?[^=]+?=\s*)(.+?)(;?)$/.exec(s)))return ind+r[1]+B+r[3];
+    if((r=/^(.+?=>\s*)(.+?)(,?)$/.exec(s)))return ind+r[1]+(/\{$/.test(r[2])?"{":B)+r[3];
+    if((r=/^([\w.\[\]*]+\s*(?:[-+*\/%]?=)\s*)(.+?)(;?)$/.exec(s))&&!/==/.test(r[1]))return ind+r[1]+B+r[3];
+    if((r=/^(return\s+)(.+?)(;?)$/.exec(s)))return ind+r[1]+B+r[3];
+    if((r=/^([\w:]+!?\()(.*)(\);?)$/.exec(s)))return ind+r[1]+B+r[3];
+    return ind+B+(/;$/.test(s)?";":"");
+  }
+  if(/^(def|class)\s/.test(s)||/^(import|from)\s/.test(s)||/^@/.test(s))return l;
+  if(/^(else|try|finally)\s*:$/.test(s))return l;
+  if((r=/^(except\b)(.*?)(:)$/.exec(s)))return l;
+  if((r=/^(for\s+.+?\s+in\s+)(.+?)(:)$/.exec(s)))return ind+r[1]+B+r[3];
+  if((r=/^((?:if|elif|while|with)\s+)(.+?)(:)$/.exec(s)))return ind+r[1]+B+r[3];
+  if((r=/^(return\s+|yield\s+|raise\s+|assert\s+)(.+)$/.exec(s)))return ind+r[1]+B;
+  if((r=/^([\w.,\s\[\]]+?\s*(?:[-+*\/%]|\/\/|\*\*)?=\s*)(.+)$/.exec(s))&&!/==/.test(r[1]))return ind+r[1]+B;
+  if((r=/^([\w.]+\()(.*)(\))$/.exec(s)))return ind+r[1]+B+r[3];
+  return ind+B;
+}
+function skelBlock(e,c){
+  var sk=S.skel&&S.skel[e.id];if(sk==null)return "";
+  var lines=String(c.solution||"").replace(/\s+$/,"").split("\n"),lang=c.lang==="rust"?"rust":"python";
+  var real=lines.map(function(l,k){return {k:k,same:!l.trim()||skelLine(l,lang)===l};}).filter(function(x){return !x.same;});
+  var shown=Math.min(sk,real.length),upto=shown?real[shown-1].k:-1;
+  var txt=lines.map(function(l,k){return k<=upto?l:skelLine(l,lang);}).join("\n");
+  var cls=(typeof LANG!=="undefined"&&LANG[lang])||lang;
+  return "<div class=\"skel\"><h4>The shape of the answer</h4><p class=\"note\">Each <code>___</code> is a part for you to fill in. Reveal one line at a time only if you need to.</p>"+
+    "<div class=\"code\"><pre><code class=\"language-"+cls+"\">"+esc(txt)+"</code></pre></div>"+
+    (shown<real.length?"<div class=\"row\"><button type=\"button\" class=\"btn small\" data-act=\"skel\" data-id=\""+e.id+"\">Reveal the next line ("+(shown+1)+" of "+real.length+")</button></div>":"<p class=\"note\">That is the whole answer. Type it in yourself rather than copying: it sticks better.</p>")+"</div>";
+}
+/* SKEL:END */
 function exHelp(i,e){
   var c=exC(i.id,e.id);if(!c)return "";
   var hs=c.hints||[],n=Math.min(S.hint[e.id]||0,hs.length),out="<div class=\"help\">";
@@ -1998,7 +2099,7 @@ function exHelp(i,e){
   var open=shownSol.has(e.id);
   out+="<div class=\"row\">";
   if(n<hs.length)out+="<button type=\"button\" class=\"btn small\" data-act=\"hint\" data-id=\""+e.id+"\">"+(n?"Next hint":"Show a hint")+" ("+(n+1)+" of "+hs.length+")</button>";
-  out+="<button type=\"button\" class=\"btn small\" data-act=\"sol\" data-id=\""+e.id+"\" aria-expanded=\""+open+"\">"+(open?"Hide solution":S.peek[e.id]?"Show solution again":"Show solution")+"</button></div>";
+  if(n>=hs.length&&!(S.skel&&S.skel[e.id]!=null)&&c.solution)out+="<button type=\"button\" class=\"btn small\" data-act=\"skel\" data-id=\""+e.id+"\">Show the shape of the answer</button>";out+="<button type=\"button\" class=\"btn small\" data-act=\"sol\" data-id=\""+e.id+"\" aria-expanded=\""+open+"\">"+(open?"Hide solution":S.peek[e.id]?"Show solution again":"Show solution")+"</button></div>";out+=skelBlock(e,c);
   if(open){
     out+="<div class=\"sol\"><h4>Solution</h4>"+codeBlock(c.solution,c.lang,"ex|"+i.id+"|"+e.id,c.lang)+(c.explain?"<p class=\"why\">"+esc(c.explain)+"</p>":"")+"</div>";
   }
@@ -3035,7 +3136,7 @@ document.addEventListener("click",function(e){
   else if(a==="examclose"){EXAM=null;render();window.scrollTo(0,0);}
   else if(a==="conclear"){var rc=RUNOUT[id];if(rc){rc.con=null;var ic=exInfo(id);if(ic)refreshItem(ic.it.id);}}
   else if(a==="export"){if(DL)dl("python-course-progress-"+today()+".json",JSON.stringify({app:"python-course",version:1,exported:new Date().toISOString(),state:S,code:CODE},null,2));else toast("Downloads aren't available in this view.");}
-  else if(a==="hint"){S.hint[id]=(S.hint[id]||0)+1;save();render();}
+  else if(a==="skel"){var sk=S.skel||(S.skel={});sk[id]=sk[id]==null?0:sk[id]+1;save();render();}else if(a==="hint"){S.hint[id]=(S.hint[id]||0)+1;save();render();}
   else if(a==="sol"){
     if(shownSol.has(id))shownSol.delete(id);
     else{shownSol.add(id);if(!S.peek[id]){S.peek[id]=today();save();}}
@@ -3119,8 +3220,28 @@ function applyBackup(b){
   save();render();
 }
 var browserDL={save:async function(o){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([o.data],{type:"application/octet-stream"}));a.download=o.filename;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1000);}};
+/* DISK:BEGIN */
+var DISK=false,diskTimer=0;
+async function diskInit(){
+  if(!/^(127\.0\.0\.1|localhost)$/.test(location.hostname))return false;
+  var j;try{var r=await fetch("api/progress",{cache:"no-store"});if(!r.ok)return false;j=await r.json();}catch(e){return false;}
+  DISK=true;var el=document.getElementById("sync-t");if(el)el.textContent="Saved on this computer";
+  var d=j&&j.data,dts=(d&&d.state&&d.state.ts)||0;
+  if(dts>(S.ts||0)){applyBackup(d);toast("Loaded your progress from this computer");}
+  else if(S.ts)diskPush();
+  return dts>0||!!S.ts;
+}
+function diskBody(){return JSON.stringify({app:"python-course",version:1,exported:new Date().toISOString(),state:S,code:CODE});}
+function diskPush(leaving){
+  clearTimeout(diskTimer);var b=diskBody();
+  try{fetch("api/progress",{method:"POST",headers:{"Content-Type":"application/json"},body:b,keepalive:!!leaving&&b.length<60000}).catch(function(){});}catch(e){}
+}
+function diskSoon(){clearTimeout(diskTimer);diskTimer=setTimeout(diskPush,800);}
+window.addEventListener("pagehide",function(){if(DISK)diskPush(true);});
+/* DISK:END */
 async function initStandalone(){
   DL=browserDL;setSync("local");
+  if(await diskInit())return;
   if(S.ts)return;
   try{var r=await fetch("progress.json",{cache:"no-store"});if(r.ok){applyBackup(await r.json());toast("Loaded your saved progress");}}catch(e){}
 }

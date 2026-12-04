@@ -16,6 +16,9 @@ ANIM.def("1.2", ANIM_DIVMOD({op: "//", lang: "Python", code: [
 ANIM.def("1.3", {
   title: "Variables are labels on values",
   dur: 34,
+  checks: [
+    {t: 7.9, q: "<code>cost = price</code>. What happens?", opts: ["A second label goes on the same 4.5", "4.5 is copied into a new value", "price is renamed to cost"], a: 0, why: "Assignment sticks a name on a value. Nothing is copied."},
+    {t: 20.9, q: "What does <code>print(cost)</code> show?", opts: ["4.5", "9.0", "An error"], a: 0, why: "Only the label price moved to 9.0. cost is still on 4.5."}],
   chaps: [[0, "price = 4.5"], [7, "cost = price"], [13, "price = price * 2"], [21, "print(cost)"]],
   caps: [[0, "Watch what each line does to the names and the values"],
     [2, "<code>price = 4.5</code> makes the value 4.5 and sticks the label <code>price</code> on it"],
@@ -57,6 +60,9 @@ ANIM.def("1.3", {
 ANIM.def("2.2", {
   title: "Slices cut between marks",
   dur: 36,
+  checks: [
+    {t: 11.4, q: "What is <code>s[1:4]</code>?", opts: ["'YTH'", "'PYTH'", "'YTHO'"], a: 0, why: "Between mark 1 and mark 4 are Y, T and H. The end mark is not included."},
+    {t: 26.4, q: "What is <code>s[-2:]</code>?", opts: ["'ON'", "'N'", "'HO'"], a: 0, why: "Mark -2 is two marks from the end, so the slice holds the last two letters."}],
   chaps: [[0, "The marks"], [8, "s[1:4]"], [16, "s[:3] + s[3:]"], [24, "Negative marks"]],
   caps: [[0, "<code>s = 'PYTHON'</code> has 6 letters"],
     [1.2, "Number the marks <b>between</b> the letters, not the letters: 0 to 6"],
@@ -117,6 +123,9 @@ ANIM.def("2.2", {
 ANIM.def("5.5", {
   title: "A for loop, one item at a time",
   dur: 34,
+  checks: [
+    {t: 17.3, q: "total is 3 and n is 1. What is total after the indented line?", opts: ["4", "1", "3"], a: 0, why: "total = total + n is 3 + 1."},
+    {t: 28.9, q: "What does <code>print(total)</code> show?", opts: ["8", "4", "3, 1, 4"], a: 0, why: "3 + 1 + 4 is 8, and print runs once, after the loop."}],
   chaps: [[0, "Start"], [6, "Round 1"], [13, "Round 2"], [20, "Round 3"], [27, "After the loop"]],
   caps: [[0, "A for loop gives each item of the list a name, one at a time"],
     [3, "<code>total = 0</code> starts the running total at 0"],
