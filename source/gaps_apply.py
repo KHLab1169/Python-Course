@@ -36,10 +36,10 @@ print(counts)
 }
 HINT_EDITS = {   # (exercise, hint index, old text, new text)
  ("2.6c", 2): ("** 0.5 takes a square root.", "** 0.5 takes a square root, and round(value, 2) keeps two decimals (lesson 1.3)."),
- ("5.7b", 0): ("sentence.split() gives you a list of the words.", "sentence.split() gives you a list of the words (string methods, lesson 4.1)."),
- ("5.7c", 0): ("input().split() gives the pieces; int() turns each into a number.", "input().split() gives the pieces (lesson 4.1); int() turns each into a number."),
- ("6.1c", 0): ("split() with no argument handles any amount of whitespace and returns [] for a blank string.", "split() (lesson 4.1) with no argument handles any amount of whitespace and returns [] for a blank string."),
- ("6.1c", 2): ('"".join(...) glues the pieces together; join of nothing is "".', '"".join(...) glues the pieces together (lesson 4.3); join of nothing is "".'),
+ ("5.7b", 0): ("sentence.split() gives you a list of the words.", "sentence.split() gives you a list of the words (string methods, lesson 3.4)."),
+ ("5.7c", 0): ("input().split() gives the pieces; int() turns each into a number.", "input().split() gives the pieces (lesson 3.4); int() turns each into a number."),
+ ("6.1c", 0): ("split() with no argument handles any amount of whitespace and returns [] for a blank string.", "split() (lesson 3.4) with no argument handles any amount of whitespace and returns [] for a blank string."),
+ ("6.1c", 2): ('"".join(...) glues the pieces together; join of nothing is "".', '"".join(...) glues the pieces together (lesson 3.4); join of nothing is "".'),
  ("7.4a", 1): ("A rectangle's area is width * height; a circle's is math.pi * radius ** 2.", "A rectangle's area is width * height; a circle's is math.pi * radius ** 2 (math.pi needs import math, from lesson 5.1; the starter has it)."),
 }
 EXPLAIN_ADD = {"4.3c": " Repeating the two lines four times is fine here; loops in chapter 5 make it shorter."}
