@@ -19,15 +19,25 @@ tests (Pyodide 314, which runs Python 3.14, and works offline), chapter quizzes,
 
 ## Features
 
-- **Modern design** throughout: soft cards, gradient accents, pill navigation, and matching light and dark themes.
+- **Easy on the eyes** (the Aa Display button): Soft dark (the default), Warm light or Bright, three
+  text sizes, and one-lesson-at-a-time focus. Lines are kept to a comfortable reading width, with no glows or gradients.
+- **Today** (the first view after the Map): just your next lesson, one reminder and what's due for review.
+  **Review** gathers flashcards, lessons to rebuild and the mistakes notebook; **Progress** opens with
+  *Where you struggle*, the modules where your quick checks or exercises go wrong most.
+- **Find the bug**: most autograded exercises can load a version of the answer with one planted bug.
+  Submit it to see which tests fail, then fix it; *Show me the line* helps if you are stuck.
+- **Weekly challenges** (chapters 1 to 11): one bigger graded exercise per chapter that mixes its lessons.
+  Today offers the next one once you have finished a chapter.
+- **Search** (Ctrl+K) also finds worked examples and error messages (paste `KeyError` or `E0502`).
+- **On a phone**, the tabs move to their own scrolling row and buttons get bigger, so reviews work one-handed.
 - **Map** (the first tab): a modern dashboard-poster of your progress (stats, a module donut,
   ringed module badges) and a roadmap timeline of every module and lesson, per track. Each box opens that lesson in the
   curriculum and fills in as you complete lessons (next lesson highlighted, reviews due marked).
 - **Weekly goal and activity heatmap** on the Map: set how many lessons a week you aim for (+/-),
   see this week's days, and 26 weeks of activity with your streak.
-- **Flashcards** on the Overview: the quick checks of finished lessons come back on a spaced
+- **Flashcards** on the Review tab: the quick checks of finished lessons come back on a spaced
   schedule (1, 3, 7, 14, 30 and 60 days); a wrong answer starts the card again tomorrow.
-- **Mistakes notebook** on the Overview: exercises you haven't passed yet (with the failing test)
+- **Mistakes notebook** on the Review tab: exercises you haven't passed yet (with the failing test)
   and quick checks you got wrong, each with a link back to the lesson.
 - **Try it**: every Python worked example has a fold-out box to run it in the page and change it.
 - **Download tests**: every autograded exercise can be downloaded as `solution.py` plus a
@@ -51,7 +61,7 @@ tests (Pyodide 314, which runs Python 3.14, and works offline), chapter quizzes,
 - **Checklists and basic checks** for projects and other exercises without full tests.
 - **Reviews with tests**: a due review asks you to solve a past exercise again from the starter
   code; passing the tests completes it.
-- **Weekly report** on the Overview, **search** (Ctrl+K or /), **focus mode** in each lesson,
+- **Weekly report** on the Progress tab, **search** (Ctrl+K or /), **focus mode** in each lesson,
   and **Grades → Download my answers (.zip)** to keep all your code as `.py` files.
 - Answers can hold several files, each after a marker line such as `# --- greetings.py ---`.
 - **Accessible**: checked with axe-core on every view in light and dark mode (contrast, headings,
