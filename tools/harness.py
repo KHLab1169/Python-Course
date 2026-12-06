@@ -1,7 +1,7 @@
 """Check autograder specs: the official solution must pass every case, each bad answer must fail one.
-usage: uv run tools/harness.py tools/specs/b8_challenges.py [more spec files ...]"""
+usage: uv run python -m tools.harness tools/specs/b8_challenges.py [more spec files ...]"""
 
-import importlib.util
+import importlib
 import json
 import os
 import sys
@@ -24,9 +24,7 @@ ok = True
 SPEC_FILES = [os.path.abspath(p) for p in sys.argv[1:]]
 os.chdir(tempfile.mkdtemp())
 for path in SPEC_FILES:
-    spec_mod = importlib.util.spec_from_file_location("m", os.path.abspath(path))
-    m = importlib.util.module_from_spec(spec_mod)
-    spec_mod.loader.exec_module(m)
+    m = importlib.import_module("tools.specs." + os.path.splitext(os.path.basename(path))[0])
     for eid, spec in m.SPECS.items():
         sol = m.SOLUTIONS.get(eid) or solution(eid)
         res = json.loads(G["grade"](sol, json.dumps(spec)))
