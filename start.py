@@ -11,6 +11,7 @@ Your progress is also saved in my-progress.json in this folder (see courseapp.py
 The port stays the same every time on purpose: your browser keeps your
 progress per address, so a different port would look like a fresh start.
 """
+
 import http.server
 import os
 import sys
@@ -39,19 +40,27 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args):  # keep the window quiet
         pass
 
+    # The few JSON endpoints the page uses; every other GET serves a file from this folder.
+    ROUTES = {
+        ("GET", "/api/progress"): lambda h: courseapp.progress_get(h, HERE),
+        ("POST", "/api/progress"): lambda h: courseapp.progress_post(h, HERE, PORT),
+        ("GET", "/api/ta"): lambda h: courseapp.ta_get(h),
+        ("POST", "/api/ta"): lambda h: courseapp.ta_post(h, PORT),
+    }
+
+    def route(self, method):
+        fn = self.ROUTES.get((method, self.path.split("?")[0]))
+        if fn:
+            courseapp.serve(self, lambda: fn(self))
+        return fn is not None
+
     def do_GET(self):
-        if self.path.split("?")[0] == "/api/progress":
-            return courseapp.progress_get(self, HERE)
-        if self.path.split("?")[0] == "/api/ta":
-            return courseapp.ta_get(self)
-        return super().do_GET()
+        if not self.route("GET"):
+            super().do_GET()
 
     def do_POST(self):
-        if self.path.split("?")[0] == "/api/progress":
-            return courseapp.progress_post(self, HERE, PORT)
-        if self.path.split("?")[0] == "/api/ta":
-            return courseapp.ta_post(self, PORT)
-        return courseapp.send_json(self, 404, {"error": "not found"})
+        if not self.route("POST"):
+            courseapp.send_json(self, 404, {"error": "not found"})
 
 
 def main():
