@@ -1,0 +1,106 @@
+{
+ "lang": "py",
+ "pro_after": {
+  "comp": "5.7",
+  "sumloop": "2.3",
+  "join": "3.4",
+  "countget": "4.1",
+  "getdefault": "4.1",
+  "items": "4.1",
+  "keys": "4.1",
+  "truthy": "5.3",
+  "retbool": "6.1",
+  "aug": "5.2",
+  "fstr": "3.2",
+  "inchain": "2.3",
+  "nestedif": "1.2",
+  "swap": "2.6",
+  "unpack": "2.6",
+  "whilecount": "5.5",
+  "enumcount": "5.6",
+  "sortedidx": "2.3",
+  "maxloop": "2.3",
+  "lastidx": "1.4",
+  "maplambda": "5.7",
+  "withopen": "11.2"
+ },
+ "pro_skip": {
+  "11.1a": [
+   "withopen"
+  ],
+  "11.1b": [
+   "withopen"
+  ],
+  "11.1c": [
+   "withopen"
+  ],
+  "16.3b": [
+   "comp"
+  ],
+  "17.1a": [
+   "sumloop"
+  ],
+  "17.1b": [
+   "comp"
+  ],
+  "6.2a": [
+   "aug"
+  ],
+  "6.5b": [
+   "aug"
+  ],
+  "6.6c": [
+   "maplambda"
+  ],
+  "7.1c": [
+   "comp"
+  ],
+  "8.3c": [
+   "sumloop"
+  ],
+  "A1.2b": [
+   "join"
+  ],
+  "A1.5b": [
+   "comp"
+  ],
+  "A1.6a": [
+   "comp"
+  ],
+  "A1.6b": [
+   "comp"
+  ],
+  "A1.Pa": [
+   "comp"
+  ],
+  "A1.Pb": [
+   "comp",
+   "join"
+  ],
+  "A12.5a": [
+   "nestedif"
+  ],
+  "A2.1a": [
+   "comp"
+  ],
+  "A2.5a": [
+   "nestedif"
+  ],
+  "A6.1b": [
+   "sumloop"
+  ],
+  "A6.3a": [
+   "sumloop"
+  ],
+  "A9.1a": [
+   "comp"
+  ],
+  "A9.1b": [
+   "join"
+  ],
+  "S1.3a": [
+   "withopen"
+  ]
+ },
+ "tests_after": "6.1"
+}

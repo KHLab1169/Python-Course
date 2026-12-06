@@ -1,0 +1,10 @@
+{
+  "language": "py",
+  "title": "Python Course",
+  "subtitle": "Self-paced &middot; three tracks &middot; 514 exercises",
+  "animations": ["player", "story", "divmod", "anims-py", "stories-py", "stories-py2", "stories-py3"],
+  "python_files": [
+    ["py-pro-notes", "py/pro_notes.py"],
+    ["py-tracer", "py/tracer.py"]
+  ]
+}

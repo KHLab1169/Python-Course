@@ -104,10 +104,10 @@ Your browser opens at **http://127.0.0.1:8765**. Keep the small window open whil
 - Progress saves in your browser automatically, **and** in `my-progress.json` in this folder
   (the previous copy is kept as `my-progress.bak.json`). When the two differ, the newer one wins, so
   clearing browser data loses nothing, and copying the whole folder carries your progress to another machine.
-- On first launch, with no `my-progress.json` yet, the app loads `progress.json` (a snapshot of my progress from the online version).
 - **Grades → Back up your progress** exports or imports a progress file. Use it to move
   between computers or browsers, or between this app and the online page.
-- To back up progress to GitHub: export, save the file over `progress.json`, commit and push.
+- If a `progress.json` export sits in this folder on first launch (no `my-progress.json` yet), the app loads it.
+  The repo ignores that file, so your progress stays yours.
 
 ### The TA, offline
 
@@ -127,38 +127,47 @@ A local model's feedback is useful but less sharp than Claude's; the online cour
 
 
 
-`python3 source/check_all.py` checks every autograded exercise (the model answer passes, planted wrong answers
-fail) and that the page hangs together. `node source/smoke.js` opens the app in a browser and plays the
-animations. `python3 source/dep_audit.py index.html py` checks the order of the course: every example, exercise,
-hint and quiz question uses only what its own lesson or an earlier one introduced (add `--map` to see which
-lesson introduces each concept). GitHub runs all three on every push (see the Actions tab).
+## How the course is built
 
-## Source
+The page is built from the files in `page/` by one script, `source/build.py`, using a
+[Jinja2](https://jinja.palletsprojects.com/) template:
 
-The expanded lessons (the idea, worked examples 2 and 3, common mistakes, key points) are in
-`source/lessons/*.txt`, and the quick check for each new example is in `source/checks/*.txt`.
-`deep_build.py` runs every example for its real output, `checks_build.py` attaches the quick
-checks (failing if a "predict" answer isn't really in the output, or if a `RUN:` line gives a
-different result), and `deep_merge.py` puts both into the page:
+| Path | What it holds |
+|---|---|
+| `page/template.html.j2` | The page skeleton: head, top bar, and where each part goes |
+| `page/course.json` | Settings: title, language, which animation files to load |
+| `page/css/*.css` | Styles, one file per area (theme, map, animations, display settings...) |
+| `page/js/app/*.js` | The app: `core.js` (views, lessons, exercises), `calm.js` (Today, Review, Progress, display menu), `pro.js` (idiom notes), `more.js` (write the tests, step through, listen, interview) |
+| `page/js/anim/*.js` | The animation player and the course's animations |
+| `page/data/*.json` | The course itself: `content.json` (lessons, examples, quizzes, exercises and their tests), `track1-3.json` (lesson lists), `derived.json` (worked out by `derive.py`) |
+| `page/py/*.py` | Python that runs in the browser: the autograder, the step-through tracer, the idiom checker |
+| `page/worker/py-worker.js` | The web worker that runs Python; the build inserts the grader into it as `py-worker.js` |
 
-    python3 deep_build.py                            # writes deep.json
-    python3 checks_build.py checks deep.json         # adds the quick checks
-    python3 deep_merge.py ../index.html deep.json    # updates the app
+`index.html` and `py-worker.js` are build output, committed so the course runs straight after download.
+Edit `page/`, then rebuild; CI fails if the committed files don't match a fresh build.
 
-The autograder's Python side is `grader_src.py` (embedded in `py-worker.js`). The practice
-problem sets and the career module's tests are in `specs/`, each with model solutions and wrong
-answers that must fail; `harness.py specs/<file>.py` checks both. `practice_add.py` and
-`career_add.py` merge them into the course; `roadmap_add.py` (with `a147.py`) adds module A14
-and needs Python 3.14 for its t-string examples. The page features are layered on by small
-idempotent scripts: `map_add.py`, `theme_add.py`, `learn_add.py` (flashcards, mistakes notebook),
-`pytest_add.py` (download tests), `tryit_add.py` (run worked examples), `quizmix_add.py` (mixes the
-order of quiz options), `a11y_add.py`, `runtime_add.py`, `figure_add.py` (pictures inside a lesson, first used in 1.2),
-`warmup_apply.py` (warm-up 1.5w and the 1.2 change-making example) and `gaps_apply.py` (exercises that
-leaned on tools not yet taught; `gap_audit.py` finds them) (if a browser blocks the
-background Python runner, Python loads inside the page instead). `sync_standalone.sh` then runs
-`speed_pub.py` (course content as a JSON block, which parses faster) and `vendorize.py` (local
-fonts and highlight.js) to build this app's `index.html`. These are authoring scripts: they
-expect the course page (`course.html`) and its content file (`pycontent.json`) next to them.
+### Working on it
+
+The tools use [uv](https://docs.astral.sh/uv/) (Python version and packages from `pyproject.toml`)
+and npm (Prettier and Playwright from `package.json`):
+
+    uv sync && npm ci                        # once: the right Python, Jinja2, Ruff, Prettier, Playwright
+    uv run source/build.py                   # page/ -> index.html and py-worker.js
+    uv run source/check_all.py               # every model answer passes, every planted wrong answer fails
+    uv run source/dep_audit.py index.html py # nothing is used before the lesson that teaches it
+    node source/smoke.js 8765 1.2,6.6        # open the app in a browser and play animations
+    uv run ruff format . && npx prettier --write .   # formatting (CI checks it)
+
+Exercise specs live in `source/specs/`: each has model answers and wrong answers that must fail
+(`uv run source/harness.py source/specs/<file>.py`). After changing specs or content, refresh the
+data built from them, then rebuild:
+
+    uv run source/content/practice.py add      # weekly challenges and refactoring exercises
+    uv run source/content/practice.py bugs     # Find the bug
+    uv run source/content/practice.py mutants  # Write the tests
+    uv run source/derive.py                    # which lesson unlocks each idiom note
+
+GitHub runs the formatting checks, the build check, `check_all`, `dep_audit` and the smoke test on every push.
 
 ## What's different from the online version
 
