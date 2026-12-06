@@ -130,8 +130,7 @@ def planted(sol, bads):
 
 
 def python_grader():
-    g = {}
-    exec(compile((ROOT / "page" / "py" / "grader.py").read_text(encoding="utf-8"), "grader.py", "exec"), g)
+    grader = coursepage.load_module(ROOT / "page" / "py" / "grader.py")
 
     def timeout(*_):
         raise TimeoutError()
@@ -142,7 +141,7 @@ def python_grader():
         """Test results, or None if the code hangs or crashes the grader."""
         try:
             signal.setitimer(signal.ITIMER_REAL, 4, 0.3)  # keep interrupting until grading gives up
-            return json.loads(g["grade"](code, json.dumps(spec)))
+            return json.loads(grader.grade(code, json.dumps(spec)))
         except BaseException:  # noqa: BLE001 - a hang or crash just means "not a usable bug"
             return None
         finally:

@@ -7,10 +7,10 @@ import os
 import sys
 import tempfile
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-PAGE = os.path.join(HERE, "..", "page")
-G = {}
-exec(compile(open(os.path.join(PAGE, "py", "grader.py"), encoding="utf-8").read(), "grader.py", "exec"), G)
+from . import coursepage
+
+PAGE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "page")
+grader = coursepage.load_module(os.path.join(PAGE, "py", "grader.py"))
 d = json.load(open(os.path.join(PAGE, "data", "content.json"), encoding="utf-8"))
 
 
@@ -27,14 +27,14 @@ for path in SPEC_FILES:
     m = importlib.import_module("tools.specs." + os.path.splitext(os.path.basename(path))[0])
     for eid, spec in m.SPECS.items():
         sol = m.SOLUTIONS.get(eid) or solution(eid)
-        res = json.loads(G["grade"](sol, json.dumps(spec)))
+        res = json.loads(grader.grade(sol, json.dumps(spec)))
         bad_sol = [r for r in res if not r["ok"]]
         line = f"{eid}: solution {len(res) - len(bad_sol)}/{len(res)}"
         if bad_sol:
             ok = False
             line += "  FAIL " + " | ".join(f"{r['name']}: {r['msg'][:200]}" for r in bad_sol)
         for i, bad in enumerate(m.BAD.get(eid, [])):
-            r2 = json.loads(G["grade"](bad, json.dumps(spec)))
+            r2 = json.loads(grader.grade(bad, json.dumps(spec)))
             if all(r["ok"] for r in r2):
                 ok = False
                 line += f"  BAD#{i} PASSED (should fail)"
