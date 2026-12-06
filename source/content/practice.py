@@ -75,7 +75,7 @@ def load_module(path):
 
 def rust_exercises(names=None):
     """rspec's exercise list after loading the Rust spec files (all of them, or the named ones)."""
-    sys.path.insert(0, str(ROOT / "source"))
+    sys.path[:0] = [str(ROOT / "source"), str(ROOT)]
     import rspec
 
     rspec.EXERCISES.clear()
@@ -190,7 +190,7 @@ def cmd_add(content, track1):
                 put_row(track1, meta["lesson"], {"id": eid, "t": meta["title"], "p": meta["prompt"]})
                 added.append(eid)
     else:
-        sys.path.insert(0, str(ROOT / "source"))
+        sys.path[:0] = [str(ROOT / "source"), str(ROOT)]
         import rsgrade
 
         added = []

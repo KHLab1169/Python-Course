@@ -2,6 +2,20 @@
   "language": "py",
   "title": "Python Course",
   "subtitle": "Self-paced &middot; three tracks &middot; 514 exercises",
+  "early_styles": ["pro-notes", "more"],
+  "styles": [
+    "app",
+    "theme",
+    "learn",
+    "a11y",
+    "tryit",
+    "focus",
+    "figure",
+    "skeleton-loading",
+    "anim",
+    "errhelp"
+  ],
+  "app": ["core", "calm", "pro", "more"],
   "animations": ["player", "story", "divmod", "anims-py", "stories-py", "stories-py2", "stories-py3"],
   "python_files": [
     ["py-pro-notes", "py/pro_notes.py"],

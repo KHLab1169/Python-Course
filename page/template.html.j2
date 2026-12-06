@@ -1,31 +1,30 @@
 {#- The course page. source/build.py renders this with Jinja2:
     file("x") inserts page/x as it is, data("x") inserts page/data/x.json as compact JSON. -#}
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="claude:viewport-fit-sides" content="cover">
-<title>{{ course.title }}</title>
-<style>
-{{ file("css/reset.css") }}
+{#- The opening is the shape the claude.ai artifact host expects (charset, viewport, one style, then the
+    body), so it serves the page as it is instead of wrapping it in a page of its own. -#}
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>{{ file("css/reset.css") }}
 {{ file("css/map.css") }}
-{#- These two used to be added at run time, here, ahead of the main styles; keep that order. #}
-{{ file("css/pro-notes.css") }}
-{{ file("css/more.css") }}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" data-theme-font>
+</head><body>
+<title>{{ course.title }}</title>
+<meta name="claude:viewport-fit-sides" content="cover">
 <script>
 {{ file("js/display-early.js") }}
 {{ file("js/lang.js") }}
 </script>
+{#- pro-notes and more used to be added at run time, ahead of the main styles: keep that order. #}
 <style>
-{%- for name in ["app", "theme", "learn", "a11y", "tryit", "focus", "figure", "skeleton-loading", "anim", "errhelp"] %}
+{%- for name in course.early_styles %}
 {{ file("css/" + name + ".css") }}
 {%- endfor %}
 </style>
-</head>
-<body>
+<style>
+{%- for name in course.styles %}
+{{ file("css/" + name + ".css") }}
+{%- endfor %}
+</style>
+
 <div class="wrap">
   <header class="top">
     <a class="brand" href="#control" aria-label="{{ course.title }}, overview">
@@ -76,12 +75,12 @@
 <script type="text/plain" id="{{ id }}">{{ file(path) }}</script>
 {%- endfor %}
 
-{#- The app: one scope shared by its parts, in this order. #}
+{#- The app: one scope shared by its parts, in the order course.json lists them. #}
 <script>
 (function () {
 "use strict";
 var DERIVED = courseData("derived");
-{%- for name in ["core", "calm", "pro", "more"] %}
+{%- for name in course.app %}
 {{ file("js/app/" + name + ".js") }}
 {%- endfor %}
 render();
