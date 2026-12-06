@@ -1,5 +1,5 @@
 """Check autograder specs: the official solution must pass every case, each bad answer must fail one.
-usage: uv run source/harness.py source/specs/b8_challenges.py [more spec files ...]"""
+usage: uv run tools/harness.py tools/specs/b8_challenges.py [more spec files ...]"""
 
 import importlib.util
 import json

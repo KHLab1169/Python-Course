@@ -1,6 +1,6 @@
 """One-command check of the Python course, run locally or by GitHub Actions.
 
-  python3 source/check_all.py
+  python3 tools/check_all.py
 
 1. Every autograded exercise in index.html: the model answer passes all of its tests.
 2. Every spec file: each planted wrong answer fails at least one test.
@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import coursepage  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HERE = os.path.join(ROOT, "source")
+HERE = os.path.join(ROOT, "tools")
 problems = []
 
 
