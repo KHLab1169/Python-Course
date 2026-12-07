@@ -156,6 +156,7 @@ and npm (Prettier and Playwright from `package.json`):
     uv run python -m tools.check_all                  # every model answer passes, every planted wrong answer fails
     uv run python -m tools.dep_audit index.html py    # nothing is used before the lesson that teaches it
     node tools/smoke.js 8765 1.2,6.6                  # open the app in a browser and play animations
+    uv run python -m unittest discover -s tests       # the local server (courseapp.py) and start.py
     uv run ruff format . && npx prettier --write .    # formatting (CI checks it)
 
 Exercise specs live in `tools/specs/`: each has model answers and wrong answers that must fail
