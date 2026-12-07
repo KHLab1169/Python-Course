@@ -177,3 +177,8 @@ GitHub runs the formatting checks, the build check, `check_all`, `dep_audit` and
   Here each lesson shows a *Stuck?* panel with next steps and related lessons instead.
 - Programs that need packages (Flask, requests, tkinter...) can be graded here but not tried
   out with Run: use your own Python for those.
+
+## Copyright
+
+© 2026 Kevon Romain. All rights reserved. The repository is public so the course and its code can be
+read and reviewed; no license is granted to copy, modify or redistribute them.
