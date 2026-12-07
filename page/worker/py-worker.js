@@ -1,6 +1,6 @@
 // Python Course: runs learner code in Pyodide, off the main thread
 import { loadPyodide } from "./pyodide/pyodide.mjs";   // Pyodide 314 runs in module workers
-// The grader is page/py/grader.py; source/build.py puts its text here.
+// The grader is page/py/grader.py; tools/build.py puts its text here.
 const GRADER = __GRADER_SOURCE__;
 let py = null;
 (async () => {

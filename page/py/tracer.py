@@ -1,5 +1,8 @@
 """Step-through tracer for the course page: runs a program line by line and records, at each step,
-the line, every frame's variables and the objects they point to. trace(src, stdin) -> dict."""
+the line, every frame's variables and the objects they point to. trace(src, stdin) -> dict.
+
+Like grader.py, it runs the learner's own code with exec(), because running it is the point, and only
+inside Pyodide in the learner's browser (see the note at the top of grader.py)."""
 
 import builtins
 import io
@@ -134,7 +137,7 @@ def trace(src, stdin_text=""):
     sys.stdout, builtins.input = out, fake_input
     sys.settrace(tracer)
     try:
-        exec(code, g)
+        exec(code, g)  # the learner's program, traced line by line
     except Stop:
         truncated = True
     except BaseException as e:  # noqa: BLE001

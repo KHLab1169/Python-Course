@@ -16,6 +16,14 @@ spec = {"main": bool, "cases": [{"name", "stdin"?, "argv"?, "setup"?, "check"}]}
 - Several files go in one box, each after a marker line such as  # --- greetings.py ---
   Every section is written to disk; the last .py section is the program that runs.
   A failing `assert cond, "message"` shows the message to the learner.
+
+Why this file uses exec(): running code that someone typed is the whole job of an autograder, so
+there is no structured format to parse it into instead. That is only acceptable because of where it
+runs. On the page, this file runs inside Pyodide, Python compiled to WebAssembly, in the learner's
+own browser tab, where the browser's sandbox applies: the code can't open the learner's files or reach
+another site's data. It normally runs in a web worker, which the page stops if a run takes too long. The checks and setup code it also runs come
+from the course's own spec files, never from the learner. Outside the page, only the course's
+developer tools run it, on the course's own model answers and planted wrong answers.
 """
 
 import builtins
@@ -117,6 +125,7 @@ def _exec_program(code, stdin, argv, main):
     if main:
         sys.modules["__main__"] = module  # so doctest.testmod() and unittest.main() find the code
     try:
+        # The learner's program (see "Why this file uses exec()" at the top).
         _, printed = _with_io(stdin, lambda: exec(compile(main_code, main_name, "exec"), ns))
     except SystemExit as e:  # sys.exit() or unittest.main(): keep what ran and what was printed
         printed = getattr(e, "printed", "")
@@ -346,6 +355,7 @@ def _run_case(code, case, main):
     undo = []
     try:
         if case.get("setup"):
+            # Setup code from the course's spec file, never from the learner.
             exec(case["setup"], {"__builtins__": builtins, "undo": undo})
         try:
             if case.get("static"):  # reads the code without running it
@@ -383,6 +393,7 @@ def _run_case(code, case, main):
         learner = {k for k in ns if not k.startswith("__")}
         compiled = _instrument(case["check"], learner)
         try:
+            # The test, written in the course's spec file, run with the learner's names in scope.
             exec(compiled if compiled is not None else case["check"], scope)
         except AssertionError as e:
             try:

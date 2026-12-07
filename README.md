@@ -129,7 +129,7 @@ A local model's feedback is useful but less sharp than Claude's; the online cour
 
 ## How the course is built
 
-The page is built from the files in `page/` by one script, `source/build.py`, using a
+The page is built from the files in `page/` by one script, `tools/build.py`, using a
 [Jinja2](https://jinja.palletsprojects.com/) template:
 
 | Path | What it holds |
@@ -151,21 +151,21 @@ Edit `page/`, then rebuild; CI fails if the committed files don't match a fresh 
 The tools use [uv](https://docs.astral.sh/uv/) (Python version and packages from `pyproject.toml`)
 and npm (Prettier and Playwright from `package.json`):
 
-    uv sync && npm ci                        # once: the right Python, Jinja2, Ruff, Prettier, Playwright
-    uv run source/build.py                   # page/ -> index.html and py-worker.js
-    uv run source/check_all.py               # every model answer passes, every planted wrong answer fails
-    uv run source/dep_audit.py index.html py # nothing is used before the lesson that teaches it
-    node source/smoke.js 8765 1.2,6.6        # open the app in a browser and play animations
-    uv run ruff format . && npx prettier --write .   # formatting (CI checks it)
+    uv sync && npm ci                                 # once: the right Python, Jinja2, Ruff, Prettier, Playwright
+    uv run python -m tools.build                      # page/ -> index.html and py-worker.js
+    uv run python -m tools.check_all                  # every model answer passes, every planted wrong answer fails
+    uv run python -m tools.dep_audit index.html py    # nothing is used before the lesson that teaches it
+    node tools/smoke.js 8765 1.2,6.6                  # open the app in a browser and play animations
+    uv run ruff format . && npx prettier --write .    # formatting (CI checks it)
 
-Exercise specs live in `source/specs/`: each has model answers and wrong answers that must fail
-(`uv run source/harness.py source/specs/<file>.py`). After changing specs or content, refresh the
+Exercise specs live in `tools/specs/`: each has model answers and wrong answers that must fail
+(`uv run python -m tools.harness tools/specs/<file>.py`). After changing specs or content, refresh the
 data built from them, then rebuild:
 
-    uv run source/content/practice.py add      # weekly challenges and refactoring exercises
-    uv run source/content/practice.py bugs     # Find the bug
-    uv run source/content/practice.py mutants  # Write the tests
-    uv run source/derive.py                    # which lesson unlocks each idiom note
+    uv run python -m tools.content.practice add      # weekly challenges and refactoring exercises
+    uv run python -m tools.content.practice bugs     # Find the bug
+    uv run python -m tools.content.practice mutants  # Write the tests
+    uv run python -m tools.derive                    # which lesson unlocks each idiom note
 
 GitHub runs the formatting checks, the build check, `check_all`, `dep_audit` and the smoke test on every push.
 

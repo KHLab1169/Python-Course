@@ -1,27 +1,27 @@
 """One-command check of the Python course, run locally or by GitHub Actions.
 
-  python3 source/check_all.py
+  uv run python -m tools.check_all
 
 1. Every autograded exercise in index.html: the model answer passes all of its tests.
 2. Every spec file: each planted wrong answer fails at least one test.
 3. The page hangs together: lessons, exercises, grader specs, animations and pictures point at
    things that exist, and the content block parses.
-Uses the same grader the page runs (from py-worker.js), in plain CPython. Exit code 1 on problems.
+Uses the same grader the page runs (page/py/grader.py), in plain CPython, and checks that py-worker.js
+carries exactly that grader. Exit code 1 on problems.
 """
 
 import glob
-import importlib.util
+import importlib
 import json
 import os
 import re
 import sys
 import tempfile
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import coursepage  # noqa: E402
+from . import coursepage
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HERE = os.path.join(ROOT, "source")
+HERE = os.path.join(ROOT, "tools")
 problems = []
 
 
@@ -31,10 +31,18 @@ def content():
 
 
 def grader():
-    w = open(os.path.join(ROOT, "py-worker.js"), encoding="utf-8").read()
-    g = {}
-    exec(compile(json.loads(re.search(r'const GRADER = (".*?");\n', w).group(1)), "grader.py", "exec"), g)
-    return g["grade"]
+    """The grader's grade() function, imported from page/py/grader.py.
+
+    The page doesn't import that file: build.py copies its text into py-worker.js, which runs it in the
+    browser. So also check that the copy matches; a stale py-worker.js would grade with old rules.
+    """
+    path = os.path.join(ROOT, "page", "py", "grader.py")
+    with open(os.path.join(ROOT, "py-worker.js"), encoding="utf-8") as f:
+        worker = f.read()
+    with open(path, encoding="utf-8") as f:
+        if json.dumps(f.read()) not in worker:
+            problems.append("py-worker.js has an old copy of grader.py (run python -m tools.build)")
+    return coursepage.load_module(path).grade
 
 
 def lessons_in_page(modules):
@@ -76,9 +84,10 @@ def main():
     # 2. wrong answers fail
     n_bad = 0
     for path in sorted(glob.glob(os.path.join(HERE, "specs", "*.py"))):
-        sp = importlib.util.spec_from_file_location(os.path.basename(path)[:-3], path)
-        m = importlib.util.module_from_spec(sp)
-        sp.loader.exec_module(m)
+        name = os.path.basename(path)[:-3]
+        if name == "__init__":
+            continue
+        m = importlib.import_module(f"tools.specs.{name}")
         for eid, spec in getattr(m, "SPECS", {}).items():
             for i, bad in enumerate(getattr(m, "BAD", {}).get(eid, [])):
                 n_bad += 1
