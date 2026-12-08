@@ -78,9 +78,11 @@ async function speak(text) {
   var feeds = {
     input: new ort.Tensor("int64", BigInt64Array.from(ids.map(BigInt)), [1, ids.length]),
     input_lengths: new ort.Tensor("int64", BigInt64Array.from([BigInt(ids.length)]), [1]),
-    scales: new ort.Tensor("float32", Float32Array.from([inf.noise_scale, inf.length_scale, inf.noise_w]), [
-      3,
-    ]),
+    scales: new ort.Tensor(
+      "float32",
+      Float32Array.from([inf.noise_scale, inf.length_scale, inf.noise_w]),
+      [3],
+    ),
   };
   // Voices with several speakers also need to know which one; ours have one, speaker 0.
   if (config.speaker_id_map && Object.keys(config.speaker_id_map).length)
