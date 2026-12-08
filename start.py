@@ -49,6 +49,11 @@ def main(argv=None):
         webbrowser.open(url)
         return 0
     print(f"{NAME} is running at {server.url}")
+    voice = server.voice.status()
+    if voice["ok"]:
+        print(f"Reading voice for Listen: Piper ({voice['voice']})")
+    else:
+        print("Reading voice for Listen: your browser's (install Piper for a natural voice; see the README)")
     print("Leave this window open while you study. Press Ctrl+C to stop.")
     server.run(open_browser=not args.no_browser)
     return 0
