@@ -177,11 +177,10 @@ and npm (Prettier and Playwright from `package.json`):
     uv run python -m unittest discover -s tests       # the local server (courseapp.py) and start.py
     uv run ruff format . && npx prettier --write .    # formatting (CI checks it)
 
-Exercise specs live in `tools/specs/`: each has model answers and wrong answers that must fail
-(`uv run python -m tools.harness tools/specs/<file>.py`). After changing specs or content, refresh the
-data built from them, then rebuild:
+Every chapter, lesson and exercise is a folder of real files in `lessons/` (see `lessons/README.md`):
+each exercise has its model answer, its tests and wrong answers that must fail. After changing an
+exercise, refresh the data built from them, then rebuild:
 
-    uv run python -m tools.content.practice add      # weekly challenges and refactoring exercises
     uv run python -m tools.content.practice bugs     # Find the bug
     uv run python -m tools.content.practice mutants  # Write the tests
     uv run python -m tools.derive                    # which lesson unlocks each idiom note
