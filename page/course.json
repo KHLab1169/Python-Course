@@ -1,7 +1,7 @@
 {
   "language": "py",
   "title": "Python Course",
-  "subtitle": "Self-paced &middot; three tracks &middot; 514 exercises",
+  "subtitle": "Self-paced &middot; three tracks &middot; {exercises} exercises",
   "early_styles": ["pro-notes", "more"],
   "styles": [
     "app",
