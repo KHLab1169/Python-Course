@@ -1,0 +1,4 @@
+{
+  "bug": "eggs = int(input())\nsize = int(input())\nprint(eggs / size, \"boxes,\", eggs % size, \"left over\")\n",
+  "bugLine": 1
+}

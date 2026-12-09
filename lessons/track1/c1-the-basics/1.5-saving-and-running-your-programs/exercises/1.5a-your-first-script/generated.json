@@ -1,0 +1,4 @@
+{
+  "bug": "# hello.py\n# Asks for your name and says hello.\n\nname = input(\"What is your name? \")\nprint(\"Hello, \" - name + \"! Nice to meet you.\")\n\n# To run from a terminal:\n#   cd folder-where-you-saved-it\n#   python hello.py        (Windows)\n#   python3 hello.py       (macOS and Linux)\n\n# Sample run:\n# What is your name? Sam\n# Hello, Sam! Nice to meet you.\n",
+  "bugLine": 5
+}

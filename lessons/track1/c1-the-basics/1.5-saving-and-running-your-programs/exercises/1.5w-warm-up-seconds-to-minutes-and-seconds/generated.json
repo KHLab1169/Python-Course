@@ -1,0 +1,4 @@
+{
+  "bug": "total = int(input(\"Seconds: \"))\nminutes = total / 60\nseconds = total % 60\nprint(minutes, \"min\", seconds, \"s\")\n",
+  "bugLine": 2
+}

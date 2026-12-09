@@ -1,0 +1,13 @@
+{
+  "id": "c1",
+  "n": "01",
+  "book": 1,
+  "title": "The basics",
+  "goal": "Install Python, use the interactive interpreter, and write and run your first small programs.",
+  "resources": [
+    ["Informal introduction", "https://docs.python.org/3/tutorial/introduction.html"],
+    ["IDLE", "https://docs.python.org/3/library/idle.html"],
+    ["Built-in functions", "https://docs.python.org/3/library/functions.html"]
+  ],
+  "lessons": ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6"]
+}

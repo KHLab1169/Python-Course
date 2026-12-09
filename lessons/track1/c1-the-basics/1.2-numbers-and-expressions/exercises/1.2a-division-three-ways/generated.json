@@ -1,0 +1,4 @@
+{
+  "bug": "# At the >>> prompt you could type just the expressions: the interpreter shows each value by itself.\n# In a program nothing is shown unless you print() it.\n\nprint(17 / 5)                    # true division always gives a float: 3.4\nprint(17 / 5)                   # floor division keeps the whole part: 3\nprint(17 % 5)                    # the remainder: 2\nprint((17 // 5) * 5 + 17 % 5)    # 3 fives make 15, plus 2 left over, gives back 17\n\n# Output:\n# 3.4\n# 3\n# 2\n# 17\n",
+  "bugLine": 5
+}

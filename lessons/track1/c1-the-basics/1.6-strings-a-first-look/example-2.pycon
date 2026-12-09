@@ -1,0 +1,16 @@
+>>> text = "Tab\there"
+>>> text
+'Tab\there'
+>>> print(text)
+Tab	here
+>>> len("café")
+4
+>>> "café".encode("utf-8")
+b'caf\xc3\xa9'
+>>> "Score: " + str(98)
+'Score: 98'
+>>> poem = """Roses are red,
+... violets are blue."""
+>>> print(poem)
+Roses are red,
+violets are blue.
