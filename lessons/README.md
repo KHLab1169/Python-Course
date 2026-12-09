@@ -65,6 +65,9 @@ chapters within the track.
 }
 ```
 
+`book` is only there for Track 1 chapters (the book each belongs to). Track 3 chapters have `"repo"`
+after the title instead: the name of the repository the project builds.
+
 ### lesson.json
 
 ```json
@@ -123,9 +126,12 @@ The note for example-1.
 
 Each heading names a code file in the same folder: `Worked example` is `example.<ext>`, and `Example N` is
 `example-N.<ext>`. The extension says how the page colours it: `.py` (Python), `.pycon` (a session at the
-`>>>` prompt), `.rs`, `.sh`, `.txt`. Next to it, `example.out` holds the output the page shows and
-`example.in` the input typed while it runs. All three are kept byte for byte, including whether the file
-ends with a newline.
+`>>>` prompt), `.rs`, `.sh`, `.txt`, `.toml`, `.yaml`, `.xml`, `.sql`, `.dockerfile`, `.md`. Next to it,
+`example.out` holds the output the page shows and `example.in` the input typed while it runs. Output that
+differs from run to run (timings, addresses) goes in `example.sample.out` instead, and the page labels it
+"Sample output". All of them are kept byte for byte, including whether the file ends with a newline, and
+`.gitattributes` keeps git from changing line endings in `.out` and `.in` files: a program that writes CSV
+prints `\r\n`.
 
 ### checks.json
 
@@ -155,9 +161,21 @@ The chapter quiz: the list of questions, in the same shape as `content.json` use
 ## Next
 
 One paragraph about the next chapter.
+
+## Explore further
+
+- Optional: ideas for taking the project further.
+
+## Repository
+
+Optional (Track 3): the repository's name.
+
+## For your CV
+
+- Optional (Track 3): one bullet per line for a CV.
 ```
 
-A cell in the table can't contain `|`.
+Write a `|` inside a table cell as `\|`.
 
 ### exercise.json and exercise.md
 
@@ -166,7 +184,9 @@ A cell in the table can't contain `|`.
 ```
 
 `main` is only there for graded exercises (the ones with a `tests.py`): `true` if the learner's code runs
-as a whole program, `false` if the tests call its functions.
+as a whole program, `false` if the tests call its functions. `"partial": true` marks a project exercise
+whose tests are only basic checks: the page says "Run basic checks" instead of "Submit answer", and the
+exercise is done when its checklist (below) is ticked off too. It is also left out of "Find the bug".
 
 ```markdown
 # Exercise title
@@ -181,6 +201,10 @@ It runs until the first "##" heading.
 ## Explanation
 
 One paragraph, shown after the exercise is solved.
+
+## Checklist
+
+- Optional (projects): one bullet per thing the learner ticks off when the project is done.
 ```
 
 ### solution.py, starter.py and wrong/
@@ -244,11 +268,11 @@ uv run python -m tools.lessons compare old-index.html index.html
 ```
 
 The converter checks that the chapter reads back exactly as before, then removes it from `page/data/`.
-It copies the planted wrong answers from `tools/specs/`; take those exercises out of the spec files
-afterwards, so each exercise lives in one place. It refuses fields the format doesn't cover yet, rather
-than dropping them.
+It copies the planted wrong answers from the spec files in `tools/specs/` (the Rust course's are still
+there); take those exercises out of the spec files afterwards, so each exercise lives in one place. It
+refuses fields the format doesn't cover yet, rather than dropping them.
 
 `compare` checks that two built pages hold the same course: the HTML outside the data blocks must match
 byte for byte, and the data must be equal. Two differences are allowed because they change nothing: the
-order of keys inside JSON objects, and whether a test's code ends with a newline (a function body can't
-record that).
+order of keys inside JSON objects, and blank lines at the start or end of a test's code (a function body
+can't record them).
