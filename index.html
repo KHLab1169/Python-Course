@@ -21069,6 +21069,12 @@ function editorBlock(i, e) {
       "</ul>" +
       styleBlock(r) +
       "</div>";
+  } else if (r.err && !(r.con && r.con.err === r.err)) {
+    // A submission that couldn't be graded: stopped after the time limit, or the grader failed.
+    out +=
+      '<div class="tests"><p class="sublbl">Submission result</p><pre class="tdet">' +
+      esc(r.err) +
+      "</pre></div>";
   }
   if (r.ta) {
     var t = r.ta,
@@ -21309,13 +21315,28 @@ async function doRun(eid, mode) {
     code = ta ? ta.value : CODE[eid] || "";
   var r = (RUNOUT[eid] = RUNOUT[eid] || {});
   codeSave(eid, code);
+  var working = mode === "check" ? "Checking..." : "Running...";
+  // PY.status is set once Python has loaded in this page, so a restart after a time-out isn't a download.
   r.busy = PY.w
-    ? mode === "check"
-      ? "Checking..."
-      : "Running..."
-    : "Loading Python (first time only, about 14 MB)...";
-  r.tests = mode === "check" ? null : r.tests;
+    ? working
+    : PY.status
+      ? "Starting Python again..."
+      : "Loading Python (first time only, about 14 MB)...";
+  if (mode === "check") {
+    r.tests = null;
+    r.err = "";
+  }
   refreshItem(info.it.id);
+  if (!PY.w)
+    pyStart().then(
+      function () {
+        if (r.busy && r.busy !== working) {
+          r.busy = working;
+          refreshItem(info.it.id);
+        }
+      },
+      function () {},
+    );
   try {
     if (mode === "check") {
       var spec = GRADE[eid];
