@@ -1,0 +1,9 @@
+>>> answer = "7"
+>>> answer * 3
+'777'
+>>> int(answer) * 3
+21
+>>> answer + 1
+Traceback (most recent call last):
+  ...
+TypeError: can only concatenate str (not "int") to str

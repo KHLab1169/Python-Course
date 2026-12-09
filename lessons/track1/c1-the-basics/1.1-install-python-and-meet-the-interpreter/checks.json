@@ -1,0 +1,39 @@
+{
+  "example": [
+    {
+      "kind": "transfer",
+      "q": "The example showed what 7 * (3 + 1) gives. What would this give?",
+      "code": "5 * (5 + 1)",
+      "options": ["29", "30", "28", "60"],
+      "answer": 1,
+      "explain": "Python shows 30. It is the same rule as 7 * (3 + 1) → 28, with different numbers."
+    },
+    {
+      "kind": "transfer",
+      "q": "The example showed what 2 + 3 gives. What would this give?",
+      "code": "4 + 2",
+      "options": ["6.0", "5", "6", "12"],
+      "answer": 2,
+      "explain": "Python shows 6. It is the same rule as 2 + 3 → 5, with different numbers."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "Using the same rules, what does `(10 - 4) * 2 ** 3` give?",
+    "options": ["`1728`", "`64`", "`216`", "`48`"],
+    "answer": 3,
+    "explain": "Brackets first (6), then the power (2 ** 3 = 8), then the multiplication: 6 × 8 = 48."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Which line of an error message tells you what went wrong?",
+    "options": [
+      "The last line, such as `ZeroDivisionError: division by zero`.",
+      "The line with `...`.",
+      "The first line, `Traceback (most recent call last):`.",
+      "There is no such line; you have to guess."
+    ],
+    "answer": 0,
+    "explain": "Python lists where the error happened first and ends with the error's type and a message. Read error messages from the bottom up."
+  }
+}

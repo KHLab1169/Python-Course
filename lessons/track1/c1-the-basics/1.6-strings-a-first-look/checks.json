@@ -1,0 +1,16 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "What does `len(\"a\\tb\")` give?",
+    "options": ["`2`", "`4`", "`5`", "`3`"],
+    "answer": 3,
+    "explain": "`\\t` is a single character, a tab. The string holds \"a\", the tab and \"b\"."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "How many characters does `len(\"naïve\")` report?",
+    "options": ["`4`", "`7`", "`5`", "`6`"],
+    "answer": 2,
+    "explain": "`len` counts characters, not bytes. \"ï\" is one character, even though it takes two bytes in UTF-8."
+  }
+}

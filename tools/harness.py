@@ -11,7 +11,7 @@ from . import coursepage
 
 PAGE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "page")
 grader = coursepage.load_module(os.path.join(PAGE, "py", "grader.py"))
-d = json.load(open(os.path.join(PAGE, "data", "content.json"), encoding="utf-8"))
+d = coursepage.load_data("content")
 
 
 def solution(eid):

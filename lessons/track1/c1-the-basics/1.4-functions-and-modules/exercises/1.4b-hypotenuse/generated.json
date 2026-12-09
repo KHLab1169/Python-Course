@@ -1,0 +1,4 @@
+{
+  "bug": "import math\n\na = float(input(\"First short side: \"))\nb = float(input(\"Second short side: \"))\n\n# Pythagoras: the long side is the square root of a squared plus b squared\nc = math.sqrt(a ** 2 - b ** 2)\nprint(\"Longest side:\", c)\n\n# math.hypot does the same calculation in one call\nprint(\"Using math.hypot:\", math.hypot(a, b))\n\n# Sample run:\n# First short side: 3\n# Second short side: 4\n# Longest side: 5.0\n# Using math.hypot: 5.0\n",
+  "bugLine": 7
+}

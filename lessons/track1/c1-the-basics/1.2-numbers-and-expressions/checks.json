@@ -1,0 +1,45 @@
+{
+  "example": [
+    {
+      "kind": "transfer",
+      "q": "The example showed what 10 / 4 gives. What would this give?",
+      "code": "3 / 12",
+      "options": ["0", "0.25", "0.125", "-4"],
+      "answer": 1,
+      "explain": "Python shows 0.25. It is the same rule as 10 / 4 → 2.5, with different numbers."
+    },
+    {
+      "kind": "transfer",
+      "q": "The example showed what 2 ** 10 gives. What would this give?",
+      "code": "5 ** 5",
+      "options": ["3125", "3124", "2.5", "-3125"],
+      "answer": 0,
+      "explain": "Python shows 3125. It is the same rule as 2 ** 10 → 1024, with different numbers."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "100 eggs are packed in boxes of 12. What does `100 // 12, 100 % 12` give?",
+    "options": ["`(8, 4)`", "`(8.333333333333334, 4)`", "`(8, 0)`", "`(9, 4)`"],
+    "answer": 0,
+    "explain": "`//` counts full boxes (8 × 12 = 96) and `%` gives the leftover (100 − 96 = 4)."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What does `-3 ** 2` give?",
+    "options": ["`-6`", "`6`", "`-9`", "`9`"],
+    "answer": 2,
+    "explain": "`**` binds tighter than the minus sign, so this is `-(3 ** 2)`. Write `(-3) ** 2` to get 9."
+  },
+  "example-3": {
+    "kind": "predict",
+    "q": "What does the last line print?",
+    "options": [
+      "`2 dollars, 3 quarters, 2 dimes, 2 cents`",
+      "`2 dollars, 11 quarters, 29 dimes, 7 cents`",
+      "`2 dollars, 3 quarters, 9 dimes, 7 cents`"
+    ],
+    "answer": 0,
+    "explain": "97 cents left after the dollars holds 3 quarters (75), leaving 22; 22 holds 2 dimes, leaving 2. The second option divides the full 297 each time instead of what is left."
+  }
+}
