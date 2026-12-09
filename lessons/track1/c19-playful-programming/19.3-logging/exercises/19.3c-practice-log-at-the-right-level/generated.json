@@ -1,0 +1,9 @@
+{
+  "bug": "def process(orders, log):\n    total = 0\n    for item, quantity, price in orders:\n        if quantity == 0:\n            log.warning(\"%s: quantity 0, skipped\", item)\n        elif quantity < 0:\n            log.error(\"%s: negative quantity %d\", item, quantity)\n        else:\n            line = quantity * price\n            total += line\n            log.info(\"%s x %d = %d\", item, quantity, line)\n    log.info(\"processed %d orders, total %d\", len(orders), total)\n    return total\n",
+  "bugLine": 2,
+  "mutants": [
+    "def process(orders, log):\n    total = 0\n    for item, quantity, price in orders:\n        if quantity == 0:\n            print(f\"{item}: quantity 0, skipped\")\n        elif quantity < 0:\n            print(f\"{item}: negative quantity {quantity}\")\n        else:\n            line = quantity * price\n            total += line\n            print(f\"{item} x {quantity} = {line}\")\n    return total\n",
+    "def process(orders, log):\n    total = 0\n    for item, quantity, price in orders:\n        if quantity <= 0:\n            log.warning(\"%s: quantity 0, skipped\", item)\n        else:\n            line = quantity * price\n            total += line\n            log.info(\"%s x %d = %d\", item, quantity, line)\n    log.debug(\"processed %d orders, total %d\", len(orders), total)\n    return total\n",
+    "def process(orders, log):\n    total = 0\n    for item, quantity, price in orders:\n        if quantity == 0:\n            log.warning(\"%s: quantity 0, skipped\", item)\n        elif quantity < 0:\n            log.error(\"%s: negative quantity %d\", item, quantity)\n        else:\n            line = quantity * price\n            total += line\n            log.info(\"%s x %d = %d\", item, quantity, line)\n    log.info(\"processed %d orders, total %d\", len(orders), total)\n    return total\n"
+  ]
+}

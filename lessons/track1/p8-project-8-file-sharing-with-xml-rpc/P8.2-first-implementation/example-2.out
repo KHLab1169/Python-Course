@@ -1,0 +1,3 @@
+2.5
+Fault: <class 'ZeroDivisionError'>:division by zero
+peer unreachable: ConnectionRefusedError

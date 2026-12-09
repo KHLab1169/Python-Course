@@ -1,0 +1,3 @@
+next page: https://api.github.com/repositories/1/issues?state=closed&page=2
+last page: https://api.github.com/repositories/1/issues?state=closed&page=9
+more pages? False

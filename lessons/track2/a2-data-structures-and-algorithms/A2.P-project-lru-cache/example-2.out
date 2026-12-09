@@ -1,0 +1,7 @@
+23416728348467685 computed with 81 real calls
+CacheInfo(hits=78, misses=81, maxsize=None, currsize=81)
+  computing 2
+  computing 3
+  computing 4
+  computing 3
+CacheInfo(hits=1, misses=4, maxsize=2, currsize=2)

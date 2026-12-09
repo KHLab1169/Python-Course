@@ -1,0 +1,4 @@
+{
+  "bug": "import tkinter as tk\n\nwindow = tk.Tk()\nwindow.title(\"Key echo\")\n\nlabel = tk.Label(window, text=\"Press any key\", font=(\"Helvetica\", 24), width=20)\nlabel.pack(padx=20, pady=30)\n\n\ndef show_key(event):\n    label.config(text=f\"You pressed: {event.keysym}\")\n\n\nwindow.bind(\"<=Key>\", show_key)      # every key press in this window\nwindow.mainloop()\n",
+  "bugLine": 14
+}

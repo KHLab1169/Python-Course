@@ -1,0 +1,2 @@
+component='sync' severity='S2' steps=['Open laptop lid', 'Wait 1 minute'] expected='Sync resumes' actual='Sync stays paused' confidence=0.82
+needs human triage (component: Input should be 'auth', 'sync', 'ui' or 'editor'; severity: Input should be 'S1', 'S2', 'S3' or 'S4'; steps: List should have at least 1 item after validation, not 0; confidence: Input should be less than or equal to 1)

@@ -1,0 +1,4 @@
+{
+  "bug": "first = input(\"First name: \")\nlast = input(\"Last name: \")\nfull = first - \" \" + last\nprint(\"-\" * len(full))\nprint(full)\nprint(\"-\" * len(full))\n",
+  "bugLine": 3
+}

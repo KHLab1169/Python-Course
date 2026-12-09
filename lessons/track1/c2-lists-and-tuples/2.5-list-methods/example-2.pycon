@@ -1,0 +1,12 @@
+>>> words = ["pear", "Fig", "banana", "apple"]
+>>> sorted(words)
+['Fig', 'apple', 'banana', 'pear']
+>>> sorted(words, key=str.lower)
+['apple', 'banana', 'Fig', 'pear']
+>>> sorted(words, key=len, reverse=True)
+['banana', 'apple', 'pear', 'Fig']
+>>> result = words.sort()
+>>> print(result)
+None
+>>> words
+['Fig', 'apple', 'banana', 'pear']

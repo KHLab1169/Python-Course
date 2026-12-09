@@ -1,0 +1,50 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 13,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(text, json.loads(text)[\"scores\"])",
+      "options": [
+        "{\"name\": \"Ada\", \"scores\": [4, 7]} [3, 7]",
+        "{\"name\": \"Ada\", \"scores\": [3, 7]} [3, 7]",
+        "{\"name\": \"Ada\", \"scores\": [3, 8]} [3, 7]"
+      ],
+      "answer": 1,
+      "explain": "It prints {\"name\": \"Ada\", \"scores\": [3, 7]} [3, 7]. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 17,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(\"visits:\", shelf[\"visits\"])",
+      "options": ["'visits: 1'", "Saturday 31 October 2026", "visits: 1", "visits: 2"],
+      "answer": 2,
+      "explain": "It prints visits: 1. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "With `from datetime import date, timedelta`, what is `date(2026, 11, 20) + timedelta(days=14)`?",
+    "options": [
+      "`datetime.date(2026, 12, 3)`",
+      "`datetime.date(2026, 12, 4)`",
+      "`ERROR: ValueError`",
+      "`datetime.date(2026, 11, 34)`"
+    ],
+    "answer": 1,
+    "explain": "Adding a timedelta handles month lengths for you: November has 30 days, so 14 days after the 20th is December 4th."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What does `json.dumps({\"done\": False, \"n\": None})` give?",
+    "options": [
+      "`'{done: false, n: null}'`",
+      "`\"{'done': False, 'n': None}\"`",
+      "`'{\"done\": false, \"n\": null}'`",
+      "`'{\"done\": False, \"n\": None}'`"
+    ],
+    "answer": 2,
+    "explain": "JSON has its own spellings: `false`, `true` and `null`, with keys always in double quotes."
+  }
+}

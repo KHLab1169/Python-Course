@@ -1,0 +1,16 @@
+>>> first, *middle, last = [3, 9, 4, 7, 1]
+>>> first, middle, last
+(3, [9, 4, 7], 1)
+>>> *_, final = "abc"
+>>> final
+'c'
+>>> total = 0
+>>> for price in [2.5, 4.0, 1.25]:
+...     total += price
+...
+>>> total
+7.75
+>>> a = b = []
+>>> a.append(1)
+>>> b
+[1]

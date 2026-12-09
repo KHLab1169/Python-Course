@@ -1,0 +1,18 @@
+>>> x, y, z = 1, 2, 3
+>>> y
+2
+>>> point = (4, 7)
+>>> px, py = point
+>>> px + py
+11
+>>> a = b = 0
+>>> a += 5
+>>> a, b
+(5, 0)
+>>> head, *tail = [10, 20, 30, 40]
+>>> tail
+[20, 30, 40]
+>>> word = 'Py'
+>>> word *= 3
+>>> word
+'PyPyPy'

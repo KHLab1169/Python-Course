@@ -1,0 +1,26 @@
+cat > .pre-commit-config.yaml <<'EOF'
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-toml
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.3
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v2.4.1
+    hooks:
+      - id: mypy
+        args: [--strict]
+        # additional_dependencies: [pydantic]   # packages your code imports
+EOF
+
+pre-commit install
+pre-commit run --all-files     # every hook should report Passed
+git add .pre-commit-config.yaml
+git commit -m "Run ruff and mypy on every commit"

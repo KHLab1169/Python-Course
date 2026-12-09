@@ -1,0 +1,6 @@
+{
+  "mutants": [
+    "class Tally:\n    value = 0\n    def __init__(self, start=0):\n        Tally.value = start\n    def add(self, n=1):\n        if n >= 0:\n            Tally.value += n\n        return Tally.value\n    def reset(self):\n        Tally.value = 0\n",
+    "class Tally:\n    def __init__(self, start=0):\n        self.value = start\n    def add(self, n=1):\n        self.value += n\n        return self.value\n    def reset(self):\n        self.value = 0\n"
+  ]
+}

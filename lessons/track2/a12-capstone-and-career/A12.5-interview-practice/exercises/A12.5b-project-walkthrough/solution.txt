@@ -1,0 +1,46 @@
+Three-minute walkthrough: Shelf
+
+Problem (30 s)
+  "I wanted one place to track my reading across apps. I scoped it as a
+  small REST API so any client could use it, and set myself five weeks."
+
+Design (60 s)
+  "It's FastAPI on top of SQLAlchemy. The interesting part is that the
+  routes are thin: they translate HTTP into calls to pure functions that
+  hold the rules, like which status changes are allowed. That rule is a
+  dictionary from each status to the statuses it can move to, so adding a
+  status is one line and the tests pick it up automatically through
+  parametrize. The database is SQLite locally and Postgres in production,
+  chosen by one environment variable."
+
+A decision with a trade-off (45 s)
+  "When someone tries to rate a book they haven't finished, I return 409
+  Conflict rather than 400 or 422. 422 means the request itself is
+  malformed; here the request is fine but conflicts with the book's
+  current state. The trade-off is that clients must handle one more status
+  code, but they can now tell 'fix your input' from 'not allowed yet'."
+
+Result and quality (30 s)
+  "It's deployed, documented at /docs, and CI runs ruff, mypy in strict
+  mode and about 30 tests on three Python versions. Coverage is over 90 %."
+
+Next (15 s)
+  "Next I'd add users. That touches every query, so I'd add an owner
+  column and build every query from an owner filter, as I did in an
+  earlier notes API."
+
+Likely questions and short answers
+  1. What was hardest?
+     Getting test isolation right: tests shared a database until I overrode
+     the session dependency with a fresh in-memory database per test.
+  2. What would you change?
+     Introduce Alembic migrations from day one; I added them late and had to
+     reconstruct the initial schema.
+  3. How do you know it works?
+     Unit tests on every rule, API tests on whole flows, CI on every push,
+     and a smoke test against the live URL after each release.
+  4. How would it scale?
+     It's I/O-bound: Postgres with an index on (owner_id, status), several
+     uvicorn workers behind a load balancer, and caching /stats per user.
+  5. What did you learn?
+     That writing the out-of-scope list first saved me more time than any tool.

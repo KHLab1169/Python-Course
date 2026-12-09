@@ -1,0 +1,13 @@
+{
+  "id": "c2",
+  "n": "02",
+  "book": 2,
+  "title": "Lists and tuples",
+  "goal": "Store groups of values in lists and tuples, and use the operations every sequence shares.",
+  "resources": [
+    ["Lists in the tutorial", "https://docs.python.org/3/tutorial/introduction.html#lists"],
+    ["Data structures", "https://docs.python.org/3/tutorial/datastructures.html"],
+    ["Sequence types", "https://docs.python.org/3/library/stdtypes.html#sequence-types-list-tuple-range"]
+  ],
+  "lessons": ["2.1", "2.2", "2.3", "2.4", "2.5", "2.6"]
+}

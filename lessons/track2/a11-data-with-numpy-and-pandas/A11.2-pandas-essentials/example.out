@@ -1,0 +1,14 @@
+       city   product  qty  unit_price  revenue
+0  Montréal       pen   10        1.25     12.5
+1  Montréal  notebook    2        4.50      9.0
+3   Toronto       pen    6        1.10      6.6
+4    Québec  notebook    3        4.50     13.5
+city
+Montréal    21.5
+Québec      13.5
+Toronto     11.6
+Name: revenue, dtype: float64
+          units  avg_price
+product                   
+notebook      5        4.5
+pen          20        1.2

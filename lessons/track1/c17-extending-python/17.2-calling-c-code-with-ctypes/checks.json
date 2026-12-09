@@ -1,0 +1,21 @@
+{
+  "example-1": {
+    "kind": "predict",
+    "q": "C's `strlen` is called on \"café\" encoded as UTF-8. What does the second line say?",
+    "options": ["`5 bytes for 5 characters`", "`5 bytes for 4 characters`", "`4 bytes for 4 characters`"],
+    "answer": 1,
+    "explain": "C counts bytes until the terminating zero, and \"é\" takes two bytes. Python's `len` counts characters."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What does declaring `argtypes` for a ctypes function give you?",
+    "options": [
+      "The C function runs faster.",
+      "Return values are printed automatically.",
+      "The function becomes a Python built-in.",
+      "Python values are converted to the right C types, and wrong types are refused with an ArgumentError."
+    ],
+    "answer": 3,
+    "explain": "Without declared types, ctypes guesses, and a wrong guess passes garbage to C. Declaring them makes the boundary safe."
+  }
+}

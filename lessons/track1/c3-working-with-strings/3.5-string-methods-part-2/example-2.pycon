@@ -1,0 +1,13 @@
+>>> "2026".isdigit(), "20.5".isdigit(), "".isdigit()
+(True, False, False)
+>>> "Ada".isalpha(), "Ada L".isalpha()
+(True, False)
+>>> "photo.JPG".lower().endswith((".jpg", ".jpeg", ".png"))
+True
+>>> "--==Title==--".strip("-=")
+'Title'
+>>> table = str.maketrans("áéíóú", "aeiou", "!?")
+>>> "¡Qué día más bonito!".translate(table)
+'¡Que dia mas bonito'
+>>> "report_final.txt".removesuffix(".txt")
+'report_final'

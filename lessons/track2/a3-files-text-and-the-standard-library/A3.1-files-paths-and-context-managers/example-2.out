@@ -1,0 +1,3 @@
+5,489,090 bytes, 200 errors, longest line: '100000 ERROR request handled'
+True - the with block closed the file
+UnicodeDecodeError: unexpected end of data

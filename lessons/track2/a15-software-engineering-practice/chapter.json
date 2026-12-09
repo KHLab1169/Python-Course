@@ -1,0 +1,18 @@
+{
+  "id": "a15",
+  "n": "A15",
+  "title": "Software engineering practice",
+  "goal": "The skills every software team expects beyond the language itself: querying a real database, handling logins safely, finding bugs methodically, configuring and shipping a service, working through code review, and reasoning about a system's design.",
+  "resources": [
+    ["SQLite: query language", "https://www.sqlite.org/lang.html"],
+    [
+      "OWASP Password Storage Cheat Sheet",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+    ],
+    ["Python docs: pdb, the debugger", "https://docs.python.org/3/library/pdb.html"],
+    ["The Twelve-Factor App", "https://12factor.net/"],
+    ["Conventional Commits", "https://www.conventionalcommits.org/"],
+    ["Google Engineering Practices: code review", "https://google.github.io/eng-practices/review/"]
+  ],
+  "lessons": ["A15.1", "A15.2", "A15.3", "A15.4", "A15.5", "A15.6"]
+}

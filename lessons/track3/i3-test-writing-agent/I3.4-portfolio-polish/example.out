@@ -1,0 +1,4 @@
+| module | coverage | mutation | steps |
+|---|---|---|---|
+| pricing | 100.0 | 100% | 4 |
+| slugify | 92.3 | 67% | 6 |

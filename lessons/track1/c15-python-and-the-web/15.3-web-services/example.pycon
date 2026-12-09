@@ -1,0 +1,11 @@
+>>> import requests
+>>> response = requests.get("http://localhost:8000/user.json", timeout=10)
+>>> response.status_code
+200
+>>> response.headers["Content-Type"]
+'application/json'
+>>> user = response.json()
+>>> user["name"], user["city"]
+('Ada Lovelace', 'London')
+>>> len(user["languages"])
+2

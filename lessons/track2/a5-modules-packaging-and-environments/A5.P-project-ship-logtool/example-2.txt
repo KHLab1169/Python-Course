@@ -1,0 +1,26 @@
+# logtool
+
+Summarise web-server access logs: request counts, status codes,
+top paths and busiest minutes. Streams files of any size.
+
+## Install
+    pipx install logtool          # or: uv tool install logtool
+
+## Usage
+    $ logtool access.log --top 3
+    requests      5,214
+    error rate    2.3%
+    top paths     /  (1,902)   /login  (611)   /api/items  (488)
+
+    $ logtool *.log --status 5xx --json > errors.json
+
+## Options
+    --since TIME   only lines after TIME (ISO 8601)
+    --status CODE  filter by status (404, 5xx, ...)
+    --top N        how many paths to show (default 5)
+    --json         machine-readable output
+
+## Development
+    uv sync && uv run pytest
+
+Licence: MIT

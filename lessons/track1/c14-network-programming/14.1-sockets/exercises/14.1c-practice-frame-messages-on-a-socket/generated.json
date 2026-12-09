@@ -1,0 +1,9 @@
+{
+  "bug": "def encode(message):\n    \"\"\"Length-prefixed bytes for one message.\"\"\"\n    data = message.encode(\"utf-8\")\n    return len(data).to_bytes(4, \"big\") + data\n\n\ndef decode(buffer):\n    \"\"\"(complete messages, leftover bytes) from the bytes received so far.\"\"\"\n    messages = []\n    while len(buffer) >= 4:\n        size = int.from_bytes(buffer[:4], \"big\")\n        if len(buffer) <= 4 + size:\n            break  # the rest of this message has not arrived yet\n        messages.append(buffer[4 : 4 + size].decode(\"utf-8\"))\n        buffer = buffer[4 + size :]\n    return messages, buffer\n",
+  "bugLine": 12,
+  "mutants": [
+    "def encode(message):\n    return len(message).to_bytes(4, \"big\") + message.encode(\"utf-8\")\n\n\ndef decode(buffer):\n    messages = []\n    while len(buffer) >= 4:\n        size = int.from_bytes(buffer[:4], \"big\")\n        if len(buffer) < 4 + size:\n            break\n        messages.append(buffer[4 : 4 + size].decode(\"utf-8\"))\n        buffer = buffer[4 + size :]\n    return messages, buffer\n",
+    "def encode(message):\n    data = message.encode(\"utf-8\")\n    return len(data).to_bytes(4, \"big\") + data\n\n\ndef decode(buffer):\n    messages = []\n    while len(buffer) >= 4:\n        size = int.from_bytes(buffer[:4], \"big\")\n        messages.append(buffer[4 : 4 + size].decode(\"utf-8\", \"replace\"))\n        buffer = buffer[4 + size :]\n    return messages, buffer\n",
+    "def encode(message):\n    data = message.encode(\"utf-8\")\n    return len(data).to_bytes(4, \"little\") + data\n\n\ndef decode(buffer):\n    messages = []\n    while len(buffer) >= 4:\n        size = int.from_bytes(buffer[:4], \"little\")\n        if len(buffer) < 4 + size:\n            break\n        messages.append(buffer[4 : 4 + size].decode(\"utf-8\"))\n        buffer = buffer[4 + size :]\n    return messages, buffer\n"
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "bug": "y = int(input())\nif y % 4 == 0 and y % 100 != 0:\n    print(\"leap\")\nelse:\n    print(\"not leap\")\n",
+  "bugLine": 1
+}

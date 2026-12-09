@@ -1,0 +1,14 @@
+>>> phones = {"Ada": "555-0101", "Ben": "555-0199"}
+>>> phones["Ada"]
+'555-0101'
+>>> phones["Cy"] = "555-0123"
+>>> phones["Ben"] = "555-0100"
+>>> phones
+{'Ada': '555-0101', 'Ben': '555-0100', 'Cy': '555-0123'}
+>>> "Ben" in phones, "555-0123" in phones
+(True, False)
+>>> del phones["Ada"]
+>>> phones["Ada"]
+Traceback (most recent call last):
+  ...
+KeyError: 'Ada'

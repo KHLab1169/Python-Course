@@ -1,0 +1,6 @@
+import time
+
+
+def wait_until(condition, timeout=5.0, interval=0.5, clock=time.monotonic, sleep=time.sleep):
+    """Call condition() until it returns something truthy; return that value or raise TimeoutError."""
+    return condition()

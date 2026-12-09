@@ -1,0 +1,6 @@
+english word   3.24 bits/char  
+repeated       0.00 bits/char  
+placeholder    3.46 bits/char  
+uuid           3.62 bits/char  
+base64 secret  4.71 bits/char  SUSPICIOUS
+hex token      3.93 bits/char  

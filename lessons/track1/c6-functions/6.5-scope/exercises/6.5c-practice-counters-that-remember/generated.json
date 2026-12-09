@@ -1,0 +1,8 @@
+{
+  "bug": "def make_counter(start=0, step=1):\n    \"\"\"Return a function that counts from start in steps of step.\"\"\"\n    value = start\n\n    def counter():\n        nonlocal value\n        value += step\n        return not value\n\n    return counter\n",
+  "bugLine": 8,
+  "mutants": [
+    "count = 0\ndef make_counter(start=0, step=1):\n    def counter():\n        global count\n        count += step\n        return start + count\n    return counter\n",
+    "def make_counter(start=0, step=1):\n    value = start\n    def counter():\n        return value + step\n    return counter\n"
+  ]
+}

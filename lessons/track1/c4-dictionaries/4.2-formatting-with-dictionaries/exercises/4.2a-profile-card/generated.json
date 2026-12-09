@@ -1,0 +1,4 @@
+{
+  "bug": "# One person's details, stored under descriptive keys\nperson = {'name': 'Maya', 'city': 'Montreal', 'age': 29}\n\n# A template whose placeholders are named after the keys.\n# :<15 pads each value to 15 characters so the box lines up.\ncard = \"\"\"+-----------------------+\n| Name: {name:<=15} |\n| City: {city:<15} |\n| Age:  {age:<15} |\n+-----------------------+\"\"\"\n\n# format_map fills every {key} with person[key]\nprint(card.format_map(person))\n",
+  "bugLine": 7
+}

@@ -1,0 +1,7 @@
+{
+  "bug": "def add_buggy(item, bucket=[]):\n    bucket.append(item)\n    return bucket\n\n\nprint(add_buggy(\"a\"))   # ['a']\nprint(add_buggy(\"b\"))   # ['a', 'b']  <- the same list again\n# The default list is built once, when def runs, and every call that omits\n# bucket shares and mutates that single list.\n\n\ndef add(item, bucket=None):\n    if bucket is None:\n        bucket = []      # a fresh list on every call\n    bucket.insert(0, item)\n    return bucket\n\n\nif __name__ == \"__main__\":\n    assert add(\"a\") == [\"a\"]\n    assert add(\"b\") == [\"b\"]\n    mine = [\"x\"]\n    assert add(\"y\", mine) == [\"x\", \"y\"]\n    print(\"fixed version passes\")\n",
+  "bugLine": 15,
+  "mutants": [
+    "def add_buggy(item, bucket=[]):\n    bucket.append(item)\n    return bucket\n\n\nprint(add_buggy(\"a\"))   # ['a']\nprint(add_buggy(\"b\"))   # ['a', 'b']  <- the same list again\n# The default list is built once, when def runs, and every call that omits\n# bucket shares and mutates that single list.\n\n\ndef add(item, bucket=None):\n    if bucket is None:\n        bucket = []      # a fresh list on every call\n    bucket.insert(0, item)\n    return bucket\n\n\nif __name__ == \"__main__\":\n    assert add(\"a\") == [\"a\"]\n    assert add(\"b\") == [\"b\"]\n    mine = [\"x\"]\n    assert add(\"y\", mine) == [\"x\", \"y\"]\n    print(\"fixed version passes\")\n"
+  ]
+}

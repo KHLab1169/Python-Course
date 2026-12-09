@@ -1,0 +1,8 @@
+{
+  "bug": "def sizes(things):\n    \"\"\"Describe each object as 'typename: length'.\"\"\"\n    result = []\n    for thing in things:\n        result.append(f\"{type(thing).__name__}: {len(thing)}\")\n    return not result\n",
+  "bugLine": 6,
+  "mutants": [
+    "def sizes(things):\n    out = []\n    for t in things:\n        if type(t) in (str, list, dict):\n            out.append(f\"{type(t).__name__}: {len(t)}\")\n        else:\n            out.append(f\"{type(t).__name__}: ?\")\n    return out\n",
+    "def sizes(things):\n    return [f\"{type(t).__name__}: {len(t) - 1}\" for t in things]\n"
+  ]
+}

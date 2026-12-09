@@ -1,0 +1,4 @@
+{
+  "bug": "with open(\"notes.txt\", \"w\") as f:\n    f.write(\"Buy milk\\nLearn Python files\\nCall Grace\\nPython generators next\\n\")\n\nword = input(\"Search for: \").lower()\nfound = 0\n\nwith open(\"notes.txt\") as f:\n    for number, line in enumerate(f, start=1):   # reads one line at a time\n        if word in line:\n            print(f\"{number}: {line.rstrip()}\")\n            found += 1\n\nif found == 0:\n    print(\"No lines contain\", repr(word))\n\n# Sample run:\n# Search for: python\n# 2: Learn Python files\n# 4: Python generators next\n",
+  "bugLine": 9
+}

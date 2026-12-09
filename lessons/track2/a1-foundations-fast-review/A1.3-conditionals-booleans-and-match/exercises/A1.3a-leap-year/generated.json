@@ -1,0 +1,9 @@
+{
+  "bug": "def is_leap(year):\n    return year % 4 != 0 and (year % 100 != 0 or year % 400 == 0)\n\n\nif __name__ == \"__main__\":\n    assert is_leap(1900) is False   # century, not divisible by 400\n    assert is_leap(2000) is True    # divisible by 400\n    assert is_leap(2024) is True\n    assert is_leap(2100) is False\n    assert is_leap(2023) is False\n    print(\"all leap year checks pass\")\n",
+  "bugLine": 2,
+  "mutants": [
+    "def is_leap(year):\n    return year % 4 != 0 and (year % 100 != 0 or year % 400 == 0)\n\n\nif __name__ == \"__main__\":\n    assert is_leap(1900) is False   # century, not divisible by 400\n    assert is_leap(2000) is True    # divisible by 400\n    assert is_leap(2024) is True\n    assert is_leap(2100) is False\n    assert is_leap(2023) is False\n    print(\"all leap year checks pass\")\n",
+    "def is_leap(year):\n    return year % 4 == 0 or (year % 100 != 0 or year % 400 == 0)\n\n\nif __name__ == \"__main__\":\n    assert is_leap(1900) is False   # century, not divisible by 400\n    assert is_leap(2000) is True    # divisible by 400\n    assert is_leap(2024) is True\n    assert is_leap(2100) is False\n    assert is_leap(2023) is False\n    print(\"all leap year checks pass\")\n",
+    "def is_leap(year):\n    return year % 4 == 0 and (year % 100 != 0 and year % 400 == 0)\n\n\nif __name__ == \"__main__\":\n    assert is_leap(1900) is False   # century, not divisible by 400\n    assert is_leap(2000) is True    # divisible by 400\n    assert is_leap(2024) is True\n    assert is_leap(2100) is False\n    assert is_leap(2023) is False\n    print(\"all leap year checks pass\")\n"
+  ]
+}

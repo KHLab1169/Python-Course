@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "predict",
+    "q": "The docstring holds three examples and all of them pass. What does `doctest.testmod()` return?",
+    "options": [
+      "`TestResults(failed=0, attempted=3)`",
+      "`TestResults(failed=0, attempted=0)`",
+      "`TestResults(failed=3, attempted=3)`"
+    ],
+    "answer": 0,
+    "explain": "doctest runs every `>>>` example it finds and compares the printed result with the expected text."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "`average([2, 4, 6])` returns 4, but the docstring expects 4.0. Why does doctest report a failure?",
+    "options": [
+      "4 and 4.0 are different numbers.",
+      "It compares the printed text exactly, and `4` isn't `4.0`.",
+      "The function raised an error.",
+      "doctest only accepts floats."
+    ],
+    "answer": 1,
+    "explain": "The bug is `//` instead of `/`, but even without it, doctest compares text, so the output must match character for character."
+  }
+}

@@ -1,0 +1,2 @@
+io_task  CPU busy under 70% of the time: I/O-bound -> threads or asyncio
+cpu_task CPU busy over 70% of the time: CPU-bound -> processes

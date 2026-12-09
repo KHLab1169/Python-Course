@@ -1,0 +1,12 @@
+{
+  "id": "p7",
+  "n": "P7",
+  "book": 26,
+  "title": "Project 7: Your own bulletin board",
+  "goal": "A small web forum where people post messages and reply.",
+  "resources": [
+    ["Flask tutorial", "https://flask.palletsprojects.com/en/stable/tutorial/"],
+    ["sqlite3", "https://docs.python.org/3/library/sqlite3.html"]
+  ],
+  "lessons": ["P7.1", "P7.2", "P7.3"]
+}

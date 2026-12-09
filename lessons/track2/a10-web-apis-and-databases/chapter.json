@@ -1,0 +1,12 @@
+{
+  "id": "a10",
+  "n": "A10",
+  "title": "Web, APIs and databases",
+  "goal": "Consume and build HTTP APIs backed by a real database, then containerise and deploy.",
+  "resources": [
+    ["sqlite3", "https://docs.python.org/3/library/sqlite3.html"],
+    ["FastAPI", "https://fastapi.tiangolo.com/"],
+    ["SQLAlchemy", "https://docs.sqlalchemy.org/"]
+  ],
+  "lessons": ["A10.1", "A10.2", "A10.3", "A10.4", "A10.5", "A10.P"]
+}

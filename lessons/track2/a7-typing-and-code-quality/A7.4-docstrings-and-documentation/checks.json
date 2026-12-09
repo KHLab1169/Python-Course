@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "predict",
+    "q": "The docstring contains three examples, and they all pass. What does `doctest.testmod()` report?",
+    "options": [
+      "`TestResults(failed=0, attempted=3)`",
+      "`TestResults(failed=0, attempted=1)`",
+      "`TestResults(failed=3, attempted=3)`"
+    ],
+    "answer": 0,
+    "explain": "Every `>>>` example in the docstring runs as a test, so the documentation is guaranteed to match the code."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What should a README's first section answer?",
+    "options": [
+      "How the code is structured internally.",
+      "What the project is and why someone would use it.",
+      "The full API reference.",
+      "The list of contributors."
+    ],
+    "answer": 1,
+    "explain": "Readers decide quickly. What it is, how to install it and an example come before the internals."
+  }
+}

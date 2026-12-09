@@ -1,0 +1,7 @@
+2026-11-01 lent Dune to ada
+2026-11-01 refused (NotAvailable): no copies of Dune left
+2026-11-01 lent Emma to ada
+2026-11-01 lent Emma to ada
+2026-11-01 refused (LimitReached): ada already has 3 loans
+2026-11-21 lent Emma to ben
+2026-11-21 refused (HasOverdue): ada has an overdue book

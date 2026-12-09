@@ -1,0 +1,3 @@
+'fix(api): handle empty body'                ok
+'Fixed stuff'                                REJECTED: header must look like 'type(scope): summary', e.g. 'fix(api): handle empty body'
+'feat: very long summary very long summar'   REJECTED: header is 96 characters; keep it to 72

@@ -1,0 +1,4 @@
+list size in bytes over a million: True
+generator size in bytes under 500: True
+333332833333500000
+True after checking [5, 50, 500]

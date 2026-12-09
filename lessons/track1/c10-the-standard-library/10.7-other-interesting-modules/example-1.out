@@ -1,0 +1,6 @@
+[('red', 3), ('blue', 2)]
+{'a': ['apple', 'avocado'], 'b': ['banana', 'blueberry'], 'c': ['cherry']}
+Point(x=3, y=4) 7
+['Ada v Ben', 'Ada v Cy', 'Ben v Cy']
+A [90, 85]
+B [70, 95]

@@ -1,0 +1,15 @@
+{
+  "id": "a10b",
+  "n": "A10B",
+  "title": "Browser testing with Playwright",
+  "goal": "Test a web app the way its users use it: drive a real browser with Playwright, test the API in the same pytest suite, and run it all in CI. These lessons run on your own computer, because the in-app editor cannot start a browser.",
+  "resources": [
+    ["Playwright for Python: installation", "https://playwright.dev/python/docs/intro"],
+    ["Pytest plugin reference", "https://playwright.dev/python/docs/test-runners"],
+    ["Locators", "https://playwright.dev/python/docs/locators"],
+    ["Assertions", "https://playwright.dev/python/docs/test-assertions"],
+    ["API testing", "https://playwright.dev/python/docs/api-testing"],
+    ["Trace viewer", "https://playwright.dev/python/docs/trace-viewer-intro"]
+  ],
+  "lessons": ["A10B.1", "A10B.2", "A10B.3", "A10B.4", "A10B.5", "A10B.P"]
+}

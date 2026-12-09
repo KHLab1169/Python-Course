@@ -1,0 +1,15 @@
+## v1.0.0 (major release)
+
+### Breaking
+- Shifts API now uses ISO times (breaking)
+
+### Added
+- Split tips by hours worked
+- Reject overlapping shifts
+
+### Fixed
+- Back-to-back shifts were refused
+- Tip split could lose a cent
+
+### Docs
+- Add architecture diagram

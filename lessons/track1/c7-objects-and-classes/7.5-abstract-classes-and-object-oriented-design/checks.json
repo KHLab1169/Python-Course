@@ -1,0 +1,26 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "What happens when you create an instance of a subclass that doesn't implement an `@abstractmethod`?",
+    "options": [
+      "The subclass inherits an empty method automatically.",
+      "A TypeError, naming the missing method.",
+      "A warning is printed but it works.",
+      "It works, and the method returns None."
+    ],
+    "answer": 1,
+    "explain": "An abstract base class enforces its contract when you try to create an object, so a forgotten method is caught immediately."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why does `is_overdue` live on `Loan` rather than on `Member` or `Book`?",
+    "options": [
+      "Members and books can't have methods.",
+      "Methods must go on the last class defined.",
+      "It's the shortest class.",
+      "It uses the loan's own data, its due date."
+    ],
+    "answer": 3,
+    "explain": "A method belongs with the data it uses. Nouns become classes, and each verb goes on the class whose data it needs."
+  }
+}

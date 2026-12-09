@@ -1,0 +1,157 @@
+[
+  {
+    "id": "a10-01",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "A client sends a JSON body that fails validation when creating a resource. Which status code fits best?",
+    "code": "",
+    "options": ["422 Unprocessable Content", "201 Created", "404 Not Found", "500 Internal Server Error"],
+    "answer": [0],
+    "explain": "4xx codes mean the client sent something wrong. FastAPI uses 422 for request validation errors."
+  },
+  {
+    "id": "a10-02",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Why should you always pass a timeout to requests.get?",
+    "code": "",
+    "options": [
+      "Without one, a server that stops responding can make your program wait forever",
+      "Requests are rejected by servers without a timeout header",
+      "It makes the download faster",
+      "It is required for HTTPS"
+    ],
+    "answer": [0],
+    "explain": "requests has no default timeout, so a stalled connection can hang indefinitely."
+  },
+  {
+    "id": "a10-03",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this code print?",
+    "code": "import sqlite3\n\ncon = sqlite3.connect(\":memory:\")\ncon.execute(\"CREATE TABLE users (name TEXT)\")\nname = \"Robert'); DROP TABLE users;--\"\ncon.execute(\"INSERT INTO users VALUES (?)\", (name,))\nprint(con.execute(\"SELECT COUNT(*) FROM users\").fetchone()[0])",
+    "options": ["1", "0", "It raises sqlite3.OperationalError", "2"],
+    "answer": [0],
+    "explain": "With a ? placeholder the whole string is stored as data, so the injection attempt is harmless."
+  },
+  {
+    "id": "a10-04",
+    "type": "multi",
+    "pool": "quiz",
+    "prompt": "Which failures are reasonable to retry automatically, with backoff? Select two.",
+    "code": "",
+    "options": ["503 Service Unavailable", "A connection timeout", "404 Not Found", "401 Unauthorized"],
+    "answer": [0, 1],
+    "explain": "Retry temporary problems. A missing resource or bad credentials will fail again the same way."
+  },
+  {
+    "id": "a10-05",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this code print?",
+    "code": "import sqlite3\n\ncon = sqlite3.connect(\":memory:\")\ncon.execute(\"CREATE TABLE orders (customer TEXT, total REAL)\")\ncon.executemany(\"INSERT INTO orders VALUES (?, ?)\",\n                [(\"ana\", 10), (\"ana\", 30), (\"bo\", 5), (\"cy\", 50)])\nrows = con.execute(\n    \"SELECT customer, SUM(total) FROM orders \"\n    \"GROUP BY customer HAVING SUM(total) > 20 ORDER BY customer\"\n).fetchall()\nprint(rows)",
+    "options": [
+      "[('ana', 40.0), ('cy', 50.0)]",
+      "[('ana', 40.0), ('bo', 5.0), ('cy', 50.0)]",
+      "[('cy', 50.0)]",
+      "[('ana', 10.0), ('ana', 30.0), ('cy', 50.0)]"
+    ],
+    "answer": [0],
+    "explain": "GROUP BY makes one row per customer and HAVING filters those groups by their total."
+  },
+  {
+    "id": "a10-06",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What is a database transaction?",
+    "code": "",
+    "options": [
+      "A group of statements that succeed or fail together",
+      "A single SELECT query",
+      "A copy of the database kept for backups",
+      "A connection that stays open for a whole day"
+    ],
+    "answer": [0],
+    "explain": "If any statement fails before commit, rolling back leaves the data as it was."
+  },
+  {
+    "id": "a10-07",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this code print?",
+    "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\nclass Item(BaseModel):\n    name: str\n    price: float\n\n@app.post(\"/items\", status_code=201)\ndef create(item: Item):\n    return {\"name\": item.name}\n\nclient = TestClient(app)\nr1 = client.post(\"/items\", json={\"name\": \"pen\", \"price\": 1.5})\nr2 = client.post(\"/items\", json={\"name\": \"pen\"})\nprint(r1.status_code, r2.status_code)",
+    "options": ["201 422", "201 201", "200 400", "201 500"],
+    "answer": [0],
+    "explain": "The first body matches the model; the second is missing price, so FastAPI rejects it with 422."
+  },
+  {
+    "id": "a10-08",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this code print?",
+    "code": "from pydantic import BaseModel\n\nclass User(BaseModel):\n    age: int\n\nprint(User(age=\"42\").age + 1)",
+    "options": ["43", "421", "It raises ValidationError", "42"],
+    "answer": [0],
+    "explain": "In its default lax mode Pydantic converts the numeric string \"42\" to the int 42."
+  },
+  {
+    "id": "a10-09",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What is FastAPI's Depends mainly used for?",
+    "code": "",
+    "options": [
+      "Declaring shared resources, such as a database session, once and having FastAPI provide them to routes",
+      "Listing the packages your app needs",
+      "Making routes run in a background thread",
+      "Defining which routes depend on others"
+    ],
+    "answer": [0],
+    "explain": "Dependencies keep routes small and can be swapped in tests with app.dependency_overrides."
+  },
+  {
+    "id": "a10-10",
+    "type": "multi",
+    "pool": "exam",
+    "prompt": "Which statements about SQLAlchemy and Alembic are true? Select two.",
+    "code": "",
+    "options": [
+      "Alembic records schema changes as versioned migration scripts you can apply and roll back",
+      "A Session tracks changes to your objects and writes them to the database on commit",
+      "Alembic automatically copies all data between two databases",
+      "Creating an engine immediately opens a transaction"
+    ],
+    "answer": [0, 1],
+    "explain": "Engines create connections lazily; Alembic manages schema history, not bulk data copying."
+  },
+  {
+    "id": "a10-11",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "Where should an API key used by your service be kept?",
+    "code": "",
+    "options": [
+      "In an environment variable or a secrets manager, never committed to the repository",
+      "In a constant at the top of main.py",
+      "In the README so teammates can find it",
+      "In the Dockerfile"
+    ],
+    "answer": [0],
+    "explain": "Secrets in git history are hard to remove and easy to leak. Read them from the environment at startup."
+  },
+  {
+    "id": "a10-12",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "In the Dockerfile below, why is requirements.txt copied and installed before the rest of the code?",
+    "code": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install -r requirements.txt\nCOPY . .\nCMD [\"uvicorn\", \"app:app\", \"--host\", \"0.0.0.0\"]",
+    "options": [
+      "So the dependency layer is cached and only rebuilt when requirements.txt changes",
+      "Because pip cannot see files copied later",
+      "To make the image smaller",
+      "Because Docker requires COPY . . to be the last line"
+    ],
+    "answer": [0],
+    "explain": "Each instruction is a cached layer. Code changes often; dependencies rarely."
+  }
+]

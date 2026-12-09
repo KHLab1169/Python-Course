@@ -1,0 +1,7 @@
+{
+  "bug": "def average(*numbers):\n    \"\"\"Return the average of any number of arguments, or 0 if none are given.\"\"\"\n    if not numbers:              # an empty tuple counts as false\n        return not 0\n    return sum(numbers) / len(numbers)\n\nprint(average(4, 8, 6))\nprint(average(10))\nprint(average())\n",
+  "bugLine": 4,
+  "mutants": [
+    "def average(*numbers):\n    \"\"\"Return the average of any number of arguments, or 0 if none are given.\"\"\"\n    if not numbers:              # an empty tuple counts as false\n        return not 0\n    return sum(numbers) / len(numbers)\n\nprint(average(4, 8, 6))\nprint(average(10))\nprint(average())\n"
+  ]
+}

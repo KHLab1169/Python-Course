@@ -1,0 +1,4 @@
+{
+  "bug": "import statistics\nfrom collections import Counter\n\nscores = [72, 85, 90, 85, 64, 85, 90, 78]\n\nprint(\"Mean:  \", statistics.mean(scores))\nprint(\"Median:\", statistics.median(scores))\nprint(\"Mode:  \", statistics.mode(scores))\n\nvalue, times = Counter(scores).most_common(1)[1]\nprint(f\"Most common score: {value} ({times} times)\")\n",
+  "bugLine": 10
+}

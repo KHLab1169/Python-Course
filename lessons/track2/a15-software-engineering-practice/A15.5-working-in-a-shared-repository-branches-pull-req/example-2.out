@@ -1,0 +1,6 @@
+0 | This is wrong.
+3 | blocking: split_tips() raises ZeroDivisionError when hours is 
+3 | suggestion: 'h' and 't' would read better as 'hours' and 'tota
+3 | question: is rounding down intended here? A docstring line wou
+1 | nit: extra blank line.
+2 | Nice: pure function, easy to test.

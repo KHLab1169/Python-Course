@@ -1,0 +1,4 @@
+{
+  "bug": "total = 0\nwhile False:\n    line = input(\"Number or done: \")\n    if line == \"done\":\n        break\n    if not line.isdigit():\n        continue\n    total += int(line)\nprint(total)\n",
+  "bugLine": 2
+}

@@ -1,0 +1,39 @@
+{
+  "example": [
+    {
+      "kind": "transfer",
+      "q": "The example showed what f\"{42:06}\" gives. What would this give?",
+      "code": "f'{11:06}'",
+      "options": ["'[  middle  ]'", "'000011'", "000011", "'110000'"],
+      "answer": 1,
+      "explain": "Python shows '000011'. It is the same rule as f\"{42:06}\" → '000042', with different numbers."
+    },
+    {
+      "kind": "transfer",
+      "q": "The example showed what f\"{5:+}\" gives. What would this give?",
+      "code": "f'{12:+}'",
+      "options": ["'25.6%'", "'21+'", "'+12'"],
+      "answer": 2,
+      "explain": "Python shows '+12'. It is the same rule as f\"{5:+}\" → '+5', with different numbers."
+    }
+  ],
+  "example-1": {
+    "kind": "predict",
+    "q": "Each row uses `f\"{item:<15}{price:>8.2f}\"`. The total is 3.50 + 2.25 + 4.75. What is the last line?",
+    "options": [
+      "`           Total 10.50`",
+      "`Total 10.5`",
+      "`Total             10.5`",
+      "`Total             10.50`"
+    ],
+    "answer": 3,
+    "explain": "The label is left-aligned in its column and the number right-aligned with two decimals, so the total lines up under the prices."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What does `f\"{42:05}\"` give?",
+    "options": ["`'00042'`", "`'   42'`", "`'42000'`", "`'42   '`"],
+    "answer": 0,
+    "explain": "A leading 0 in the width pads with zeros instead of spaces, to a total width of 5."
+  }
+}

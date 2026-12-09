@@ -1,0 +1,137 @@
+[
+  {
+    "id": "c17-01",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print on Linux?",
+    "code": "import ctypes, ctypes.util\nlibc = ctypes.CDLL(ctypes.util.find_library(\"c\"))\nprint(libc.abs(-7), libc.strlen(b\"hello\"))",
+    "options": ["7 5", "7 6", "-7 5", "An error"],
+    "answer": [0],
+    "explain": "ctypes loads the C library and calls its functions directly. abs(-7) is 7 and strlen(b\"hello\") is 5."
+  },
+  {
+    "id": "c17-02",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "import ctypes\nx = ctypes.c_int(41)\nx.value += 1\nprint(x.value, ctypes.sizeof(ctypes.c_int32))",
+    "options": ["42 8", "42 4", "41 4", "42 32"],
+    "answer": [1],
+    "explain": "c_int wraps a C integer; you read and change it through .value. A 32-bit integer is 4 bytes."
+  },
+  {
+    "id": "c17-03",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Why should you measure a program before rewriting part of it for speed?",
+    "code": "",
+    "options": [
+      "Measuring makes the program faster on its own",
+      "C code cannot be measured",
+      "Most of the time is usually spent in a small part of the code, and guessing which part is often wrong",
+      "Python refuses to run unmeasured code"
+    ],
+    "answer": [2],
+    "explain": "Profile first so you optimise the real hot spot instead of code that barely matters."
+  },
+  {
+    "id": "c17-04",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Which tool compiles Python-like code with optional C type declarations into a fast extension module?",
+    "code": "",
+    "options": ["pip", "PyInstaller", "ctypes", "Cython"],
+    "answer": [3],
+    "explain": "Cython generates and compiles C. ctypes calls existing C libraries, and PyInstaller bundles programs."
+  },
+  {
+    "id": "c17-05",
+    "type": "multi",
+    "pool": "quiz",
+    "prompt": "Which are good reasons to move part of a program to C? Select all that apply.",
+    "code": "",
+    "options": [
+      "A measured hot loop is too slow in Python",
+      "To avoid compiling anything",
+      "You need to reuse an existing C library",
+      "To make the code easier for beginners to read"
+    ],
+    "answer": [0, 2],
+    "explain": "C helps for proven bottlenecks and for using existing libraries. It makes code harder to read and adds a build step."
+  },
+  {
+    "id": "c17-06",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "C integer types have fixed sizes. What does this print?",
+    "code": "import ctypes\nb = ctypes.c_uint8(250)\nb.value += 10\nprint(b.value)",
+    "options": ["260", "4", "250", "It raises OverflowError"],
+    "answer": [1],
+    "explain": "An unsigned 8-bit integer holds 0 to 255. 260 wraps around to 260 - 256 = 4, with no error."
+  },
+  {
+    "id": "c17-07",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "import timeit\nloop = timeit.timeit(\"t = 0\\nfor i in range(1000): t += i\", number=200)\nbuiltin = timeit.timeit(\"sum(range(1000))\", number=200)\nprint(builtin < loop)",
+    "options": ["It raises TypeError", "False", "True", "None"],
+    "answer": [2],
+    "explain": "The built-in sum() runs its loop in C, so it is much faster than the same loop written in Python."
+  },
+  {
+    "id": "c17-08",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "import ctypes\nbuf = ctypes.create_string_buffer(b\"abc\", 8)\nprint(len(buf), buf.value)",
+    "options": ["8 abc", "4 b'abc\\x00'", "3 b'abc'", "8 b'abc'"],
+    "answer": [3],
+    "explain": "create_string_buffer makes a C char array of the given size. .value reads up to the first zero byte."
+  },
+  {
+    "id": "c17-09",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What are a ctypes function's argtypes and restype for?",
+    "code": "",
+    "options": [
+      "They tell ctypes the C types of the arguments and the return value so values are converted correctly",
+      "They compile the C function",
+      "They make the function run faster",
+      "They are required before any C function can be called"
+    ],
+    "answer": [0],
+    "explain": "Without restype, ctypes assumes the C function returns an int, which gives wrong results for doubles or pointers."
+  },
+  {
+    "id": "c17-10",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What file extension do shared C libraries usually have on Linux?",
+    "code": "",
+    "options": [".dylib", ".so", ".pyc", ".dll"],
+    "answer": [1],
+    "explain": ".so is Linux, .dll is Windows and .dylib is macOS. .pyc files are compiled Python bytecode."
+  },
+  {
+    "id": "c17-11",
+    "type": "multi",
+    "pool": "exam",
+    "prompt": "Which of these let Python code call C code? Select all that apply.",
+    "code": "",
+    "options": ["ctypes", "cffi", "Cython", "PyInstaller"],
+    "answer": [0, 1, 2],
+    "explain": "ctypes and cffi call existing libraries and Cython builds extensions. PyInstaller only packages programs."
+  },
+  {
+    "id": "c17-12",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "Before replacing slow code with a faster version, check that both give the same answer. What does this print?",
+    "code": "n = 10\na = sum([i * i for i in range(n)])\nb = sum(i * i for i in range(n))\nprint(a == b, a)",
+    "options": ["True 385", "False 285", "True 45", "True 285"],
+    "answer": [3],
+    "explain": "Both add up the squares of 0 to 9, which is 285. The generator version simply avoids building a list."
+  }
+]

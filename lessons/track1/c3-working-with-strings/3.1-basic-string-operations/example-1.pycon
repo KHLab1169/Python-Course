@@ -1,0 +1,11 @@
+>>> email = "ada.lovelace@example.com"
+>>> at = email.index("@")
+>>> email[:at], email[at + 1:]
+('ada.lovelace', 'example.com')
+>>> email.count(".")
+2
+>>> "@" in email and email[-4:] == ".com"
+True
+>>> initials = "".join(part[0].upper() for part in "ada king lovelace".split())
+>>> initials
+'AKL'

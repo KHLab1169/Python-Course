@@ -1,0 +1,7 @@
+{'name': 'Tea, green', 'qty': 3, 'price': 2.5}
+{'name': 'Coffee "Strong"', 'qty': 2, 'price': 4.25}
+line 3 (Scones): invalid literal for int() with base 10: 'two'
+line 4 (Cake): could not convert string to float: ''
+name,total
+"Tea, green",7.5
+"Coffee ""Strong""",8.5

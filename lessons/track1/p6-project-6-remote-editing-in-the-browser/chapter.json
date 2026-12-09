@@ -1,0 +1,9 @@
+{
+  "id": "p6",
+  "n": "P6",
+  "book": 25,
+  "title": "Project 6: Remote editing in the browser",
+  "goal": "Edit a text file on a server from any web browser. The book uses CGI, which Python 3.13 removed, so this version uses Flask.",
+  "resources": [["Flask quickstart", "https://flask.palletsprojects.com/en/stable/quickstart/"]],
+  "lessons": ["P6.1", "P6.2", "P6.3"]
+}

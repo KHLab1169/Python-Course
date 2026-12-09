@@ -1,0 +1,4 @@
+'café\n' 5
+b'caf\xc3\xa9\n' 6
+True
+True

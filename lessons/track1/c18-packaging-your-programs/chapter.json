@@ -1,0 +1,12 @@
+{
+  "id": "c18",
+  "n": "18",
+  "book": 18,
+  "title": "Packaging your programs",
+  "goal": "Turn your code into something other people can install.",
+  "resources": [
+    ["Packaging tutorial", "https://packaging.python.org/en/latest/tutorials/packaging-projects/"],
+    ["PyInstaller", "https://pyinstaller.org/"]
+  ],
+  "lessons": ["18.1", "18.2"]
+}

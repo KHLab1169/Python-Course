@@ -1,0 +1,41 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 23,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(list(Countdown(3)))",
+      "options": ["[3, 2]", "(3, 2, 1)", "[1, 2, 3]", "[3, 2, 1]"],
+      "answer": 3,
+      "explain": "It prints [3, 2, 1]. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 29,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(next(squares), next(squares))",
+      "options": ["101 64", "'100 64'", "100 65", "100 64"],
+      "answer": 3,
+      "explain": "It prints 100 64. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "pick",
+    "q": "A generator yields 3, 2, 1. After two `next` calls, `list(gen)` collects the rest, then `next(gen, \"exhausted\")` runs. What is the last line?",
+    "options": ["`exhausted`", "`[1]`", "`  (finished)`", "`StopIteration`"],
+    "answer": 0,
+    "explain": "Once a generator finishes it stays exhausted, and `next` with a default returns the default instead of raising StopIteration."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "The temperature source never ends. Why does the program finish?",
+    "options": [
+      "Each stage pulls one value at a time, and `islice` stops after three alerts.",
+      "Python stops infinite generators after a million values.",
+      "The source raises an error after 100 readings.",
+      "`filter` stops when it sees a repeated value."
+    ],
+    "answer": 0,
+    "explain": "Lazy pipelines only compute what's asked for, so an infinite source is fine as long as something limits how much is taken."
+  }
+}

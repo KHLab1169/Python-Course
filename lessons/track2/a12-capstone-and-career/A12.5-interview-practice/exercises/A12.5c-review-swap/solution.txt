@@ -1,0 +1,40 @@
+Review checklist (one hour)
+
+Pass 1: first impression (10 min)
+  [ ] README explains what it is in one sentence
+  [ ] I can install and run it by following the README exactly
+  [ ] CI is present and green; tests run locally
+
+Pass 2: structure (15 min)
+  [ ] Layout is conventional (src/, tests/, pyproject.toml)
+  [ ] Business rules are separate from I/O (HTTP, DB, files)
+  [ ] Names say what things are; no 300-line functions
+  [ ] Config and secrets come from the environment, nothing secret in git
+
+Pass 3: tests (15 min)
+  [ ] Tests describe behaviour ("cannot rate an unfinished book")
+  [ ] Edge cases and failure paths are covered, not only the happy path
+  [ ] Tests are isolated (no shared state, no network)
+
+Pass 4: details (15 min)
+  [ ] Errors are handled where they can be acted on; no bare except
+  [ ] Status codes and error messages are deliberate
+  [ ] Types are precise; no Any where a real type is known
+
+Wrap-up (5 min)
+  Write a summary: top 3 must-fix items, top 3 strengths, then suggestions.
+
+Example comments
+  must-fix: test_notes.py shares one database across tests, so
+    test_delete passes only when run after test_create. Use a fixture that
+    creates a fresh database per test (dependency_overrides on get_db).
+  suggestion: compute_stats mixes the query and the maths. Passing in a
+    list of books would let you test the maths without a database.
+  praise: the transition table in rules.py makes the status rules
+    readable at a glance; I'd keep that pattern.
+
+Receiving a review
+  - Read everything once before replying.
+  - Ask "what would you expect instead?" before explaining your choice.
+  - Fix must-fix items in separate commits that reference the comment.
+  - Thank the reviewer and say which suggestions you'll leave for later, and why.

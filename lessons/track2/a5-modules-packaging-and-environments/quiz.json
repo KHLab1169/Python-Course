@@ -1,0 +1,172 @@
+[
+  {
+    "id": "a5-01",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does an if __name__ == \"__main__\": block let you do?",
+    "code": "",
+    "options": [
+      "Run code only when the file is executed directly, not when it is imported",
+      "Mark the function that Python calls first in every program",
+      "Hide the module's names from other modules",
+      "Make the file importable from any folder"
+    ],
+    "answer": [0],
+    "explain": "When a file is imported, __name__ is the module's name; it is \"__main__\" only for the file you run."
+  },
+  {
+    "id": "a5-02",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "You run python app.py. Which location does Python search first for import helpers?",
+    "code": "",
+    "options": [
+      "The folder that contains app.py",
+      "The site-packages folder of the virtual environment",
+      "Your home folder",
+      "The standard library zip file"
+    ],
+    "answer": [0],
+    "explain": "The script's own folder is the first entry of sys.path, which is why a local file can shadow a library with the same name."
+  },
+  {
+    "id": "a5-03",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "A program imports the same module twice. How many times does the module's top-level code run?",
+    "code": "",
+    "options": [
+      "Once; later imports reuse the cached module in sys.modules",
+      "Twice, once per import",
+      "Never; only functions run",
+      "It depends on whether the module has a __main__ block"
+    ],
+    "answer": [0],
+    "explain": "Python caches imported modules in sys.modules, so the second import just binds the existing module object."
+  },
+  {
+    "id": "a5-04",
+    "type": "multi",
+    "pool": "quiz",
+    "prompt": "Which belong in a Python project's .gitignore? Select three.",
+    "code": "",
+    "options": [".venv/", "__pycache__/", "dist/", "pyproject.toml", "README.md"],
+    "answer": [0, 1, 2],
+    "explain": "Generated and machine-specific files stay out of git; project metadata and documentation are committed."
+  },
+  {
+    "id": "a5-05",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What problem does a virtual environment solve?",
+    "code": "",
+    "options": [
+      "It gives each project its own isolated set of installed packages",
+      "It makes Python code run in a sandbox with no file access",
+      "It compiles your code so it runs faster",
+      "It lets you run Python without installing it"
+    ],
+    "answer": [0],
+    "explain": "Different projects can need different versions of the same package; a venv keeps them apart."
+  },
+  {
+    "id": "a5-06",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does pip install -e . do?",
+    "code": "",
+    "options": [
+      "Installs the project in editable mode, so code changes take effect without reinstalling",
+      "Installs every package listed in requirements.txt",
+      "Exports the environment to a file",
+      "Installs the project only for the current terminal session"
+    ],
+    "answer": [0],
+    "explain": "Editable installs point the environment at your source folder instead of copying the files."
+  },
+  {
+    "id": "a5-07",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "A pyproject.toml contains the lines below. What do they do?",
+    "code": "[project.scripts]\nmytool = \"mytool.cli:main\"",
+    "options": [
+      "Installing the package creates a mytool command that calls main() in mytool/cli.py",
+      "They run main() every time the package is imported",
+      "They list mytool as a dependency to download from PyPI",
+      "They tell pytest where to find tests"
+    ],
+    "answer": [0],
+    "explain": "Entries under [project.scripts] become console commands that call the named function."
+  },
+  {
+    "id": "a5-08",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "app/main.py contains the line below and you run python app/main.py. What happens?",
+    "code": "from .utils import helper",
+    "options": [
+      "ImportError: attempted relative import with no known parent package",
+      "It imports app/utils.py normally",
+      "ModuleNotFoundError: No module named 'utils'",
+      "SyntaxError: invalid relative import"
+    ],
+    "answer": [0],
+    "explain": "A file run as a script has no package, so relative imports fail. Run it as a module (python -m app.main) or use an absolute import."
+  },
+  {
+    "id": "a5-09",
+    "type": "multi",
+    "pool": "exam",
+    "prompt": "Your library is at version 1.4.2 and follows semantic versioning. Which changes require version 2.0.0? Select two.",
+    "code": "",
+    "options": [
+      "Removing a public function",
+      "Adding a required parameter to a public function",
+      "Fixing a bug without changing the API",
+      "Adding a new optional feature"
+    ],
+    "answer": [0, 1],
+    "explain": "Breaking changes bump the major version. Bug fixes bump the patch (1.4.3) and new compatible features bump the minor (1.5.0)."
+  },
+  {
+    "id": "a5-10",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What is the difference between a wheel and an sdist?",
+    "code": "",
+    "options": [
+      "A wheel is pre-built and installs without a build step; an sdist contains source that must be built",
+      "A wheel contains only tests; an sdist contains only code",
+      "A wheel works only on Windows; an sdist works everywhere",
+      "There is no difference; they are two names for the same file"
+    ],
+    "answer": [0],
+    "explain": "Wheels (.whl) install by unpacking. Source distributions (.tar.gz) run the build backend first."
+  },
+  {
+    "id": "a5-11",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "shapes.py and main.py are in the same folder. What does running main.py print?",
+    "code": "# shapes.py\n__all__ = [\"area\"]\n\ndef area(r):\n    return 3 * r * r\n\ndef perimeter(r):\n    return 6 * r\n\n# main.py\nfrom shapes import *\nprint(\"area\" in dir(), \"perimeter\" in dir())",
+    "options": ["True False", "True True", "False False", "It raises ImportError"],
+    "answer": [0],
+    "explain": "from module import * imports only the names listed in __all__ when it is defined."
+  },
+  {
+    "id": "a5-12",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "Module a imports b and module b imports a, and the program fails at startup. Which fix is usually best?",
+    "code": "",
+    "options": [
+      "Move the shared code into a third module that both import",
+      "Import both modules twice",
+      "Rename one of the files to start with an underscore",
+      "Add an empty __init__.py next to them"
+    ],
+    "answer": [0],
+    "explain": "Breaking the cycle is cleanest. Importing inside the function that needs it also works but hides the dependency."
+  }
+]

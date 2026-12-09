@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "After editing only main.py, why is the pip install step CACHED?",
+    "options": [
+      "Docker never reinstalls packages.",
+      "The slim base image includes all packages.",
+      "pip keeps its own cache in the image.",
+      "requirements.txt did not change, and that layer comes before COPY . . in the Dockerfile."
+    ],
+    "answer": 3,
+    "explain": "Docker reuses layers until the first instruction whose input changed. Copying requirements.txt and installing first means code edits only rebuild the later layers."
+  },
+  "example-2": {
+    "kind": "predict",
+    "q": "The database file's folder does not exist. What status does the second call return?",
+    "options": [
+      "`(500, {})`",
+      "`(503, {'database': 'failed: unable to open database file', 'uptime_s': 43})`",
+      "`(200, {'database': 'ok', 'uptime_s': 43})`"
+    ],
+    "answer": 1,
+    "explain": "The check really tries the database and reports 503 when it cannot connect, which tells the platform to stop sending traffic or roll back."
+  }
+}

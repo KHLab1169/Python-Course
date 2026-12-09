@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Why can't a larger k help the \"headphones broke\" question?",
+    "options": [
+      "TF-IDF retrieved nothing at all, because the question shares no words with the right chunk.",
+      "k is limited to 3.",
+      "The right chunk was deleted.",
+      "The question is out of scope."
+    ],
+    "answer": 0,
+    "explain": "Keyword retrieval needs shared words. Synonyms and rephrasing call for embeddings or query expansion."
+  },
+  "example-2": {
+    "kind": "predict",
+    "q": "Retrieval and answers are scored per tag. The returns tag had one wrong chunk retrieved. What does its row show?",
+    "options": [
+      "`returns          100%      50%`",
+      "`returns           50%      50%`",
+      "`returns           50%     100%`"
+    ],
+    "answer": 1,
+    "explain": "When retrieval fails, the answer fails too. Scoring both separately shows it's a retrieval problem, not a prompt problem."
+  }
+}

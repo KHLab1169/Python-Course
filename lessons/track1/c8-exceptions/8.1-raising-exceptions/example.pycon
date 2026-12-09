@@ -1,0 +1,15 @@
+>>> int("abc")
+Traceback (most recent call last):
+  ...
+ValueError: invalid literal for int() with base 10: 'abc'
+>>> raise ValueError("temperature cannot be below absolute zero")
+Traceback (most recent call last):
+  ...
+ValueError: temperature cannot be below absolute zero
+>>> class TooCold(Exception):
+...     """Raised when a temperature is physically impossible."""
+...
+>>> raise TooCold("-300 degrees is impossible")
+Traceback (most recent call last):
+  ...
+TooCold: -300 degrees is impossible

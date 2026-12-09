@@ -1,0 +1,45 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 9,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(total(10, 20, tax=0.05, shipping=7.5))",
+      "options": ["34.56", "39", "39.38", "19.69"],
+      "answer": 2,
+      "explain": "It prints 39.38. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 10,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(total(10, 20, 0.05))",
+      "options": ["34.5", "34.56", "35", "17.28"],
+      "answer": 1,
+      "explain": "It prints 34.56. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "predict",
+    "q": "What does the last line reveal about `add_bad.__defaults__`?",
+    "options": [
+      "`(None,) - the default list was created once and kept`",
+      "`(['tea', 'cake'],) - the default list was created once and kept`",
+      "`([],) - the default list was created once and kept`"
+    ],
+    "answer": 1,
+    "explain": "The default list lives on the function object, created when `def` ran, and every call that omits the argument appends to it."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "With `def make_request(url, *, method=\"GET\", timeout=10)`, what does `make_request(\"https://example.com\", \"POST\")` do?",
+    "options": [
+      "It raises a TypeError: the function takes 1 positional argument but 2 were given.",
+      "It sends a POST request.",
+      "It ignores \"POST\".",
+      "It sets `timeout` to \"POST\"."
+    ],
+    "answer": 0,
+    "explain": "Parameters after the bare `*` are keyword-only, so callers must write `method=\"POST\"`. That protects against mixed-up arguments."
+  }
+}

@@ -1,0 +1,6 @@
+  attempt 1 failed: timeout
+  attempt 2 failed: reset
+200 OK
+  attempt 1 failed: no route
+  attempt 2 failed: no route
+RuntimeError: always_down failed after 2 attempts

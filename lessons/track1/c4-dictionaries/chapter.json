@@ -1,0 +1,12 @@
+{
+  "id": "c4",
+  "n": "04",
+  "book": 4,
+  "title": "Dictionaries",
+  "goal": "Look values up by name instead of position, and use the dictionary methods you will reach for every day.",
+  "resources": [
+    ["Dictionaries in the tutorial", "https://docs.python.org/3/tutorial/datastructures.html#dictionaries"],
+    ["Mapping types", "https://docs.python.org/3/library/stdtypes.html#mapping-types-dict"]
+  ],
+  "lessons": ["4.1", "4.2", "4.3"]
+}

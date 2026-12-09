@@ -1,0 +1,26 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "In the worker-and-queue pattern, which thread may update widgets?",
+    "options": [
+      "Only the worker thread.",
+      "Only the main thread; the worker puts results in a queue that the main thread reads.",
+      "Neither: widgets update themselves.",
+      "Any thread."
+    ],
+    "answer": 1,
+    "explain": "GUI toolkits aren't thread-safe. Queues hand results back safely while the window stays responsive."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why is the Fetch button disabled while a fetch runs?",
+    "options": [
+      "To hide the button.",
+      "To prevent a second fetch from starting before the first finishes.",
+      "tkinter requires it for threads.",
+      "Disabled buttons fetch faster."
+    ],
+    "answer": 1,
+    "explain": "Guarding against double clicks keeps the program in a simple, predictable state."
+  }
+}

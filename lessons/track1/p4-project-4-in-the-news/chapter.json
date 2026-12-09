@@ -1,0 +1,12 @@
+{
+  "id": "p4",
+  "n": "P4",
+  "book": 23,
+  "title": "Project 4: In the news",
+  "goal": "Collect headlines from several news feeds into one page. The book reads Usenet news with nntplib, which Python 3.13 removed, so this version uses RSS feeds.",
+  "resources": [
+    ["xml.etree.ElementTree", "https://docs.python.org/3/library/xml.etree.elementtree.html"],
+    ["urllib.request", "https://docs.python.org/3/library/urllib.request.html"]
+  ],
+  "lessons": ["P4.1", "P4.2", "P4.3"]
+}

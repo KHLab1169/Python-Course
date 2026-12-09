@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "What does `with conn:` do around the inserts?",
+    "options": [
+      "It closes the connection at the end of the block.",
+      "It commits the changes if the block succeeds, and rolls them back if an error occurs.",
+      "It creates the table if it doesn't exist.",
+      "It locks the database file forever."
+    ],
+    "answer": 1,
+    "explain": "A sqlite3 connection used as a context manager manages the transaction. It does not close the connection; call `conn.close()` for that."
+  },
+  "example-2": {
+    "kind": "predict",
+    "q": "The typed name is `' OR '1'='1`. What does the query with a `?` placeholder find?",
+    "options": [
+      "`safe query finds:   [('ada',), ('ben',), (\"o'brien\",)]`",
+      "`safe query finds:   []`",
+      "`safe query finds:   [(\"' OR '1'='1\",)]`"
+    ],
+    "answer": 1,
+    "explain": "With a placeholder, the input is only a value to compare, never part of the SQL, so it matches no user. Pasting it into the string rewrote the query instead."
+  }
+}

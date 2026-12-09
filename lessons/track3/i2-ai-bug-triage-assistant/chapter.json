@@ -1,0 +1,17 @@
+{
+  "id": "i2",
+  "n": "I2",
+  "title": "AI bug triage assistant",
+  "repo": "bug-triage-ai",
+  "goal": "Read incoming bug reports, find likely duplicates with embeddings, suggest component and severity, and draft clean repro steps, measured against labelled data.",
+  "resources": [
+    ["GitHub REST API: issues", "https://docs.github.com/en/rest/issues/issues"],
+    [
+      "scikit-learn text features",
+      "https://scikit-learn.org/stable/modules/feature_extraction.html#text-feature-extraction"
+    ],
+    ["Sentence Transformers", "https://www.sbert.net/"],
+    ["Pydantic", "https://docs.pydantic.dev/"]
+  ],
+  "lessons": ["I2.1", "I2.2", "I2.3", "I2.4"]
+}

@@ -1,0 +1,13 @@
+>>> week = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+>>> week[0], week[4]
+('Mon', 'Fri')
+>>> week[-1], week[-7]
+('Sun', 'Mon')
+>>> len(week)
+7
+>>> week[len(week) - 1]
+'Sun'
+>>> week[7]
+Traceback (most recent call last):
+  ...
+IndexError: list index out of range

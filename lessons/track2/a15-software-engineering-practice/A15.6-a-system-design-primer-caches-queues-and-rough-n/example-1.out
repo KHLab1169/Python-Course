@@ -1,0 +1,2 @@
+100 reads, database reads: 1
+after an update: {'shifts': 4} database reads: 2

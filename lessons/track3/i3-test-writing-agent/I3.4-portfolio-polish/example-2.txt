@@ -1,0 +1,12 @@
+step 3  run_tests       -> 6 passed, coverage 84%, missing lines: pricing.py 14-15
+step 4  read_source     -> lines 12-16:
+                            12  if subtotal > 100:
+                            13      subtotal -= 5
+                            14  if coupon and coupon.expired(today):
+                            15      raise ExpiredCoupon(coupon.code)
+step 5  write_test      -> tests/test_pricing.py (+1 test: test_expired_coupon_is_rejected)
+                           guard: ok (asserts via pytest.raises, uses a fixed `today`)
+step 6  run_tests       -> 7 passed, coverage 100%
+step 7  mutation check  -> 19/20 mutants killed; survivor: `>` became `>=` on line 12
+step 8  write_test      -> +1 test: test_subtotal_of_exactly_100_has_no_discount
+step 9  mutation check  -> 20/20 killed; target met; finish

@@ -1,0 +1,41 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 4,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print('reading the global:', total)",
+      "options": ["10 15", "reading the global: 100", "reading the global: 101", "'reading the global: 100'"],
+      "answer": 1,
+      "explain": "It prints reading the global: 100. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 14,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(double(5), triple(5))",
+      "options": ["'10 15'", "10 15", "reading the global: 100", "11 15"],
+      "answer": 1,
+      "explain": "It prints 10 15. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "Why does `counter += 1` inside a function fail when `counter` is a global?",
+    "options": [
+      "`+=` doesn't work on integers.",
+      "Assigning makes `counter` local to the function, so reading it first fails with an UnboundLocalError.",
+      "The function needs a `return` statement.",
+      "Globals can never be read inside functions."
+    ],
+    "answer": 1,
+    "explain": "Python decides at compile time that any name assigned in a function is local. Passing the value in and returning the result avoids `global` entirely."
+  },
+  "example-2": {
+    "kind": "predict",
+    "q": "Two counters are made by `make_counter()`. `a` is stepped three times, then `b` once. What is printed?",
+    "options": ["`1 2 3 4`", "`1 2 3 1`", "`3 3 3 1`", "`1 1 1 1`"],
+    "answer": 1,
+    "explain": "Each call to `make_counter` creates its own `count`, which the inner function remembers and updates with `nonlocal`."
+  }
+}

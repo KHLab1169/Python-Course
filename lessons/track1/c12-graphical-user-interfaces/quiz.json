@@ -1,0 +1,152 @@
+[
+  {
+    "id": "c12-01",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does root.mainloop() do in a Tkinter program?",
+    "code": "",
+    "options": [
+      "Starts the event loop that waits for clicks and key presses and keeps the window open",
+      "Draws the window once and then exits",
+      "Creates the main window",
+      "Closes every open window"
+    ],
+    "answer": [0],
+    "explain": "mainloop() hands control to Tkinter, which waits for events and calls your handlers until the window closes."
+  },
+  {
+    "id": "c12-02",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "For Button(root, text=\"Go\", command=go), what should command be?",
+    "code": "",
+    "options": [
+      "go(), so it runs when the button is created",
+      "The function go itself, without parentheses",
+      "The string \"go\"",
+      "A list of functions"
+    ],
+    "answer": [1],
+    "explain": "Tkinter calls the function later, when the button is clicked. Writing go() would call it immediately and pass its result."
+  },
+  {
+    "id": "c12-03",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Buttons created in a loop often get a lambda as their command. This code imitates that. What does it print?",
+    "code": "actions = []\nfor i in range(3):\n    actions.append(lambda: i)\nprint([a() for a in actions])",
+    "options": ["[3, 3, 3]", "[0, 0, 0]", "[2, 2, 2]", "[0, 1, 2]"],
+    "answer": [2],
+    "explain": "Each lambda looks up i when it is called, after the loop has finished, so all of them see the last value, 2."
+  },
+  {
+    "id": "c12-04",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "actions = [lambda i=i: i for i in range(3)]\nprint([a() for a in actions])",
+    "options": ["An error", "[2, 2, 2]", "[3, 3, 3]", "[0, 1, 2]"],
+    "answer": [3],
+    "explain": "A default argument (i=i) stores the value at the moment each lambda is created, which is the usual fix for loop-created buttons."
+  },
+  {
+    "id": "c12-05",
+    "type": "multi",
+    "pool": "quiz",
+    "prompt": "Which of these are Tkinter geometry managers? Select all that apply.",
+    "code": "",
+    "options": ["pack", "place", "grid", "layout"],
+    "answer": [0, 1, 2],
+    "explain": "pack, grid and place arrange widgets. There is no layout manager called layout."
+  },
+  {
+    "id": "c12-06",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "How do you read the text a user typed into an Entry widget called entry?",
+    "code": "",
+    "options": ["entry.text", "entry.get()", "entry.read()", "entry.value()"],
+    "answer": [1],
+    "explain": "Entry widgets return their current text with get()."
+  },
+  {
+    "id": "c12-07",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "Why should you not mix pack and grid for widgets inside the same container?",
+    "code": "",
+    "options": [
+      "Mixing them is recommended",
+      "pack only works with labels",
+      "They conflict over the same widgets: Tkinter raises a TclError (older versions could hang)",
+      "grid has been removed from Tkinter"
+    ],
+    "answer": [2],
+    "explain": "Two managers would fight over the same widgets, so current Tkinter stops with a TclError (older versions could hang the window). Use one manager per container."
+  },
+  {
+    "id": "c12-08",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "A button's handler runs a calculation that takes 10 seconds. What does the user see meanwhile?",
+    "code": "",
+    "options": [
+      "The window stays responsive automatically",
+      "Tkinter moves the handler to a background thread",
+      "The button disables itself",
+      "The window freezes until the handler returns"
+    ],
+    "answer": [3],
+    "explain": "Handlers run on the same thread as the event loop, so nothing is redrawn until they return. Long work belongs in a thread or should be split up with after()."
+  },
+  {
+    "id": "c12-09",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "Tkinter calls a key handler with an event object whose .char attribute holds the key typed. This code imitates three key presses. What does it print?",
+    "code": "class FakeEvent:\n    def __init__(self, char):\n        self.char = char\n\ntyped = []\ndef on_key(event):\n    typed.append(event.char)\n\nfor c in \"hi!\":\n    on_key(FakeEvent(c))\nprint(\"\".join(typed))",
+    "options": ["hi!", "!", "['h', 'i', '!']", "hi"],
+    "answer": [0],
+    "explain": "Each simulated event appends its character, and join() puts them back together."
+  },
+  {
+    "id": "c12-10",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "In text.get(\"1.0\", \"end\"), what does \"1.0\" mean?",
+    "code": "",
+    "options": [
+      "Tkinter version 1.0",
+      "Line 1, character 0: the very start of the text",
+      "The first 1.0 seconds of typing",
+      "The first word"
+    ],
+    "answer": [1],
+    "explain": "Text widget positions are \"line.column\", with lines counted from 1 and columns from 0."
+  },
+  {
+    "id": "c12-11",
+    "type": "multi",
+    "pool": "exam",
+    "prompt": "Which statements about changing a Label's text are true? Select all that apply.",
+    "code": "",
+    "options": [
+      "It can only be set once, when the label is created",
+      "Changing the plain Python string it was created from updates it automatically",
+      "You can link it to a StringVar with textvariable=",
+      "You can change it later with label.config(text=...)"
+    ],
+    "answer": [2, 3],
+    "explain": "Use config() or a StringVar. A plain string is copied when the label is created, so later changes to it are not seen."
+  },
+  {
+    "id": "c12-12",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "A click counter's handler looks like this. After three clicks, what is message?",
+    "code": "count = 0\ndef clicked():\n    global count\n    count += 1\n    return f\"Clicked {count} times\"\n\nfor _ in range(3):\n    message = clicked()\nprint(message)",
+    "options": ["Clicked 0 times", "It raises UnboundLocalError", "Clicked 1 times", "Clicked 3 times"],
+    "answer": [3],
+    "explain": "global lets the function update the module-level count, so each call adds one."
+  }
+]

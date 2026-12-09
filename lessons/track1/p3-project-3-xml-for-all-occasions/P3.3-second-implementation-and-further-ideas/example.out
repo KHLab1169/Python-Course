@@ -1,0 +1,6 @@
+start menu {}
+  start dish {'price': '9'}
+  end dish
+  start dish {'price': '14'}
+  end dish
+end menu

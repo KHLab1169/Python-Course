@@ -1,0 +1,4 @@
+'milk\n'
+['eggs\n', 'bread\n']
+'' means the end of the file
+['eggs', 'bread']

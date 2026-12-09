@@ -1,0 +1,6 @@
+2 -> 4 (computed)
+3 -> 9 (computed)
+2 -> 4 (cached)
+4 -> 16 (computed)
+3 -> 9 (computed)
+CacheInfo(hits=1, misses=4, maxsize=2, currsize=2)

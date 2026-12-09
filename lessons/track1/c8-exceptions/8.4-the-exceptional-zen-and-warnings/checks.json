@@ -1,0 +1,26 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "What does `int(\" 8 \")` give?",
+    "options": [
+      "`None`",
+      "`8`",
+      "`' 8 '`",
+      "`ERROR: ValueError: invalid literal for int() with base 10: ' 8 '`"
+    ],
+    "answer": 1,
+    "explain": "`int()` ignores surrounding whitespace, while `\" 8 \".isdigit()` is False. Trying the conversion lets the real rules decide."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "How do test suites turn a DeprecationWarning into a failure?",
+    "options": [
+      "By deleting the deprecated function.",
+      "With a warnings filter set to \"error\", which makes the warning raise an exception.",
+      "By running Python with `-O`.",
+      "Warnings always fail tests automatically."
+    ],
+    "answer": 1,
+    "explain": "`warnings.simplefilter(\"error\")` (or pytest's `-W error`) converts warnings into exceptions, so uses of deprecated code are caught early."
+  }
+}

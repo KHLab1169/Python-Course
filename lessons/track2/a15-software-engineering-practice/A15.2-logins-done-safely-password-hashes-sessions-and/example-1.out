@@ -1,0 +1,4 @@
+plain text: an attacker reads every password: sunshine
+fast hash:  ada and grace share a password, and it shows: True
+            one guess cracks both: ['ada', 'grace']
+salted KDF: equal passwords look different: True

@@ -1,0 +1,21 @@
+{
+  "example-1": {
+    "kind": "pick",
+    "q": "`notes add --tag garden x` is parsed, but the choices are work and home. What exit code results?",
+    "options": ["`exit code 2`", "`added [work] buy tea`", "`0`"],
+    "answer": 0,
+    "explain": "argparse prints the usage line and a specific error, then exits with code 2, the convention for command-line usage errors."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Where does the text in argparse's `--help` output come from?",
+    "options": [
+      "The function's docstring only.",
+      "Comments in the code.",
+      "The `help=` strings, choices and defaults you declared for each argument.",
+      "A separate help file."
+    ],
+    "answer": 2,
+    "explain": "argparse builds the usage line and the help from your declarations, so the documentation always matches the real options."
+  }
+}

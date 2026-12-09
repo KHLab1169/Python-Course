@@ -1,0 +1,16 @@
+# --- pyproject.toml ---
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+# E/W pycodestyle, F pyflakes, I import order, UP pyupgrade, B bugbear
+select = ["E", "W", "F", "I", "UP", "B"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+# Then run:
+#   ruff check .           report problems
+#   ruff check --fix .     fix the safe ones
+#   ruff format .          reformat like Black

@@ -1,0 +1,11 @@
+Fresh-clone review (do this in a new folder, as if you were a stranger)
+[ ] git clone ... && cd shiftboard
+[ ] Follow README "Install" exactly: every command works as written
+[ ] Follow README "Usage": the example output matches what you see
+[ ] Run the tests with the README's command: all green
+[ ] docker run with only the documented variables: app starts
+[ ] Screenshot in README matches the current UI
+[ ] No secrets in history:  git log -p | grep -iE "api_key|password|secret"
+[ ] No stray print()/breakpoint(), no dead modules, no commented-out code
+[ ] CI badge green on main; latest release tagged and noted
+[ ] Issues triaged: closed, labelled, or listed as "next steps"

@@ -1,0 +1,26 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Why test 0, 1, 2 and exactly 3 loans when the limit is 3?",
+    "options": [
+      "Members can't have more than 3 loans in the database.",
+      "Boundaries are where off-by-one bugs live, such as `<` written instead of `<=`.",
+      "pytest requires at least four cases.",
+      "Larger numbers are too slow to test."
+    ],
+    "answer": 1,
+    "explain": "Testing just below, at and just above a limit catches the most common mistakes in comparisons."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What does a `matrix` with two Python versions do in a GitHub Actions workflow?",
+    "options": [
+      "Runs only the newest version.",
+      "Runs the job with both versions at once in one environment.",
+      "Runs the same job twice in parallel, once per Python version.",
+      "Chooses one of the versions at random."
+    ],
+    "answer": 2,
+    "explain": "A matrix multiplies jobs, so code is tested on every version you support."
+  }
+}

@@ -1,0 +1,5 @@
+Nov 20 09:14:01  invalid_user user=admin  ip=203.0.113.9
+Nov 20 09:14:02  failed       user=admin  ip=203.0.113.9
+Nov 20 09:14:05  failed       user=root   ip=203.0.113.9
+Nov 20 09:20:44  accepted     user=kev    ip=198.51.100.4
+Nov 20 09:21:00  (ignored)

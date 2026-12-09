@@ -1,0 +1,10 @@
+>>> from werkzeug.security import generate_password_hash, check_password_hash
+>>> stored = generate_password_hash("open sesame")
+>>> "open sesame" in stored
+False
+>>> check_password_hash(stored, "open sesame")
+True
+>>> check_password_hash(stored, "Open Sesame")
+False
+>>> generate_password_hash("open sesame") == stored
+False

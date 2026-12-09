@@ -1,0 +1,142 @@
+[
+  {
+    "id": "a3-01",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this code print?",
+    "code": "from pathlib import PurePosixPath as Path\np = Path(\"/data/logs/app.log\")\nprint(p.suffix, p.stem, p.parent.name)",
+    "options": [".log app logs", "log app data", ".log app.log logs", "app .log logs"],
+    "answer": [0],
+    "explain": "suffix includes the dot, stem is the name without the suffix, and parent is the folder that contains the file."
+  },
+  {
+    "id": "a3-02",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this code print?",
+    "code": "import json\nprint(json.dumps({\"b\": 1, \"a\": [True, None]}, sort_keys=True))",
+    "options": [
+      "{\"a\": [true, null], \"b\": 1}",
+      "{'a': [True, None], 'b': 1}",
+      "{\"b\": 1, \"a\": [true, null]}",
+      "{\"a\": [True, None], \"b\": 1}"
+    ],
+    "answer": [0],
+    "explain": "JSON uses double quotes, true and null; sort_keys orders the keys."
+  },
+  {
+    "id": "a3-03",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this code print?",
+    "code": "import re\nprint(re.findall(r\"\\d+\", \"a1b22c333\"))",
+    "options": [
+      "['1', '22', '333']",
+      "['1', '2', '2', '3', '3', '3']",
+      "[1, 22, 333]",
+      "['a1', 'b22', 'c333']"
+    ],
+    "answer": [0],
+    "explain": "\\d+ matches runs of digits, and findall returns the matched strings."
+  },
+  {
+    "id": "a3-04",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this code print?",
+    "code": "from datetime import date, timedelta\nprint(date(2026, 1, 31) + timedelta(days=30))",
+    "options": ["2026-03-02", "2026-02-28", "2026-03-01", "2026-02-31"],
+    "answer": [0],
+    "explain": "30 days after January 31 counts through February's 28 days into March."
+  },
+  {
+    "id": "a3-05",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Why is with open(path) as f: the preferred way to read a file?",
+    "code": "",
+    "options": [
+      "The file is closed when the block ends, even if an exception is raised",
+      "It reads the whole file into memory faster",
+      "It is the only way to choose an encoding",
+      "It locks the file so other programs cannot change it"
+    ],
+    "answer": [0],
+    "explain": "The with statement calls the file's __exit__, which closes it however the block ends."
+  },
+  {
+    "id": "a3-06",
+    "type": "multi",
+    "pool": "quiz",
+    "prompt": "Which logging levels are more severe than WARNING? Select all that apply.",
+    "code": "",
+    "options": ["ERROR", "INFO", "CRITICAL", "DEBUG"],
+    "answer": [0, 2],
+    "explain": "The order is DEBUG < INFO < WARNING < ERROR < CRITICAL."
+  },
+  {
+    "id": "a3-07",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this code print?",
+    "code": "import re\nm = re.search(r\"<(.+?)>\", \"<a><b>\")\nprint(m.group(1))",
+    "options": ["a", "a><b", "<a>", "b"],
+    "answer": [0],
+    "explain": "+? is lazy, so it stops at the first > it can."
+  },
+  {
+    "id": "a3-08",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this code print?",
+    "code": "import csv, io\nrows = list(csv.DictReader(io.StringIO(\"name,qty\\npen,3\\n\")))\nprint(rows[0][\"qty\"] * 2)",
+    "options": ["33", "6", "3", "An error"],
+    "answer": [0],
+    "explain": "csv gives every field as a string, so * 2 repeats the text. Convert with int() first."
+  },
+  {
+    "id": "a3-09",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this code print?",
+    "code": "import json\nprint(json.loads('{\"n\": 1.0}')[\"n\"] == 1, type(json.loads(\"[1]\")).__name__)",
+    "options": ["True list", "False list", "True tuple", "False array"],
+    "answer": [0],
+    "explain": "1.0 == 1 is True in Python, and JSON arrays load as lists."
+  },
+  {
+    "id": "a3-10",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this code print?",
+    "code": "from datetime import datetime\nd = datetime(2026, 3, 8, 12)\nprint(d.tzinfo, d.isoformat())",
+    "options": [
+      "None 2026-03-08T12:00:00",
+      "UTC 2026-03-08T12:00:00+00:00",
+      "None 2026-03-08 12:00:00",
+      "local 2026-03-08T12:00:00"
+    ],
+    "answer": [0],
+    "explain": "A datetime created without tzinfo is naive, and isoformat puts a T between date and time."
+  },
+  {
+    "id": "a3-11",
+    "type": "multi",
+    "pool": "exam",
+    "prompt": "A parser has a positional files argument with nargs=\"+\" and a -l flag with action=\"store_true\". Which argument lists parse without an error? Select all that apply.",
+    "code": "",
+    "options": ["[\"a.txt\"]", "[]", "[\"-l\", \"a.txt\", \"b.txt\"]", "[\"-l\"]"],
+    "answer": [0, 2],
+    "explain": "nargs=\"+\" requires at least one file; the flag alone is not enough."
+  },
+  {
+    "id": "a3-12",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this code print?",
+    "code": "import re\nprint(re.sub(r\"(\\w+)@(\\w+)\", r\"\\2 at \\1\", \"kev@home\"))",
+    "options": ["home at kev", "kev at home", "\\2 at \\1", "kev@home"],
+    "answer": [0],
+    "explain": "\\1 and \\2 in the replacement refer to the captured groups."
+  }
+]

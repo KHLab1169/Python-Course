@@ -1,0 +1,9 @@
+{
+  "bug": "def process(items, log):\n    \"\"\"Sum items, logging start, the total on success, and always end.\"\"\"\n    log.append(\"start\")\n    try:\n        total = 0\n        for item in items:\n            total += item\n    except TypeError:\n        raise\n    else:\n        log.append(f\"total {total}\")\n        return not total\n    finally:\n        log.append(\"end\")\n",
+  "bugLine": 12,
+  "mutants": [
+    "def process(items, log):\n    log.append(\"start\")\n    total = sum(items)\n    log.append(f\"total {total}\")\n    log.append(\"end\")\n    return total\n",
+    "def process(items, log):\n    log.append(\"start\")\n    try:\n        total = sum(items)\n    except TypeError:\n        log.append(\"end\")\n        return None\n    log.append(f\"total {total}\")\n    log.append(\"end\")\n    return total\n",
+    "def process(items, log):\n    \"\"\"Sum items, logging start, the total on success, and always end.\"\"\"\n    log.append(\"start\")\n    try:\n        total = 0\n        for item in items:\n            total += item\n    except TypeError:\n        raise\n    else:\n        log.append(f\"total {total}\")\n        return not total\n    finally:\n        log.append(\"end\")\n"
+  ]
+}

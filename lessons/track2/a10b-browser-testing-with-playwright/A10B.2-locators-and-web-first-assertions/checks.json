@@ -1,0 +1,26 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "The page has two Remove buttons, and the test clicks `page.get_by_role(\"button\", name=\"Remove\")`. What happens?",
+    "options": [
+      "It waits until only one button remains.",
+      "It clicks the first button.",
+      "It clicks both buttons.",
+      "Playwright raises a strict mode violation instead of clicking either one."
+    ],
+    "answer": 3,
+    "explain": "Strictness stops a test from passing for the wrong reason. Filter to the right row first, then click its button."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why use `expect(locator).to_have_text(\"Saved\")` instead of reading the text once and asserting?",
+    "options": [
+      "`expect` skips the check if the element is missing.",
+      "`expect` retries until the text matches or a timeout passes, so slow pages don't cause flaky failures.",
+      "`assert` doesn't work with strings.",
+      "`expect` is faster than `assert`."
+    ],
+    "answer": 1,
+    "explain": "Pages update asynchronously. Auto-waiting assertions remove the need for `sleep` and still fail clearly when the text is really wrong."
+  }
+}

@@ -1,0 +1,4 @@
+9 raw events -> 3 checks:
+  at 0.8s check sshd_config
+  at 2.9s check sudoers
+  at 4.5s check motd

@@ -1,0 +1,3 @@
+settings.py:11: DEBUG = False
+settings.py:12: API_TOKEN = "not-a-real-token"
+settings.py:42: TIMEOUT = 10

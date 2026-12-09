@@ -1,0 +1,7 @@
+start tea
+start coffee
+start cocoa
+done  cocoa
+done  coffee
+done  tea
+['tea', 'coffee', 'cocoa'] in 0.3 s

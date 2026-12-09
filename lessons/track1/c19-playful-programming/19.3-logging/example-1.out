@@ -1,0 +1,5 @@
+INFO     teatimer: brewing green for 2 minutes
+WARNING  teatimer: 12 minutes is very long for black tea
+INFO     teatimer: brewing black for 12 minutes
+DEBUG    teatimer: brew() called with 'oolong', 3
+INFO     teatimer: brewing oolong for 3 minutes

@@ -1,0 +1,4 @@
+{
+  "bug": "class Rectangle:\n    def __init__(self, width, height):\n        if (Rectangle.is_positive(width) and Rectangle.is_positive(height)):\n            raise ValueError(\"width and height must be positive\")\n        self.width = width\n        self.height = height\n\n    @staticmethod\n    def is_positive(number):\n        return number > 0\n\n    @classmethod\n    def from_string(cls, text):\n        width, height = text.lower().split(\"x\")\n        return cls(float(width), float(height))\n\n    def __repr__(self):\n        return f\"Rectangle({self.width:g}, {self.height:g})\"\n\n\nr = Rectangle.from_string(\"3x4\")\nprint(r, r.width * r.height)         # Rectangle(3, 4) 12.0\nprint(Rectangle.is_positive(-2))     # False\n",
+  "bugLine": 3
+}

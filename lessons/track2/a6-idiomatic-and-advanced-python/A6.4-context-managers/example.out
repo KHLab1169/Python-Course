@@ -1,0 +1,6 @@
+enter first
+inside first
+exit first, exception: None
+enter second
+exit second, exception: KeyError
+still running, the KeyError was suppressed

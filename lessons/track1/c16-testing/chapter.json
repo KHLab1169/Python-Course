@@ -1,0 +1,13 @@
+{
+  "id": "c16",
+  "n": "16",
+  "book": 16,
+  "title": "Testing",
+  "goal": "Check your code automatically so you can change it without fear.",
+  "resources": [
+    ["doctest", "https://docs.python.org/3/library/doctest.html"],
+    ["unittest", "https://docs.python.org/3/library/unittest.html"],
+    ["Profilers", "https://docs.python.org/3/library/profile.html"]
+  ],
+  "lessons": ["16.1", "16.2", "16.3"]
+}

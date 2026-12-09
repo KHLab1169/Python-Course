@@ -1,0 +1,2 @@
+debug=False port=8000 allowed_hosts=['localhost']
+9000 int True ['shop.example.com', 'localhost']

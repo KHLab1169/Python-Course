@@ -1,0 +1,5 @@
+Story 1, automation. Situation: the regression pass before each release took two testers three days. Task: shorten it without losing coverage of the riskiest flows. Action: I ranked the test cases by risk and frequency, automated the top 40 as API and browser tests in CI, and kept exploratory sessions for new features. Result: the regression pass dropped to half a day, and releases moved from monthly to every two weeks.
+
+Story 2, incident. Situation: customers reported duplicate charges after a release. Task: stop the damage and find the cause. Action: I reproduced it with a retried payment request, showed the endpoint was not idempotent, coordinated a hotfix and added an idempotency test to the suite. Result: fixed within six hours, refunds issued the same day, and the class of bug covered by an automated check.
+
+Story 3, people. Situation: a new team needed testers fast. Task: hire and onboard them without slowing the release. Action: I wrote the role profile, ran the interviews, created an onboarding checklist and paired with each new tester for their first week. Result: three testers productive within a month, and the checklist reused for every later hire.

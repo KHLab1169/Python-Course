@@ -1,0 +1,162 @@
+[
+  {
+    "id": "a14-01",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Binary search on a sorted list of a million items needs about how many comparisons?",
+    "code": "",
+    "options": ["20", "1,000", "500,000", "1,000,000"],
+    "answer": [0],
+    "explain": "Each comparison halves the range: 2 to the power 20 is about a million, so O(log n) means about 20 looks."
+  },
+  {
+    "id": "a14-02",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Which of these is O(n log n)?",
+    "code": "",
+    "options": [
+      "Sorting with merge sort or sorted()",
+      "Looking up a key in a dict",
+      "Finding an item with a linear scan",
+      "Reading the first item of a list"
+    ],
+    "answer": [0],
+    "explain": "Comparison sorts need about n log n comparisons; dict lookup is O(1) on average and a linear scan is O(n)."
+  },
+  {
+    "id": "a14-03",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does a stable sort guarantee?",
+    "code": "",
+    "options": [
+      "Items with equal keys keep their original order",
+      "The sort never raises an error",
+      "The input list is not changed",
+      "It always takes the same time"
+    ],
+    "answer": [0],
+    "explain": "Stability lets you sort by one key, then by another, and keep the first order within ties. Python's sort is stable."
+  },
+  {
+    "id": "a14-04",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "A binary search tree is built by inserting 1, 2, 3, ..., 1000 in order. What is its height?",
+    "code": "",
+    "options": ["1000", "10", "500", "2"],
+    "answer": [0],
+    "explain": "Each new value is larger than all the others, so it goes right every time and the tree becomes a chain. Balanced trees avoid this."
+  },
+  {
+    "id": "a14-05",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Which structure gives the smallest item in O(1) and removes it in O(log n)?",
+    "code": "",
+    "options": ["A heap (heapq)", "A sorted list with insert", "A dict", "A set"],
+    "answer": [0],
+    "explain": "heap[0] is always the smallest; heappop restores the heap property in O(log n)."
+  },
+  {
+    "id": "a14-06",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Your program spends its time on pure-Python calculations. What speeds it up on a 4-core machine?",
+    "code": "",
+    "options": [
+      "ProcessPoolExecutor or multiprocessing",
+      "ThreadPoolExecutor",
+      "asyncio",
+      "Adding time.sleep(0)"
+    ],
+    "answer": [0],
+    "explain": "The GIL lets only one thread run Python bytecode at a time; separate processes each have their own interpreter and GIL."
+  },
+  {
+    "id": "a14-07",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Why must ProcessPoolExecutor code sit under if __name__ == \"__main__\":?",
+    "code": "",
+    "options": [
+      "Child processes import the main module, and without the guard they would start pools of their own",
+      "It makes the code run faster",
+      "Python forbids pools at module level",
+      "It turns off the GIL"
+    ],
+    "answer": [0],
+    "explain": "With the spawn start method (Windows, macOS) each worker imports your module; the guard stops that import from starting new workers."
+  },
+  {
+    "id": "a14-08",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does a lock file (uv.lock, poetry.lock) add on top of pyproject.toml?",
+    "code": "",
+    "options": [
+      "The exact version of every package, including indirect ones, so installs are reproducible",
+      "The project's licence",
+      "The list of Python files",
+      "A faster Python interpreter"
+    ],
+    "answer": [0],
+    "explain": "pyproject.toml states ranges such as requests>=2.31; the lock file records exactly what was resolved."
+  },
+  {
+    "id": "a14-09",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Which tool type-checks Python code without running it?",
+    "code": "",
+    "options": ["pyright", "black", "Sphinx", "tox"],
+    "answer": [0],
+    "explain": "mypy, pyright and pyre are static type checkers; black formats, Sphinx builds docs, tox runs commands in several environments."
+  },
+  {
+    "id": "a14-10",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "A service must hold thousands of open WebSocket connections. Which kind of framework fits?",
+    "code": "",
+    "options": [
+      "An ASGI framework on an event loop, such as aiohttp, Starlette or FastAPI",
+      "Any WSGI framework with more threads",
+      "Django's admin",
+      "A static site generator"
+    ],
+    "answer": [0],
+    "explain": "WSGI handles one request per thread until it returns; ASGI can keep many idle connections open cheaply in one event loop."
+  },
+  {
+    "id": "a14-11",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does t\"Hello {name}\" evaluate to in Python 3.14?",
+    "code": "",
+    "options": [
+      "A string.templatelib.Template that keeps the text and the value of name separate",
+      "A str, exactly like an f-string",
+      "A function that formats later",
+      "A SyntaxError"
+    ],
+    "answer": [0],
+    "explain": "t-strings (PEP 750) produce a Template; code that receives it decides how to combine the parts, for example by escaping the values."
+  },
+  {
+    "id": "a14-12",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Which line is valid in Python 3.14 but a syntax error in 3.13?",
+    "code": "",
+    "options": [
+      "except ValueError, TypeError:",
+      "match command:",
+      "type Pair[T] = tuple[T, T]",
+      "print(f\"{x=}\")"
+    ],
+    "answer": [0],
+    "explain": "PEP 758 allows several exception types without brackets when there is no as clause. The type statement arrived in 3.12 and match in 3.10."
+  }
+]

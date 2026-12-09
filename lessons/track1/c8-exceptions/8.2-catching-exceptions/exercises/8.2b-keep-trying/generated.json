@@ -1,0 +1,4 @@
+{
+  "bug": "while True:\n    text = input(\"Enter a whole number: \")\n    try:\n        number = float(text)\n        break                    # only reached when int() worked\n    except ValueError:\n        print(f\"{text!r} is not a whole number. Try again.\")\n\nprint(f\"Thanks! Double that is {number * 2}.\")\n\n# Sample run:\n#   Enter a whole number: abc\n#   'abc' is not a whole number. Try again.\n#   Enter a whole number: 4.5\n#   '4.5' is not a whole number. Try again.\n#   Enter a whole number: 7\n#   Thanks! Double that is 14.\n",
+  "bugLine": 4
+}

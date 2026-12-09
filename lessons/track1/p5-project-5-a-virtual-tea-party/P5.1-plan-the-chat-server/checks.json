@@ -1,0 +1,21 @@
+{
+  "example-1": {
+    "kind": "pick",
+    "q": "Tea, coffee and soup start together with asyncio; tea waits the longest and coffee the shortest. Which is ready first?",
+    "options": ["`tea ready`", "`coffee ready`", "`soup ready`"],
+    "answer": 1,
+    "explain": "All three wait concurrently, so they finish in order of their waits. The total is about the longest wait."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Sam connects first but types slowly; Quinn connects second. Who is answered first?",
+    "options": [
+      "They're answered at exactly the same moment.",
+      "Quinn, because the server never waits on one client while others are ready.",
+      "Neither until both have typed.",
+      "Sam, because he connected first."
+    ],
+    "answer": 1,
+    "explain": "Each client is a separate coroutine; while Sam's waits for input, Quinn's can run."
+  }
+}

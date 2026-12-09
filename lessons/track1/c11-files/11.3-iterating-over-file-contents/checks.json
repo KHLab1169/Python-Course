@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "predict",
+    "q": "The poem's words are lower-cased and stripped of punctuation before counting. What does `most_common(3)` show?",
+    "options": [
+      "`[('The', 2), ('the', 2), ('rain', 2)]`",
+      "`[('the', 3), ('rain,', 2), ('rain', 1)]`",
+      "`[('the', 4), ('rain', 3), ('in', 1)]`"
+    ],
+    "answer": 2,
+    "explain": "Normalising makes \"The\", \"the\" and \"rain,\" count as the same words, so the counts merge."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What does `f.read(256)` return when the file has no data left?",
+    "options": [
+      "`None`",
+      "It raises an EOFError.",
+      "An empty result (`b''` in binary mode), which ends the chunk loop.",
+      "The last 256 bytes again."
+    ],
+    "answer": 2,
+    "explain": "Like `readline`, `read` signals the end by returning nothing, so `while chunk := f.read(256):` stops cleanly. (`:=` stores the value and tests it in one step: it is a short form of the `while True` / `break` loop in this lesson.)"
+  }
+}

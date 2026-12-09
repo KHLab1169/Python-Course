@@ -1,0 +1,21 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "What happened to the `<script>` tag sent in the query string?",
+    "options": [
+      "Flask removed it entirely.",
+      "The request was rejected with a 400.",
+      "The template escaped it into harmless text, `&lt;script&gt;`, so a browser shows it instead of running it.",
+      "It ran in the test client."
+    ],
+    "answer": 2,
+    "explain": "Jinja templates escape variables by default, which blocks cross-site scripting."
+  },
+  "example-2": {
+    "kind": "predict",
+    "q": "A form is POSTed and the view answers with `redirect(\"/\")`. What does the first line show?",
+    "options": ["`200 /`", "`404 /`", "`302 /sign`", "`302 /`"],
+    "answer": 3,
+    "explain": "A 302 redirect sends the browser back to the page, so refreshing doesn't submit the form twice (the Post/Redirect/Get pattern)."
+  }
+}

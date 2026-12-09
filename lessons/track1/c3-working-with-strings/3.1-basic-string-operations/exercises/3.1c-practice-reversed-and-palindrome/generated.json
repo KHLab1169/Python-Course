@@ -1,0 +1,4 @@
+{
+  "bug": "w = input()\nprint(w[::-1])\nprint(w.lower() == w[::-1].lower())\n",
+  "bugLine": 1
+}

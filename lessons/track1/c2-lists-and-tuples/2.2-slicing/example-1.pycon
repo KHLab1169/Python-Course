@@ -1,0 +1,11 @@
+>>> date = "2026-11-20"
+>>> date[:4], date[5:7], date[8:]
+('2026', '11', '20')
+>>> filename = "report.final.pdf"
+>>> filename[-3:]
+'pdf'
+>>> word = "racecar"
+>>> word == word[::-1]
+True
+>>> "abcdefgh"[1::3]
+'beh'

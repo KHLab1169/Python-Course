@@ -1,0 +1,8 @@
+model            accuracy 60%, predictions two or more levels off: 0
+keyword baseline accuracy 50%, predictions two or more levels off: 0
+
+true\pred  S1  S2  S3  S4
+S1          1   1   0   0
+S2          0   2   1   0
+S3          0   1   2   0
+S4          0   0   1   1

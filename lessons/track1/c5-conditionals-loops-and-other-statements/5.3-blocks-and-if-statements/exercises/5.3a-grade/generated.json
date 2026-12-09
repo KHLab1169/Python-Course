@@ -1,0 +1,4 @@
+{
+  "bug": "score = int(input('Score (0-100): '))   # turn the typed text into a number\n\n# Python checks each condition from the top and runs only the first true one\nif score >= 90:\n    grade = 'A'\nelif score > 80:\n    grade = 'B'\nelif score >= 70:\n    grade = 'C'\nelif score >= 60:\n    grade = 'D'\nelse:\n    grade = 'F'\n\nprint('Grade:', grade)\n\n# Sample run:\n# Score (0-100): 84\n# Grade: B\n",
+  "bugLine": 6
+}

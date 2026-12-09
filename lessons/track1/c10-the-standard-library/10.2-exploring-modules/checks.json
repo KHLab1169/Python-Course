@@ -1,0 +1,36 @@
+{
+  "example": [
+    {
+      "kind": "transfer",
+      "q": "The example showed what math.isqrt(20) gives. What would this give?",
+      "code": "math.isqrt(2)",
+      "options": ["1", "4", "1.0", "2"],
+      "answer": 0,
+      "explain": "Python shows 1. It is the same rule as math.isqrt(20) → 4, with different numbers."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "What's a quick way to list the functions in a module you haven't used?",
+    "options": [
+      "`module.list()`",
+      "`print(module)`",
+      "`help(dir)`",
+      "`dir(module)`, filtered for names that interest you"
+    ],
+    "answer": 3,
+    "explain": "`dir()` returns all names in the module. Docstrings (`module.function.__doc__`) then explain each one."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "A module sets `__all__ = [\"greet\"]` and also defines `helper`. Can you still write `from mod import helper`?",
+    "options": [
+      "Only if `helper` starts with an underscore.",
+      "No: `helper` is private.",
+      "Only with `import mod.helper`.",
+      "Yes: `__all__` only controls what `from mod import *` brings in."
+    ],
+    "answer": 3,
+    "explain": "`__all__` describes the public part for star imports. Importing a name explicitly still works."
+  }
+}

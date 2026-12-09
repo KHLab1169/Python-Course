@@ -1,0 +1,21 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "What does `git tag v1.0.0` mark?",
+    "options": [
+      "A file to be ignored.",
+      "A new branch called v1.0.0.",
+      "A specific commit as the 1.0.0 release.",
+      "The latest version of every file."
+    ],
+    "answer": 2,
+    "explain": "Tags are named pointers to commits, used to mark releases so you can always return to exactly what was shipped."
+  },
+  "example-2": {
+    "kind": "predict",
+    "q": "The version is 0.10.1, and a breaking change is released. What is the new version?",
+    "options": ["`breaking  -> 1.10.1`", "`breaking  -> 0.11.0`", "`breaking  -> 1.0.0`"],
+    "answer": 2,
+    "explain": "A breaking change bumps the major number and resets the minor and patch numbers to zero."
+  }
+}

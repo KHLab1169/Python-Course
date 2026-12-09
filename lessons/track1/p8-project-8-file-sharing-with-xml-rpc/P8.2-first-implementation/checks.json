@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "A peer that's switched off raises a connection error during a fetch. How is it treated?",
+    "options": [
+      "The program retries forever.",
+      "The peer is deleted from disk.",
+      "The whole fetch fails.",
+      "As \"could not help\", and the search continues with other peers."
+    ],
+    "answer": 3,
+    "explain": "Peer-to-peer programs must expect missing peers and carry on."
+  },
+  "example-2": {
+    "kind": "pick",
+    "q": "The server divides by zero during a remote call. What does the client see?",
+    "options": [
+      "`2.5`",
+      "`peer unreachable: ConnectionRefusedError`",
+      "`Fault: <class 'ZeroDivisionError'>:division by zero`"
+    ],
+    "answer": 2,
+    "explain": "Errors on the server come back as an XML-RPC Fault naming the exception; network failures are a different kind of error."
+  }
+}

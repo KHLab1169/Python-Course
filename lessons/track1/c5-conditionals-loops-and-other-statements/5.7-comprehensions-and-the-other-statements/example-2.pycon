@@ -1,0 +1,23 @@
+>>> def todo():
+...     pass
+...
+>>> todo() is None
+True
+>>> scratch = [1, 2, 3]
+>>> del scratch[0]
+>>> scratch
+[2, 3]
+>>> del scratch
+>>> scratch
+Traceback (most recent call last):
+  ...
+NameError: name 'scratch' is not defined
+>>> import ast
+>>> ast.literal_eval("[1, 2, {'a': 3}]")
+[1, 2, {'a': 3}]
+>>> try:
+...     ast.literal_eval("__import__('os').getcwd()")
+... except ValueError:
+...     print("refused: that is code, not plain data")
+...
+refused: that is code, not plain data

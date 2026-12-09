@@ -1,0 +1,2 @@
+(a window with a "File name:" box, a Fetch button, an empty list and the status "Ready";
+ typing recipe.txt and clicking Fetch adds it to the list and shows "Fetched recipe.txt")

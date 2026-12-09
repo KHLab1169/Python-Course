@@ -1,0 +1,7 @@
+{
+  "bug": "import re\n\nLINE = re.compile(\n    r\"^(?P<date>=\\d{4}-\\d{2}-\\d{2}) (?P<time>\\d{2}:\\d{2}:\\d{2}) \"\n    r\"(?P<level>[A-Z]+) (?P<source>[\\w.-]+): (?P<message>.*)$\"\n)\n\n\ndef parse(line):\n    m = LINE.match(line.strip())\n    return m.groupdict() if m else None\n\n\nif __name__ == \"__main__\":\n    lines = [\n        \"2026-10-31 12:00:01 ERROR db: timeout\",\n        \"2026-10-31 12:00:02 INFO web: GET /health 200\",\n        \"garbage line\",\n    ]\n    for line in lines:\n        print(parse(line))\n    assert parse(lines[0]) == {\"date\": \"2026-10-31\", \"time\": \"12:00:01\", \"level\": \"ERROR\",\n                               \"source\": \"db\", \"message\": \"timeout\"}\n    assert parse(lines[2]) is None\n",
+  "bugLine": 4,
+  "mutants": [
+    "import re\n\nLINE = re.compile(\n    r\"^(?P<date>=\\d{4}-\\d{2}-\\d{2}) (?P<time>\\d{2}:\\d{2}:\\d{2}) \"\n    r\"(?P<level>[A-Z]+) (?P<source>[\\w.-]+): (?P<message>.*)$\"\n)\n\n\ndef parse(line):\n    m = LINE.match(line.strip())\n    return m.groupdict() if m else None\n\n\nif __name__ == \"__main__\":\n    lines = [\n        \"2026-10-31 12:00:01 ERROR db: timeout\",\n        \"2026-10-31 12:00:02 INFO web: GET /health 200\",\n        \"garbage line\",\n    ]\n    for line in lines:\n        print(parse(line))\n    assert parse(lines[0]) == {\"date\": \"2026-10-31\", \"time\": \"12:00:01\", \"level\": \"ERROR\",\n                               \"source\": \"db\", \"message\": \"timeout\"}\n    assert parse(lines[2]) is None\n"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "example-1": {
+    "kind": "pick",
+    "q": "The diary is opened with `\"w\"` and closed without writing anything. What does reading it show?",
+    "options": [
+      "`after reopening with 'w': ''`",
+      "`'x' mode refused: the file already exists`",
+      "`after reopening with 'w': 'Mon: started the Python course\\nTue: finished chapter 2 ✔\\n'`"
+    ],
+    "answer": 0,
+    "explain": "Opening a file in `\"w\"` mode empties it immediately, even if you never write. Use `\"a\"` to add, or `\"x\"` to refuse overwriting."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "How many bytes does `\"café\\n\".encode(\"utf-8\")` contain?",
+    "options": ["`8`", "`6`", "`4`", "`5`"],
+    "answer": 1,
+    "explain": "The text has 5 characters, but \"é\" takes two bytes in UTF-8, so the encoded form is 6 bytes."
+  }
+}

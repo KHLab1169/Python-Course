@@ -1,0 +1,4 @@
+{
+  "bug": "import heapq\nfrom collections import deque\n\nnumbers = [42, 7, 19, 3, 88, 25, 61, 11]\nprint(\"Three smallest:\", heapq.nsmallest(3, numbers))\nprint(\"Three largest: \", heapq.nlargest(3, numbers))\n\nrecent = deque(maxlen=5)          # holds at most five items\nfor number in range(1, 9):\n    recent.insert(0, number)         # once full, the oldest item is dropped\nprint(\"Last five added:\", list(recent))\n",
+  "bugLine": 10
+}

@@ -1,0 +1,5 @@
+1. Ada    92
+2. Grace  88
+3. Linus  75
+ValueError: zip() argument 2 is shorter than argument 1
+[('Ada', 1), ('Grace', 2)] - plain zip silently drops Linus

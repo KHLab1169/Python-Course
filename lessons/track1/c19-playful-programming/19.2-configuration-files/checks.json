@@ -1,0 +1,44 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 17,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(config.getint(\"window\", \"width\") + 100)",
+      "options": ["499", "0", "500.0", "500"],
+      "answer": 3,
+      "explain": "It prints 500. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 20,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(config.sections())",
+      "options": ["('window', 'timer')", "['timer', 'window']", "['window']", "['window', 'timer']"],
+      "answer": 3,
+      "explain": "It prints ['window', 'timer']. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "predict",
+    "q": "The settings file sets `minutes`, `sound` and `title`, and a second file doesn't exist. What does the first line show?",
+    "options": [
+      "`files read: []`",
+      "`files read: ['timer.ini']`",
+      "`files read: ['timer.ini', 'missing.ini']`"
+    ],
+    "answer": 1,
+    "explain": "`ConfigParser.read` skips missing files silently and returns the list of files it actually read."
+  },
+  "example-2": {
+    "kind": "pick",
+    "q": "The settings file says `minutes = 40`, but the allowed range is 1 to 15. Which line is printed?",
+    "options": [
+      "`settings error: minutes must be 1 to 15, got 40`",
+      "`settings error: invalid literal for int() with base 10: 'five'`",
+      "`{'minutes': 5, 'volume': 70}`"
+    ],
+    "answer": 0,
+    "explain": "The value parses as a number, so the range check catches it with a message naming the setting and the bad value."
+  }
+}

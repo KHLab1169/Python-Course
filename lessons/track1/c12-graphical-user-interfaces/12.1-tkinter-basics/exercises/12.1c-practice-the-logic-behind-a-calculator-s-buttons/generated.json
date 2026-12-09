@@ -1,0 +1,9 @@
+{
+  "bug": "def press(display, key):\n    if key == \"C\":\n        return \"0\"\n    if key == \"<\":\n        return display[:-1]\n    if key == \".\":\n        return display if \".\" in display else display + \".\"\n    if key in \"0123456789\" and len(key) == 1:\n        return key if display == \"0\" else display + key\n    return display\n",
+  "bugLine": 2,
+  "mutants": [
+    "def press(display, key):\n    if key == \"C\":\n        return \"0\"\n    if key == \"<\":\n        return display[:-1]\n    if key == \".\":\n        return display if \".\" in display else display + \".\"\n    if key in \"0123456789\" and len(key) == 1:\n        return key if display == \"0\" else display + key\n    return display\n",
+    "def press(display, key):\n    if key == \"C\":\n        return \"0\"\n    if key == \"<\":\n        return display[:-1] or \"0\"\n    if key == \".\":\n        return display + \".\"\n    if key in \"0123456789\" and len(key) == 1:\n        return key if display == \"0\" else display + key\n    return display\n",
+    "def press(display, key):\n    if key == \"C\":\n        return \"0\"\n    if key == \"<\":\n        return display[:-1] or \"0\"\n    if key == \".\":\n        return display if \".\" in display else display + \".\"\n    if key in \"0123456789\":\n        return key if display == \"0\" else display + key\n    return display\n"
+  ]
+}

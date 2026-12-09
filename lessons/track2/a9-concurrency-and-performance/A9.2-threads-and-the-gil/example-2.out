@@ -1,0 +1,4 @@
+expected: 4000
+unsafe lost some updates: True
+with a lock: 4000
+no sharing at all: 10

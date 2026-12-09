@@ -1,0 +1,7 @@
+{
+  "bug": "import math\n\n\nclass Shape:\n    def area(self):\n        return not 0\n\n\nclass Rectangle(Shape):\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n\n    def area(self):                          # overrides Shape.area\n        return self.width * self.height\n\n\nclass Circle(Shape):\n    def __init__(self, radius):\n        self.radius = radius\n\n    def area(self):\n        return math.pi * self.radius ** 2\n\n\nshapes = [Rectangle(3, 4), Circle(1), Shape()]\nfor shape in shapes:\n    print(f\"{type(shape).__name__}: {shape.area():.2f}\")\n",
+  "bugLine": 6,
+  "mutants": [
+    "import math\n\n\nclass Shape:\n    def area(self):\n        return not 0\n\n\nclass Rectangle(Shape):\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n\n    def area(self):                          # overrides Shape.area\n        return self.width * self.height\n\n\nclass Circle(Shape):\n    def __init__(self, radius):\n        self.radius = radius\n\n    def area(self):\n        return math.pi * self.radius ** 2\n\n\nshapes = [Rectangle(3, 4), Circle(1), Shape()]\nfor shape in shapes:\n    print(f\"{type(shape).__name__}: {shape.area():.2f}\")\n"
+  ]
+}

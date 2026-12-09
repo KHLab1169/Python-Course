@@ -1,0 +1,3 @@
+1. Django: logins, an admin screen and an ORM with migrations come built in, which is most of a scheduling app. I give up some flexibility, since Django has its own way of doing everything.
+2. FastAPI: validation and OpenAPI documentation come from type hints with Pydantic, and it is async if the API calls other services. I give up Django's admin and ORM, so I pick SQLAlchemy and an auth library myself.
+3. aiohttp or Starlette/FastAPI on an ASGI server: one event loop holds thousands of idle WebSocket connections cheaply, where a thread per connection would not scale. I give up the simplicity of synchronous code and must keep every handler non-blocking.

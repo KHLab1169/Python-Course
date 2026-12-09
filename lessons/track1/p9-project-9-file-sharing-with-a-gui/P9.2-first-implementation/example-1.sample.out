@@ -1,0 +1,2 @@
+(the window lists the files in the shared folder; typing a name and pressing Enter fetches it,
+ clears the box and refreshes the list, or shows an error dialog if no peer has it)

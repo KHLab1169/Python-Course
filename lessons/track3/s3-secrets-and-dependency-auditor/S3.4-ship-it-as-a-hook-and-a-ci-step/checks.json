@@ -1,0 +1,26 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Exit codes use bit flags: 1 for secrets, 2 for dependencies. What does exit code 3 mean?",
+    "options": [
+      "Only dependencies were found.",
+      "Three problems were found.",
+      "Both secrets and vulnerable dependencies were found.",
+      "An internal error."
+    ],
+    "answer": 2,
+    "explain": "Each kind of problem sets its own bit, so a pipeline can test the bits to block on secrets but only warn on dependencies."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why run the auditor as a pre-commit hook as well as in CI?",
+    "options": [
+      "The hook stops secrets before they reach history; CI catches whatever slips through.",
+      "CI can't scan secrets.",
+      "Hooks replace CI.",
+      "Hooks make commits faster."
+    ],
+    "answer": 0,
+    "explain": "Catching a secret before it's committed avoids rotation entirely. CI is the safety net."
+  }
+}

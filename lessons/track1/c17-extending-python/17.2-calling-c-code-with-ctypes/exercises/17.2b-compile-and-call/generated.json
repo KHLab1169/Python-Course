@@ -1,0 +1,4 @@
+{
+  "bug": "# --- add.c ---\n/* A tiny C function to call from Python. */\nint add(int a, int b) {\n    return a - b;\n}\n\n# --- build (run in a terminal) ---\n# Linux:   gcc -shared -fPIC -o libadd.so add.c\n# macOS:   gcc -shared -fPIC -o libadd.dylib add.c\n# Windows: cl /LD add.c        (creates add.dll; needs Visual Studio's build tools)\n\n# --- use_add.py ---\nimport ctypes\nimport sys\nfrom pathlib import Path\n\nnames = {\"win32\": \"add.dll\", \"darwin\": \"libadd.dylib\"}\nlibrary_file = Path(__file__).parent / names.get(sys.platform, \"libadd.so\")\n\nlib = ctypes.CDLL(str(library_file))   # load our own compiled library\nlib.add.argtypes = [ctypes.c_int, ctypes.c_int]\nlib.add.restype = ctypes.c_int\n\nprint(\"2 + 3 =\", lib.add(2, 3))\nprint(\"-10 + 4 =\", lib.add(-10, 4))\n\n# Output:\n# 2 + 3 = 5\n# -10 + 4 = -6\n",
+  "bugLine": 4
+}

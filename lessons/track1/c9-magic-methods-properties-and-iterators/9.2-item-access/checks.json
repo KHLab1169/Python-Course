@@ -1,0 +1,41 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 19,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(len(mix), mix[0], mix[-1])",
+      "options": ["4 Intro Song B", "- Song B", "'3 Intro Song B'", "3 Intro Song B"],
+      "answer": 3,
+      "explain": "It prints 3 Intro Song B. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 22,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(len(mix), mix[0])",
+      "options": ["3 Song A (live)", "'2 Song A (live)'", "3 Intro Song B", "2 Song A (live)"],
+      "answer": 3,
+      "explain": "It prints 2 Song A (live). Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "Which special method makes `len(playlist)` work?",
+    "options": ["`__len__`", "`__count__`", "`__length__`", "`__size__`"],
+    "answer": 0,
+    "explain": "Built-in functions call special methods: `len` calls `__len__`, `[]` calls `__getitem__`, `del x[i]` calls `__delitem__`."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why would `50 in Squares()` loop forever?",
+    "options": [
+      "`in` only works on lists.",
+      "50 is too large for an integer.",
+      "Squares has no `__len__`, which makes Python crash.",
+      "Without `__contains__`, `in` tries index 0, 1, 2... and the sequence is endless, so it never runs out."
+    ],
+    "answer": 3,
+    "explain": "For a value that is a square, the search stops when it finds it. For any other value it keeps going. Defining `__contains__` would fix this."
+  }
+}

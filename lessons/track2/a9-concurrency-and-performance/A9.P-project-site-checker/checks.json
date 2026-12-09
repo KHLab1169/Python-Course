@@ -1,0 +1,26 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Why does the benchmark first check that all three versions return the same results?",
+    "options": [
+      "Because asyncio results are random.",
+      "A comparison is only fair if each version does exactly the same work, including the 404.",
+      "To warm up the server.",
+      "To make the program longer."
+    ],
+    "answer": 1,
+    "explain": "A faster version that returns different results isn't faster, it's wrong. Agreement makes the timing comparison meaningful."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What does the benchmark table show as the concurrency limit increases?",
+    "options": [
+      "Time keeps falling forever.",
+      "Concurrency has no effect.",
+      "Time falls until there are no more requests to overlap.",
+      "Time rises with more concurrency."
+    ],
+    "answer": 2,
+    "explain": "With 10 URLs, a limit of 20 can't do better than 10 at once. Gains stop when every request already runs in parallel."
+  }
+}

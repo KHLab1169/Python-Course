@@ -1,0 +1,3 @@
+[('GET', 4), ('POST', 2)] 0 7
+{'GET': ['/', '/about'], 'POST': ['/login'], 'DELETE': ['/item/3']}
+Counter({'tea': 7, 'cake': 4, 'coffee': 3}) Counter({'tea': 3, 'coffee': 3})

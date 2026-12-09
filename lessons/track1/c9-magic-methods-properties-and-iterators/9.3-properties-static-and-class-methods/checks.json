@@ -1,0 +1,36 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 22,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(t.celsius, t.fahrenheit)",
+      "options": ["22 71.6", "'22 71.6'", "22 72.6", "23 71.6"],
+      "answer": 0,
+      "explain": "It prints 22 71.6. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "pick",
+    "q": "The code assigns a new value to `area`, a property without a setter. Which line results?",
+    "options": [
+      "`AttributeError: property 'area' of 'Rectangle' object has no setter`",
+      "`ValueError: width must be positive, got -2`",
+      "`40`"
+    ],
+    "answer": 0,
+    "explain": "A property defined with only a getter is read-only. Its value is computed from the width and height each time."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "`Temperature.from_fahrenheit` is a classmethod. What does `LabTemperature.from_fahrenheit(32)` create?",
+    "options": [
+      "A float.",
+      "An error, since classmethods can't be inherited.",
+      "A `LabTemperature`, because the method builds the object through `cls`.",
+      "A plain `Temperature`."
+    ],
+    "answer": 2,
+    "explain": "`cls` is whichever class the method was called on, so alternative constructors work for subclasses too."
+  }
+}

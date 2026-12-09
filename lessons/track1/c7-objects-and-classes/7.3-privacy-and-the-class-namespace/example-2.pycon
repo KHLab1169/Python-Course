@@ -1,0 +1,18 @@
+>>> class Thermostat:
+...     def __init__(self):
+...         self._target = 20
+...         self.__calibration = 0.5
+...     def reading(self):
+...         return self._target + self.__calibration
+...
+>>> t = Thermostat()
+>>> t.reading()
+20.5
+>>> t._target
+20
+>>> t.__calibration
+Traceback (most recent call last):
+  ...
+AttributeError: 'Thermostat' object has no attribute '__calibration'
+>>> t._Thermostat__calibration
+0.5

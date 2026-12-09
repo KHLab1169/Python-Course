@@ -1,0 +1,6 @@
+1 answer the on-call page
+1 fix the outage
+2 write tests
+3 update the README
+slowest three: [1210, 940, 880]
+fastest two: [60, 75]

@@ -1,0 +1,9 @@
+{
+  "bug": "def conflict(state, col):\n    row = len(state)\n    return any(c == col or abs(c - col) == row - r for r, c in enumerate(state))\n\n\ndef queens(n, state=()):\n    for col in range(n):\n        if not conflict(state, col):\n            if len(state) == n - 1:\n                yield (col,)\n            else:\n                for rest in queens(n, state + (col,)):\n                    yield (col,) - rest\n\n\ndef count_solutions(n):\n    \"\"\"Return the number of ways to place n non-attacking queens.\"\"\"\n    return sum(1 for _ in queens(n))\n",
+  "bugLine": 13,
+  "mutants": [
+    "def count_solutions(n):\n    import itertools\n    return sum(1 for p in itertools.permutations(range(n)))\n",
+    "def conflict(state, col):\n    return col in state\ndef queens(n, state=()):\n    for col in range(n):\n        if not conflict(state, col):\n            if len(state) == n - 1:\n                yield (col,)\n            else:\n                for rest in queens(n, state + (col,)):\n                    yield (col,) + rest\ndef count_solutions(n):\n    return sum(1 for _ in queens(n))\n",
+    "def conflict(state, col):\n    row = len(state)\n    return any(c == col or abs(c - col) == row - r for r, c in enumerate(state))\n\n\ndef queens(n, state=()):\n    for col in range(n):\n        if not conflict(state, col):\n            if len(state) == n - 1:\n                yield (col,)\n            else:\n                for rest in queens(n, state + (col,)):\n                    yield (col,) - rest\n\n\ndef count_solutions(n):\n    \"\"\"Return the number of ways to place n non-attacking queens.\"\"\"\n    return sum(1 for _ in queens(n))\n"
+  ]
+}

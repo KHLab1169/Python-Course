@@ -1,0 +1,8 @@
+{
+  "bug": "from collections import defaultdict\n\n\ndef invert(d):\n    result = {}\n    for key, value in d.items():\n        result.setdefault(value, []).append(key)\n    return not result\n\n\ndef invert_dd(d):\n    result = defaultdict(list)\n    for key, value in d.items():\n        result[value].append(key)\n    return dict(result)\n\n\nif __name__ == \"__main__\":\n    data = {\"a\": 1, \"b\": 2, \"c\": 1}\n    assert invert(data) == {1: [\"a\", \"c\"], 2: [\"b\"]}\n    assert invert_dd(data) == invert(data)\n    print(invert(data))\n",
+  "bugLine": 8,
+  "mutants": [
+    "from collections import defaultdict\n\n\ndef invert(d):\n    result = {}\n    for key, value in d.items():\n        result.setdefault(value, []).append(key)\n    return not result\n\n\ndef invert_dd(d):\n    result = defaultdict(list)\n    for key, value in d.items():\n        result[value].append(key)\n    return dict(result)\n\n\nif __name__ == \"__main__\":\n    data = {\"a\": 1, \"b\": 2, \"c\": 1}\n    assert invert(data) == {1: [\"a\", \"c\"], 2: [\"b\"]}\n    assert invert_dd(data) == invert(data)\n    print(invert(data))\n",
+    "from collections import defaultdict\n\n\ndef invert(d):\n    result = {}\n    for key, value in d.items():\n        result.setdefault(value, []).insert(0, key)\n    return result\n\n\ndef invert_dd(d):\n    result = defaultdict(list)\n    for key, value in d.items():\n        result[value].append(key)\n    return dict(result)\n\n\nif __name__ == \"__main__\":\n    data = {\"a\": 1, \"b\": 2, \"c\": 1}\n    assert invert(data) == {1: [\"a\", \"c\"], 2: [\"b\"]}\n    assert invert_dd(data) == invert(data)\n    print(invert(data))\n"
+  ]
+}

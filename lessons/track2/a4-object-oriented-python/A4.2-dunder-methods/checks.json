@@ -1,0 +1,46 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 29,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(repr(price + tip), str(price + tip))",
+      "options": [
+        "True False",
+        "Money(1501, 'CAD') 15.00 CAD",
+        "\"Money(1500, 'CAD') 15.00 CAD\"",
+        "Money(1500, 'CAD') 15.00 CAD"
+      ],
+      "answer": 3,
+      "explain": "It prints Money(1500, 'CAD') 15.00 CAD. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 30,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(price == Money(1250), price == 12.50)",
+      "options": ["True False", "False True", "'True False'", "Money(1500, 'CAD') 15.00 CAD"],
+      "answer": 0,
+      "explain": "It prints True False. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "Why does `sum(prices)` need `Money.__radd__`?",
+    "options": [
+      "`sum` always calls methods in reverse.",
+      "`sum` starts from 0, so the first step is `0 + Money`, which only `__radd__` can handle.",
+      "`__radd__` is required for any class used in a list.",
+      "It makes addition faster."
+    ],
+    "answer": 1,
+    "explain": "`int.__add__` doesn't know about Money and returns NotImplemented, so Python tries `Money.__radd__(0)`. Returning the Money unchanged for 0 makes `sum` work."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Which special method makes `len(playlist)` work and also decides whether an empty playlist is falsy?",
+    "options": ["`__contains__`", "`__bool__` only", "`__getitem__`", "`__len__`"],
+    "answer": 3,
+    "explain": "Without `__bool__`, Python uses `__len__` for truthiness: a length of 0 is falsy."
+  }
+}

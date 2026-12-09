@@ -1,0 +1,36 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 3,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print('keyword:   ', kwargs)",
+      "options": ["positional: (1, 2)", "\"keyword:    {'colour': 'red'}\"", "keyword:    {'colour': 'red'}"],
+      "answer": 2,
+      "explain": "It prints keyword:    {'colour': 'red'}. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 13,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(add(**options))",
+      "options": ["60.0", "60", "120", "6"],
+      "answer": 1,
+      "explain": "It prints 60. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "With `def total(*values): return sum(values)`, what does `total()` return?",
+    "options": ["`0`", "`ERROR: TypeError`", "`None`", "`()`"],
+    "answer": 0,
+    "explain": "With no arguments, `values` is an empty tuple, and the sum of nothing is 0."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "With `box = (2, 3, 4)` and `volume(length, width, height)` returning their product, what does `volume(*box)` give?",
+    "options": ["`24`", "`9`", "`(2, 3, 4)`", "`ERROR: TypeError`"],
+    "answer": 0,
+    "explain": "`*box` spreads the tuple into three separate arguments."
+  }
+}

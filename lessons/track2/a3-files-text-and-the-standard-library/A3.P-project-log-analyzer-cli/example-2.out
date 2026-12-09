@@ -1,0 +1,2 @@
+{"requests": 5, "error_rate": 0.4, "status_classes": {"200": 3, "400": 1, "500": 1}, "top_paths": [["/", 3], ["/login", 1]], "busiest_minute": ["09:15", 3]}
+skipped lines: 1

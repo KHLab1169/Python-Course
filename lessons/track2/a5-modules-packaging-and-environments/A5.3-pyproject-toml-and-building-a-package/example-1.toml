@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tipsplit"
+version = "0.1.0"
+description = "Split a restaurant bill fairly."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff"]
+
+[project.scripts]
+tipsplit = "tipsplit.cli:main"     # creates a `tipsplit` command that calls main()
+
+[tool.ruff]
+line-length = 100

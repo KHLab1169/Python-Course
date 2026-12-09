@@ -1,0 +1,4 @@
+3 12
+10 40 - area follows the new width
+ValueError: width must be positive, got -1
+AttributeError: property 'area' of 'Rectangle' object has no setter

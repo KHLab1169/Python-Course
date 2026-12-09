@@ -1,0 +1,4 @@
+{
+  "bug": "with open(\"story.txt\", \"w\") as f:\n    f.write(\"Short\\nThis is the longest line here\\nMedium line\\n\")\n\nwith open(\"story.txt\") as f:\n    lines = [line.rstrip(\"\\n\") for line in f.readlines()]\n\nlongest = min(lines, key=len)\nprint(f\"Longest line ({len(longest)} characters): {longest}\")\n",
+  "bugLine": 7
+}

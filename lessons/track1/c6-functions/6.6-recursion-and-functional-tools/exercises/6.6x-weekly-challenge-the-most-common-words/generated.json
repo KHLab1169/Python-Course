@@ -1,0 +1,9 @@
+{
+  "bug": "def top_words(text, n=3):\n    counts = {}\n    for word in text.lower().split():\n        word = word.strip(\".,!?\")\n        if word:\n            counts[word] = counts.get(word, 0) + 1\n    return sorted(counts.items(), key=lambda p: p[1], reverse=True)[:n]\n",
+  "bugLine": 2,
+  "mutants": [
+    "def top_words(text, n=3):\n    counts = {}\n    for word in text.split():\n        word = word.strip(\".,!?\")\n        if word:\n            counts[word] = counts.get(word, 0) + 1\n    return sorted(counts.items(), key=lambda p: (-p[1], p[0]))[:n]\n",
+    "def top_words(text, n=3):\n    counts = {}\n    for word in text.lower().split():\n        word = word.strip(\".,!?\")\n        if word:\n            counts[word] = counts.get(word, 0) + 1\n    return sorted(counts.items(), key=lambda p: p[1], reverse=True)[:n]\n",
+    "def top_words(text, n=3):\n    \"\"\"Return the n most common words as (word, count) tuples.\"\"\"\n    counts = {}\n    for word in text.lower().split():\n        word = word.strip(\".,!?\")\n        if word:\n            counts[word] = counts.get(word, 0) \n    ranked = sorted(counts.items(), key=lambda pair: (-pair[1], pair[0]))\n    return ranked[:n]\n"
+  ]
+}

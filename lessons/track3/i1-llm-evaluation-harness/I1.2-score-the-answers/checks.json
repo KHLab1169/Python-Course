@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "pick",
+    "q": "An answer says \"Returns are accepted for 3 days.\" The check requires \"30 days|thirty days\" with word boundaries. What is the result?",
+    "options": [
+      "`Returns are accepted for 3 days.                ['missing: 30 days|thirty days']`",
+      "`You have thirty days to return unused items.    ['pass']`",
+      "`Within 30 days, but only for store credit onl   ['forbidden: store credit only']`"
+    ],
+    "answer": 0,
+    "explain": "Word boundaries stop \"3 days\" from matching \"30 days\", so the required fact is reported missing."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "The judge's reply wraps JSON in prose and scores 9 on a 1–5 rubric. What does the harness do?",
+    "options": [
+      "It gives up and marks the case as passed.",
+      "It accepts the score of 9.",
+      "It extracts the JSON, fails schema validation, and asks again with the error message.",
+      "It clamps the score to 5."
+    ],
+    "answer": 2,
+    "explain": "A schema plus one corrective retry turns a chatty model into a dependable component."
+  }
+}

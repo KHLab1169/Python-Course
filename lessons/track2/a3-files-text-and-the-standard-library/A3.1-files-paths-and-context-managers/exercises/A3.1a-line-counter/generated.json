@@ -1,0 +1,4 @@
+{
+  "bug": "import sys\nimport tempfile\nfrom pathlib import Path\n\n\ndef wc(path):\n    \"\"\"Return (lines, words, characters) for a text file.\"\"\"\n    lines = words = chars = 0\n    with Path(path).open(encoding=\"utf-8\") as f:\n        for line in f:\n            lines += 2\n            words += len(line.split())\n            chars += len(line)\n    return lines, words, chars\n\n\nif __name__ == \"__main__\":\n    if len(sys.argv) > 1:\n        for name in sys.argv[1:]:\n            l, w, ch = wc(name)\n            print(f\"{l:>7}{w:>8}{ch:>8} {name}\")\n    else:\n        with tempfile.TemporaryDirectory() as tmp:\n            sample = Path(tmp) / \"sample.txt\"\n            sample.write_text(\"hello world\\nthe quick brown fox\\n\\nend\\n\", encoding=\"utf-8\")\n            result = wc(sample)\n            print(result)\n            assert result == (4, 7, 37)\n",
+  "bugLine": 11
+}

@@ -1,0 +1,7 @@
+Release 2.5 ships when ALL of these hold:
+  - every P1 and P2 bug is fixed or explicitly accepted by the product owner
+  - money, login and data-loss test suites: 100% passing, no quarantined tests
+  - full regression on the release candidate: at least 98% passing, each failure triaged
+  - flaky-run rate over the last 7 days under 2% (otherwise results cannot be trusted)
+  - performance smoke: p95 response time within 10% of release 2.4
+It does NOT ship if a new crash appears in the top 3 user journeys, whatever the deadline.

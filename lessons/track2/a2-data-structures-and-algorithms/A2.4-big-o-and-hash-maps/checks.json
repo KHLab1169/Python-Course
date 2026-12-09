@@ -1,0 +1,35 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 19,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(f\"{'n':>6}{'pairs checked':>15}{'set checks':>12}\")",
+      "options": [
+        "     n  pairs checked  set checks",
+        "   100          4,950         100",
+        "'n  pairs checked  set checks'"
+      ],
+      "answer": 0,
+      "explain": "It prints      n  pairs checked  set checks. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "predict",
+    "q": "Comparing every pair of n items takes n × (n − 1) / 2 steps. How many steps for n = 1000?",
+    "options": [
+      "`n= 1000: nested loops 1000000 steps, one pass  1000 steps`",
+      "`n= 1000: nested loops    4950 steps, one pass  1000 steps`",
+      "`n= 1000: nested loops  499500 steps, one pass  1000 steps`"
+    ],
+    "answer": 2,
+    "explain": "Ten times more items means about a hundred times more steps, the signature of O(n²), while a single pass grows linearly."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "About how many steps does binary search need to find an item among 300,000 sorted values?",
+    "options": ["About 19", "About 3,000", "About 150,000", "About 300"],
+    "answer": 0,
+    "explain": "Each step halves the range, and 2¹⁹ is about 524,000, so 19 halvings are enough for 300,000 items."
+  }
+}

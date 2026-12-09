@@ -1,0 +1,21 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "47 threads are shown 20 per page. How many rows does page 3 skip?",
+    "options": ["`20`", "`47`", "`60`", "`40`"],
+    "answer": 3,
+    "explain": "The offset is `(page - 1) * per_page`, so page 3 starts after 40 rows and shows the last 7."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why does validation return all problems at once?",
+    "options": [
+      "Python can only raise one error.",
+      "Forms only accept lists.",
+      "It's faster to check everything.",
+      "So the person can fix everything in one go instead of one error at a time."
+    ],
+    "answer": 3,
+    "explain": "Reporting every problem together is friendlier and avoids repeated round trips."
+  }
+}

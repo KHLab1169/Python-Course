@@ -1,0 +1,26 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Why was the `qty` column read as text?",
+    "options": [
+      "The column name was misspelled.",
+      "pandas reads every column as text by default.",
+      "One value was \"two\", so pandas couldn't parse the whole column as numbers.",
+      "Quantities are always text in CSV files."
+    ],
+    "answer": 2,
+    "explain": "One bad value makes the whole column an object (text) column. `pd.to_numeric(..., errors=\"coerce\")` turns unparseable values into NaN."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What does `validate=\"many_to_one\"` add to a pandas merge?",
+    "options": [
+      "It drops rows with missing values.",
+      "It raises an error if a key appears more than once in the lookup table, preventing duplicated rows.",
+      "It renames duplicate columns.",
+      "It sorts the result."
+    ],
+    "answer": 1,
+    "explain": "A duplicate key in the lookup table would silently duplicate rows and inflate totals; validation catches it."
+  }
+}

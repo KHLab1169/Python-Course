@@ -1,0 +1,152 @@
+[
+  {
+    "id": "a4-01",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this code print?",
+    "code": "class Counter:\n    count = 0\n    def __init__(self):\n        Counter.count += 1\n\na = Counter()\nb = Counter()\nprint(Counter.count, a.count)",
+    "options": ["2 2", "1 1", "0 0", "2 0"],
+    "answer": [0],
+    "explain": "count is a class attribute shared by every instance; reading a.count finds it on the class."
+  },
+  {
+    "id": "a4-02",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Inside a method, what does self refer to?",
+    "code": "",
+    "options": [
+      "The instance the method was called on",
+      "The class itself",
+      "The module the class is defined in",
+      "A copy of the instance made for the call"
+    ],
+    "answer": [0],
+    "explain": "Calling obj.method() passes obj as the first argument, which by convention is named self."
+  },
+  {
+    "id": "a4-03",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this code print?",
+    "code": "class P:\n    def __repr__(self):\n        return \"P()\"\n\nprint(str(P()), [P()])",
+    "options": ["P() [P()]", "<__main__.P object> [P()]", "P() [<__main__.P object>]", "It raises TypeError"],
+    "answer": [0],
+    "explain": "str() falls back to __repr__ when a class defines no __str__, and lists always show the repr of their items."
+  },
+  {
+    "id": "a4-04",
+    "type": "multi",
+    "pool": "quiz",
+    "prompt": "Which two methods make len(obj) and for x in obj work on your own class? Select two.",
+    "code": "",
+    "options": ["__len__", "__iter__", "__size__", "__loop__"],
+    "answer": [0, 1],
+    "explain": "len() calls __len__ and a for loop calls __iter__. __size__ and __loop__ are not special methods."
+  },
+  {
+    "id": "a4-05",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this code print?",
+    "code": "class A:\n    def hello(self):\n        return \"A\"\n\nclass B(A):\n    def hello(self):\n        return \"B\" + super().hello()\n\nprint(B().hello())",
+    "options": ["BA", "B", "AB", "A"],
+    "answer": [0],
+    "explain": "B.hello builds its result from \"B\" plus whatever the parent class's hello returns via super()."
+  },
+  {
+    "id": "a4-06",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What is the main reason to use @property?",
+    "code": "",
+    "options": [
+      "To expose a method as an attribute, so reading or setting it can run code such as validation",
+      "To make an attribute impossible to read from outside the class",
+      "To share one value between all instances",
+      "To make a method run faster"
+    ],
+    "answer": [0],
+    "explain": "A property keeps the simple obj.attr syntax while letting you compute or validate the value behind the scenes."
+  },
+  {
+    "id": "a4-07",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What happens when the last line runs?",
+    "code": "from dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass Point:\n    x: int\n    y: int\n\np = Point(1, 2)\np.x = 5",
+    "options": [
+      "dataclasses.FrozenInstanceError is raised",
+      "p.x becomes 5",
+      "TypeError is raised when the class is defined",
+      "AttributeError: 'Point' object has no attribute 'x'"
+    ],
+    "answer": [0],
+    "explain": "frozen=True makes instances immutable; assigning to a field raises FrozenInstanceError."
+  },
+  {
+    "id": "a4-08",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this code print?",
+    "code": "class A:\n    def who(self):\n        return \"A\"\n\nclass B(A):\n    def who(self):\n        return \"B\"\n\nclass C(A):\n    def who(self):\n        return \"C\"\n\nclass D(B, C):\n    pass\n\nprint(D().who(), [k.__name__ for k in D.__mro__])",
+    "options": [
+      "B ['D', 'B', 'C', 'A', 'object']",
+      "C ['D', 'C', 'B', 'A', 'object']",
+      "B ['D', 'B', 'A', 'C', 'object']",
+      "A ['D', 'A', 'B', 'C', 'object']"
+    ],
+    "answer": [0],
+    "explain": "The method resolution order (C3) visits D, then the bases left to right (B, C), then their shared parent A."
+  },
+  {
+    "id": "a4-09",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "When is composition usually a better choice than inheritance?",
+    "code": "",
+    "options": [
+      "When one object uses another's behaviour but is not a kind of it (has-a, not is-a)",
+      "Whenever two classes share at least one method name",
+      "When you need isinstance() checks to pass",
+      "Only when the parent class is abstract"
+    ],
+    "answer": [0],
+    "explain": "Inheritance models is-a relationships. If a Car has an Engine, hold an Engine object instead of subclassing it."
+  },
+  {
+    "id": "a4-10",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this code print?",
+    "code": "from dataclasses import dataclass, field\n\n@dataclass\nclass Cart:\n    items: list = field(default_factory=list)\n\na, b = Cart(), Cart()\na.items.append(\"pen\")\nprint(len(a.items), len(b.items))",
+    "options": ["1 0", "1 1", "0 0", "It raises ValueError"],
+    "answer": [0],
+    "explain": "default_factory calls list() for each new instance, so a and b get separate lists."
+  },
+  {
+    "id": "a4-11",
+    "type": "multi",
+    "pool": "exam",
+    "prompt": "Which statements about typing.Protocol are true? Select two.",
+    "code": "",
+    "options": [
+      "A class satisfies a protocol by having the right methods, without inheriting from it",
+      "Type checkers such as mypy check that the methods match",
+      "isinstance() works with any protocol, even without @runtime_checkable",
+      "You normally create instances of the Protocol class directly"
+    ],
+    "answer": [0, 1],
+    "explain": "Protocols describe structural types checked statically; isinstance() needs @runtime_checkable, and you never instantiate the protocol itself."
+  },
+  {
+    "id": "a4-12",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this code print?",
+    "code": "class Duration:\n    def __init__(self, minutes):\n        self.minutes = minutes\n\n    @classmethod\n    def from_hours(cls, hours):\n        return cls(hours * 60)\n\nclass Long(Duration):\n    pass\n\nd = Long.from_hours(2)\nprint(type(d).__name__, d.minutes)",
+    "options": ["Long 120", "Duration 120", "Long 2", "Duration 2"],
+    "answer": [0],
+    "explain": "A classmethod receives the class it was called on as cls, so Long.from_hours builds a Long."
+  }
+]

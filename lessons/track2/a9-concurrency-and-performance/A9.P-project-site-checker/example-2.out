@@ -1,0 +1,7 @@
+ urls limit rounds  faster than limit 1?
+   10     1     10  baseline
+   10     5      2  True
+   10    20      1  True
+   40     1     40  baseline
+   40     5      8  True
+   40    20      2  True

@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "The sign-in report matched its original only through the word \"password\". What does that reveal?",
+    "options": [
+      "The reports were identical.",
+      "The test set was too small.",
+      "Passwords are weighted more heavily.",
+      "TF-IDF depends on lucky shared words; rewordings with no overlap would be missed."
+    ],
+    "answer": 3,
+    "explain": "Perfect recall here was partly luck. Meaning-based vectors catch duplicates that share ideas rather than words."
+  },
+  "example-2": {
+    "kind": "predict",
+    "q": "Two reworded reports are compared, first on exact words, then with synonyms mapped to shared concepts. What is the meaning-aware similarity?",
+    "options": [
+      "`meaning-aware: similarity 0.89`",
+      "`meaning-aware: similarity 1.00`",
+      "`meaning-aware: similarity 0.22`"
+    ],
+    "answer": 0,
+    "explain": "Mapping \"sync\"/\"synchronisation\" and \"wake\"/\"resume\" to the same concepts reveals that the reports describe the same thing."
+  }
+}

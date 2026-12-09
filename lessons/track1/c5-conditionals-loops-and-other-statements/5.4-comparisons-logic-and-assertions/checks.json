@@ -1,0 +1,26 @@
+{
+  "example": [
+    {
+      "kind": "transfer",
+      "q": "The example showed what 3 < 5 < 10 gives. What would this give?",
+      "code": "5 < 3 < 6",
+      "options": ["False", "'False'", "None", "True"],
+      "answer": 0,
+      "explain": "Python shows False. It is the same rule as 3 < 5 < 10 → True, with different numbers."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "With `nickname = \"\"`, what does `nickname or \"guest\"` give?",
+    "options": ["`''`", "`False`", "`True`", "`'guest'`"],
+    "answer": 3,
+    "explain": "`or` returns the first truthy value, or the last value if none are truthy. An empty string is falsy."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "With `a = [1]` and `b = [1]`, what is `(a == b, a is b)`?",
+    "options": ["`(True, True)`", "`(True, False)`", "`(False, True)`", "`(False, False)`"],
+    "answer": 1,
+    "explain": "`==` compares values, which are equal. `is` asks whether both names refer to the same object, and two separate lists are different objects."
+  }
+}

@@ -1,0 +1,4 @@
+n=    1,000: linear     1,000 steps, binary 10 steps, log2(n) = 10.0
+n=1,000,000: linear 1,000,000 steps, binary 20 steps, log2(n) = 19.9
+bisect agrees: 765432
+sorting a million items costs about n*log2(n) = 19,931,568 comparisons

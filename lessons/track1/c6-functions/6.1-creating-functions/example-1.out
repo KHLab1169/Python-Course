@@ -1,0 +1,5 @@
+30 °C is 86.0 °F
+Above 80 °F? True
+86.0
+show_fahrenheit returned None
+Convert a temperature from Celsius to Fahrenheit.

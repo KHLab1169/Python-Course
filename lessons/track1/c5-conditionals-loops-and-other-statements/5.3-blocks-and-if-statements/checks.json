@@ -1,0 +1,27 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 17,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print('It is', status)",
+      "options": ["'It is cool'", "No name given", "It is cool"],
+      "answer": 2,
+      "explain": "It prints It is cool. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "predict",
+    "q": "The checks run `>= 90`, then `>= 80`, then `>= 70`. What does a score of 84 get?",
+    "options": ["`84 B`", "`84 needs work`", "`84 A`", "`84 C`"],
+    "answer": 0,
+    "explain": "Only the first true branch runs: 84 fails the first check and passes the second. The order of `elif` branches matters."
+  },
+  "example-2": {
+    "kind": "predict",
+    "q": "`name = \"   \"` goes through `name.strip()` before `if name:`. What is printed?",
+    "options": ["`Hello,    !`", "`Hello, !`", "`You didn't type a name.`"],
+    "answer": 2,
+    "explain": "Stripping a string of spaces leaves an empty string, which is falsy, so the `else` branch runs."
+  }
+}

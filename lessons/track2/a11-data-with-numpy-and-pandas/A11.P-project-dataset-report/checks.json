@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "predict",
+    "q": "The pipeline runs twice on the same raw file. What does the last line confirm?",
+    "options": [
+      "`rerun gives identical results: only with a fixed seed`",
+      "`rerun gives identical results: True`",
+      "`rerun gives identical results: False`"
+    ],
+    "answer": 1,
+    "explain": "Each stage is a pure function and the raw file is never modified, so the analysis is reproducible."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why does the report README state its cleaning decisions and limitations?",
+    "options": [
+      "Readers can judge how dropped data affects the answers, which makes the rest more trustworthy.",
+      "To make the README longer.",
+      "Because the data is public.",
+      "It's required by pandas."
+    ],
+    "answer": 0,
+    "explain": "Hidden decisions undermine trust. Stating them, including how they bias a figure, lets readers decide for themselves."
+  }
+}

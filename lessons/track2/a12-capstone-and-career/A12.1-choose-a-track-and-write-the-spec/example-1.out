@@ -1,0 +1,9 @@
+budget 12 of 24 days, planned 12:
+  IN  add and list shifts
+  IN  reject overlapping shifts
+  IN  split tips by hours
+  IN  browser tests for the main journeys
+  IN  CI with lint, types and tests
+  OUT user accounts and login (5 days) -> non-goal for v1
+  OUT export schedule to PDF (3 days) -> non-goal for v1
+  OUT mobile app (13 days) -> non-goal for v1

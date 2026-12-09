@@ -1,0 +1,9 @@
+$ docker build -t shiftboard .
+ => [3/6] COPY requirements.txt .                      0.0s
+ => [4/6] RUN pip install --no-cache-dir -r requ...   14.2s
+ => [5/6] COPY . .                                     0.1s
+$ docker build -t shiftboard .      # after editing only main.py
+ => CACHED [4/6] RUN pip install --no-cache-dir ...    0.0s
+ => [5/6] COPY . .                                     0.1s
+$ docker run -p 8000:8000 -e DATABASE_URL=sqlite:///app.db shiftboard
+INFO:     Uvicorn running on http://0.0.0.0:8000

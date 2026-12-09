@@ -1,0 +1,7 @@
+test_can_borrow_below_limit[0] PASSED
+test_can_borrow_below_limit[1] PASSED
+test_can_borrow_below_limit[2] PASSED
+test_limit_is_exactly_three PASSED
+test_limit_is_per_member PASSED
+test_due_in_two_weeks PASSED
+6 passed

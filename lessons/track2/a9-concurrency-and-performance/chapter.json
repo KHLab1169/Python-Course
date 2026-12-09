@@ -1,0 +1,13 @@
+{
+  "id": "a9",
+  "n": "A09",
+  "title": "Concurrency and performance",
+  "goal": "Measure first, then pick threads, processes or asyncio for the right reasons.",
+  "resources": [
+    ["asyncio", "https://docs.python.org/3/library/asyncio.html"],
+    ["concurrent.futures", "https://docs.python.org/3/library/concurrent.futures.html"],
+    ["multiprocessing", "https://docs.python.org/3/library/multiprocessing.html"],
+    ["threading", "https://docs.python.org/3/library/threading.html"]
+  ],
+  "lessons": ["A9.1", "A9.2", "A9.3", "A9.4", "A9.5", "A9.P"]
+}

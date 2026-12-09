@@ -1,0 +1,4 @@
+title: Signup
+'not-an-email'       -> Please enter a valid email.
+'ada@example.com'    -> Welcome!
+screenshot saved: True

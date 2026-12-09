@@ -1,0 +1,4 @@
+{
+  "bug": "import sys\n\narguments = sys.argv[2:]           # leave out the script name\narguments.reverse()                # reverse the list in place\nprint(\" \".join(arguments))\n\n# Sample run:\n# $ python reverse.py one two three\n# three two one\n",
+  "bugLine": 3
+}

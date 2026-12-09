@@ -1,0 +1,40 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 4,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(clean[4:7], clean[-6:], clean[::2])",
+      "options": ["'Zen Python TeZnO yhn'", "3 2 -4", "Zen Python TeZnO yhn"],
+      "answer": 2,
+      "explain": "It prints Zen Python TeZnO yhn. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 13,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(word)",
+      "options": ["Python", "'Python'", "Zen Python TeZnO yhn"],
+      "answer": 0,
+      "explain": "It prints Python. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "What does `-7 // 2, -7 % 2` give?",
+    "options": ["`(-3, -1)`", "`(-4, -1)`", "`(-4, 1)`", "`(-3, 1)`"],
+    "answer": 2,
+    "explain": "Floor division rounds towards negative infinity, so −3.5 becomes −4, and the remainder makes `(-4) * 2 + 1 == -7` true."
+  },
+  "example-2": {
+    "kind": "predict",
+    "q": "`name = \"  ada lovelace  \"`, and the program prints `name.strip().title()` next to the original. What is the first line?",
+    "options": [
+      "`'  ada lovelace  ' -> 'Ada Lovelace'`",
+      "`'Ada Lovelace' -> 'Ada Lovelace'`",
+      "`'  ada lovelace  ' -> 'Ada lovelace'`"
+    ],
+    "answer": 0,
+    "explain": "String methods return new strings, so `name` still has its spaces. `title()` capitalises each word."
+  }
+}

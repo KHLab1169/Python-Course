@@ -1,0 +1,137 @@
+[
+  {
+    "id": "c8-01",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "try:\n    print(1 / 0)\nexcept ZeroDivisionError:\n    print(\"div\")\nelse:\n    print(\"ok\")\nfinally:\n    print(\"end\")",
+    "options": ["div\nok\nend", "div", "ok\nend", "div\nend"],
+    "answer": [3],
+    "explain": "The except block handles the error, else is skipped because there was an error, and finally always runs."
+  },
+  {
+    "id": "c8-02",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "try:\n    int(\"x\")\nexcept (ValueError, TypeError) as e:\n    print(type(e).__name__)",
+    "options": ["ValueError", "An error", "TypeError", "x"],
+    "answer": [0],
+    "explain": "int('x') raises ValueError; the tuple catches either kind and as e gives you the exception object."
+  },
+  {
+    "id": "c8-03",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "class OutOfStock(Exception):\n    pass\n\ntry:\n    raise OutOfStock(\"tea\")\nexcept Exception as e:\n    print(e)",
+    "options": ["OutOfStock", "tea", "OutOfStock: tea", "Nothing"],
+    "answer": [1],
+    "explain": "Printing an exception shows the message it was created with."
+  },
+  {
+    "id": "c8-04",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "def f():\n    try:\n        return \"try\"\n    finally:\n        print(\"cleanup\")\n\nprint(f())",
+    "options": ["try\ncleanup", "cleanup", "cleanup\ntry", "try"],
+    "answer": [2],
+    "explain": "finally runs before the function actually returns, so cleanup prints first, then the returned value is printed."
+  },
+  {
+    "id": "c8-05",
+    "type": "multi",
+    "pool": "quiz",
+    "prompt": "Which statements are true? Select all that apply.",
+    "code": "",
+    "options": [
+      "finally runs only when no exception happens",
+      "A bare except: also catches KeyboardInterrupt",
+      "else runs only when the try block raised nothing",
+      "except Exception catches ZeroDivisionError"
+    ],
+    "answer": [1, 2, 3],
+    "explain": "finally always runs. A bare except catches everything, including KeyboardInterrupt, which is why it is risky."
+  },
+  {
+    "id": "c8-06",
+    "type": "multi",
+    "pool": "quiz",
+    "prompt": "Which of these expressions raise an exception? Select all that apply.",
+    "code": "",
+    "options": ["{'a': 1}.get('b')", "int('4.2')", "1 / 0", "int('42')", "[1, 2][2]"],
+    "answer": [1, 2, 4],
+    "explain": "int() cannot parse a decimal string, index 2 is past the end of a two-item list, and dividing by zero fails. get() returns None instead of raising."
+  },
+  {
+    "id": "c8-07",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "def a():\n    raise ValueError(\"bad\")\n\ndef b():\n    a()\n\ntry:\n    b()\nexcept ValueError as e:\n    print(\"caught\", e)",
+    "options": ["bad", "caught bad", "Nothing; the program crashes", "ValueError: bad"],
+    "answer": [1],
+    "explain": "The exception travels up from a() through b() until a matching except catches it."
+  },
+  {
+    "id": "c8-08",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "try:\n    [1, 2][5]\nexcept LookupError:\n    print(\"lookup\")",
+    "options": ["Nothing; IndexError is not caught", "[1, 2]", "lookup", "IndexError"],
+    "answer": [2],
+    "explain": "IndexError is a subclass of LookupError, so except LookupError catches it."
+  },
+  {
+    "id": "c8-09",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What happens when this runs?",
+    "code": "try:\n    raise TypeError(\"x\")\nexcept ValueError:\n    print(\"v\")",
+    "options": [
+      "It prints v",
+      "It prints x",
+      "Nothing is printed and the program continues",
+      "TypeError is raised and not caught"
+    ],
+    "answer": [3],
+    "explain": "except ValueError does not match a TypeError, so the exception continues up and stops the program."
+  },
+  {
+    "id": "c8-10",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "try:\n    x = 1\nexcept Exception:\n    print(\"err\")\nelse:\n    print(\"else\", x)",
+    "options": ["else 1", "1", "Nothing", "err"],
+    "answer": [0],
+    "explain": "Nothing went wrong in the try block, so else runs and can use x."
+  },
+  {
+    "id": "c8-11",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "\"Ask forgiveness, not permission\" describes which style?",
+    "code": "",
+    "options": [
+      "Use assert statements instead of exceptions",
+      "Try the operation and handle the exception if it fails",
+      "Catch every exception with a bare except",
+      "Check every condition with if before acting"
+    ],
+    "answer": [1],
+    "explain": "The style tries first and handles failure in except, rather than checking everything in advance."
+  },
+  {
+    "id": "c8-12",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "import warnings\n\nwarnings.simplefilter(\"error\")\ntry:\n    warnings.warn(\"old\", DeprecationWarning)\nexcept DeprecationWarning:\n    print(\"now an error\")",
+    "options": ["Nothing", "old", "now an error", "DeprecationWarning: old"],
+    "answer": [2],
+    "explain": "simplefilter('error') turns warnings into exceptions, so the warning can be caught like any other error."
+  }
+]

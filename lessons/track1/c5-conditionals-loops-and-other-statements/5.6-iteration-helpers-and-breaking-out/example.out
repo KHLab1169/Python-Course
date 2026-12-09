@@ -1,0 +1,11 @@
+Ana 34
+Ben 28
+Cleo 41
+1 Ana
+2 Ben
+3 Cleo
+[28, 34, 41] ['Cleo', 'Ben', 'Ana']
+odd: 1
+odd: 3
+odd: 5
+odd: 7

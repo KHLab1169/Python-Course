@@ -1,0 +1,21 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "How does the generator decide the folder structure of the output site?",
+    "options": [
+      "All pages go into one folder.",
+      "Each `directory` element becomes a folder, mirroring the nesting in the XML.",
+      "It asks the user for each folder.",
+      "Folders are named after page titles."
+    ],
+    "answer": 1,
+    "explain": "The recursion follows the XML's nesting, so the file tree matches the site description."
+  },
+  "example-2": {
+    "kind": "predict",
+    "q": "The site XML has a duplicate page `/a` and a directory without a name. What does validation report?",
+    "options": ["`['duplicate page /a']`", "`['duplicate page /a', '/: a <directory> has no name']`", "`[]`"],
+    "answer": 1,
+    "explain": "Validating before generating catches every mistake with a clear message, before any files are written."
+  }
+}

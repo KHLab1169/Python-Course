@@ -1,0 +1,37 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 17,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(\"more pages?\", NEXT.search(final_page_link) is not None)",
+      "options": ["more pages? True", "'more pages? False'", "more pages? False"],
+      "answer": 2,
+      "explain": "It prints more pages? False. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "Where does the GitHub API put the URL of the next page?",
+    "options": [
+      "In a cookie.",
+      "In the `Link` response header, with `rel=\"next\"`.",
+      "It must be computed from the page number.",
+      "In the JSON body under `next_page`."
+    ],
+    "answer": 1,
+    "explain": "The loop follows `next` links until none remain, which works even if the API changes how pages are numbered."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why split the reports into train and test by creation date rather than at random?",
+    "options": [
+      "GitHub requires it.",
+      "Dates are easier to sort.",
+      "The test set then contains only reports newer than everything the system learned from, as in real use.",
+      "Random splits are slower."
+    ],
+    "answer": 2,
+    "explain": "A random split would let the system \"see the future\", making results look better than they will be."
+  }
+}

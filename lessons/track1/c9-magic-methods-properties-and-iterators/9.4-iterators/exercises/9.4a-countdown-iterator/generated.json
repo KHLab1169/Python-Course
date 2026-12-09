@@ -1,0 +1,8 @@
+{
+  "bug": "class Countdown:\n    def __init__(self, start):\n        self.current = start\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.current <= 1:\n            raise StopIteration\n        value = self.current\n        self.current -= 1\n        return value\n\n\nfor n in Countdown(5):\n    print(n, end=\" \")\nprint(\"Liftoff!\")         # 5 4 3 2 1 Liftoff!\n",
+  "bugLine": 9,
+  "mutants": [
+    "class Countdown:\n    def __init__(self, start):\n        self.current = start\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.current <= 1:\n            raise StopIteration\n        value = self.current\n        self.current -= 1\n        return value\n\n\nfor n in Countdown(5):\n    print(n, end=\" \")\nprint(\"Liftoff!\")         # 5 4 3 2 1 Liftoff!\n",
+    "class Countdown:\n    def __init__(self, start):\n        self.current = start\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.current < 1:\n            raise StopIteration\n        value = self.current\n        self.current -= 1\n        return not value\n\n\nfor n in Countdown(5):\n    print(n, end=\" \")\nprint(\"Liftoff!\")         # 5 4 3 2 1 Liftoff!\n"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "With `from collections import Counter`, what is `Counter(\"banana\").most_common(1)`?",
+    "options": ["`('a', 3)`", "`[('a', 3)]`", "`[('n', 2)]`", "`[('b', 1)]`"],
+    "answer": 1,
+    "explain": "`most_common(n)` returns a list of the n most frequent items with their counts. \"a\" appears three times."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "How does argparse name the value of an option called `--pass-mark`?",
+    "options": ["`args.passmark`", "`args[\"pass-mark\"]`", "`args.pass-mark`", "`args.pass_mark`"],
+    "answer": 3,
+    "explain": "Dashes aren't allowed in Python names, so argparse converts them to underscores for the attribute."
+  }
+}

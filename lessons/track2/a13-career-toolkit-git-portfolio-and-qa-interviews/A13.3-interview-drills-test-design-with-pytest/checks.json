@@ -1,0 +1,21 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Why does the express test use a 3 kg parcel instead of 1 kg?",
+    "options": [
+      "1 kg parcels can't be sent express.",
+      "Express pricing starts at 3 kg.",
+      "For 1 kg, doubling (1000) and adding 500 (1000) give the same price, so the test couldn't catch that bug.",
+      "3 kg is the most common weight."
+    ],
+    "answer": 2,
+    "explain": "Choose test values where correct and plausible-wrong implementations disagree. That's the core idea behind mutation testing."
+  },
+  "example-2": {
+    "kind": "pick",
+    "q": "`register` is called for \"old@example.com\", which `fresh_repo()` already contains. What does the last line print?",
+    "options": ["`ok | stored: True`", "`ok`", "`already registered`"],
+    "answer": 2,
+    "explain": "Each call to `fresh_repo()` gives a new fake repository with the existing user, so registering the same email again is refused, which is the second behaviour the test checks."
+  }
+}

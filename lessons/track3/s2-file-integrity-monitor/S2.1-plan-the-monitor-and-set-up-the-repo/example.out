@@ -1,0 +1,3 @@
+baseline.json
+/etc/nginx high ['sha256', 'mode']
+/srv/www normal default checks

@@ -1,0 +1,6 @@
+{
+  "mutants": [
+    "import re\ndef find_emails(text):\n    return re.findall(r\"\\S+@\\S+\", text)\n",
+    "import re\ndef find_emails(text):\n    return re.findall(r\"[\\w.+-]+@[\\w.-]+\", text)\n"
+  ]
+}

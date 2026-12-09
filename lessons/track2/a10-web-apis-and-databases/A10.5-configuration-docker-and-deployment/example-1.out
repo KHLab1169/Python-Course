@@ -1,0 +1,5 @@
+sqlite:///notes.db True 4
+********** | repr: SecretStr('**********')
+real value only on request: s3c...
+config error: workers: Input should be a valid integer, unable to parse string as an integer
+config error: api_key: Field required

@@ -1,0 +1,6 @@
+back-to-back         overlaps: False
+one minute overlap   overlaps: True
+ends as it starts    overlaps: False
+100.00 {'ana': '33.34', 'ben': '33.33', 'cy': '33.33'} sums exactly: True
+0.01 {'ana': '0.01', 'ben': '0.00', 'cy': '0.00'} sums exactly: True
+57.35 {'ana': '34.42', 'ben': '18.35', 'cy': '4.58'} sums exactly: True

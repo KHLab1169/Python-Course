@@ -1,0 +1,12 @@
+>>> python_club = {"Ada", "Ben", "Cy", "Dee"}
+>>> chess_club = {"Cy", "Dee", "Eve"}
+>>> sorted(python_club & chess_club)
+['Cy', 'Dee']
+>>> python_club | chess_club == {"Ada", "Ben", "Cy", "Dee", "Eve"}
+True
+>>> sorted(python_club - chess_club)
+['Ada', 'Ben']
+>>> sorted(python_club ^ chess_club)
+['Ada', 'Ben', 'Eve']
+>>> len(set("mississippi")), sorted(set("mississippi"))
+(4, ['i', 'm', 'p', 's'])

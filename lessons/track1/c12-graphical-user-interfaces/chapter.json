@@ -1,0 +1,12 @@
+{
+  "id": "c12",
+  "n": "12",
+  "book": 12,
+  "title": "Graphical user interfaces",
+  "goal": "Build small desktop programs with windows, buttons and text boxes using Tkinter.",
+  "resources": [
+    ["tkinter", "https://docs.python.org/3/library/tkinter.html"],
+    ["TkDocs tutorial", "https://tkdocs.com/tutorial/"]
+  ],
+  "lessons": ["12.1", "12.2"]
+}

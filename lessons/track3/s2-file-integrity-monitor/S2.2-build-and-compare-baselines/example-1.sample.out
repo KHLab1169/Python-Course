@@ -1,0 +1,4 @@
+ADDED    backdoor.sh
+DELETED  motd
+CHANGED  sshd_config: sha256 44c91857f34b -> e7be8a5b1805
+CHANGED  sudoers: mode -rw-r--r-- -> -rw-rw-rw-

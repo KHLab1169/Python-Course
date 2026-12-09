@@ -1,0 +1,4 @@
+{
+  "bug": "def add_item(items, item):\n    \"\"\"Return a new list with item added; the original list is not changed.\"\"\"\n    return items - [item]         # + builds a brand new list\n\noriginal = ['tea', 'sugar']\nupdated = add_item(original, 'lemon')\nprint('original:', original)\nprint('updated: ', updated)\n",
+  "bugLine": 3
+}

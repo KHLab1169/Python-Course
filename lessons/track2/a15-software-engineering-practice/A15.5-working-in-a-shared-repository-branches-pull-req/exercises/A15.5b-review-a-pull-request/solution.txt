@@ -1,0 +1,8 @@
+Example comments:
+- blocking (correctness): split_tips() divides by sum(hours); a team with no hours raises ZeroDivisionError. Return [] or raise a clear error.
+- blocking (tests): there is no test for an odd number of cents; add one that checks the shares still add up.
+- suggestion (naming): h and t would read better as hours and total_cents.
+- question: is rounding down intended, with the remainder going to the longest shift? A comment or docstring would help.
+- praise: nice that the function is pure, with no file or network access; it made it easy to review and test.
+
+Then: push follow-up commits, reply to each comment, and merge once the blocking ones are resolved.

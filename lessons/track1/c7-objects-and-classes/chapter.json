@@ -1,0 +1,12 @@
+{
+  "id": "c7",
+  "n": "07",
+  "book": 7,
+  "title": "Objects and classes",
+  "goal": "Understand objects, define your own classes, and use inheritance sensibly.",
+  "resources": [
+    ["Classes", "https://docs.python.org/3/tutorial/classes.html"],
+    ["abc module", "https://docs.python.org/3/library/abc.html"]
+  ],
+  "lessons": ["7.1", "7.2", "7.3", "7.4", "7.5"]
+}

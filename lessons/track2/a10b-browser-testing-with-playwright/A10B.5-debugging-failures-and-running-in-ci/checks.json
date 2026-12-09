@@ -1,0 +1,26 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "How would you replay a failed CI test's trace locally?",
+    "options": [
+      "`playwright show-trace trace.zip`",
+      "Unzip it and open index.html.",
+      "`pytest --replay trace.zip`",
+      "`python trace.zip`"
+    ],
+    "answer": 0,
+    "explain": "The trace viewer shows the DOM, console and network at every step, exactly as CI saw it."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why does the upload step in the CI job run only `if: failure()`?",
+    "options": [
+      "GitHub forbids uploads on success.",
+      "Uploads are slow on success.",
+      "Failed runs can't be re-run otherwise.",
+      "Traces and screenshots are only needed when a test failed, so successful runs don't waste storage."
+    ],
+    "answer": 3,
+    "explain": "The evidence is kept exactly when someone needs to investigate."
+  }
+}

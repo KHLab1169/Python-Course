@@ -1,0 +1,41 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 4,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(f\"{n} = {d} x {n // d}\")",
+      "options": ["91 = 8 x 13", "3 blue #00f", "91 = 7 x 13", "92 = 7 x 13"],
+      "answer": 2,
+      "explain": "It prints 91 = 7 x 13. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 7,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(f\"{n} is prime\")",
+      "options": ["98 is prime", "T-minus 3", "'97 is prime'", "97 is prime"],
+      "answer": 3,
+      "explain": "It prints 97 is prime. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "What does `list(zip([1, 2, 3], \"ab\", strict=True))` do?",
+    "options": [
+      "`[(1, 'a'), (2, 'b')]`",
+      "`[(1, 'a'), (2, 'b'), (3, '')]`",
+      "`[(1, 'a'), (2, 'b'), (3, None)]`",
+      "`ERROR: ValueError: zip() argument 2 is shorter than argument 1`"
+    ],
+    "answer": 3,
+    "explain": "Plain `zip` silently stops at the shorter input. `strict=True` raises as soon as the lengths disagree, which catches data bugs early."
+  },
+  "example-2": {
+    "kind": "pick",
+    "q": "`first_multiple` searches a list with no multiple of 3, and its loop has an `else`. What does it print for that list?",
+    "options": ["`first multiple of 3: None`", "`no multiple of 3`", "`first multiple of 3: 21`"],
+    "answer": 1,
+    "explain": "The loop's `else` runs only if the loop finishes without `break`, so no \"found\" flag is needed."
+  }
+}

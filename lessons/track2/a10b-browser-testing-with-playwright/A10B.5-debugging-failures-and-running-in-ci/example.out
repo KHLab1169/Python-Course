@@ -1,0 +1,5 @@
+E       AssertionError: Locator expected to have text 'Ada says: Hi'
+E       Actual value: Ada: Hi
+...
+FAILED test_broken.py::test_this_one_fails_on_purpose[chromium] - AssertionError
+1 failed in 3.14s

@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Where does \"* Ben left\" come from?",
+    "options": [
+      "Ben sends it himself.",
+      "Ada's client generates it.",
+      "The `finally` block in Ben's handler, which runs when his connection closes.",
+      "The server prints it every minute."
+    ],
+    "answer": 2,
+    "explain": "`finally` runs however the handler ends, which makes it the right place to announce departures and clean up."
+  },
+  "example-2": {
+    "kind": "predict",
+    "q": "What does `readline` return once the other side closes the connection?",
+    "options": [
+      "`readline returned b'' so the loop ended`",
+      "`readline returned b'\\n' so the loop ended`",
+      "`readline returned None so the loop ended`"
+    ],
+    "answer": 0,
+    "explain": "An empty bytes object signals end of stream. A blank line would be `b'\\n'`."
+  }
+}

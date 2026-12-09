@@ -1,0 +1,4 @@
+{
+  "bug": "raw = input()\nprint(raw.strip())\n",
+  "bugLine": 1
+}

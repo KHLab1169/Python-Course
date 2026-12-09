@@ -1,0 +1,13 @@
+>>> type((5)), type((5,))
+(<class 'int'>, <class 'tuple'>)
+>>> pair = "Ada", 36
+>>> pair
+('Ada', 36)
+>>> pair + ("London",)
+('Ada', 36, 'London')
+>>> tuple([1, 2, 3])
+(1, 2, 3)
+>>> pair[0] = "Grace"
+Traceback (most recent call last):
+  ...
+TypeError: 'tuple' object does not support item assignment

@@ -1,0 +1,12 @@
+>>> import re
+>>> re.search(r"\d+", "Order 66 shipped").group()
+'66'
+>>> re.findall(r"[A-Z]\w+", "Ada met Grace in Paris")
+['Ada', 'Grace', 'Paris']
+>>> m = re.match(r"(\w+)@(\w+)\.com", "ada@example.com")
+>>> m.group(1), m.group(2)
+('ada', 'example')
+>>> re.sub(r"\s+", " ", "too    many   spaces")
+'too many spaces'
+>>> re.split(r"[,;]\s*", "red, green;blue")
+['red', 'green', 'blue']

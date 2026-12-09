@@ -1,0 +1,5 @@
+    r -> start
+space -> playing
+  hit -> game_over
+space -> game_over
+    r -> playing

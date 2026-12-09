@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "predict",
+    "q": "Ada orders tea, Ben coffee, then Ada a scone, each added with `setdefault(person, []).append(item)`. What does `print(by_person)` show?",
+    "options": [
+      "`{'Ada': ['tea', 'scone'], 'Ben': ['coffee']}`",
+      "`{'Ada': ['scone'], 'Ben': ['coffee']}`",
+      "`{'Ada': ['tea'], 'Ben': ['coffee'], 'Ada': ['scone']}`"
+    ],
+    "answer": 0,
+    "explain": "`setdefault` returns Ada's existing list the second time, so both items end up in it. A key appears only once in a dictionary."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "With `base = {\"size\": 12, \"theme\": \"light\"}` and `mine = {\"size\": 14}`, what is `base | mine`?",
+    "options": [
+      "`{'size': 14}`",
+      "`{'size': 14, 'theme': 'light'}`",
+      "`{'size': [12, 14], 'theme': 'light'}`",
+      "`{'size': 12, 'theme': 'light'}`"
+    ],
+    "answer": 1,
+    "explain": "When both dictionaries have a key, the right-hand one wins. Keys keep their original position."
+  }
+}

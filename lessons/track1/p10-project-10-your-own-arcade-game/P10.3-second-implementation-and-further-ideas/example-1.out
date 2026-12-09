@@ -1,0 +1,8 @@
+title      + p       -> title
+title      + space   -> playing
+playing    + p       -> paused
+paused     + left    -> paused
+paused     + p       -> playing
+playing    + hit     -> game_over
+game_over  + escape  -> title
+title      + space   -> playing

@@ -1,0 +1,46 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 8,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(doc)",
+      "options": ["Hello, world!!!", "'Hello, world!!!'", "undo -> Hello, world"],
+      "answer": 0,
+      "explain": "It prints Hello, world!!!. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 12,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(\"undo ->\", doc)",
+      "options": ["Hello, world!!!", "undo -> Hello", "'undo -> Hello'"],
+      "answer": 1,
+      "explain": "It prints undo -> Hello. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "Why does breadth-first search with a queue find the shortest path in a maze?",
+    "options": [
+      "It tries random directions until it finds the exit.",
+      "It always goes right first.",
+      "It explores the deepest path first.",
+      "It explores in rings of increasing distance, so the first time it reaches the exit is via a shortest route."
+    ],
+    "answer": 3,
+    "explain": "A FIFO queue processes all squares at distance d before any at distance d + 1. A stack would give depth-first search instead."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why does the hand-written binary search use a half-open range `[lo, hi)`?",
+    "options": [
+      "Python lists can't be indexed at `hi`.",
+      "It makes the search twice as fast.",
+      "It's required by `bisect`.",
+      "It avoids the usual off-by-one bugs: the range is empty exactly when `lo == hi`."
+    ],
+    "answer": 3,
+    "explain": "With `hi` excluded, the loop condition and updates stay simple and consistent, and the first and last elements are handled correctly."
+  }
+}

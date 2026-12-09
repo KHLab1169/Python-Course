@@ -1,0 +1,3 @@
+test_total   asserts: ['total([1, 2]) == 3']
+test_runs    asserts: none
+test_always  asserts: ['True']

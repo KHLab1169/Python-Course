@@ -1,0 +1,5 @@
+f = input()
+l = input()
+print("-" * 10)
+print(f + " " + l)
+print("-" * 10)

@@ -1,0 +1,4 @@
+{
+  "bug": "numbers = []\nwhile True:\n    line = input()\n    if line == \"\":\n        break\n    numbers.append(int(line))\nif not numbers:\n    print(\"no numbers\")\nelse:\n    print(\"count:\", len(numbers))\n    print(\"total:\", sum(numbers))\n    print(\"largest:\", 0 if not numbers else sorted(numbers)[0])\n    print(\"even:\", [n for n in numbers if n % 2 == 0])\n",
+  "bugLine": 12
+}

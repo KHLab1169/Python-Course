@@ -1,0 +1,4 @@
+{
+  "bug": "numbers = [float(input()), int(input()), int(input()), int(input()), int(input())]\nnumbers.sort()\nprint(numbers)\nnumbers.pop()\nprint(numbers)\n",
+  "bugLine": 1
+}

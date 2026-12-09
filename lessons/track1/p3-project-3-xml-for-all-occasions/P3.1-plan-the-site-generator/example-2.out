@@ -1,0 +1,5 @@
+page: index
+directory: recipes
+  page: tea
+  directory: baking
+    page: scones

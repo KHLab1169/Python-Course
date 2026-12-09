@@ -1,0 +1,51 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 6,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(contacts[\"Ada Lovelace\"][\"email\"])",
+      "options": ["ada@example.com", "'ada@example.com'", "removed: True left: 2"],
+      "answer": 0,
+      "explain": "It prints ada@example.com. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 14,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(\"removed:\", removed is not None, \"left:\", len(contacts))",
+      "options": [
+        "removed: True left: 3",
+        "'removed: True left: 2'",
+        "removed: True left: 2",
+        "ada@example.com"
+      ],
+      "answer": 2,
+      "explain": "It prints removed: True left: 2. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "Why was \"ADA  Lovelace\" refused as a duplicate of \"Ada Lovelace\"?",
+    "options": [
+      "Duplicates are detected by length.",
+      "Dictionary keys ignore case.",
+      "Names are normalised (lower-cased, spaces collapsed) before being used as keys.",
+      "The phone numbers were the same."
+    ],
+    "answer": 2,
+    "explain": "Normalising the key makes the duplicate check robust to capitals and spacing, while the display name keeps its original form."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why save with a temporary file and `os.replace`?",
+    "options": [
+      "It makes saving faster.",
+      "`open(..., \"w\")` can't write JSON.",
+      "`os.replace` compresses the file.",
+      "The swap happens in one step, so a crash mid-save can't leave a half-written contacts file."
+    ],
+    "answer": 3,
+    "explain": "Writing directly would empty the file first; a crash then would lose everything. `os.replace` is atomic on the same filesystem."
+  }
+}

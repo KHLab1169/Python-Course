@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Why does the tip calculation live in a plain `tip_text` function instead of inside the button handler?",
+    "options": [
+      "It makes the window open faster.",
+      "tkinter can't do arithmetic.",
+      "Handlers can't return values.",
+      "So it can be tested and reused without a window; the handler just moves text between widgets and the function."
+    ],
+    "answer": 3,
+    "explain": "Separating logic from the GUI keeps the interesting code testable on any machine, including one with no screen."
+  },
+  "example-2": {
+    "kind": "predict",
+    "q": "`tip_text(\"forty\")` can't parse the amount. What does it return?",
+    "options": [
+      "`'forty' -> Type the bill amount, like 42.50`",
+      "`'forty' -> ValueError`",
+      "`'forty' -> Tip 0.00, total 0.00`"
+    ],
+    "answer": 0,
+    "explain": "The function catches the conversion error and returns a helpful message, which the GUI shows in its label."
+  }
+}

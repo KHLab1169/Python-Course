@@ -1,0 +1,13 @@
+peer> list
+recipe.txt, map.png
+peer> fetch
+Usage: fetch NAME
+peer> fetch song.mp3
+fetched song.mp3
+peer> list
+recipe.txt, map.png, song.mp3
+peer> dance
+*** Unknown syntax: dance
+peer> help fetch
+fetch NAME: get a file from the network
+peer> exit

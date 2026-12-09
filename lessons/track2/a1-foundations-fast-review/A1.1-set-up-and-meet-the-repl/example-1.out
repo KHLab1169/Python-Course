@@ -1,0 +1,4 @@
+Hello, Ada! (1 argument)
+exit code: 0
+usage: greet.py NAME
+exit code: 2

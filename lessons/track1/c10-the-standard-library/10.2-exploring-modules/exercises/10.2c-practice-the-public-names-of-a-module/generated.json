@@ -1,0 +1,9 @@
+{
+  "bug": "def public_names(module):\n    if hasattr(module, \"__all__\"):\n        return module.__all__\n    return [n for n in dir(module) if not n.startswith(\"__\")]\n",
+  "bugLine": 2,
+  "mutants": [
+    "def public_names(module):\n    return sorted(n for n in dir(module) if not n.startswith(\"_\"))\n",
+    "def public_names(module):\n    if hasattr(module, \"__all__\"):\n        return module.__all__\n    return [n for n in dir(module) if not n.startswith(\"__\")]\n",
+    "def public_names(module):\n    \"\"\"Return the sorted public names of module.\"\"\"\n    if hasattr(module, \"__all__\"):\n        return sorted(module.__all__)\n    return sorted(name for name in dir(module) if name.startswith(\"_\"))\n"
+  ]
+}

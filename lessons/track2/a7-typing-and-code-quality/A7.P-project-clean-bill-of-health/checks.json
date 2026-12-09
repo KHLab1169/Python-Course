@@ -1,0 +1,21 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Why use per-module overrides instead of turning off strict mode globally?",
+    "options": [
+      "New code is held to strict rules immediately, and each override is a named to-do you can remove later.",
+      "Overrides apply to all modules anyway.",
+      "Strict mode can't be turned off.",
+      "Overrides make mypy run faster."
+    ],
+    "answer": 0,
+    "explain": "A gradual path keeps the bar high where it's easy and tracks exceptions explicitly, instead of weakening the rules everywhere."
+  },
+  "example-2": {
+    "kind": "pick",
+    "q": "An unknown member id is looked up in the redesigned code. What happens?",
+    "options": ["`Ada`", "`UnknownMember: no member with id '7'`", "`['222', '111']`"],
+    "answer": 1,
+    "explain": "Raising a specific exception means the return type is simply `Member`, so callers don't need None checks everywhere."
+  }
+}

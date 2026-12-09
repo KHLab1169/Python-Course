@@ -1,0 +1,5 @@
+test_unchanged_tree_reports_nothing PASSED
+test_content_change PASSED
+test_added_and_deleted PASSED
+test_mode_change PASSED
+test_signature_detects_tampering PASSED

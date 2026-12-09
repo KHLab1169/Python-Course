@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "What does `book.author` give with a SQLAlchemy relationship configured?",
+    "options": [
+      "The related Author object, loaded for you.",
+      "The author's id number.",
+      "A SQL string.",
+      "A list of all authors."
+    ],
+    "answer": 0,
+    "explain": "Relationships let you navigate between objects without writing join conditions; SQLAlchemy issues the query."
+  },
+  "example-2": {
+    "kind": "predict",
+    "q": "20 authors with 60 books are loaded, and the code touches `a.books` for each author lazily. How many queries run?",
+    "options": [
+      "`lazy          60 books loaded with 21 queries`",
+      "`lazy          60 books loaded with 61 queries`",
+      "`lazy          60 books loaded with 2 queries`"
+    ],
+    "answer": 0,
+    "explain": "One query for the authors, then one per author: the N+1 problem. `selectinload` brings it down to two."
+  }
+}

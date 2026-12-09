@@ -1,0 +1,147 @@
+[
+  {
+    "id": "c15-01",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "from html.parser import HTMLParser\n\nclass Links(HTMLParser):\n    def __init__(self):\n        super().__init__()\n        self.found = []\n    def handle_starttag(self, tag, attrs):\n        if tag == \"a\":\n            self.found.append(dict(attrs).get(\"href\"))\n\np = Links()\np.feed('<p><a href=\"/a\">A</a> <a name=\"x\">B</a> <a href=\"/c\">C</a></p>')\nprint(p.found)",
+    "options": ["['/a', None, '/c']", "[]", "['/a', '/c']", "['A', 'B', 'C']"],
+    "answer": [0],
+    "explain": "handle_starttag runs for every <a> tag. The middle link has no href, so dict(attrs).get('href') gives None."
+  },
+  {
+    "id": "c15-02",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "import json\ndata = json.loads('{\"name\": \"Kev\", \"tags\": [\"qa\", \"python\"], \"active\": true}')\nprint(data[\"tags\"][1], data[\"active\"])",
+    "options": ["python true", "python True", "qa True", "['qa', 'python'] True"],
+    "answer": [1],
+    "explain": "json.loads turns JSON text into Python objects: arrays become lists and true becomes True."
+  },
+  {
+    "id": "c15-03",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "import json\nprint(json.dumps({\"ok\": True, \"items\": None}))",
+    "options": [
+      "{\"ok\": True, \"items\": None}",
+      "{ok: true, items: null}",
+      "{\"ok\": true, \"items\": null}",
+      "{'ok': True, 'items': None}"
+    ],
+    "answer": [2],
+    "explain": "json.dumps produces JSON text: double quotes, lowercase true, and null for None."
+  },
+  {
+    "id": "c15-04",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "from flask import Flask\napp = Flask(__name__)\n\n@app.route(\"/hello/<name>\")\ndef hello(name):\n    return f\"Hello, {name}!\"\n\nr = app.test_client().get(\"/hello/Ana\")\nprint(r.status_code, r.get_data(as_text=True))",
+    "options": ["200 Hello, name!", "Hello, Ana!", "404 Not Found", "200 Hello, Ana!"],
+    "answer": [3],
+    "explain": "<name> in the route captures that part of the URL and passes it to the view function. The test client lets you call the app without a server."
+  },
+  {
+    "id": "c15-05",
+    "type": "multi",
+    "pool": "quiz",
+    "prompt": "Which of these make a Flask view return a JSON response? Select all that apply.",
+    "code": "",
+    "options": [
+      "return str(data)",
+      "return a dict from the view function",
+      "return jsonify(data)",
+      "return print(data)"
+    ],
+    "answer": [1, 2],
+    "explain": "Flask turns a returned dict into JSON automatically, and jsonify does it explicitly. str() gives Python's repr, not JSON."
+  },
+  {
+    "id": "c15-06",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "A guestbook form adds a new entry when submitted. Which HTTP method should the form use?",
+    "code": "",
+    "options": ["GET", "POST", "HEAD", "OPTIONS"],
+    "answer": [1],
+    "explain": "GET is for reading and can be repeated safely. Requests that change data on the server should use POST."
+  },
+  {
+    "id": "c15-07",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "from flask import Flask\napp = Flask(__name__)\n\n@app.route(\"/\")\ndef home():\n    return \"Home\"\n\nprint(app.test_client().get(\"/missing\").status_code)",
+    "options": ["200", "500", "404", "Home"],
+    "answer": [2],
+    "explain": "No route matches /missing, so Flask answers 404 Not Found."
+  },
+  {
+    "id": "c15-08",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "from flask import Flask, request\napp = Flask(__name__)\nnames = []\n\n@app.route(\"/sign\", methods=[\"POST\"])\ndef sign():\n    names.append(request.form[\"name\"])\n    return \", \".join(names)\n\nc = app.test_client()\nc.post(\"/sign\", data={\"name\": \"Ana\"})\nprint(c.post(\"/sign\", data={\"name\": \"Ben\"}).get_data(as_text=True))",
+    "options": ["['Ana', 'Ben']", "Ben", "Ana", "Ana, Ben"],
+    "answer": [3],
+    "explain": "request.form holds the posted fields. The names list lives at module level, so it keeps both entries between requests."
+  },
+  {
+    "id": "c15-09",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "from flask import Flask\napp = Flask(__name__)\n\n@app.route(\"/sign\", methods=[\"POST\"])\ndef sign():\n    return \"ok\"\n\nprint(app.test_client().get(\"/sign\").status_code)",
+    "options": ["405", "200", "500", "404"],
+    "answer": [0],
+    "explain": "The route exists but only accepts POST, so a GET gets 405 Method Not Allowed."
+  },
+  {
+    "id": "c15-10",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "Why must text typed by visitors be escaped before it is put into an HTML page?",
+    "code": "",
+    "options": [
+      "So the text is translated into HTML tags",
+      "So that something like <script> is shown as text instead of running in other visitors' browsers",
+      "So the text is stored in the database correctly",
+      "So the page loads faster"
+    ],
+    "answer": [1],
+    "explain": "Unescaped input lets one visitor run code in another visitor's browser (cross-site scripting). Flask's templates escape by default."
+  },
+  {
+    "id": "c15-11",
+    "type": "multi",
+    "pool": "exam",
+    "prompt": "Which statements about screen scraping are true? Select all that apply.",
+    "code": "",
+    "options": [
+      "It breaks easily when the site changes its HTML",
+      "Regular expressions are the most robust way to parse HTML",
+      "You should check the site's terms of use and robots.txt first",
+      "An official API, when one exists, is usually more reliable"
+    ],
+    "answer": [0, 2, 3],
+    "explain": "Scrapers depend on page structure. Use an HTML parser rather than regular expressions, and respect the site's rules."
+  },
+  {
+    "id": "c15-12",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "import html\nprint(html.escape('<b>\"Hi\" & bye</b>'))",
+    "options": [
+      "Hi & bye",
+      "&lt;b&gt;\"Hi\" & bye&lt;/b&gt;",
+      "<b>\"Hi\" & bye</b>",
+      "&lt;b&gt;&quot;Hi&quot; &amp; bye&lt;/b&gt;"
+    ],
+    "answer": [3],
+    "explain": "html.escape replaces <, >, & and quotes with HTML entities so the text displays literally."
+  }
+]

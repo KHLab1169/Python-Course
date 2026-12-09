@@ -1,0 +1,5 @@
+picklable:     top_level
+picklable:     list
+picklable:     dict
+NOT picklable: <lambda> - PicklingError
+a million ints pickle to about 4 MB that must be copied to a worker

@@ -1,0 +1,6 @@
+401 wrong password
+{'id': 1, 'title': 'secret plan', 'owner': 'ada@example.com'}
+200 owner reads it
+404 another user gets not found
+401 no token
+True - only a salted hash is stored

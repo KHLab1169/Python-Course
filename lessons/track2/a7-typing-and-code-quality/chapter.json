@@ -1,0 +1,12 @@
+{
+  "id": "a7",
+  "n": "A07",
+  "title": "Typing and code quality",
+  "goal": "Make code self-checking with type hints, linters and formatters that run automatically.",
+  "resources": [
+    ["typing", "https://docs.python.org/3/library/typing.html"],
+    ["mypy", "https://mypy.readthedocs.io/"],
+    ["Ruff", "https://docs.astral.sh/ruff/"]
+  ],
+  "lessons": ["A7.1", "A7.2", "A7.3", "A7.4", "A7.P"]
+}

@@ -1,0 +1,5 @@
+test_read_rules[tok-ada-1-200-owner] PASSED
+test_read_rules[tok-ben-1-404-someone else] PASSED
+test_read_rules[None-1-401-no token] PASSED
+test_read_rules[forged-1-401-bad token] PASSED
+test_read_rules[tok-ada-99-404-missing note] PASSED

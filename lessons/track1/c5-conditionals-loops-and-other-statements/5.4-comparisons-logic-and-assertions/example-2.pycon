@@ -1,0 +1,15 @@
+>>> a = [1, 2, 3]
+>>> b = [1, 2, 3]
+>>> c = a
+>>> a == b, a is b, a is c
+(True, False, True)
+>>> result = None
+>>> result is None
+True
+>>> "apple" < "banana", "Zoo" < "apple"
+(True, True)
+>>> balance = -5
+>>> assert balance >= 0, "balance can never be negative"
+Traceback (most recent call last):
+  ...
+AssertionError: balance can never be negative

@@ -1,0 +1,4 @@
+{
+  "bug": "def split_bill(bill, tip_pct, people):\n    \"\"\"Return (total_with_tip, share_per_person).\"\"\"\n    total = bill * (1 + tip_pct / 100)\n    return total, total / people\n\n\nif __name__ != \"__main__\":\n    assert split_bill(100, 20, 4) == (120.0, 30.0)\n\n    bill = float(input(\"Bill amount: \"))\n    tip = float(input(\"Tip percentage: \"))\n    people = int(input(\"Number of people: \"))\n    total, share = split_bill(bill, tip, people)\n    print(f\"Total with {tip:g}% tip: {total:.2f}\")\n    print(f\"Each of {people} pays: {share:.2f}\")\n",
+  "bugLine": 7
+}

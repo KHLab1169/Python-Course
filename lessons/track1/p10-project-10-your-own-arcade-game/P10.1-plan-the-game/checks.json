@@ -1,0 +1,20 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "What does `keys[RIGHT] - keys[LEFT]` give when only the left arrow is held?",
+    "options": ["`1`", "`0`", "`False`", "`-1`"],
+    "answer": 3,
+    "explain": "True and False count as 1 and 0, so one expression gives +1, −1 or 0 for the direction."
+  },
+  "example-2": {
+    "kind": "pick",
+    "q": "Both arrow keys are held at once. Where does the player end up?",
+    "options": [
+      "`{'x': 440, 'frame': 210} - stopped at the right edge`",
+      "`440 - both keys cancel out`",
+      "`{'x': 260, 'frame': 10}`"
+    ],
+    "answer": 1,
+    "explain": "Opposite keys cancel to zero movement, and the update logic is testable without a window."
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 5,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(\"area:\", area)",
+      "options": ["2.5 2 1024", "area: 21", "area: 22", "'area: 21'"],
+      "answer": 1,
+      "explain": "It prints area: 21. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 7,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(10 / 4, 10 // 4, 2 ** 10)",
+      "options": ["2.5 3 1024", "2.5 2 1024", "'2.5 2 1024'", "area: 21"],
+      "answer": 1,
+      "explain": "It prints 2.5 2 1024. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "pick",
+    "q": "The script is run without a name argument. What exit code does `main` report?",
+    "options": ["`exit code: 0`", "`Hello, Ada! (1 argument)`", "`exit code: 2`"],
+    "answer": 2,
+    "explain": "A usage error prints a message to standard error and returns a non-zero code, the convention shells and CI tools check."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "In the REPL, what does `_` hold?",
+    "options": [
+      "The result of the last expression that was shown.",
+      "The previous error message.",
+      "The last line you typed, as text.",
+      "An empty placeholder variable."
+    ],
+    "answer": 0,
+    "explain": "`_` lets you refine a calculation step by step, like `round(_, 2)`. It only exists in the interactive interpreter."
+  }
+}

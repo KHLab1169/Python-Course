@@ -1,0 +1,41 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 24,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(hasattr(Bike(), \"ring\"), hasattr(Car(), \"ring\"))",
+      "options": ["'True False'", "False True", "True False", "A car with 4 wheels"],
+      "answer": 2,
+      "explain": "It prints True False. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 25,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(getattr(Bike(), \"wheels\"), Bike.__bases__)",
+      "options": [
+        "\"2 (<class '__main__.Vehicle'>,)\"",
+        "A bike with 2 wheels",
+        "3 (<class '__main__.Vehicle'>,)",
+        "2 (<class '__main__.Vehicle'>,)"
+      ],
+      "answer": 3,
+      "explain": "It prints 2 (<class '__main__.Vehicle'>,). Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "pick",
+    "q": "`Manager.yearly_cost()` adds a bonus to Employee's, and `describe` (inherited) calls `self.yearly_cost()`. Grace is a Manager. What is her line?",
+    "options": ["`Grace costs 95,000 a year`", "`Grace costs 60,000 a year`", "`Ada costs 60,000 a year`"],
+    "answer": 0,
+    "explain": "`self` is a Manager, so the inherited `describe` calls Manager's version of `yearly_cost`. That's why overriding one method changes behaviour everywhere it's used."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What does `getattr(obj, \"colour\", \"no colour set\")` return when `obj` has no `colour` attribute?",
+    "options": ["`None`", "`'no colour set'`", "`ERROR: AttributeError`", "`''`"],
+    "answer": 1,
+    "explain": "The third argument is a default for missing attributes. Without it, `getattr` raises an AttributeError."
+  }
+}

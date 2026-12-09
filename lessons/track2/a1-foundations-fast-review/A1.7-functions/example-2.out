@@ -1,0 +1,4 @@
+GET https://example.com (timeout 10s) []
+POST https://example.com (timeout 10s) [user-agent: demo, accept: json]
+TypeError: make_request() takes 1 positional argument but 2 were given
+4 42 18.0

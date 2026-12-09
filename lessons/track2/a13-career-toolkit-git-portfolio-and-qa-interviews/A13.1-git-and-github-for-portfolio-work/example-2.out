@@ -1,0 +1,8 @@
+## Breaking changes
+- times are now ISO 8601 strings
+## Features
+- split tips by hours worked
+## Fixes
+- allow back-to-back shifts
+
+next version: major bump

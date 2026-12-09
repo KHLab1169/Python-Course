@@ -1,0 +1,49 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 27,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(f.free())",
+      "options": ["['1B', '2A']", "['2A', '1B']", "('1B', '2A')", "['1B']"],
+      "answer": 0,
+      "explain": "It prints ['1B', '2A']. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 28,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(f.seats[\"1A\"])",
+      "options": [
+        "Seat(number='1A', taken_by='Kev')",
+        "\"Seat(number='1A', taken_by='Kev')\"",
+        "Seat(number='2A', taken_by='Kev')"
+      ],
+      "answer": 0,
+      "explain": "It prints Seat(number='1A', taken_by='Kev'). Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "pick",
+    "q": "Ada has three loans. Twenty days later, Ben asks to borrow Emma. What is logged for Ben?",
+    "options": [
+      "`2026-11-01 refused (LimitReached): ada already has 3 loans`",
+      "`2026-11-21 refused (HasOverdue): ada has an overdue book`",
+      "`2026-11-21 lent Emma to ben`"
+    ],
+    "answer": 2,
+    "explain": "The rules are checked per member, so Ada's overdue books don't affect Ben. Passing the date in made the overdue rule easy to test."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why do the domain classes contain no JSON code?",
+    "options": [
+      "Keeping storage separate means the rules don't change if JSON is replaced by a database later.",
+      "Dataclasses can't be converted to JSON.",
+      "Python forbids imports in dataclass modules.",
+      "JSON code is slower inside classes."
+    ],
+    "answer": 0,
+    "explain": "The save/load functions translate between objects and storage. The domain stays focused on the library's rules."
+  }
+}

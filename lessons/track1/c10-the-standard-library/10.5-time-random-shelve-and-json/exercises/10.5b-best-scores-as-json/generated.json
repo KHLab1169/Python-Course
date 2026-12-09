@@ -1,0 +1,4 @@
+{
+  "bug": "import json\n\n# Scores as JSON text (chapter 11 saves text like this to a file)\ntext = '{\"Ada\": 120, \"Ben\": 90}'\nscores = json.loads(text)\n\nname = input(\"Player name: \")\npoints = float(input(\"Points: \"))\n\n# Keep only each player's best score\nscores[name] = max(points, scores.get(name, 0))\n\ntext = json.dumps(scores, sort_keys=True)\nprint(text)\n\n# Sample run:\n# Player name: Cy\n# Points: 75\n# {\"Ada\": 120, \"Ben\": 90, \"Cy\": 75}\n",
+  "bugLine": 8
+}

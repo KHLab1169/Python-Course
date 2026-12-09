@@ -1,0 +1,21 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "What happens with `a, b, c = \"hi\"`?",
+    "options": [
+      "`('hi', '', '')`",
+      "`('h', 'i', '')`",
+      "`ERROR: ValueError: not enough values to unpack (expected 3, got 2)`",
+      "`('h', 'i', None)`"
+    ],
+    "answer": 2,
+    "explain": "Unpacking needs exactly as many values as names. A two-character string gives two values, so Python raises a ValueError."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "With `first, *rest = [5]`, what is `rest`?",
+    "options": ["`None`", "`[5]`", "`[]`", "`ERROR: ValueError`"],
+    "answer": 2,
+    "explain": "The starred name collects whatever is left, which can be nothing. It is always a list."
+  }
+}

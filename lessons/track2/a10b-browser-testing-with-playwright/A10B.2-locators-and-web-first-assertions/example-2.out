@@ -1,0 +1,3 @@
+read once, immediately: 'Saving...'
+expect waited about a second: True
+a real failure still fails: Locator expected to have text 'Saved 4 items'

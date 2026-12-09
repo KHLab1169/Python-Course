@@ -1,0 +1,21 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Why does each test in the class start with a fresh account from `setUp`?",
+    "options": [
+      "unittest runs tests in random order and needs new objects.",
+      "`setUp` runs before every test, so one test's changes can't affect another.",
+      "Accounts can only be used once.",
+      "It makes the tests run faster."
+    ],
+    "answer": 1,
+    "explain": "Independent tests give reliable results in any order and point at the real cause when one fails."
+  },
+  "example-2": {
+    "kind": "predict",
+    "q": "The word counter uses `split(\" \")`, and the test sentence has three words with extra spaces between them. What does the failing assertion report?",
+    "options": ["`AssertionError: 3 != 6`", "`AssertionError: 5 != 3`", "`AssertionError: 6 != 3`"],
+    "answer": 2,
+    "explain": "`split(\" \")` creates an empty string for each extra space, giving 6 pieces. Plain `split()` would give 3."
+  }
+}

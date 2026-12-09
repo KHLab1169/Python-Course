@@ -1,0 +1,10 @@
+>>> from pathlib import Path
+>>> folder = Path("/srv/files")
+>>> (folder / "notes.txt").resolve()
+PosixPath('/srv/files/notes.txt')
+>>> (folder / "../secret.txt").resolve()
+PosixPath('/srv/secret.txt')
+>>> (folder / "../secret.txt").resolve().is_relative_to(folder)
+False
+>>> (folder / "notes.txt").resolve().is_relative_to(folder)
+True

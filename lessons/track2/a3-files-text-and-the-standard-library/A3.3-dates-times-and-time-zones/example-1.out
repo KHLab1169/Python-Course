@@ -1,0 +1,7 @@
+Europe/London          Fri 20 Nov 14:30 (UTC+0000)
+Asia/Tokyo             Fri 20 Nov 23:30 (UTC+0900)
+America/Port_of_Spain  Fri 20 Nov 10:30 (UTC-0400)
+stored as 2026-11-20T14:30:00+00:00
+True - same moment, different zone
+TypeError: can't compare offset-naive and offset-aware datetimes
+2026-12-04

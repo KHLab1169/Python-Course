@@ -1,0 +1,142 @@
+[
+  {
+    "id": "c11-01",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "with open(\"notes.txt\", \"w\") as f:\n    f.write(\"one\\ntwo\\n\")\nwith open(\"notes.txt\", \"a\") as f:\n    f.write(\"three\\n\")\nwith open(\"notes.txt\") as f:\n    print(len(f.readlines()))",
+    "options": ["3", "2", "1", "An error"],
+    "answer": [0],
+    "explain": "Mode \"a\" adds to the end of the file instead of erasing it, so the file ends with three lines."
+  },
+  {
+    "id": "c11-02",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "with open(\"data.txt\", \"w\") as f:\n    n = f.write(\"hello\")\nprint(n)",
+    "options": ["hello", "5", "1", "None"],
+    "answer": [1],
+    "explain": "write() returns the number of characters it wrote."
+  },
+  {
+    "id": "c11-03",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What happens when this runs (the file does not exist)?",
+    "code": "f = open(\"missing_file.txt\")",
+    "options": [
+      "It prints nothing and carries on",
+      "It creates an empty file",
+      "It raises FileNotFoundError",
+      "It returns None"
+    ],
+    "answer": [2],
+    "explain": "The default mode is \"r\" (read), and reading a file that does not exist raises FileNotFoundError."
+  },
+  {
+    "id": "c11-04",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Which mode opens a text file for writing and erases anything already in it?",
+    "code": "",
+    "options": ["\"r\"", "\"x\"", "\"a\"", "\"w\""],
+    "answer": [3],
+    "explain": "\"w\" truncates the file first. \"a\" appends, \"r\" only reads, and \"x\" refuses to open a file that already exists."
+  },
+  {
+    "id": "c11-05",
+    "type": "multi",
+    "pool": "quiz",
+    "prompt": "Which statements about using with open(...) as f: are true? Select all that apply.",
+    "code": "",
+    "options": [
+      "You can loop over f inside the block to read it line by line",
+      "You still need to call f.close() at the end of the block",
+      "It only works for text files, not binary files",
+      "The file is closed automatically, even if an error happens inside the block"
+    ],
+    "answer": [0, 3],
+    "explain": "with closes the file for you in every case. The file object is iterable, and binary mode works the same way."
+  },
+  {
+    "id": "c11-06",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "with open(\"lines.txt\", \"w\") as f:\n    f.writelines([\"a\", \"b\", \"c\"])\nwith open(\"lines.txt\") as f:\n    print(f.read())",
+    "options": ["a", "abc", "a b c", "['a', 'b', 'c']"],
+    "answer": [1],
+    "explain": "writelines() writes each string as it is. It does not add newlines or spaces between them."
+  },
+  {
+    "id": "c11-07",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "with open(\"t.txt\", \"w\") as f:\n    f.write(\"first\\nsecond\\nthird\\n\")\nwith open(\"t.txt\") as f:\n    f.readline()\n    print(f.readline().strip())",
+    "options": ["first", "third", "second", "second\\n"],
+    "answer": [2],
+    "explain": "Each readline() call moves forward one line, so the second call returns the second line. strip() removes the newline."
+  },
+  {
+    "id": "c11-08",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "with open(\"t.txt\", \"w\") as f:\n    f.write(\"abc\\n\")\nwith open(\"t.txt\") as f:\n    data = f.read()\nprint(repr(data), len(data))",
+    "options": ["'abc' 3", "abc 4", "'abc\\n' 3", "'abc\\n' 4"],
+    "answer": [3],
+    "explain": "read() returns everything including the newline character, which counts as one character."
+  },
+  {
+    "id": "c11-09",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "with open(\"w.txt\", \"w\") as f:\n    f.write(\"a b\\nc d e\\n\")\ncount = 0\nwith open(\"w.txt\") as f:\n    for line in f:\n        count += len(line.split())\nprint(count)",
+    "options": ["5", "4", "3", "2"],
+    "answer": [0],
+    "explain": "Looping over the file gives one line at a time; split() breaks each line into words: 2 + 3 = 5."
+  },
+  {
+    "id": "c11-10",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "with open(\"b.bin\", \"wb\") as f:\n    f.write(bytes([65, 66, 67]))\nwith open(\"b.bin\", \"rb\") as f:\n    print(f.read())",
+    "options": ["b'656667'", "b'ABC'", "[65, 66, 67]", "ABC"],
+    "answer": [1],
+    "explain": "Binary mode reads bytes. Bytes 65, 66 and 67 are the ASCII codes for A, B and C, and Python shows bytes as b'...'."
+  },
+  {
+    "id": "c11-11",
+    "type": "multi",
+    "pool": "exam",
+    "prompt": "Why is for line in f: a good way to read a very large file? Select all that apply.",
+    "code": "",
+    "options": [
+      "It works on files larger than the computer's memory",
+      "It skips blank lines automatically",
+      "It loads the whole file into memory first",
+      "It reads one line at a time, so memory use stays small"
+    ],
+    "answer": [0, 3],
+    "explain": "The file object is a lazy iterator. Blank lines still arrive as \"\\n\"."
+  },
+  {
+    "id": "c11-12",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What happens when this runs?",
+    "code": "open(\"once.txt\", \"w\").close()\nopen(\"once.txt\", \"x\")",
+    "options": [
+      "It empties once.txt",
+      "It opens once.txt for appending",
+      "It returns a file object and nothing else happens",
+      "It raises FileExistsError"
+    ],
+    "answer": [3],
+    "explain": "Mode \"x\" means create a new file only. If the file already exists it raises FileExistsError instead of overwriting."
+  }
+]

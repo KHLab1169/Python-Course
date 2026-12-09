@@ -1,0 +1,3 @@
+unsafe query finds: [('ada',), ('ben',), ("o'brien",)]
+safe query finds:   []
+(0,)

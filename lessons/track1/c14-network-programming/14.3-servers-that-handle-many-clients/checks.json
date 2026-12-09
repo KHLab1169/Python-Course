@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "predict",
+    "q": "Each request sleeps 0.3 seconds, and three clients connect to a ThreadingTCPServer. What does the second line say?",
+    "options": [
+      "`three slow clients served together: only on Linux`",
+      "`three slow clients served together: True`",
+      "`three slow clients served together: False`"
+    ],
+    "answer": 1,
+    "explain": "Each connection gets its own thread, so the three waits overlap and finish in well under 0.9 seconds."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "How do three asyncio clients overlap their 0.3-second waits in a single thread?",
+    "options": [
+      "The waits are skipped.",
+      "Each coroutine runs on a different CPU core.",
+      "asyncio starts a hidden thread per client.",
+      "Each `await` lets the event loop switch to another coroutine while one is waiting."
+    ],
+    "answer": 3,
+    "explain": "Coroutines cooperate: at each `await`, control returns to the event loop, which runs whichever coroutine is ready."
+  }
+}

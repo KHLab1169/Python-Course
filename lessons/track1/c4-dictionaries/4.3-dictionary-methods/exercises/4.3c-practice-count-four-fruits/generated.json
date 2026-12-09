@@ -1,0 +1,4 @@
+{
+  "bug": "counts = {}\n\nfruit = input(\"Fruit: \")\ncounts[fruit] = counts.get(fruit, 0) + 1\nfruit = input(\"Fruit: \")\ncounts[fruit] = counts.get(fruit, 1) + 1\nfruit = input(\"Fruit: \")\ncounts[fruit] = counts.get(fruit, 0) + 1\nfruit = input(\"Fruit: \")\ncounts[fruit] = counts.get(fruit, 0) + 1\n\nprint(counts)\n# Chapter 5 shows how a loop repeats those two lines for you.\n",
+  "bugLine": 6
+}

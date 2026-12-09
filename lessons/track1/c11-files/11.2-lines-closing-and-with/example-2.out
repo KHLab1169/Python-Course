@@ -1,0 +1,4 @@
+['ALPHA', 'BETA', 'GAMMA']
+inside the block, closed? False
+ValueError caught: something broke halfway
+after the block, closed? True

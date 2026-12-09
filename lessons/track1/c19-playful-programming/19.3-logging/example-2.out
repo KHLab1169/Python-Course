@@ -1,0 +1,6 @@
+INFO ordered 12 cups
+ERROR could not read 'seven' as a number
+Traceback (most recent call last):
+  File "example.py", line 10, in <module>
+    cups = int(text)
+ValueError: invalid literal for int() with base 10: 'seven'

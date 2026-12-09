@@ -1,0 +1,21 @@
+{
+  "example-1": {
+    "kind": "pick",
+    "q": "int(None) raises TypeError rather than ValueError. What is printed for it?",
+    "options": ["`could not double None`", "`could not double 'None'`", "`0`"],
+    "answer": 0,
+    "explain": "The bracket-free except clause catches both ValueError and TypeError, and {raw!r} shows None without quotes because it is not a string."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why does Team.lead's annotation -> Person work even though Person is defined after Team?",
+    "options": [
+      "In 3.14 annotations are evaluated lazily, only when something asks for them, by which time Person exists.",
+      "Annotations are ignored completely.",
+      "Python reorders classes automatically.",
+      "Person is a built-in type."
+    ],
+    "answer": 0,
+    "explain": "Deferred evaluation (PEP 649) stores the annotation as code to run later. In 3.13 and earlier this needed quotes (\"Person\") or from __future__ import annotations."
+  }
+}

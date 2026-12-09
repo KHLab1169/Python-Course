@@ -1,0 +1,26 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Why does the benchmark table show medians with ranges?",
+    "options": [
+      "Medians are faster to compute than averages.",
+      "Agent runs vary, so the median shows typical results and the range shows their variability.",
+      "The table can't hold more columns.",
+      "Ranges make the numbers look better."
+    ],
+    "answer": 1,
+    "explain": "Honest reporting of variability, plus a one-shot baseline, shows what the loop really adds."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What does the example transcript in the README show a reviewer?",
+    "options": [
+      "The full source code of the agent.",
+      "The mechanism working step by step: reading missing lines, writing a guarded test, and using a surviving mutant.",
+      "The model's private reasoning.",
+      "Only the final coverage number."
+    ],
+    "answer": 1,
+    "explain": "A concrete transcript makes an abstract design easy to follow and to believe."
+  }
+}

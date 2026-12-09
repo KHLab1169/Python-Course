@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "pick",
+    "q": "The budget is 12 of 24 days, and a mobile app would take 13. How is it planned?",
+    "options": [
+      "`  OUT mobile app (13 days) -> non-goal for v1`",
+      "`  IN  CI with lint, types and tests`",
+      "`  IN  split tips by hours`"
+    ],
+    "answer": 0,
+    "explain": "Filling only half the time with must-haves leaves room for surprises, and everything else becomes an explicit non-goal."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What makes each must-have in the spec useful?",
+    "options": [
+      "A detailed design diagram.",
+      "An estimate in hours.",
+      "A checkable \"done\" statement, which can double as an acceptance test.",
+      "A list of libraries to use."
+    ],
+    "answer": 2,
+    "explain": "\"Done\" written as something you can check stops arguments about whether a feature is finished."
+  }
+}

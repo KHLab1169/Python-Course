@@ -1,0 +1,3 @@
+refused: CHECK constraint failed: balance >= 0
+ana 70
+ben 50

@@ -1,0 +1,4 @@
+{"pattern": "^tests/test_[a-z0-9_]+\\.py$", "title": "Path", "type": "string"}
+write_test -> {'ok': 'write_test accepted tests/test_pricing.py'}
+write_test -> {'error': "String should match pattern '^tests/test_[a-z0-9_]+\\.py$'"}
+delete_files -> {'error': "unknown tool 'delete_files'"}

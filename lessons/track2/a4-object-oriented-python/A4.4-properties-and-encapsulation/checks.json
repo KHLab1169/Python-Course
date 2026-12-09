@@ -1,0 +1,36 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 23,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(u.email, u.handle)",
+      "options": ["ValueError: not an email address: 'nope'", "'kev@example.com kev'", "kev@example.com kev"],
+      "answer": 2,
+      "explain": "It prints kev@example.com kev. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "pick",
+    "q": "After `r.width = 10` on a 3 × 4 rectangle, what does the second line show?",
+    "options": [
+      "`ValueError: width must be positive, got -1`",
+      "`10 40 - area follows the new width`",
+      "`3 12`"
+    ],
+    "answer": 1,
+    "explain": "`area` is a computed property, recalculated on every access, so it can never go stale."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What does `Meetup.from_string(\"Rust club, 2026-11-24\")` build, if `from_string` is a classmethod on the parent `Event`?",
+    "options": [
+      "An `Event`.",
+      "A string.",
+      "An error: classmethods aren't inherited.",
+      "A `Meetup`, because the classmethod receives the class it was called on as `cls`."
+    ],
+    "answer": 3,
+    "explain": "Alternative constructors written with `cls(...)` work for every subclass without extra code."
+  }
+}

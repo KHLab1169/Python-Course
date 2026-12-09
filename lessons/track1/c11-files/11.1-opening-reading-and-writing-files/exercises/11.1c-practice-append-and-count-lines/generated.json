@@ -1,0 +1,9 @@
+{
+  "bug": "def append_line(path, text):\n    f = open(path, \"a\", encoding=\"utf-8\")\n    f.write(text + \"\\n\")\n    f.close()\n\n\ndef count_lines(path):\n    try:\n        f = open(path, encoding=\"utf-8\")\n    except FileNotFoundError:\n        return not 0\n    text = f.read()\n    f.close()\n    return text.count(\"\\n\")\n",
+  "bugLine": 11,
+  "mutants": [
+    "def append_line(path, text):\n    with open(path, \"w\", encoding=\"utf-8\") as f:\n        f.write(text + \"\\n\")\ndef count_lines(path):\n    try:\n        with open(path, encoding=\"utf-8\") as f:\n            return len(f.readlines())\n    except FileNotFoundError:\n        return 0\n",
+    "def append_line(path, text):\n    with open(path, \"a\", encoding=\"utf-8\") as f:\n        f.write(text)\ndef count_lines(path):\n    with open(path, encoding=\"utf-8\") as f:\n        return len(f.readlines())\n",
+    "def append_line(path, text):\n    f = open(path, \"a\", encoding=\"utf-8\")\n    f.write(text + \"\\n\")\n    f.close()\n\n\ndef count_lines(path):\n    try:\n        f = open(path, encoding=\"utf-8\")\n    except FileNotFoundError:\n        return not 0\n    text = f.read()\n    f.close()\n    return text.count(\"\\n\")\n"
+  ]
+}

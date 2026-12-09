@@ -1,0 +1,41 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 25,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(list(utilz.chunked(range(7), 3)))",
+      "options": [
+        "[[0, 1, 2], [3, 4, 5]]",
+        "[[0, 1, 2], [3, 4, 5], [6]]",
+        "([0, 1, 2], [3, 4, 5], [6])",
+        "['chunked']"
+      ],
+      "answer": 1,
+      "explain": "It prints [[0, 1, 2], [3, 4, 5], [6]]. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "In a doctest that expects an exception, which traceback lines are needed?",
+    "options": [
+      "Only the exception type.",
+      "None: doctests can't check exceptions.",
+      "The first line, `Traceback (most recent call last):`, and the last line with the exception type and message.",
+      "Every line of the traceback, exactly."
+    ],
+    "answer": 2,
+    "explain": "doctest ignores the middle of a traceback, so examples stay short and don't depend on file paths or line numbers."
+  },
+  "example-2": {
+    "kind": "predict",
+    "q": "The fake service fails three times, and each retry doubles a 0.01-second wait. What waits are recorded?",
+    "options": [
+      "`data after waiting [0.01, 0.01, 0.01]`",
+      "`data after waiting [0.01, 0.02, 0.03]`",
+      "`data after waiting [0.01, 0.02, 0.04]`"
+    ],
+    "answer": 2,
+    "explain": "Exponential backoff doubles the delay after each failure, so a struggling service isn't hammered."
+  }
+}

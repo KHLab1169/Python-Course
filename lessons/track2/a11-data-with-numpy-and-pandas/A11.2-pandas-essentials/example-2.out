@@ -1,0 +1,10 @@
+    city manager  orders  revenue
+ Toronto     Ben       2     42.0
+Montréal     Ada       3     27.0
+  Québec      Cy       1     10.5
+
+product  cake   tea
+store              
+MTL      13.5  13.5
+QC        0.0  10.5
+TOR      18.0  24.0

@@ -1,0 +1,4 @@
+{'return': <class '__main__.Person'>}
+{'return': 'Person'}
+{'name': <class 'str'>, 'team': __main__.Team | None}
+ForwardRef NoSuchType <class 'int'>

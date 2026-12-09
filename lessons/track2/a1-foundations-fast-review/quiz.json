@@ -1,0 +1,122 @@
+[
+  {
+    "id": "a1-01",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this code print?",
+    "code": "print(7 // 2, -7 // 2, 7 % -3)",
+    "options": ["3 -4 -2", "3 -3 1", "3 -4 1", "3.5 -3.5 1"],
+    "answer": [0],
+    "explain": "// floors toward negative infinity, and the result of % takes the sign of the divisor."
+  },
+  {
+    "id": "a1-02",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this code print?",
+    "code": "s = \"Python\"\nprint(s[1:4], s[-2:])",
+    "options": ["yth on", "Pyt on", "ytho on", "yth n"],
+    "answer": [0],
+    "explain": "s[1:4] is characters 1, 2 and 3; s[-2:] is the last two characters."
+  },
+  {
+    "id": "a1-03",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this code print?",
+    "code": "cmd = \"take lamp\"\nmatch cmd.split():\n    case [\"go\", direction]:\n        print(\"move\", direction)\n    case [\"take\", item]:\n        print(\"got\", item)\n    case _:\n        print(\"?\")",
+    "options": ["got lamp", "move lamp", "?", "got take"],
+    "answer": [0],
+    "explain": "The sequence pattern [\"take\", item] matches a two-word list starting with \"take\" and binds the second word."
+  },
+  {
+    "id": "a1-04",
+    "type": "multi",
+    "pool": "quiz",
+    "prompt": "Which of these values are falsy? Select all that apply.",
+    "code": "",
+    "options": ["0.0", "\"0\"", "[]", "None", "\" \""],
+    "answer": [0, 2, 3],
+    "explain": "Zero, empty containers and None are falsy. Any non-empty string, even \"0\" or a space, is truthy."
+  },
+  {
+    "id": "a1-05",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this code print?",
+    "code": "for n in [3, 5, 7]:\n    if n % 2 == 0:\n        print(\"even\")\n        break\nelse:\n    print(\"no even\")",
+    "options": ["no even", "even", "Nothing", "even no even"],
+    "answer": [0],
+    "explain": "The else block of a loop runs when the loop finishes without hitting break."
+  },
+  {
+    "id": "a1-06",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this code print?",
+    "code": "def add(item, bucket=[]):\n    bucket.append(item)\n    return bucket\n\nadd(1)\nprint(add(2))",
+    "options": ["[1, 2]", "[2]", "[1]", "An error"],
+    "answer": [0],
+    "explain": "The default list is created once, when the function is defined, so every call without bucket shares it."
+  },
+  {
+    "id": "a1-07",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this code print?",
+    "code": "d = {\"a\": 1}\nprint(d.get(\"b\", 0) + d.setdefault(\"c\", 5), d)",
+    "options": ["5 {'a': 1, 'c': 5}", "5 {'a': 1}", "5 {'a': 1, 'b': 0, 'c': 5}", "An error: 'b' is missing"],
+    "answer": [0],
+    "explain": "get() never changes the dict; setdefault() inserts the key when it is missing and returns its value."
+  },
+  {
+    "id": "a1-08",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this code print?",
+    "code": "a = [1, 2, 3]\nb = a\nc = a[:]\nb.append(4)\nprint(len(a), len(c))",
+    "options": ["4 3", "3 3", "4 4", "3 4"],
+    "answer": [0],
+    "explain": "b is another name for the same list as a; c is a shallow copy made before the append."
+  },
+  {
+    "id": "a1-09",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this code print?",
+    "code": "try:\n    int(\"x\")\nexcept ValueError:\n    print(\"A\")\nelse:\n    print(\"B\")\nfinally:\n    print(\"C\")",
+    "options": ["A C", "A B C", "B C", "A"],
+    "answer": [0],
+    "explain": "The except block runs because int(\"x\") fails, else is skipped, and finally always runs."
+  },
+  {
+    "id": "a1-10",
+    "type": "multi",
+    "pool": "exam",
+    "prompt": "Given def f(a, *, b=2): ..., which calls are valid? Select all that apply.",
+    "code": "def f(a, *, b=2):\n    return a + b",
+    "options": ["f(1)", "f(1, 2)", "f(1, b=3)", "f(a=1, b=3)"],
+    "answer": [0, 2, 3],
+    "explain": "Parameters after * are keyword-only, so b cannot be passed by position."
+  },
+  {
+    "id": "a1-11",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this code print?",
+    "code": "print({1, 2, 3} & {2, 3, 4}, {1, 2} | {3})",
+    "options": ["{2, 3} {1, 2, 3}", "{1, 4} {1, 2, 3}", "{2, 3} {3}", "{1, 2, 3, 4} {1, 2, 3}"],
+    "answer": [0],
+    "explain": "& is intersection and | is union."
+  },
+  {
+    "id": "a1-12",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this code print?",
+    "code": "d = {\"b\": 2, \"a\": 3, \"c\": 1}\nprint(sorted(d, key=lambda k: -d[k]))",
+    "options": ["['a', 'b', 'c']", "['c', 'b', 'a']", "['a', 'c', 'b']", "[3, 2, 1]"],
+    "answer": [0],
+    "explain": "Iterating a dict gives its keys; the key function sorts them by value, largest first."
+  }
+]

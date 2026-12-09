@@ -1,0 +1,21 @@
+{
+  "example-1": {
+    "kind": "pick",
+    "q": "A browser GETs `/order`, which only accepts POST. What status is returned?",
+    "options": ["`405 - GET is not allowed on /order`", "`Hello, stranger!`", "`2 cups of oolong coming up`"],
+    "answer": 0,
+    "explain": "405 Method Not Allowed tells the client the route exists but doesn't accept that method."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why does the template show `&lt;b&gt;bold?&lt;/b&gt;` instead of bold text?",
+    "options": [
+      "The browser doesn't support `<b>`.",
+      "Flask converts all text to entities.",
+      "It escapes what people type, so their input is shown as text and never runs as HTML.",
+      "The form stripped the tags."
+    ],
+    "answer": 2,
+    "explain": "Automatic escaping in templates is what stops cross-site scripting."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "What happens when the download succeeds?",
+    "options": [
+      "The cached copy is used anyway.",
+      "The new data is returned and also refreshes the cache, so the fallback is always the latest good copy.",
+      "The cache is deleted.",
+      "Both copies are merged."
+    ],
+    "answer": 1,
+    "explain": "A cache that updates on every success makes the offline fallback as fresh as possible."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why are all bars a muted colour except the wettest month?",
+    "options": [
+      "Coloured bars are harder to print.",
+      "So the reader's eye goes straight to the point the chart is making.",
+      "matplotlib only allows one colour.",
+      "To save ink."
+    ],
+    "answer": 1,
+    "explain": "Highlighting and an annotation tell the reader exactly where to look, which makes the chart's message obvious."
+  }
+}

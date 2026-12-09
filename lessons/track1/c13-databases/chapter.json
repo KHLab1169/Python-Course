@@ -1,0 +1,12 @@
+{
+  "id": "c13",
+  "n": "13",
+  "book": 13,
+  "title": "Databases",
+  "goal": "Store and query data in a real database with SQLite.",
+  "resources": [
+    ["sqlite3", "https://docs.python.org/3/library/sqlite3.html"],
+    ["SQLite tutorial", "https://www.sqlitetutorial.net/"]
+  ],
+  "lessons": ["13.1", "13.2"]
+}

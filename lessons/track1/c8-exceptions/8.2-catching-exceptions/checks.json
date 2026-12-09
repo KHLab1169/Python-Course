@@ -1,0 +1,49 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 8,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(f\"{text!r} is not a number\")",
+      "options": [
+        "\"'ten' is not a number\"",
+        "'ten' is not a number",
+        "'0': cannot divide (division by zero)"
+      ],
+      "answer": 1,
+      "explain": "It prints 'ten' is not a number. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 10,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(f\"{text!r}: cannot divide ({err})\")",
+      "options": [
+        "100 / 10 = 10.0",
+        "'1': cannot divide (division by zero)",
+        "\"'0': cannot divide (division by zero)\"",
+        "'0': cannot divide (division by zero)"
+      ],
+      "answer": 3,
+      "explain": "It prints '0': cannot divide (division by zero). Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "predict",
+    "q": "The simulated answers are \"twelve\", \"-3\", \"\" and \"7\". What is the final line?",
+    "options": ["`You chose 7`", "`You chose twelve`", "`You chose -3`"],
+    "answer": 0,
+    "explain": "\"twelve\" and the empty answer fail `int()`, and -3 fails the \"greater than zero\" check, so the loop keeps asking until 7."
+  },
+  "example-2": {
+    "kind": "pick",
+    "q": "The value for \"pears\" is the text \"lots\". Which line is printed for it?",
+    "options": [
+      "`bad number for pears (invalid literal for int() with base 10: 'lots')`",
+      "`cannot split into zero boxes`",
+      "`no data for kiwis`"
+    ],
+    "answer": 0,
+    "explain": "`int(\"lots\")` raises a ValueError, caught by its own `except ValueError` branch, which includes the original message."
+  }
+}

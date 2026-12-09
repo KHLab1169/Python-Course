@@ -1,0 +1,9 @@
+>>> origin = (0, 0)
+>>> point = (3, 4)
+>>> dx, dy = point[0] - origin[0], point[1] - origin[1]
+>>> (dx ** 2 + dy ** 2) ** 0.5
+5.0
+>>> birthday = (1815, 12, 10)
+>>> year, month, day = birthday
+>>> print(f"Ada Lovelace was born on {day}/{month}/{year}")
+Ada Lovelace was born on 10/12/1815

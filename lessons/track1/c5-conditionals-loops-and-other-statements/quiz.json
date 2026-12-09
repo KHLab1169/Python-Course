@@ -1,0 +1,127 @@
+[
+  {
+    "id": "c5-01",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "print(1, 2, 3, sep=\"-\", end=\"!\\n\")",
+    "options": ["1-2-3-!", "1-2-3", "1 2 3!", "1-2-3!"],
+    "answer": [3],
+    "explain": "sep goes between the values and end replaces the usual newline."
+  },
+  {
+    "id": "c5-02",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "a, b = 1, 2\na, b = b, a\nprint(a, b)",
+    "options": ["2 1", "2 2", "1 2", "1 1"],
+    "answer": [0],
+    "explain": "The right side is built as a tuple first, then unpacked into a and b, so the values swap."
+  },
+  {
+    "id": "c5-03",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "first, *mid, last = [1, 2, 3, 4, 5]\nprint(mid)",
+    "options": ["(2, 3, 4)", "[2, 3, 4]", "[1, 2, 3, 4]", "2 3 4"],
+    "answer": [1],
+    "explain": "The starred name collects everything between the first and last items, always as a list."
+  },
+  {
+    "id": "c5-04",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "for i in range(1, 10, 3):\n    print(i, end=\" \")",
+    "options": ["0 3 6 9", "1 4 7 10", "1 4 7", "1 3 5 7 9"],
+    "answer": [2],
+    "explain": "range(1, 10, 3) starts at 1, steps by 3 and stops before 10."
+  },
+  {
+    "id": "c5-05",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "x = 0\nprint(\"yes\" if x else \"no\")",
+    "options": ["0", "yes", "False", "no"],
+    "answer": [3],
+    "explain": "0 is falsy, so the conditional expression picks the value after else."
+  },
+  {
+    "id": "c5-06",
+    "type": "multi",
+    "pool": "quiz",
+    "prompt": "Which of these values are falsy? Select all that apply.",
+    "code": "",
+    "options": ["'0'", "0", "None", "''", "[]"],
+    "answer": [1, 2, 3, 4],
+    "explain": "Zero, empty containers and None are falsy. '0' is a non-empty string, so it is truthy."
+  },
+  {
+    "id": "c5-07",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "for n in [3, 5, 7]:\n    if n % 2 == 0:\n        print(\"even\")\n        break\nelse:\n    print(\"none even\")",
+    "options": ["Nothing", "none even", "even", "even\nnone even"],
+    "answer": [1],
+    "explain": "A loop's else block runs when the loop finishes without break. No number was even, so break never ran."
+  },
+  {
+    "id": "c5-08",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "i = 0\nwhile i < 5:\n    i += 1\n    if i == 3:\n        continue\n    print(i, end=\"\")",
+    "options": ["124", "12345", "1245", "12"],
+    "answer": [2],
+    "explain": "continue skips the rest of the loop body for i == 3, so 3 is never printed."
+  },
+  {
+    "id": "c5-09",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "print([x * x for x in range(5) if x % 2 == 0])",
+    "options": ["[0, 1, 4, 9, 16]", "[4, 16]", "[1, 9]", "[0, 4, 16]"],
+    "answer": [3],
+    "explain": "The condition keeps 0, 2 and 4, and the expression squares each one."
+  },
+  {
+    "id": "c5-10",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "print(1 < 2 < 3, 3 > 2 > 2)",
+    "options": ["True False", "True True", "False False", "An error"],
+    "answer": [0],
+    "explain": "Chained comparisons are joined with and: 3 > 2 > 2 means 3 > 2 and 2 > 2, which is False."
+  },
+  {
+    "id": "c5-11",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "names = [\"a\", \"b\"]\nprint(list(enumerate(names, start=1)))",
+    "options": ["{1: 'a', 2: 'b'}", "[(1, 'a'), (2, 'b')]", "[(0, 'a'), (1, 'b')]", "[1, 2]"],
+    "answer": [1],
+    "explain": "enumerate pairs each item with a counter, starting where you tell it."
+  },
+  {
+    "id": "c5-12",
+    "type": "multi",
+    "pool": "exam",
+    "prompt": "Which statements about is and == are true? Select all that apply.",
+    "code": "",
+    "options": [
+      "x is None is the recommended way to test for None",
+      "is checks whether both names refer to the same object",
+      "is is the right way to compare numbers and strings",
+      "== compares values"
+    ],
+    "answer": [0, 1, 3],
+    "explain": "Use == for values. is tests identity, which is right for None but unreliable for numbers and strings."
+  }
+]

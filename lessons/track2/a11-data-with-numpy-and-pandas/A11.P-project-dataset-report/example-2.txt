@@ -1,0 +1,24 @@
+# Montréal metro ridership, autumn 2026
+
+## Questions
+1. Which station is busiest on an average day?
+2. Did ridership grow from week 41 to week 42?
+
+## Answers
+1. **Berri** averages 1,280 riders a day, about twice Atwater (683).
+   ![Average daily riders by station](results/busiest.png)
+2. Yes: total riders grew **by about a third** between the two weeks.
+   ![Weekly riders](results/weekly.png)
+
+## How to rerun
+    uv sync
+    uv run python analysis.py      # writes everything in results/
+
+## Cleaning decisions
+- Dropped 1 row with missing riders (Berri, 6 Oct).
+- Dropped 1 row with a negative count (Atwater, 12 Oct), a sensor error.
+
+## Limitations
+- Only two stations and two weeks: far too little to talk about trends.
+- The missing Berri day lowers week 41's total and exaggerates the growth.
+- Counts are turnstile entries; transfers inside the network are not counted.

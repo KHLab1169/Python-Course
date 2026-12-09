@@ -1,0 +1,36 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 16,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(list(map(str.upper, ['a', 'b'])))",
+      "options": ["['A']", "[3, 4]", "['A', 'B']", "['B', 'A']"],
+      "answer": 2,
+      "explain": "It prints ['A', 'B']. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 17,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(list(filter(lambda n: n > 2, [1, 2, 3, 4])))",
+      "options": ["(3, 4)", "['A', 'B']", "[3]", "[3, 4]"],
+      "answer": 3,
+      "explain": "It prints [3, 4]. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "predict",
+    "q": "Binary search returns the index, or -1 when the item isn't found. The first search finds its item at index 7; the second looks for a number that isn't in the list. What is printed?",
+    "options": ["`-1 -1`", "`-1 7`", "`7 -1`"],
+    "answer": 2,
+    "explain": "Each call halves the range; when `low` passes `high` the item isn't there, which is the base case returning -1."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What does `list(map(str.upper, [\"a\", \"b\"]))` give?",
+    "options": ["`<map object>`", "`['A', 'B']`", "`['a', 'b']`", "`'AB'`"],
+    "answer": 1,
+    "explain": "`map` applies the function to each item. Wrapping it in `list` collects the results."
+  }
+}

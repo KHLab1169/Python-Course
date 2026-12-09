@@ -1,0 +1,4 @@
+{
+  "bug": "ns = [int(x) for x in input().split()]\nprint([n * 2 for n in ns if n % 2 == 0])\n",
+  "bugLine": 1
+}

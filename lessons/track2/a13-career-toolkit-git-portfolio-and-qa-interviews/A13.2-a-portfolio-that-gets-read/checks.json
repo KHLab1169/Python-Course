@@ -1,0 +1,21 @@
+{
+  "example-1": {
+    "kind": "predict",
+    "q": "The README has Install, Usage and Design notes sections, and the usage section only says TODO. What does the check report as missing?",
+    "options": ["`missing: ['usage', 'tests']`", "`missing: []`", "`missing: ['tests']`"],
+    "answer": 2,
+    "explain": "A Usage heading exists, so usage counts as present even though it's unfinished; the TODO is reported separately. Only a tests section is missing."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why does the skeleton include a Limitations section?",
+    "options": [
+      "It's where the licence goes.",
+      "It lowers the number of issues people open.",
+      "Stating what the tool doesn't do shows maturity and makes the rest of the claims more believable.",
+      "GitHub requires it."
+    ],
+    "answer": 2,
+    "explain": "Hiring managers trust candidates who know where their work falls short. Honest limits read as engineering judgement."
+  }
+}

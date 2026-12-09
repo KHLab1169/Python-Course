@@ -1,0 +1,3 @@
+test_scenario[brute_force.log-expected0] PASSED
+test_scenario[typo_then_login.log-expected1] PASSED
+test_scenario[noise.log-expected2] PASSED

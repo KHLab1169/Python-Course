@@ -1,0 +1,13 @@
+>>> import re
+>>> log = "2026-11-20 14:03 ERROR disk 91% full; 2026-11-20 14:09 WARN cpu 77%"
+>>> re.findall(r"\d+%", log)
+['91%', '77%']
+>>> re.findall(r"(ERROR|WARN) (\w+)", log)
+[('ERROR', 'disk'), ('WARN', 'cpu')]
+>>> m = re.search(r"(?P<date>\d{4}-\d\d-\d\d) (?P<time>\d\d:\d\d)", log)
+>>> m.group("date"), m.group("time")
+('2026-11-20', '14:03')
+>>> bool(re.fullmatch(r"[A-Z]\d[A-Z] ?\d[A-Z]\d", "H2X 1Y4"))
+True
+>>> re.search(r"\d{5}", log) is None
+True

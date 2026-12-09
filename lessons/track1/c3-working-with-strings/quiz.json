@@ -1,0 +1,128 @@
+[
+  {
+    "id": "c3-01",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "name = \"Ada\"\nprint(f\"{name:>6}|\")",
+    "options": ["  Ada |", "Ada   |", "Ada|", "   Ada|"],
+    "answer": [3],
+    "explain": "> right-aligns the value in a field 6 characters wide."
+  },
+  {
+    "id": "c3-02",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "print(\"{:,.2f}\".format(1234567.891))",
+    "options": ["1,234,567.89", "1,234,567.891", "1234567.89", "1.234.567,89"],
+    "answer": [0],
+    "explain": "The comma adds thousands separators and .2f keeps two decimals."
+  },
+  {
+    "id": "c3-03",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "print(\"a-b-c\".split(\"-\"))",
+    "options": ["['a-b-c']", "['a', 'b', 'c']", "a b c", "['a', '-', 'b', '-', 'c']"],
+    "answer": [1],
+    "explain": "split('-') cuts the string at every hyphen and returns the pieces as a list."
+  },
+  {
+    "id": "c3-04",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What happens when this runs?",
+    "code": "s = \"hello\"\ns[0] = \"H\"\nprint(s)",
+    "options": ["It prints hello", "It prints Hello", "It raises TypeError", "It raises IndexError"],
+    "answer": [2],
+    "explain": "Strings cannot be changed in place. Build a new one instead, for example 'H' + s[1:]."
+  },
+  {
+    "id": "c3-05",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "print(\"  Yes \".strip().lower() == \"yes\")",
+    "options": ["An error", "yes", "False", "True"],
+    "answer": [3],
+    "explain": "strip() removes the surrounding spaces and lower() makes the comparison ignore case."
+  },
+  {
+    "id": "c3-06",
+    "type": "multi",
+    "pool": "quiz",
+    "prompt": "Which of these expressions produce the string 'Python'? Select all that apply.",
+    "code": "",
+    "options": [
+      "'PYTHON'.capitalize()",
+      "'nohtyP'[::-1]",
+      "'Py' + 'thon'",
+      "'python'.title()",
+      "'python'.upper()"
+    ],
+    "answer": [0, 1, 2, 3],
+    "explain": "title() and capitalize() both give 'Python' here, + joins, and a step of -1 reverses. upper() gives 'PYTHON'."
+  },
+  {
+    "id": "c3-07",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "print(\"%s has %d items\" % (\"cart\", 3))",
+    "options": ["An error", "cart has 3 items", "%s has %d items", "cart has 3.0 items"],
+    "answer": [1],
+    "explain": "The old % style replaces %s with a string and %d with a whole number, in order."
+  },
+  {
+    "id": "c3-08",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "print(\"banana\".find(\"na\"), \"banana\".find(\"x\"))",
+    "options": ["3 -1", "2 0", "2 -1", "2 None"],
+    "answer": [2],
+    "explain": "find() returns the position of the first match, or -1 when the text is not found."
+  },
+  {
+    "id": "c3-09",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "print(\", \".join([\"a\", \"b\", \"c\"]))",
+    "options": ["['a', 'b', 'c']", "abc", ", a, b, c", "a, b, c"],
+    "answer": [3],
+    "explain": "join() puts the separator between the items, not before or after them."
+  },
+  {
+    "id": "c3-10",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "print(f\"{0.256:.1%}\")",
+    "options": ["25.6%", "0.3%", "26%", "0.256%"],
+    "answer": [0],
+    "explain": "The % format multiplies by 100 and adds a percent sign; .1 keeps one decimal."
+  },
+  {
+    "id": "c3-11",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "t = str.maketrans(\"ae\", \"43\")\nprint(\"cheese\".translate(t))",
+    "options": ["ch3es3", "ch33s3", "ch44s4", "cheese"],
+    "answer": [1],
+    "explain": "maketrans maps a to 4 and e to 3; translate applies the map to every character."
+  },
+  {
+    "id": "c3-12",
+    "type": "multi",
+    "pool": "exam",
+    "prompt": "Which of these evaluate to True? Select all that apply.",
+    "code": "",
+    "options": ["'Hello'.startswith('h')", "'12.5'.isdigit()", "'abc'.isalpha()", "'123'.isdigit()"],
+    "answer": [2, 3],
+    "explain": "The dot in '12.5' is not a digit, and startswith is case-sensitive."
+  }
+]

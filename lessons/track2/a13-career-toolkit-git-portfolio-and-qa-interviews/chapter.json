@@ -1,0 +1,20 @@
+{
+  "id": "a13",
+  "n": "A13",
+  "title": "Career toolkit: Git, portfolio and QA interviews",
+  "goal": "Present your work the way hiring teams read it: a clean Git history, READMEs that get read, and confident answers in QA automation and QA leadership interviews.",
+  "resources": [
+    ["Conventional Commits", "https://www.conventionalcommits.org/en/v1.0.0/"],
+    [
+      "GitHub Docs: about READMEs",
+      "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes"
+    ],
+    [
+      "GitHub Docs: your profile README",
+      "https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-github-profile/customizing-your-profile/managing-your-profile-readme"
+    ],
+    ["pytest documentation", "https://docs.pytest.org/en/stable/"],
+    ["Playwright: auto-waiting", "https://playwright.dev/python/docs/actionability"]
+  ],
+  "lessons": ["A13.1", "A13.2", "A13.3", "A13.4", "A13.5"]
+}

@@ -1,0 +1,14 @@
+>>> [1, 2] + [3]
+[1, 2, 3]
+>>> "-" * 20
+'--------------------'
+>>> seats = [None] * 4
+>>> seats[2] = "Ada"
+>>> seats
+[None, None, 'Ada', None]
+>>> bool([]), bool([0])
+(False, True)
+>>> [1, 2] + "3"
+Traceback (most recent call last):
+  ...
+TypeError: can only concatenate list (not "str") to list

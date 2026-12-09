@@ -1,0 +1,46 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 4,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(first, middle, last)",
+      "options": ["10 [20, 30, 40] 50", "5 items, more than 3", "10 [21, 30, 40] 50", "'10 [20, 30, 40] 50'"],
+      "answer": 0,
+      "explain": "It prints 10 [20, 30, 40] 50. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 10,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(list(product(\"ab\", [1, 2])))",
+      "options": [
+        "[('a', 1), ('a', 2), ('b', 1), ('b', 2)]",
+        "[('a', 1), ('a', 2), ('b', 1)]",
+        "[1, 2, 3, 4, 5, 6]",
+        "(('a', 1), ('a', 2), ('b', 1), ('b', 2))"
+      ],
+      "answer": 0,
+      "explain": "It prints [('a', 1), ('a', 2), ('b', 1), ('b', 2)]. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "With `from itertools import groupby`, what is `[k for k, _ in groupby(\"aabbca\")]`?",
+    "options": [
+      "`['a', 'a', 'b', 'b', 'c', 'a']`",
+      "`[('a', 3), ('b', 2), ('c', 1)]`",
+      "`['a', 'b', 'c', 'a']`",
+      "`['a', 'b', 'c']`"
+    ],
+    "answer": 2,
+    "explain": "`groupby` groups only neighbouring equal items, so sort by the key first if you want one group per key."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What does `{**{\"size\": \"S\"}, **{\"size\": \"M\"}}` give?",
+    "options": ["`{'size': 'M'}`", "`ERROR: TypeError`", "`{'size': 'S'}`", "`{'size': ['S', 'M']}`"],
+    "answer": 0,
+    "explain": "When dictionaries are merged, later keys win."
+  }
+}

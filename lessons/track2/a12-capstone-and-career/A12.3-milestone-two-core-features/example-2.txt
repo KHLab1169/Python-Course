@@ -1,0 +1,21 @@
+Title: Reject overlapping shifts for the same employee (#12)
+
+What
+- POST /api/shifts returns 409 with "<name> already works then."
+  when the new shift overlaps an existing one for that employee/day.
+- The board shows the message in a role="alert" box; nothing is saved.
+
+Why
+- Spec v1, must-have 2. Double-booking was the managers' #1 complaint.
+
+How
+- overlaps() uses strict comparisons, so back-to-back shifts are allowed.
+- Check runs inside the same transaction as the insert.
+
+Tests
+- Unit: 6 boundary cases for overlaps() (back-to-back, 1 min, nested...).
+- API: 409 status and message; other employees may overlap.
+- Browser: the error appears and the list is unchanged.
+
+Not in this PR
+- Editing existing shifts (tracked as #14).

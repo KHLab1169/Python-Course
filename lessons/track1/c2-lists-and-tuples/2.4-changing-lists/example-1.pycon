@@ -1,0 +1,11 @@
+>>> todo = ["email", "call bank", "shop", "gym"]
+>>> todo[1] = "call Ada"
+>>> del todo[-1]
+>>> todo
+['email', 'call Ada', 'shop']
+>>> todo[1:2] = ["call Ada", "book flights", "pack"]
+>>> todo
+['email', 'call Ada', 'book flights', 'pack', 'shop']
+>>> todo[0:0] = ["coffee"]
+>>> todo
+['coffee', 'email', 'call Ada', 'book flights', 'pack', 'shop']

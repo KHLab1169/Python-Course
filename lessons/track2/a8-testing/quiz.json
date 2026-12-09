@@ -1,0 +1,162 @@
+[
+  {
+    "id": "a8-01",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "With default settings, which function in test_math.py will pytest collect as a test?",
+    "code": "",
+    "options": ["def test_add():", "def add_test():", "def check_add():", "def TestAdd():"],
+    "answer": [0],
+    "explain": "pytest collects functions whose names start with test (inside files named test_*.py or *_test.py)."
+  },
+  {
+    "id": "a8-02",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "How many tests does pytest report for this file?",
+    "code": "import pytest\n\n@pytest.mark.parametrize(\"a, b, expected\", [(1, 2, 3), (2, 2, 4), (0, 0, 0)])\ndef test_add(a, b, expected):\n    assert a + b == expected",
+    "options": ["3", "1", "2", "0, because parametrize needs a class"],
+    "answer": [0],
+    "explain": "parametrize generates one test per tuple of arguments."
+  },
+  {
+    "id": "a8-03",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What is a pytest fixture for?",
+    "code": "",
+    "options": [
+      "Providing shared setup (and teardown) to tests that ask for it by parameter name",
+      "Marking tests that are expected to fail",
+      "Running tests in parallel",
+      "Measuring how much code the tests cover"
+    ],
+    "answer": [0],
+    "explain": "A test that lists a fixture's name as a parameter receives the value the fixture returns or yields."
+  },
+  {
+    "id": "a8-04",
+    "type": "multi",
+    "pool": "quiz",
+    "prompt": "Which statements about tmp_path and monkeypatch are true? Select two.",
+    "code": "",
+    "options": [
+      "tmp_path gives each test its own fresh temporary folder",
+      "Changes made with monkeypatch are undone after the test",
+      "tmp_path is one folder shared by every test in the session",
+      "monkeypatch permanently edits your environment variables"
+    ],
+    "answer": [0, 1],
+    "explain": "Both fixtures isolate tests: tmp_path is unique per test and monkeypatch restores everything it changed."
+  },
+  {
+    "id": "a8-05",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What is the result when pytest runs this test?",
+    "code": "import pytest\n\ndef divide(a, b):\n    return a / b\n\ndef test_divide_by_zero():\n    with pytest.raises(ZeroDivisionError):\n        divide(1, 0)",
+    "options": [
+      "It passes",
+      "It fails with ZeroDivisionError",
+      "It errors because divide raised an exception",
+      "It is skipped"
+    ],
+    "answer": [0],
+    "explain": "pytest.raises expects the block to raise that exception; the test fails only if it does not."
+  },
+  {
+    "id": "a8-06",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What is conftest.py used for?",
+    "code": "",
+    "options": [
+      "Sharing fixtures with every test in its folder and below, without importing them",
+      "Configuring the Python interpreter version",
+      "Listing which tests to skip",
+      "Storing test results"
+    ],
+    "answer": [0],
+    "explain": "pytest loads conftest.py automatically, so fixtures defined there are available to nearby tests."
+  },
+  {
+    "id": "a8-07",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this code print?",
+    "code": "from unittest.mock import Mock\n\nm = Mock(return_value=42)\nprint(m(1, x=2), m.call_count)\nm.assert_called_with(1, x=2)\nprint(\"ok\")",
+    "options": ["42 1\nok", "42 0\nok", "None 1\nok", "42 1"],
+    "answer": [0],
+    "explain": "A Mock returns return_value, counts calls, and assert_called_with passes silently when the last call matches."
+  },
+  {
+    "id": "a8-08",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this code print?",
+    "code": "from unittest.mock import Mock\n\nm = Mock(side_effect=[1, ValueError(\"boom\"), 3])\nprint(m())\ntry:\n    m()\nexcept ValueError as e:\n    print(\"caught\", e)\nprint(m())",
+    "options": [
+      "1\ncaught boom\n3",
+      "1\n3",
+      "1\ncaught boom\n1",
+      "It stops with ValueError after printing 1"
+    ],
+    "answer": [0],
+    "explain": "With a list as side_effect, each call takes the next item; an exception instance in the list is raised."
+  },
+  {
+    "id": "a8-09",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "app.py contains from requests import get and calls get(url). What should your test patch?",
+    "code": "",
+    "options": ["\"app.get\"", "\"requests.get\"", "\"get\"", "\"requests.app.get\""],
+    "answer": [0],
+    "explain": "Patch the name where it is looked up. The import copied the function into app's namespace, so app.get is what runs."
+  },
+  {
+    "id": "a8-10",
+    "type": "multi",
+    "pool": "exam",
+    "prompt": "A fixture is declared with @pytest.fixture(scope=\"module\") and uses yield. Which statements are true? Select two.",
+    "code": "",
+    "options": [
+      "It is created once per test module and reused by the tests in it",
+      "The code after yield runs once, after the last test in that module",
+      "It is recreated for every test function",
+      "Only one test may use it"
+    ],
+    "answer": [0, 1],
+    "explain": "Scope controls how often the fixture is built; teardown after yield runs when that scope ends."
+  },
+  {
+    "id": "a8-11",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does Hypothesis do when one of its property tests fails?",
+    "code": "",
+    "options": [
+      "It shrinks the failing input to a minimal example and reports it",
+      "It retries with the same input until it passes",
+      "It skips the test",
+      "It deletes the failing input from its database and moves on"
+    ],
+    "answer": [0],
+    "explain": "Shrinking turns a random failing case into the simplest one that still fails, which makes the bug easier to see."
+  },
+  {
+    "id": "a8-12",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "Your test suite reaches 100% line coverage. What does that tell you?",
+    "code": "",
+    "options": [
+      "Every line ran at least once during the tests, not that every behaviour is checked",
+      "The code has no bugs",
+      "Every branch and edge case is tested",
+      "The tests have assertions on every line"
+    ],
+    "answer": [0],
+    "explain": "Coverage shows what ran, not what was verified. A test with no assertions still adds coverage."
+  }
+]

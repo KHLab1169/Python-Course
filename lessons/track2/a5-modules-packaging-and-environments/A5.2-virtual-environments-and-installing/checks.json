@@ -1,0 +1,26 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "What does `pip freeze > requirements.txt` record?",
+    "options": [
+      "The version ranges from pyproject.toml.",
+      "Every installed package with its exact version, including indirect dependencies.",
+      "The Python version only.",
+      "Only the packages you installed by name."
+    ],
+    "answer": 1,
+    "explain": "Pinning everything exactly is what makes the environment reproducible on another machine."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What does `uv run pytest` do?",
+    "options": [
+      "Installs pytest globally.",
+      "Runs pytest with the system Python.",
+      "Creates a new project.",
+      "Runs pytest inside the project's environment without activating it."
+    ],
+    "answer": 3,
+    "explain": "uv manages the environment for you; `uv sync` makes a teammate's environment match `uv.lock` exactly."
+  }
+}

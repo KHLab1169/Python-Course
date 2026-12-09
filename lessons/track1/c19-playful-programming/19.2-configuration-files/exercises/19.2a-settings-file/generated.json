@@ -1,0 +1,4 @@
+{
+  "bug": "# --- settings.ini ---\n[greeting]\nmessage = Good morning\nname = Ada\nrepeat = 3\n\n# --- greet.py ---\nimport configparser\n\nconfig = configparser.ConfigParser()\nconfig.read(\"settings.ini\")                       # the file next to the program\n\nmessage = config[\"greeting\"][\"message\"]\nname = config[\"greeting\"][\"name\"]\nrepeat = config.getint(\"greeting\", \"repeat\")      # convert \"3\" to 3\n\nfor _ in range(repeat - 1):\n    print(f\"{message}, {name}!\")\n\n# Output:\n# Good morning, Ada!\n# Good morning, Ada!\n# Good morning, Ada!\n# Change settings.ini (no code changes) and run it again to see the difference.\n",
+  "bugLine": 17
+}

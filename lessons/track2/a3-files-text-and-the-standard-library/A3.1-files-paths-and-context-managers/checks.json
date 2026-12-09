@@ -1,0 +1,41 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 14,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(notes.name, notes.suffix, notes.stem)",
+      "options": ["2 second line", "'day1.txt .txt day1'", "day1.txt .txt day1", "day1.txt .txt day2"],
+      "answer": 2,
+      "explain": "It prints day1.txt .txt day1. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 16,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(\"closed:\", f.closed)",
+      "options": ["day1.txt .txt day1", "closed: True", "closed: False", "'closed: True'"],
+      "answer": 1,
+      "explain": "It prints closed: True. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "With `from pathlib import Path`, what is `Path(\"project/README.md\").suffix`?",
+    "options": ["`'README'`", "`'README.md'`", "`'.md'`", "`'md'`"],
+    "answer": 2,
+    "explain": "`suffix` includes the dot. `stem` is the name without it, and `name` is the whole file name."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Text is written in UTF-8 and read back as ASCII. What happens with a non-ASCII character?",
+    "options": [
+      "A UnicodeDecodeError: the bytes don't mean anything in the wrong encoding.",
+      "It is converted to the closest ASCII letter.",
+      "Python detects the encoding automatically.",
+      "The character is silently dropped."
+    ],
+    "answer": 0,
+    "explain": "Always state the encoding when opening text files (`encoding=\"utf-8\"`), so reading and writing agree."
+  }
+}

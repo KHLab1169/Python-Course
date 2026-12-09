@@ -1,0 +1,4 @@
+{
+  "bug": "scores = []\nscores.append(float(input()))\nscores.append(int(input()))\nscores.append(int(input()))\nscores.append(int(input()))\nscores.append(int(input()))\nscores.sort()\nprint(scores[::-1][:3])\nprint(\"lowest:\", scores[0])\n",
+  "bugLine": 2
+}

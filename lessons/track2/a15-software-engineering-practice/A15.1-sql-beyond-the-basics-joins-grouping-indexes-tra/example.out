@@ -1,0 +1,8 @@
+hours per person (LEFT JOIN keeps Linus, who has no shifts):
+  ('Ada', 2, 14)
+  ('Grace', 3, 13)
+  ('Linus', 0, 0)
+teams with more than 10 hours (HAVING filters groups):
+  [('floor', 13), ('kitchen', 14)]
+before index: SCAN shifts
+after index:  SEARCH shifts USING INDEX idx_shifts_staff (staff_id=?)

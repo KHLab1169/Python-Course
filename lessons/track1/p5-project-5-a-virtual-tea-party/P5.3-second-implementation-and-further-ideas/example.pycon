@@ -1,0 +1,8 @@
+>>> '/nick Captain Tea'[1:].partition(' ')
+('nick', ' ', 'Captain Tea')
+>>> '/who'[1:].partition(' ')
+('who', '', '')
+>>> commands = {'who': 'list people', 'nick': 'change name'}
+>>> command, _, arg = '/nick Captain Tea'[1:].partition(' ')
+>>> commands.get(command, 'unknown command'), arg
+('change name', 'Captain Tea')

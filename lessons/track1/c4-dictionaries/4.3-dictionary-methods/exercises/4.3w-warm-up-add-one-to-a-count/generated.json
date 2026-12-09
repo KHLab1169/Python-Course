@@ -1,0 +1,4 @@
+{
+  "bug": "stock = {\"apple\": 3, \"pear\": 0}\nfruit = input()\nstock[fruit] = 1\nprint(stock[fruit])\n",
+  "bugLine": 2
+}

@@ -1,0 +1,40 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 8,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(square(4))",
+      "options": ["32", "-16", "16", "6.25"],
+      "answer": 2,
+      "explain": "It prints 16. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 9,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(square(2.5))",
+      "options": ["3.125", "6.25", "16", "7.25"],
+      "answer": 1,
+      "explain": "It prints 6.25. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "predict",
+    "q": "`show_fahrenheit` prints its answer but has no `return`. What does `print(\"show_fahrenheit returned\", show_fahrenheit(30))` end with?",
+    "options": [
+      "`show_fahrenheit returned`",
+      "`show_fahrenheit returned None`",
+      "`show_fahrenheit returned 86.0`"
+    ],
+    "answer": 1,
+    "explain": "A function without `return` gives back `None`. It printed 86.0 itself, but the caller receives nothing it can use."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Given `def is_even(n): return n % 2 == 0`, what does `is_even(7)` return?",
+    "options": ["`False`", "`True`", "`1`", "`None`"],
+    "answer": 0,
+    "explain": "A function can return the result of a condition directly. 7 % 2 is 1, so the comparison is False."
+  }
+}

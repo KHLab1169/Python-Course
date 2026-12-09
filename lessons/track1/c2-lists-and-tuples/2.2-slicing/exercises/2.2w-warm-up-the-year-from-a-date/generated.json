@@ -1,0 +1,4 @@
+{
+  "bug": "date = input()\nprint(date[0:3])\n",
+  "bugLine": 1
+}

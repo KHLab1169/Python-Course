@@ -1,0 +1,21 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Why do the editor's handlers take an optional `event=None` parameter?",
+    "options": [
+      "Key bindings pass an event and buttons don't, so the same function can serve both.",
+      "tkinter requires every function to have a default argument.",
+      "To store the last event for undo.",
+      "Events are always None in tkinter."
+    ],
+    "answer": 0,
+    "explain": "`bind` calls the handler with an event object; a button's `command` calls it with no arguments. A default covers both."
+  },
+  "example-2": {
+    "kind": "pick",
+    "q": "Loading a file that doesn't exist returns an empty document. What is the first line printed?",
+    "options": ["`''`", "`2 lines`", "`Buy tea`"],
+    "answer": 0,
+    "explain": "Catching `FileNotFoundError` and returning `\"\"` lets the editor start with a blank page instead of crashing."
+  }
+}

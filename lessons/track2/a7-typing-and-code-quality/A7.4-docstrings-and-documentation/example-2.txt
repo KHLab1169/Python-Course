@@ -1,0 +1,28 @@
+# tipsplit
+
+Split restaurant bills fairly, down to the cent, from the command line.
+Shares always add up to the exact total.
+
+## Install
+
+    pipx install tipsplit
+
+## Usage
+
+    $ tipsplit 100 3 --tip 15
+    3 people pay: 38.34, 38.33, 38.33  (total 115.00)
+
+## Why
+
+Splitting by hand loses or invents cents. tipsplit gives leftover
+cents to the first people, so the restaurant gets exactly the total.
+
+## Development
+
+    git clone https://github.com/you/tipsplit
+    cd tipsplit && uv sync
+    uv run pytest          # includes the doctests
+
+## Licence
+
+MIT

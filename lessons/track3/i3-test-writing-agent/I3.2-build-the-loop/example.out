@@ -1,0 +1,2 @@
+step 1: model calls add(19, 23) -> 42
+step 2: model says: The answer is 42.

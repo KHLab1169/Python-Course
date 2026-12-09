@@ -1,0 +1,36 @@
+Worked example: a filled-in project brief
+
+Dataset
+  BIXI Montréal trip history (bike-share), open data published by BIXI
+  (bixi.com, "Open data"). One row per trip: start time, end time,
+  start and end station, duration. A separate file lists stations
+  with coordinates. Licence: check the portal's terms before sharing.
+  Alternative sources if this one does not suit you: the Ville de
+  Montréal open-data portal (donnees.montreal.ca) and Statistics
+  Canada tables.
+
+Why this dataset
+  I ride BIXI, so I can sanity-check results against experience,
+  and the data is large enough (millions of rows) to need real pandas
+  skills but small enough for a laptop.
+
+Questions
+  1. When do people ride? Trips per hour of day, weekday vs weekend.
+     Expect: commuter peaks at 8:00 and 17:00 on weekdays, one broad
+     midday hump on weekends. Chart: two lines on one axis.
+  2. Does weather change how long trips are? Median trip duration per
+     day against daily max temperature (join Environment Canada daily
+     data for Montréal). Expect: longer trips on warm days.
+     Chart: scatter with a fitted line.
+  3. Which stations are net sources or sinks? Departures minus arrivals
+     per station, morning rush only. Expect: residential plateaus are
+     sources, downtown is a sink. Chart: top 10 each way, horizontal bars.
+
+Known limits
+  - Trips under 1 minute are probably undocking mistakes: exclude them.
+  - Very long trips (over 3 hours) are likely lost or unreturned bikes.
+  - Season runs roughly April to November, so "year" means season.
+
+Definition of done
+  A notebook that rebuilds every number and chart from the raw files
+  with one command, a README, and a one-paragraph summary.

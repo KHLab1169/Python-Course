@@ -1,0 +1,16 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "With `todo = [\"a\", \"b\", \"c\"]`, what is `todo` after `todo[1:2] = []`?",
+    "options": ["`['a', 'b', 'c']`", "`['a', [], 'c']`", "`['b']`", "`['a', 'c']`"],
+    "answer": 3,
+    "explain": "Assigning an empty list to a slice removes the items in that slice, like `del todo[1]`."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "`a = [1, 2]`, `b = a`, `c = a[:]`, then `a[0] = 9`. What is `(b, c)`?",
+    "options": ["`([9, 2], [9, 2])`", "`([1, 2], [1, 2])`", "`([1, 2], [9, 2])`", "`([9, 2], [1, 2])`"],
+    "answer": 3,
+    "explain": "`b` is a second name for the same list, so it sees the change. `c` is a copy made before the change."
+  }
+}

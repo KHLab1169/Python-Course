@@ -1,0 +1,4 @@
+withdrew 30, balance 70
+InsufficientFunds: Ada has 70, asked for 500
+ValueError: amount must be positive
+[-30]

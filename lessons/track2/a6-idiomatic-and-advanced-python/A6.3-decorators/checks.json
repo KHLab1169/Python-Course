@@ -1,0 +1,45 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 20,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(greet.__name__, \"-\", greet.__doc__)",
+      "options": ["HELLO ADA!", "greet - Return a greeting.", "'greet - Return a greeting.'"],
+      "answer": 1,
+      "explain": "It prints greet - Return a greeting.. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 32,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(c(), c(), c())",
+      "options": ["HELLO ADA!", "1 3 3", "2 2 3", "1 2 3"],
+      "answer": 3,
+      "explain": "It prints 1 2 3. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "pick",
+    "q": "`farewell` was wrapped by a decorator that doesn't use `functools.wraps`. What does its name and docstring show?",
+    "options": [
+      "`wrapper | None - metadata lost without wraps`",
+      "`farewell | Say goodbye. - metadata lost without wraps`",
+      "`greet | Return a greeting.`"
+    ],
+    "answer": 0,
+    "explain": "Without `@wraps(func)`, the decorated function is really the inner `wrapper`, with its name and no docstring."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "In `@retry(times=3, on=(TimeoutError,))`, what does `retry(times=3, ...)` return?",
+    "options": [
+      "The actual decorator, which then wraps the function.",
+      "The function's result.",
+      "A list of retry attempts.",
+      "The wrapped function directly."
+    ],
+    "answer": 0,
+    "explain": "A decorator with arguments is a function that returns a decorator: one more level of nesting."
+  }
+}

@@ -1,0 +1,12 @@
+>>> book = {"title": "Dune", "author": "Frank Herbert", "year": 1965}
+>>> f"{book['title']} ({book['year']})"
+'Dune (1965)'
+>>> "{title} by {author}".format(**book)
+'Dune by Frank Herbert'
+>>> age = 2026 - book["year"]
+>>> f"{book['title']} is {age} years old"
+'Dune is 61 years old'
+>>> "{title}, {pages} pages".format_map(book)
+Traceback (most recent call last):
+  ...
+KeyError: 'pages'

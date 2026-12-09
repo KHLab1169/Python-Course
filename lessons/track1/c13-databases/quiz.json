@@ -1,0 +1,147 @@
+[
+  {
+    "id": "c13-01",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "import sqlite3\ncon = sqlite3.connect(\":memory:\")\ncon.execute(\"CREATE TABLE books (title TEXT, year INTEGER)\")\ncon.executemany(\"INSERT INTO books VALUES (?, ?)\", [(\"A\", 2001), (\"B\", 1999), (\"C\", 2010)])\nprint(con.execute(\"SELECT COUNT(*) FROM books WHERE year > 2000\").fetchone())",
+    "options": ["(2,)", "(3,)", "2", "[(2,)]"],
+    "answer": [0],
+    "explain": "fetchone() returns one row as a tuple, even when it holds a single value. Two books are newer than 2000."
+  },
+  {
+    "id": "c13-02",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "import sqlite3\ncon = sqlite3.connect(\":memory:\")\ncon.execute(\"CREATE TABLE t (name TEXT)\")\ncon.execute(\"INSERT INTO t VALUES (?)\", (\"Ana\",))\nprint(con.execute(\"SELECT name FROM t\").fetchall())",
+    "options": ["('Ana',)", "[('Ana',)]", "['Ana']", "Ana"],
+    "answer": [1],
+    "explain": "fetchall() returns a list of rows, and each row is a tuple."
+  },
+  {
+    "id": "c13-03",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Why should you pass values with ? placeholders instead of building SQL with f-strings?",
+    "code": "",
+    "options": [
+      "f-strings do not work in Python 3",
+      "Placeholders are shorter to type",
+      "Placeholders stop user input from changing the SQL itself (SQL injection)",
+      "Placeholders create the table automatically"
+    ],
+    "answer": [2],
+    "explain": "The database treats placeholder values as data only, so text like '); DROP TABLE ... can never run as SQL."
+  },
+  {
+    "id": "c13-04",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What happens when this runs?",
+    "code": "import sqlite3\ncon = sqlite3.connect(\":memory:\")\ncon.execute(\"CREATE TABLE t (name TEXT)\")\ncon.execute(\"INSERT INTO t VALUES (?)\", (\"Ana\"))",
+    "options": [
+      "It inserts the name Ana",
+      "It silently does nothing",
+      "It inserts three rows: A, n and a",
+      "It raises sqlite3.ProgrammingError"
+    ],
+    "answer": [3],
+    "explain": "(\"Ana\") is just a string in brackets, not a tuple, so sqlite3 sees three values for one placeholder. Write (\"Ana\",) instead."
+  },
+  {
+    "id": "c13-05",
+    "type": "multi",
+    "pool": "quiz",
+    "prompt": "Which statements about commit() are true? Select all that apply.",
+    "code": "",
+    "options": [
+      "Changes made with INSERT or UPDATE are not saved to the database file until you commit",
+      "SELECT queries return no rows until you commit",
+      "commit() also closes the connection",
+      "Using the connection in a with block commits when the block succeeds"
+    ],
+    "answer": [0, 3],
+    "explain": "Reading needs no commit. A with con: block commits on success and rolls back on error, but it does not close the connection."
+  },
+  {
+    "id": "c13-06",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "import sqlite3\ncon = sqlite3.connect(\":memory:\")\ncon.execute(\"CREATE TABLE t (x INTEGER)\")\nprint(con.execute(\"SELECT x FROM t\").fetchone())",
+    "options": ["[]", "None", "It raises StopIteration", "()"],
+    "answer": [1],
+    "explain": "When there are no (more) rows, fetchone() returns None."
+  },
+  {
+    "id": "c13-07",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "import sqlite3\ncon = sqlite3.connect(\":memory:\")\ncon.execute(\"CREATE TABLE food (name TEXT, cal INTEGER)\")\ncon.executemany(\"INSERT INTO food VALUES (?, ?)\", [(\"apple\", 95), (\"bread\", 265), (\"egg\", 78)])\nfor (name,) in con.execute(\"SELECT name FROM food WHERE cal < ? ORDER BY cal\", (100,)):\n    print(name, end=\" \")",
+    "options": ["apple egg", "egg", "egg apple", "apple egg bread"],
+    "answer": [2],
+    "explain": "Only foods under 100 calories match, and ORDER BY cal sorts them from lowest to highest."
+  },
+  {
+    "id": "c13-08",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "import sqlite3\ncon = sqlite3.connect(\":memory:\")\ncon.execute(\"CREATE TABLE t (x INTEGER)\")\ncon.executemany(\"INSERT INTO t VALUES (?)\", [(1,), (2,), (3,)])\nprint(con.execute(\"SELECT SUM(x), MAX(x) FROM t\").fetchone())",
+    "options": ["[6, 3]", "(3, 6)", "6 3", "(6, 3)"],
+    "answer": [3],
+    "explain": "Both aggregates come back in one row, in the order they appear in the SELECT."
+  },
+  {
+    "id": "c13-09",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "import sqlite3\ncon = sqlite3.connect(\":memory:\")\ncon.row_factory = sqlite3.Row\ncon.execute(\"CREATE TABLE p (name TEXT, age INTEGER)\")\ncon.execute(\"INSERT INTO p VALUES ('Kim', 41)\")\nrow = con.execute(\"SELECT * FROM p\").fetchone()\nprint(row[\"name\"], row[1])",
+    "options": ["Kim 41", "Kim Kim", "It raises TypeError", "('Kim', 41) 41"],
+    "answer": [0],
+    "explain": "With row_factory = sqlite3.Row, rows can be read by column name or by position."
+  },
+  {
+    "id": "c13-10",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "import sqlite3\ncon = sqlite3.connect(\":memory:\")\ncon.execute(\"CREATE TABLE t (id INTEGER PRIMARY KEY, name TEXT)\")\ncon.execute(\"INSERT INTO t (name) VALUES ('a')\")\ncur = con.execute(\"INSERT INTO t (name) VALUES ('b')\")\nprint(cur.lastrowid)",
+    "options": ["0", "2", "1", "None"],
+    "answer": [1],
+    "explain": "An INTEGER PRIMARY KEY is filled in automatically, and lastrowid gives the id of the row just inserted."
+  },
+  {
+    "id": "c13-11",
+    "type": "multi",
+    "pool": "exam",
+    "prompt": "A user types Robert'); DROP TABLE students;-- as their name. Which ways of inserting it are safe? Select all that apply.",
+    "code": "",
+    "options": [
+      "con.execute(\"INSERT INTO s VALUES (?)\", (name,))",
+      "con.execute(f\"INSERT INTO s VALUES ('{name}')\")",
+      "con.execute(\"INSERT INTO s VALUES ('%s')\" % name)",
+      "con.execute(\"INSERT INTO s VALUES (:n)\", {\"n\": name})"
+    ],
+    "answer": [0, 3],
+    "explain": "Both placeholder styles (? and :name) pass the text as data. Building the SQL string yourself lets the quote end the value and run the rest as SQL."
+  },
+  {
+    "id": "c13-12",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "When importing a CSV file into a table, what does executemany() give you?",
+    "code": "",
+    "options": [
+      "It commits after every single row",
+      "It checks that every value has the right type",
+      "It creates the table from the CSV header",
+      "It runs the same statement once for every row you pass, in one call"
+    ],
+    "answer": [3],
+    "explain": "executemany() repeats one parameterised statement over a sequence of rows. Creating tables and committing are still your job."
+  }
+]

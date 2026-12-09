@@ -1,0 +1,2 @@
+{'error': 'could not reach the service'}
+https://api.example.com/v1/weather?city=Saint-J%C3%A9r%C3%B4me&units=metric

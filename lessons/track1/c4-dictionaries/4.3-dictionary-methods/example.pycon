@@ -1,0 +1,17 @@
+>>> stock = {'apples': 5, 'pears': 0}
+>>> stock.get('plums')
+>>> stock.get('plums', 0)
+0
+>>> stock.setdefault('kiwis', 12)
+12
+>>> list(stock.keys())
+['apples', 'pears', 'kiwis']
+>>> list(stock.items())
+[('apples', 5), ('pears', 0), ('kiwis', 12)]
+>>> stock.pop('pears')
+0
+>>> stock.update({'apples': 8, 'figs': 3})
+>>> stock
+{'apples': 8, 'kiwis': 12, 'figs': 3}
+>>> dict.fromkeys(['a', 'b'], 0)
+{'a': 0, 'b': 0}

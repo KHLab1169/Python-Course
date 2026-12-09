@@ -1,0 +1,34 @@
+# --- .pre-commit-hooks.yaml ---
+# Published in the repo-auditor repository so other projects can use the hook
+- id: repo-auditor
+  name: repo-auditor (leaked secrets)
+  description: Blocks commits that contain credentials
+  entry: repo-auditor
+  language: python
+  types: [text]
+  pass_filenames: true
+
+# --- example/.pre-commit-config.yaml ---
+# In a project that wants to use the hook
+repos:
+  - repo: https://github.com/YOUR-USER/repo-auditor
+    rev: v0.1.0
+    hooks:
+      - id: repo-auditor
+
+# --- example/.github/workflows/audit.yml ---
+# Full scan in CI: working tree, git history and dependencies
+name: audit
+on: [push, pull_request]
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # full history, so --history sees every commit
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install git+https://github.com/YOUR-USER/repo-auditor@v0.1.0
+      - run: repo-auditor . --history --deps

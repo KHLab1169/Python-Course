@@ -1,0 +1,9 @@
+{
+  "bug": "def initials(full_name):\n    return \"\".join(w[0].upper() + \".\" for w in full_name.split(\" \"))\n",
+  "bugLine": 2,
+  "mutants": [
+    "def initials(full_name):\n    return \"\".join(w[0].upper() + \".\" for w in full_name.split(\" \"))\n",
+    "def initials(full_name):\n    return \"\".join(w[0] + \".\" for w in full_name.split())\n",
+    "def initials(full_name):\n    \"\"\"Return the initials of full_name, like A.K.L.\"\"\"\n    return \"\".join(word[1].upper() + \".\" for word in full_name.split())\n"
+  ]
+}

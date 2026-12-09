@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "predict",
+    "q": "Nine fetches of 0.1 seconds each run under `asyncio.Semaphore(3)`. What is the highest concurrency observed?",
+    "options": [
+      "`never more than 3 at once: 9 | took about 3 rounds: True`",
+      "`never more than 3 at once: 3 | took about 3 rounds: False`",
+      "`never more than 3 at once: 3 | took about 3 rounds: True`"
+    ],
+    "answer": 2,
+    "explain": "Only three tasks hold the semaphore at once, so nine tasks finish in three rounds of 0.1 seconds."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What happens to the other tasks in a TaskGroup when one of them fails?",
+    "options": [
+      "They are cancelled, and the error comes out as an exception group, handled with `except*`.",
+      "The program exits immediately.",
+      "They keep running and the error is ignored.",
+      "The failed task is retried automatically."
+    ],
+    "answer": 0,
+    "explain": "TaskGroups guarantee that no task outlives the block; a failure cancels the rest so nothing runs unsupervised."
+  }
+}

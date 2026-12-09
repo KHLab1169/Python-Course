@@ -1,0 +1,26 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "In a STAR story, which part should take the most time?",
+    "options": [
+      "Task: the job description.",
+      "Action: what you did and why.",
+      "Situation: background about the company.",
+      "Result: what the team achieved without you."
+    ],
+    "answer": 1,
+    "explain": "Interviewers are assessing your judgement and skills, which show in your actions. Keep the setup short and end with a measurable result."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why agree on release criteria at the start of a release cycle rather than at the end?",
+    "options": [
+      "Testers can stop testing once the criteria exist.",
+      "Criteria written early are shorter.",
+      "Under deadline pressure, a pre-agreed checklist settles \"can we ship?\" instead of a tense debate.",
+      "It's required by Agile."
+    ],
+    "answer": 2,
+    "explain": "Decisions made calmly, before the pressure, are better and easier to defend; the criteria also show leadership the quality bar in advance."
+  }
+}

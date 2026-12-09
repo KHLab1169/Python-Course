@@ -1,0 +1,9 @@
+test_cannot_overdraw (__main__.AccountTest.test_cannot_overdraw) ... ok
+test_deposit_adds (__main__.AccountTest.test_deposit_adds) ... ok
+test_rejects_negative_deposit (__main__.AccountTest.test_rejects_negative_deposit) ... ok
+test_withdraw_subtracts (__main__.AccountTest.test_withdraw_subtracts) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests
+
+OK

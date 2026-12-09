@@ -1,0 +1,16 @@
+>>> point = (3, 4)
+>>> x, y = point
+>>> first, *middle, last = [10, 20, 30, 40, 50]
+>>> first, middle, last
+(10, [20, 30, 40], 50)
+>>> a, b = 1, 2
+>>> a, b = b, a
+>>> a, b
+(2, 1)
+>>> name, (lat, lon) = ("Port of Spain", (10.65, -61.52))
+>>> lat
+10.65
+>>> x, y = [1, 2, 3]
+Traceback (most recent call last):
+  ...
+ValueError: too many values to unpack (expected 2, got 3)

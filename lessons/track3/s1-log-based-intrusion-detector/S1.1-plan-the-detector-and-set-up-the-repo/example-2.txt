@@ -1,0 +1,15 @@
+# README: Detection rules (v1)
+
+| Rule            | Fires when                                              | Default        |
+|-----------------|---------------------------------------------------------|----------------|
+| brute-force     | >= 5 failed logins from one IP within 60 s              | 5 / 60 s       |
+| user-enum       | >= 4 distinct usernames tried from one IP within 300 s  | 4 / 300 s      |
+| guess-succeeded | a successful login from an IP with >= 3 recent failures | 3 / 600 s      |
+| web-scanner     | >= 3 requests for known probe paths from one IP         | 3 / 120 s      |
+
+Must NOT fire on:
+- one user mistyping a password twice, then logging in
+- cron, systemd and other non-auth lines
+- a monitoring service hitting /health every 10 s
+
+Thresholds are read from config.toml, never hard-coded.

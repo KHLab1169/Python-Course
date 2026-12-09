@@ -1,0 +1,21 @@
+{
+  "example-1": {
+    "kind": "pick",
+    "q": "The package isn't installed, so its metadata can't be found. What does `--version` print?",
+    "options": ["`exit code 0`", "`logtool 0.0.0+unknown`", "`analysing 2 file(s)`"],
+    "answer": 1,
+    "explain": "`importlib.metadata.version` raises PackageNotFoundError when the package isn't installed, and the fallback keeps the tool working."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What is the most persuasive part of a project README, according to the lesson?",
+    "options": [
+      "A long list of features.",
+      "A history of every version.",
+      "The license text.",
+      "Real example output, showing what the tool actually does."
+    ],
+    "answer": 3,
+    "explain": "A stranger decides in seconds whether a tool is useful; a real example answers that faster than any description."
+  }
+}

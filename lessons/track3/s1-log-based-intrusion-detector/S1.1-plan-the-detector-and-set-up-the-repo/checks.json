@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "pick",
+    "q": "A cron job line appears in the auth log. How is it classified?",
+    "options": [
+      "`Nov 20 09:14:02  failed       user=admin  ip=203.0.113.9`",
+      "`Nov 20 09:21:00  (ignored)`",
+      "`Nov 20 09:20:44  accepted     user=kev    ip=198.51.100.4`"
+    ],
+    "answer": 1,
+    "explain": "Lines that match no pattern are explicitly ignored rather than causing errors."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why write \"cases that must not fire\" next to the detection rules?",
+    "options": [
+      "They keep false positives low, which decides whether anyone will actually run the tool.",
+      "They replace the need for tests.",
+      "They're required by syslog.",
+      "They make the tool faster."
+    ],
+    "answer": 0,
+    "explain": "A detector that cries wolf gets switched off. Explicit quiet cases become tests that guard against noise."
+  }
+}

@@ -1,0 +1,23 @@
+>>> nums = [5, 2, 9]
+>>> nums.append(2)
+>>> nums
+[5, 2, 9, 2]
+>>> nums.count(2)
+2
+>>> nums.extend([7, 1])
+>>> nums.index(9)
+2
+>>> nums.insert(0, 100)
+>>> nums.pop()
+1
+>>> nums.remove(2)
+>>> nums
+[100, 5, 9, 2, 7]
+>>> nums.sort()
+>>> nums
+[2, 5, 7, 9, 100]
+>>> result = nums.reverse()
+>>> print(result)
+None
+>>> sorted("banana")
+['a', 'a', 'a', 'b', 'n', 'n']

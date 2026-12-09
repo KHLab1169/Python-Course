@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "How did the test find the form fields and the confirmation message?",
+    "options": [
+      "By CSS class names.",
+      "By pixel coordinates.",
+      "By label and by role, the way a person perceives the page.",
+      "By the order of elements in the HTML."
+    ],
+    "answer": 2,
+    "explain": "User-facing locators survive redesigns and also check that the page is accessible."
+  },
+  "example-2": {
+    "kind": "pick",
+    "q": "The email field receives \"not-an-email\". What message appears?",
+    "options": [
+      "`'ada@example.com'    -> Welcome!`",
+      "`'not-an-email'       -> Please enter a valid email.`",
+      "`title: Signup`"
+    ],
+    "answer": 1,
+    "explain": "The script fills the form like a user would and reads back the message the page shows."
+  }
+}

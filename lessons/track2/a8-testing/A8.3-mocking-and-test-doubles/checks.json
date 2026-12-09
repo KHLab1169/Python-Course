@@ -1,0 +1,46 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 26,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(\"raised:\", e)",
+      "options": ["calls recorded: 1", "'raised: smtp down'", "raised: smtp down"],
+      "answer": 2,
+      "explain": "It prints raised: smtp down. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 27,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(\"calls recorded:\", failing.send.call_count)",
+      "options": ["calls recorded: 1", "calls recorded: 2", "raised: smtp down", "'calls recorded: 1'"],
+      "answer": 0,
+      "explain": "It prints calls recorded: 1. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "What does `Mock(side_effect=[receipt, PaymentError()])` do on its second call?",
+    "options": [
+      "It raises the PaymentError.",
+      "It returns None.",
+      "It returns the PaymentError object.",
+      "It returns the receipt again."
+    ],
+    "answer": 0,
+    "explain": "A list of side effects is consumed one per call; an exception in the list is raised instead of returned."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "`shop.py` does `from clock import now`. Which target should `patch` replace?",
+    "options": [
+      "`\"now\"`.",
+      "`\"datetime.now\"`.",
+      "`\"shop.now\"`, where the name is looked up.",
+      "`\"clock.now\"`, where it is defined."
+    ],
+    "answer": 2,
+    "explain": "`from clock import now` copies the reference into `shop`. Patching `clock.now` doesn't change `shop`'s copy. Injecting the clock avoids patching altogether."
+  }
+}

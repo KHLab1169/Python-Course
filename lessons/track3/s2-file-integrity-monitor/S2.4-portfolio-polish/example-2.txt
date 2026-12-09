@@ -1,0 +1,24 @@
+## Scheduled scans
+
+Scan every hour and email a report only when something changed
+(exit code 1 = changes, 0 = none, 2 = error):
+
+    # crontab -e
+    17 * * * *  fim scan --policy /etc/fim/policy.toml --report /var/log/fim/latest.txt \
+                || mail -s "FIM: changes on $(hostname)" you@example.com < /var/log/fim/latest.txt
+
+Or as a systemd timer:
+
+    # /etc/systemd/system/fim.timer
+    [Timer]
+    OnCalendar=hourly
+    RandomizedDelaySec=10m
+    Persistent=true
+
+## Real-time mode
+
+    fim watch --policy /etc/fim/policy.toml     # inotify via watchdog, debounced
+
+## What it does not protect against
+- An attacker with root on this host can stop the monitor; keep the
+  signing key and reports on another machine.

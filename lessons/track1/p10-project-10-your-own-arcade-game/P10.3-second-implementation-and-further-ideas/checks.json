@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "pick",
+    "q": "The game is paused and the player presses the left arrow. What is the new state?",
+    "options": [
+      "`playing    + hit     -> game_over`",
+      "`paused     + p       -> playing`",
+      "`paused     + left    -> paused`"
+    ],
+    "answer": 2,
+    "explain": "Events with no entry in the transition table leave the state unchanged."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why do the difficulty functions use `min` and `max` limits?",
+    "options": [
+      "To make the code shorter.",
+      "pygame can't handle large numbers.",
+      "So the game can't become impossible however high the score goes.",
+      "To reset the score."
+    ],
+    "answer": 2,
+    "explain": "Caps keep the speed and spawn rate within playable bounds, and keeping tuning numbers in one place makes balancing easy."
+  }
+}

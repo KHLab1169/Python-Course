@@ -1,0 +1,12 @@
+{
+  "id": "p8",
+  "n": "P8",
+  "book": 27,
+  "title": "Project 8: File sharing with XML-RPC",
+  "goal": "Share files between computers with a simple peer-to-peer program.",
+  "resources": [
+    ["xmlrpc.server", "https://docs.python.org/3/library/xmlrpc.server.html"],
+    ["xmlrpc.client", "https://docs.python.org/3/library/xmlrpc.client.html"]
+  ],
+  "lessons": ["P8.1", "P8.2", "P8.3"]
+}

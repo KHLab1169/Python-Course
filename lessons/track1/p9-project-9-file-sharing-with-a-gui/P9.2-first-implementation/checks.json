@@ -1,0 +1,21 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Why does `on_fetch` accept an optional `event` argument?",
+    "options": [
+      "To log every keypress.",
+      "The same function handles both the button (no event) and the Enter key binding (with an event).",
+      "It stores the event for undo.",
+      "tkinter requires it for every function."
+    ],
+    "answer": 1,
+    "explain": "Key bindings pass an event object, button commands don't; a default parameter covers both."
+  },
+  "example-2": {
+    "kind": "pick",
+    "q": "After a song is fetched into the shared folder, what does the refreshed list show?",
+    "options": ["`['map.png', 'recipe.txt', 'song.mp3']`", "`['song.mp3']`", "`['map.png', 'recipe.txt']`"],
+    "answer": 0,
+    "explain": "Rereading the folder each time keeps the list honest, showing what's really there."
+  }
+}

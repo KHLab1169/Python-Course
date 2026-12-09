@@ -1,0 +1,13 @@
+>>> temp = 22
+>>> 18 <= temp <= 24
+True
+>>> temp < 0 or temp > 35
+False
+>>> not (temp > 30)
+True
+>>> x = 0
+>>> x != 0 and 10 / x > 2
+False
+>>> username = ""
+>>> username or "anonymous"
+'anonymous'

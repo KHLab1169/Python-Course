@@ -1,0 +1,2 @@
+n= 10,000  best   0.21 ms  median   0.22 ms
+n=100,000  best   5.98 ms  median   6.47 ms

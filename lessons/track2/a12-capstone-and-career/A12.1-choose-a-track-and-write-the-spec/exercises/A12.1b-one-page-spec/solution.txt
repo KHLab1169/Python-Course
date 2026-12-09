@@ -1,0 +1,37 @@
+Shelf: one-page spec                                        v1, Nov 2026
+
+Problem
+  I track what I read across three apps and a notes file. I want one
+  place that knows what I'm reading, what I finished and how I rated it.
+
+Users
+  Me first; the API should work for any client (CLI, web, phone shortcut).
+
+Scope (v1 must-haves)
+  1. Add a book (title, author) and list books, filtered by status.
+  2. Move a book through statuses: want -> reading -> finished or abandoned.
+     Invalid moves are refused with a clear error.
+  3. Rate a finished book 1-5.
+  4. Stats: count per status, books finished per month, average rating.
+  5. API documented at /docs; data stored in SQLite locally, Postgres when deployed.
+
+Out of scope (v1)
+  Multiple users and login, search, importing from other apps, a web
+  front end, recommendations. Each is a possible v2 item.
+
+Milestones
+  M1  Walking skeleton: add/list books, CI green, deployed     week 1
+  M2  Statuses and ratings with rules and tests                week 2-3
+  M3  Stats endpoint, error handling, docs pass                week 4
+  M4  Polish: README, architecture sketch, release v1.0.0      week 5
+
+Definition of done
+  - All v1 behaviours covered by tests; CI (ruff, mypy --strict, pytest) green.
+  - Coverage at least 90 %.
+  - Deployed at a public URL; /health returns ok.
+  - A stranger can clone, install and run it in five minutes from the README.
+  - A two-minute demo video exists.
+
+Risks and mitigations
+  Scope creep -> anything new goes to the v2 list first.
+  Deployment surprises -> deploy in week 1, not week 5.

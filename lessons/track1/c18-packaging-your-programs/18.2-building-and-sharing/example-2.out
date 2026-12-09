@@ -1,0 +1,7 @@
+name=teatime version=0.1.0 python=py3 abi=none platform=any
+  teatime/__init__.py
+  teatime/cli.py
+  teatime-0.1.0.dist-info/METADATA
+  teatime-0.1.0.dist-info/entry_points.txt
+[console_scripts]
+teatime = teatime.cli:main

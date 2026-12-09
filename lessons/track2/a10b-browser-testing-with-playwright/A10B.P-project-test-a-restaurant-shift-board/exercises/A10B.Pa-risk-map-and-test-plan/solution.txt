@@ -1,0 +1,35 @@
+Risk map: shift board (highest risk first)
+
+1. Tip split loses or invents cents
+   Who it hurts: every server, every night. Money errors destroy trust fast.
+   Layer: API. Many totals and head counts, fast, with exact Decimal checks.
+   Cases: equal hours (thirds), one cent, odd totals, zero, a big night;
+   shares must always sum to the total and differ by at most one cent.
+
+2. Tip split ignores hours, or counts them wrong
+   Who it hurts: whoever worked the long shift.
+   Layer: API. 8 h and 4 h must give 2:1; hours on several days must add up.
+
+3. Overlapping or impossible shifts are accepted
+   Who it hurts: managers (double-booked staff), payroll later on.
+   Layer: API, at the edges: overlaps the end, sits inside, starts exactly
+   when the other ends (allowed), ends exactly when it starts (allowed),
+   ends before it starts, zero length, bad day, bad time format.
+
+4. A refused shift still changes the schedule
+   Layer: API (nothing stored after a 400 or 409) and browser (the table is
+   unchanged and the error is shown).
+
+5. The add-shift form or the tip form is broken in the browser
+   Layer: browser, one happy path each. Keep this layer small: it is the
+   slowest and most fragile, and the API tests already cover the rules.
+
+6. Bad tip input (letters, negative, three decimals) crashes the page
+   Layer: API, parametrized; 400 every time.
+
+Not tested here, and why: styling and layout (low risk, changes often),
+time zones (the app stores plain times, no dates yet). Revisit both when the
+app grows.
+
+Done when: every rule above has a test that fails if the rule breaks
+(checked by planting a bug), and the suite runs in CI in under 2 minutes.

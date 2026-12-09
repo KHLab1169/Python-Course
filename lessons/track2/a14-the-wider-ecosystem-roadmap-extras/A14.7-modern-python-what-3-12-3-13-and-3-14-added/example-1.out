@@ -1,0 +1,7 @@
+Shift(who='Ada', hours=6) -> Shift(who='Ada', hours=8)
+('out', 'in')
+[('mon', 'tue'), ('wed', 'thu'), ('fri',)]
+16
+could not double 'eight'
+could not double None
+running on Python 3.14

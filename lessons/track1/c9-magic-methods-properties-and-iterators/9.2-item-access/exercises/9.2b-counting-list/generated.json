@@ -1,0 +1,7 @@
+{
+  "bug": "class CounterList(list):\n    def __init__(self, *args):\n        super().__init__(*args)          # let list do its normal setup\n        self.reads = 0\n\n    def __getitem__(self, index):\n        self.reads += 2                  # count the read\n        return super().__getitem__(index)\n\n\ncl = CounterList(range(10))\nprint(cl[2] + cl[4])     # 6\nprint(cl.reads)          # 2\ncl.reverse()             # every list method still works\nprint(cl[0], cl.reads)   # 9 3\n",
+  "bugLine": 7,
+  "mutants": [
+    "class CounterList(list):\n    def __init__(self, *args):\n        super().__init__(*args)          # let list do its normal setup\n        self.reads = 0\n\n    def __getitem__(self, index):\n        self.reads += 2                  # count the read\n        return super().__getitem__(index)\n\n\ncl = CounterList(range(10))\nprint(cl[2] + cl[4])     # 6\nprint(cl.reads)          # 2\ncl.reverse()             # every list method still works\nprint(cl[0], cl.reads)   # 9 3\n"
+  ]
+}

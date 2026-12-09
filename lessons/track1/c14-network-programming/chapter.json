@@ -1,0 +1,13 @@
+{
+  "id": "c14",
+  "n": "14",
+  "book": 14,
+  "title": "Network programming",
+  "goal": "Talk to other programs over the network with sockets and HTTP.",
+  "resources": [
+    ["Socket programming HOWTO", "https://docs.python.org/3/howto/sockets.html"],
+    ["urllib.request", "https://docs.python.org/3/library/urllib.request.html"],
+    ["socketserver", "https://docs.python.org/3/library/socketserver.html"]
+  ],
+  "lessons": ["14.1", "14.2", "14.3"]
+}

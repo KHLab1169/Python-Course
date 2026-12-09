@@ -1,0 +1,4 @@
+{
+  "bug": "mine = [\"Ada\", \"Grace\", \"Linus\", \"Guido\"]\nyours = [\"Guido\", \"Margaret\", \"Ada\", \"Ken\"]\n\nmy_set = set(mine)\nyour_set = set(yours)\n\nprint(\"Friends in common:\", sorted(my_set & your_set))\nprint(\"Only my friends:  \", sorted(my_set + your_set))\nprint(\"Everyone:         \", sorted(my_set | your_set))\n",
+  "bugLine": 8
+}

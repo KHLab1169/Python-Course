@@ -1,0 +1,9 @@
+>>> from markupsafe import escape
+>>> escape("<script>alert('hi')</script>")
+Markup('&lt;script&gt;alert(&#39;hi&#39;)&lt;/script&gt;')
+>>> escape("Fish & chips")
+Markup('Fish &amp; chips')
+>>> page, per_page = 3, 10
+>>> offset = (page - 1) * per_page
+>>> offset
+20

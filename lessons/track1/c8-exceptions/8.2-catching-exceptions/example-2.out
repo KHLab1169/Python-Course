@@ -1,0 +1,4 @@
+3.0
+no data for kiwis
+bad number for pears (invalid literal for int() with base 10: 'lots')
+cannot split into zero boxes

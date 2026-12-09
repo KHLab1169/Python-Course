@@ -1,0 +1,152 @@
+[
+  {
+    "id": "a11-01",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this code print?",
+    "code": "import numpy as np\n\na = np.array([[1, 2], [3, 4]])\nprint(a + np.array([10, 20]))",
+    "options": ["[[11 22]\n [13 24]]", "[[11 12]\n [23 24]]", "[[11 22 13 24]]", "It raises ValueError"],
+    "answer": [0],
+    "explain": "Broadcasting stretches the 1-D array across each row, so 10 is added to column 0 and 20 to column 1."
+  },
+  {
+    "id": "a11-02",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this code print?",
+    "code": "import numpy as np\n\na = np.array([[1, 2, 3], [4, 5, 6]])\nprint(a.sum(axis=0), a.sum(axis=1))",
+    "options": ["[5 7 9] [ 6 15]", "[ 6 15] [5 7 9]", "21 21", "[5 7 9] [6 15 0]"],
+    "answer": [0],
+    "explain": "axis=0 collapses the rows (one total per column); axis=1 collapses the columns (one total per row)."
+  },
+  {
+    "id": "a11-03",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Why is a vectorised NumPy expression usually much faster than a Python loop?",
+    "code": "",
+    "options": [
+      "The operation runs in compiled code over the whole array instead of one Python step per element",
+      "NumPy uses the GPU automatically",
+      "NumPy skips elements that do not change",
+      "Python loops are disabled for arrays"
+    ],
+    "answer": [0],
+    "explain": "The per-element work happens in C, avoiding the overhead of the Python interpreter on every item."
+  },
+  {
+    "id": "a11-04",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this code print?",
+    "code": "import numpy as np\n\na = np.array([1, 2, 3])\na[0] = 2.9\nprint(a)",
+    "options": ["[2 2 3]", "[2.9 2.  3. ]", "[3 2 3]", "It raises TypeError"],
+    "answer": [0],
+    "explain": "The array has an integer dtype, so the float is truncated to 2 when stored."
+  },
+  {
+    "id": "a11-05",
+    "type": "multi",
+    "pool": "quiz",
+    "prompt": "Which statements about loc and iloc are true? Select two.",
+    "code": "",
+    "options": [
+      "df.loc selects rows and columns by label",
+      "df.iloc selects rows and columns by integer position",
+      "df.loc[0:2] leaves out the row labelled 2",
+      "df.iloc accepts column names"
+    ],
+    "answer": [0, 1],
+    "explain": "Label slices with loc include the end label; iloc works only with positions."
+  },
+  {
+    "id": "a11-06",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this code print?",
+    "code": "import pandas as pd\n\ns = pd.Series([1.0, None, 3.0])\nprint(s.mean(), s.isna().sum())",
+    "options": ["2.0 1", "nan 1", "1.3333333333333333 0", "2.0 0"],
+    "answer": [0],
+    "explain": "pandas skips missing values in mean() by default, and isna() marks the one missing value."
+  },
+  {
+    "id": "a11-07",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this code print?",
+    "code": "import pandas as pd\n\ndf = pd.DataFrame({\"city\": [\"A\", \"B\", \"A\"], \"temp\": [10, 20, 30]})\nprint(df.groupby(\"city\")[\"temp\"].mean().to_dict())",
+    "options": [
+      "{'A': 20.0, 'B': 20.0}",
+      "{'A': 40, 'B': 20}",
+      "{'A': 10.0, 'B': 20.0}",
+      "{'city': ['A', 'B'], 'temp': [20.0, 20.0]}"
+    ],
+    "answer": [0],
+    "explain": "Rows for city A are 10 and 30, whose mean is 20; B has a single row of 20."
+  },
+  {
+    "id": "a11-08",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this code print?",
+    "code": "import pandas as pd\n\nleft = pd.DataFrame({\"id\": [1, 2, 3], \"name\": [\"a\", \"b\", \"c\"]})\nright = pd.DataFrame({\"id\": [2, 3, 4], \"score\": [5, 6, 7]})\ninner = pd.merge(left, right, on=\"id\")\nouter = pd.merge(left, right, on=\"id\", how=\"outer\")\nprint(len(inner), len(outer))",
+    "options": ["2 4", "3 3", "2 2", "4 2"],
+    "answer": [0],
+    "explain": "An inner merge keeps ids present in both (2 and 3); an outer merge keeps every id from either side (1 to 4)."
+  },
+  {
+    "id": "a11-09",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What should you do before sharing an analysis notebook?",
+    "code": "",
+    "options": [
+      "Restart the kernel and run all cells from top to bottom",
+      "Delete all the output cells",
+      "Rename every variable to a single letter",
+      "Save it as a PDF only"
+    ],
+    "answer": [0],
+    "explain": "Running from a clean state proves the notebook does not depend on cells run out of order or deleted."
+  },
+  {
+    "id": "a11-10",
+    "type": "multi",
+    "pool": "exam",
+    "prompt": "Which expressions select the rows where temp > 15 and city is \"A\"? Select two.",
+    "code": "",
+    "options": [
+      "df[(df.temp > 15) & (df.city == \"A\")]",
+      "df.query(\"temp > 15 and city == 'A'\")",
+      "df[df.temp > 15 and df.city == \"A\"]",
+      "df[(df.temp > 15) and (df.city == \"A\")]"
+    ],
+    "answer": [0, 1],
+    "explain": "Python's and cannot combine whole columns; use & with parentheses, or the and keyword inside query()."
+  },
+  {
+    "id": "a11-11",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this code print?",
+    "code": "import pandas as pd\n\ndf = pd.DataFrame({\"region\": [\"N\", \"N\", \"S\"],\n                   \"month\": [\"Jan\", \"Feb\", \"Jan\"],\n                   \"sales\": [1, 2, 3]})\nt = df.pivot_table(index=\"region\", columns=\"month\", values=\"sales\", aggfunc=\"sum\")\nprint(t.shape, t.isna().sum().sum())",
+    "options": ["(2, 2) 1", "(3, 3) 0", "(2, 3) 0", "(2, 2) 0"],
+    "answer": [0],
+    "explain": "Two regions by two months gives a 2 x 2 table, and S has no Feb sales, leaving one missing cell."
+  },
+  {
+    "id": "a11-12",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "Why does df[df.x == np.nan] return no rows even when x has missing values?",
+    "code": "",
+    "options": [
+      "NaN is never equal to anything, not even itself; use df[df.x.isna()]",
+      "np.nan is a string, not a number",
+      "pandas removes missing values before comparing",
+      "Comparisons with == only work on text columns"
+    ],
+    "answer": [0],
+    "explain": "NaN == NaN is False by definition, so equality can never find missing values."
+  }
+]

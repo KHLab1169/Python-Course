@@ -1,0 +1,21 @@
+>>> 3 < 5 < 10
+True
+>>> 'apple' < 'banana'
+True
+>>> a = [1, 2]
+>>> b = [1, 2]
+>>> a == b
+True
+>>> a is b
+False
+>>> x = None
+>>> x is None
+True
+>>> 'py' in 'python'
+True
+>>> 5 > 3 and 2 > 4
+False
+>>> 0 or 'default'
+'default'
+>>> not True
+False

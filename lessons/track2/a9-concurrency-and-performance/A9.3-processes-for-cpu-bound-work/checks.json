@@ -1,0 +1,26 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Why must the worker function live in an importable module and the pool start under `if __name__ == \"__main__\":`?",
+    "options": [
+      "It's needed only on Linux.",
+      "The guard makes processes share memory.",
+      "Functions in the main file run too slowly.",
+      "Worker processes import the module to find the function, and the guard stops them from starting pools of their own."
+    ],
+    "answer": 3,
+    "explain": "Each process is a fresh Python interpreter. It must be able to import the code it runs, without re-running the program's start-up."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why can't a lambda be sent to a process pool?",
+    "options": [
+      "Process pools only accept built-in functions.",
+      "Functions are pickled by name, and a lambda has no importable name.",
+      "Lambdas can't take arguments.",
+      "Lambdas are too large to pickle."
+    ],
+    "answer": 1,
+    "explain": "Workers rebuild a function by importing its module and looking up its name. Use a top-level `def` instead."
+  }
+}

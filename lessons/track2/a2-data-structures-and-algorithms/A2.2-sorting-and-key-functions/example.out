@@ -1,0 +1,8 @@
+2019 Effective Python
+2019 Python Crash Course
+2022 Fluent Python
+Fluent Python
+['Fig', 'apple', 'date', 'pear']
+['apple', 'date', 'Fig', 'pear']
+['Fig', 'pear', 'date', 'apple']
+['pear', 'date', 'apple', 'Fig']

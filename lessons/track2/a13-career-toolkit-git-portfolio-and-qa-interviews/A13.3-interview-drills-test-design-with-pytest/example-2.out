@@ -1,0 +1,3 @@
+ok | stored: True
+mock recorded: call('ada@example.com', 'Welcome!')
+already registered

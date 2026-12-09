@@ -1,0 +1,51 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 8,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(a, c, a is c)",
+      "options": [
+        "[2, 2, 3, 4] [1, 2, 3, 4, 5] False",
+        "[1, 2, 3, 4] [1, 2, 3, 4, 5] True",
+        "[1, 2, 3, 4] [1, 2, 3, 4, 5] False",
+        "[1, 2, 3, 4] True"
+      ],
+      "answer": 2,
+      "explain": "It prints [1, 2, 3, 4] [1, 2, 3, 4, 5] False. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 12,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(x == y, id(x) == id(y))",
+      "options": ["'True True'", "True True", "False False"],
+      "answer": 1,
+      "explain": "It prints True True. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "`b = a = (1, 2)`, then `a += (3,)`. What is `(a, b)`?",
+    "options": [
+      "`((1, 2, 3), (1, 2, 3))`",
+      "`ERROR: TypeError`",
+      "`((1, 2), (1, 2))`",
+      "`((1, 2, 3), (1, 2))`"
+    ],
+    "answer": 3,
+    "explain": "Tuples are immutable, so `+=` builds a new tuple and rebinds `a`. For a list, `+=` would extend the shared object in place."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why weren't two threads faster for pure-Python counting?",
+    "options": [
+      "Threads always run one after another in Python.",
+      "Counting can't be split into parts.",
+      "The computer had only one core.",
+      "The GIL lets only one thread run Python bytecode at a time."
+    ],
+    "answer": 3,
+    "explain": "Threads help when waiting for I/O. For CPU-heavy Python code, use processes, or free-threaded builds where available."
+  }
+}

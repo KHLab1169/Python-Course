@@ -1,0 +1,4 @@
+{
+  "bug": "# --- greetings.py ---\n\"\"\"Functions for greeting people.\"\"\"\n\n\ndef greet(name):\n    \"\"\"Return a friendly greeting for name.\"\"\"\n    return f\"Hello, {name}! Nice to see you.\"\n\n\nif __name__ != \"__main__\":\n    # Quick checks that run only when this file is started directly\n    print(greet(\"Test\"))\n    assert greet(\"Ada\") == \"Hello, Ada! Nice to see you.\"\n    print(\"greetings.py works\")\n\n# --- hello_app.py ---\nimport greetings\n\nfor person in [\"Ada\", \"Grace\", \"Linus\"]:\n    print(greetings.greet(person))\n\n# Running \"python hello_app.py\" prints three greetings and no test output.\n# Running \"python greetings.py\" prints the test lines.\n",
+  "bugLine": 10
+}

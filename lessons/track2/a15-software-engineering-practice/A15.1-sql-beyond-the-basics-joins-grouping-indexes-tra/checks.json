@@ -1,0 +1,24 @@
+{
+  "example-1": {
+    "kind": "pick",
+    "q": "Linus has written no posts. Which line shows him?",
+    "options": [
+      "`LEFT JOIN: [('Ada', 2), ('Grace', 1), ('Linus', 0)]`",
+      "Both lines show him",
+      "`JOIN:      [('Ada', 2), ('Grace', 1)]`"
+    ],
+    "answer": 0,
+    "explain": "An inner JOIN keeps only authors with a matching post. LEFT JOIN keeps every author and COUNT(p.id) counts 0 for the missing side."
+  },
+  "example-2": {
+    "kind": "predict",
+    "q": "The bad order takes 1 tea, then fails on the mugs. What is printed last?",
+    "options": [
+      "`after a bad order:  [('mugs', -4), ('tea', 2)]`",
+      "`after a bad order:  [('mugs', 1), ('tea', 2)]`",
+      "`after a bad order:  [('mugs', 1), ('tea', 3)]`"
+    ],
+    "answer": 2,
+    "explain": "Both updates run in one transaction, so when the CHECK constraint rejects the mugs update, the tea update is rolled back too."
+  }
+}

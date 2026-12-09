@@ -1,0 +1,4 @@
+secrets=False deps=False -> exit 0  (secrets bit False, deps bit False)
+secrets=False deps=True  -> exit 2  (secrets bit False, deps bit True)
+secrets=True  deps=False -> exit 1  (secrets bit True, deps bit False)
+secrets=True  deps=True  -> exit 3  (secrets bit True, deps bit True)

@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "pick",
+    "q": "Which package does the script report as only in the lock file?",
+    "options": [
+      "`only in the lock file (indirect): []`",
+      "`only in the lock file (indirect): ['pyyaml']`",
+      "`only in the lock file (indirect): ['sqlparse']`"
+    ],
+    "answer": 2,
+    "explain": "PyYAML, Django_REST.framework and typing_extensions all match the lock file once normalised. sqlparse is an indirect dependency that nobody declared by name, which is exactly what a lock file pins."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "A teammate clones the uv project. Which single command gives them the same package versions you have?",
+    "options": [
+      "`pip install requests pytest`",
+      "`uv add requests`",
+      "`uv init`",
+      "`uv sync`, which installs exactly what uv.lock records"
+    ],
+    "answer": 3,
+    "explain": "uv.lock pins every package, including indirect ones; uv sync makes the environment match it. Installing by name would pick whatever versions are newest that day."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "a6",
+  "n": "A06",
+  "title": "Idiomatic and advanced Python",
+  "goal": "Use generators, decorators and context managers fluently and understand what the interpreter is doing.",
+  "resources": [
+    ["Functional howto", "https://docs.python.org/3/howto/functional.html"],
+    ["functools", "https://docs.python.org/3/library/functools.html"],
+    ["itertools", "https://docs.python.org/3/library/itertools.html"],
+    ["contextlib", "https://docs.python.org/3/library/contextlib.html"]
+  ],
+  "lessons": ["A6.1", "A6.2", "A6.3", "A6.4", "A6.5", "A6.6", "A6.P"]
+}

@@ -1,0 +1,4 @@
+{'ada': ['tea', 'scone'], 'ben': ['coffee'], 'cy': ['tea']}
+{'size': 'L', 'milk': True} | unchanged: {'size': 'M', 'milk': True}
+{1: 'float'} - 1, True and 1.0 are the same key
+TypeError: cannot use 'list' as a dict key (unhashable type: 'list')

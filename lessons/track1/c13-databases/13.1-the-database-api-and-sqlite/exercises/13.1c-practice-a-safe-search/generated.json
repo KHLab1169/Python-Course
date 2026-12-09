@@ -1,0 +1,7 @@
+{
+  "mutants": [
+    "def books_by(conn, text):\n    rows = conn.execute(f\"SELECT title, year FROM books WHERE author LIKE '%{text}%' ORDER BY year\")\n    return rows.fetchall()\n",
+    "def books_by(conn, text):\n    rows = conn.execute(\"SELECT title, year FROM books WHERE author LIKE '%' || ? || '%'\", (text,))\n    return rows.fetchall()\n",
+    "def books_by(conn, text):\n    rows = conn.execute(\"SELECT title, year FROM books WHERE author = ? ORDER BY year\", (text,))\n    return rows.fetchall()\n"
+  ]
+}

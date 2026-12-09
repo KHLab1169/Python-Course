@@ -1,0 +1,26 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "What does Jinja's `recursive` loop modifier allow?",
+    "options": [
+      "Skipping empty items.",
+      "Looping in reverse.",
+      "Calling `loop(m.replies)` to render replies to replies at any depth with the same lines.",
+      "Repeating the loop forever."
+    ],
+    "answer": 2,
+    "explain": "A recursive loop draws tree-shaped data without writing a separate template per level."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "A subject of `Robert'); DROP TABLE messages;--` is posted. Why does the table survive?",
+    "options": [
+      "SQLite ignores DROP TABLE.",
+      "The subject is too long to run.",
+      "The `?` placeholders store the text as plain data, never as SQL.",
+      "Flask strips semicolons."
+    ],
+    "answer": 2,
+    "explain": "Parameters keep data and code separate, which makes SQL injection impossible."
+  }
+}

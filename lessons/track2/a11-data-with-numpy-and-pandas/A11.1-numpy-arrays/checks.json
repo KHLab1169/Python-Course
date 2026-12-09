@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "predict",
+    "q": "The array has shape (3, 7): 3 cities by 7 days. `(temps > 0).sum(axis=1)` counts the days above zero per city. What is printed?",
+    "options": [
+      "`days above zero per city: [2 5 7]`",
+      "`days above zero per city: [1 1 2 1 2 2 1]`",
+      "`days above zero per city: [14]`"
+    ],
+    "answer": 0,
+    "explain": "Summing a boolean array counts the Trues, and `axis=1` sums along each row (city)."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "After `s = a[:3]` on a NumPy array, what does `s[0] = 99` do to `a`?",
+    "options": [
+      "It appends 99 to `a`.",
+      "It raises an error.",
+      "Nothing: slices are copies.",
+      "It changes `a[0]` too, because a slice is a view of the same data."
+    ],
+    "answer": 3,
+    "explain": "NumPy slices are views for speed. Use `.copy()` when you need an independent array."
+  }
+}

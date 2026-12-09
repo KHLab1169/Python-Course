@@ -1,0 +1,13 @@
+{
+  "id": "c8",
+  "n": "08",
+  "book": 8,
+  "title": "Exceptions",
+  "goal": "Handle errors on purpose instead of letting them crash your program.",
+  "resources": [
+    ["Errors and exceptions", "https://docs.python.org/3/tutorial/errors.html"],
+    ["Built-in exceptions", "https://docs.python.org/3/library/exceptions.html"],
+    ["warnings", "https://docs.python.org/3/library/warnings.html"]
+  ],
+  "lessons": ["8.1", "8.2", "8.3", "8.4"]
+}

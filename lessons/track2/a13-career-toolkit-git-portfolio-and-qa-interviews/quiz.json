@@ -1,0 +1,147 @@
+[
+  {
+    "id": "a13-01",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Which commit message follows Conventional Commits?",
+    "code": "",
+    "options": [
+      "fix(api): handle empty request body",
+      "Fixed the API bug.",
+      "FIX: api empty body",
+      "fix - handle empty body"
+    ],
+    "answer": [0],
+    "explain": "type(scope): summary in lower case, with no full stop, is the convention tools parse for changelogs and version bumps."
+  },
+  {
+    "id": "a13-02",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Why tag a release (for example v0.1.0) instead of telling people to use the latest main branch?",
+    "code": "",
+    "options": [
+      "A tag points at one exact commit, so everyone tests and installs the same version",
+      "Tags make the repository smaller",
+      "GitHub deletes untagged commits",
+      "Tags run the tests automatically"
+    ],
+    "answer": [0],
+    "explain": "A tag is a stable, named reference; main keeps moving."
+  },
+  {
+    "id": "a13-03",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What should the first lines of a project README answer?",
+    "code": "",
+    "options": [
+      "What the project does and why someone would use it",
+      "The full history of the project",
+      "Every function's parameters",
+      "The licence text"
+    ],
+    "answer": [0],
+    "explain": "Reviewers decide in seconds; install, usage and details come after the pitch."
+  },
+  {
+    "id": "a13-04",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Which line belongs in a .gitignore for a Python project?",
+    "code": "",
+    "options": [".venv/", "README.md", "pyproject.toml", "tests/"],
+    "answer": [0],
+    "explain": "Virtual environments, caches and secrets stay out of version control; project files go in."
+  },
+  {
+    "id": "a13-05",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "A test for a discount that starts at 100 uses only the totals 50 and 200. What is the main risk?",
+    "code": "",
+    "options": [
+      "It cannot tell >= from >, so an off-by-one bug at 100 goes unnoticed",
+      "It runs too slowly",
+      "It is too hard to read",
+      "It will fail on correct code"
+    ],
+    "answer": [0],
+    "explain": "Boundary values (100 and just below) are where off-by-one bugs hide."
+  },
+  {
+    "id": "a13-06",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What is mutation testing?",
+    "code": "",
+    "options": [
+      "Running your tests against deliberately broken versions of the code to check they fail",
+      "Changing tests randomly to find bugs",
+      "Testing code that changes at run time",
+      "Measuring how many lines ran"
+    ],
+    "answer": [0],
+    "explain": "If a broken version still passes, your tests are missing a case."
+  },
+  {
+    "id": "a13-07",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Why does page.wait_for_timeout(500) before a click make a test flaky?",
+    "code": "",
+    "options": [
+      "The page is sometimes slower than 500 ms on CI, and the wait wastes time when it is faster",
+      "Playwright forbids waiting",
+      "It clicks twice",
+      "It only works in headed mode"
+    ],
+    "answer": [0],
+    "explain": "Wait for a condition (auto-waiting locators and web-first assertions), not for a fixed time."
+  },
+  {
+    "id": "a13-08",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "A test passes alone but fails in the full suite. What is the most likely cause?",
+    "code": "",
+    "options": [
+      "Shared state left by another test (order dependence)",
+      "The test is too short",
+      "The CPU is too fast",
+      "pytest is out of date"
+    ],
+    "answer": [0],
+    "explain": "Run in random order and bisect to find the test that leaks state, then isolate with fixtures."
+  },
+  {
+    "id": "a13-09",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Which metric best reflects quality as users experience it?",
+    "code": "",
+    "options": [
+      "Defect escape rate (bugs found after release versus before)",
+      "Number of test cases written",
+      "Lines of test code",
+      "Hours spent testing"
+    ],
+    "answer": [0],
+    "explain": "Counts of tests or hours are activity; escaped defects are outcomes."
+  },
+  {
+    "id": "a13-10",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "In a STAR story, where should most of the time go?",
+    "code": "",
+    "options": [
+      "Action: what you did and why",
+      "Situation: the company background",
+      "Task: the job description",
+      "Result: the team's achievements without your part"
+    ],
+    "answer": [0],
+    "explain": "Keep situation and task short, spend the time on your actions, and end with a measurable result."
+  }
+]

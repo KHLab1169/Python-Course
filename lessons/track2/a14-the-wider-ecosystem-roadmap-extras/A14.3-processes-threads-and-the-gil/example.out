@@ -1,0 +1,3 @@
+waiting  : one by one 800 ms | 4 threads 200 ms | 4 processes 200 ms
+computing: one by one 800 ms | 4 threads 800 ms | 4 processes 200 ms
+mixed    : one by one 800 ms | 4 threads 260 ms | 4 processes 200 ms

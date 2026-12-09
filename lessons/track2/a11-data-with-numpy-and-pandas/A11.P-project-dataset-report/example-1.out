@@ -1,0 +1,12 @@
+{
+ "busiest": {
+  "Berri": 1280.0,
+  "Atwater": 683.3
+ },
+ "weekly_change": 0.319,
+ "cleaning": [
+  "dropped 1 rows with missing riders",
+  "dropped 1 rows with negative riders"
+ ]
+}
+rerun gives identical results: True

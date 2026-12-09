@@ -1,0 +1,13 @@
+{
+  "id": "c17",
+  "n": "17",
+  "book": 17,
+  "title": "Extending Python",
+  "goal": "Know when Python needs help from faster code, and how to call it.",
+  "resources": [
+    ["ctypes", "https://docs.python.org/3/library/ctypes.html"],
+    ["Cython", "https://cython.org/"],
+    ["Extending and embedding", "https://docs.python.org/3/extending/index.html"]
+  ],
+  "lessons": ["17.1", "17.2"]
+}

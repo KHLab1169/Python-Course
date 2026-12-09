@@ -1,0 +1,4 @@
+{
+  "bug": "year = int(input('Year: '))\n\nif year % 400 != 0:          # e.g. 2000: a century divisible by 400\n    leap = True\nelif year % 100 == 0:        # e.g. 1900: other centuries are not leap years\n    leap = False\nelif year % 4 == 0:          # e.g. 2024: ordinary leap years\n    leap = True\nelse:\n    leap = False\n\nprint(year, 'is a leap year' if leap else 'is not a leap year')\n\n# Sample run:\n# Year: 1900\n# 1900 is not a leap year\n",
+  "bugLine": 3
+}

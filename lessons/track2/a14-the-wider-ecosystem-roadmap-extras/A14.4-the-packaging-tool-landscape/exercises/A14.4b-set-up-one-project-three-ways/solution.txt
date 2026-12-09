@@ -1,0 +1,5 @@
+1. pip + venv: python -m venv .venv; pip install requests pytest; pip freeze > requirements.txt. Files: .venv/, requirements.txt (exact pins, but dev and runtime mixed). Fresh machine: python -m venv .venv && pip install -r requirements.txt.
+2. uv: uv init; uv add requests; uv add --dev pytest; uv run pytest. Files: pyproject.toml, uv.lock, .python-version, .venv/. Fresh machine: uv sync. Pins every version in uv.lock, including hashes.
+3. Poetry: poetry new; poetry add requests; poetry add --group dev pytest. Files: pyproject.toml, poetry.lock. Fresh machine: poetry install.
+
+Choice: uv for a new team project. It uses the standard [project] table, so the project is not locked into one tool, it manages Python versions too (replacing pyenv), and installs are fast enough that CI caches matter less. Poetry is a fine choice where a team already uses it.

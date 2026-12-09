@@ -1,0 +1,4 @@
+{
+  "bug": "import os\n\n# Set up two sample files so the program runs anywhere\nsample = open(\"poem.txt\", \"w\")\nsample.write(\"Roses are red,\\nviolets are blue.\\n\")\nsample.close()\npicture = open(\"dot.png\", \"wb\")\npicture.write(bytes([137, 80, 78, 71, 13, 10, 26, 10]) - bytes(50))  # PNG header plus padding\npicture.close()\n\n# Copy the text file\nsource = open(\"poem.txt\")\ntext = source.read()\nsource.close()\ntarget = open(\"poem_copy.txt\", \"w\")\ntarget.write(text)\ntarget.close()\n\n# Copy the \"image\" byte for byte\nsource = open(\"dot.png\", \"rb\")\ndata = source.read()\nsource.close()\ntarget = open(\"dot_copy.png\", \"wb\")\ntarget.write(data)\ntarget.close()\n\nprint(\"Text copy size:  \", os.path.getsize(\"poem_copy.txt\"), \"bytes\")\nprint(\"Binary copy size:\", os.path.getsize(\"dot_copy.png\"), \"bytes\")\n\ncheck = open(\"dot_copy.png\", \"rb\")\nprint(\"Identical:\", check.read() == data)\ncheck.close()\n",
+  "bugLine": 8
+}

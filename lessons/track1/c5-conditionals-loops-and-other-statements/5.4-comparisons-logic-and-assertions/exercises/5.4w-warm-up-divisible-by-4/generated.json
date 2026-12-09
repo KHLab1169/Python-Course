@@ -1,0 +1,4 @@
+{
+  "bug": "year = int(input())\nprint(year / 4 == 0)\n",
+  "bugLine": 1
+}

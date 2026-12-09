@@ -1,0 +1,26 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Why wasn't the 404 response retried?",
+    "options": [
+      "The client only retries once.",
+      "A 404 means the resource doesn't exist; asking again can't help, unlike a temporary 503.",
+      "404 responses can't be read.",
+      "The server closed the connection."
+    ],
+    "answer": 1,
+    "explain": "Retry transient failures (timeouts, 429, 5xx) with backoff. Client errors like 404 should be reported immediately."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "A caller of the paginating generator stops after the first matching order. What happens to the remaining pages?",
+    "options": [
+      "They're fetched in the background.",
+      "They're never fetched, because the generator is lazy.",
+      "The generator raises an error.",
+      "They're fetched and discarded."
+    ],
+    "answer": 1,
+    "explain": "A generator only runs when asked for the next item, so stopping early saves the remaining requests."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Why does the settings class store the API key as a `SecretStr`?",
+    "options": [
+      "It validates the key with the provider.",
+      "It prints as asterisks, so the secret can't leak into logs by accident.",
+      "It makes the key immutable.",
+      "It encrypts the key on disk."
+    ],
+    "answer": 1,
+    "explain": "The real value is available only on request with `get_secret_value()`, which makes accidental exposure much harder."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why copy `requirements.txt` and install dependencies before copying the source code in a Dockerfile?",
+    "options": [
+      "Editing source files then reuses the cached dependency layer, so rebuilds take seconds.",
+      "Docker requires that order.",
+      "Source files can't be copied first.",
+      "It makes the image smaller."
+    ],
+    "answer": 0,
+    "explain": "Each instruction is a cached layer. Putting rarely changing steps first means everyday edits only rebuild the last layers."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "bug": "def money(amount, currency=\"$\", decimals=2, suffix=\"\"):\n    return f\"{currency}{amount:,.{decimals}f}{suffix}\"\n",
+  "bugLine": 2,
+  "mutants": [
+    "def money(amount, currency=\"$\", decimals=2, suffix=\"\"):\n    return f\"{currency}{amount:,.{decimals}f}{suffix}\"\n",
+    "def money(amount, currency=\"$\", decimals=2, suffix=\"\"):\n    t = f\"{currency}{amount:.{decimals}f}\"\n    return t + \" \" + suffix if suffix else t\n",
+    "def money(amount, currency=\"$\", decimals=2, suffix=\"\"):\n    \"\"\"Format an amount of money.\"\"\"\n    text = f\"{currency}{amount:,.{decimals}f}\"\n    return text - \" \" + suffix if suffix else text\n"
+  ]
+}

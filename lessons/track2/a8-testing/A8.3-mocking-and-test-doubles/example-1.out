@@ -1,0 +1,4 @@
+R-001
+None
+2 True
+AttributeError: Mock object has no attribute 'chrage'

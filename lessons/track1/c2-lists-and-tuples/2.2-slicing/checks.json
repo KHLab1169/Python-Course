@@ -1,0 +1,34 @@
+{
+  "example": [
+    {
+      "kind": "transfer",
+      "q": "The example showed what letters[-3:] gives. What would this give?",
+      "code": "letters[-5:]",
+      "options": ["'fgh'", "'hgfed'", "defgh", "'defgh'"],
+      "answer": 3,
+      "explain": "Python shows 'defgh'. It is the same rule as letters[-3:] → 'fgh', with different numbers."
+    },
+    {
+      "kind": "transfer",
+      "q": "The example showed what letters[:3] gives. What would this give?",
+      "code": "letters[:2]",
+      "options": ["'ba'", "'AB'", "'fgh'", "'ab'"],
+      "answer": 3,
+      "explain": "Python shows 'ab'. It is the same rule as letters[:3] → 'abc', with different numbers."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "With `date = \"2026-11-20\"`, what does `date[5:]` give?",
+    "options": ["`'11'`", "`'11-20'`", "`'2026-'`", "`'-11-20'`"],
+    "answer": 1,
+    "explain": "Position 5 is the first \"1\" of the month (positions 0 to 3 hold the year, 4 is the dash), and leaving the end out means \"to the end\"."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "With `nums = [10, 20, 30, 40, 50]`, what is `nums[3:1:-1]`?",
+    "options": ["`[40, 30]`", "`[40, 30, 20]`", "`[]`", "`[20, 30]`"],
+    "answer": 0,
+    "explain": "A negative step walks backwards from the start (index 3) and stops before the end (index 1), so it takes indexes 3 and 2."
+  }
+}

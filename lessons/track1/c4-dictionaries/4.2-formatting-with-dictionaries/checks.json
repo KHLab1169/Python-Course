@@ -1,0 +1,21 @@
+{
+  "example-1": {
+    "kind": "predict",
+    "q": "Each record is formatted with `\"{name:<8} owes ${amount:7.2f}  (due {due})\".format_map(record)`. What is Ben's line?",
+    "options": [
+      "`Ben      owes $   9.99  (due Nov 25)`",
+      "`Ben      owes $9.990000  (due Nov 25)`",
+      "`Ben owes $9.99 (due Nov 25)`",
+      "`Ben      owes $   9.99  (due Nov 25) note`"
+    ],
+    "answer": 0,
+    "explain": "The width 8 pads the name, `7.2f` right-aligns the amount with two decimals, and Ben's extra \"note\" key is ignored because the template never asks for it."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "With `book = {\"title\": \"Dune\", \"year\": 1965}`, what does `\"{title} ({year})\".format(**book)` give?",
+    "options": ["`'{title} ({year})'`", "`'Dune (1965)'`", "`\"{'title': 'Dune'} (1965)\"`", "`KeyError`"],
+    "answer": 1,
+    "explain": "`**book` passes each key as a named argument, which fills the matching named placeholders."
+  }
+}

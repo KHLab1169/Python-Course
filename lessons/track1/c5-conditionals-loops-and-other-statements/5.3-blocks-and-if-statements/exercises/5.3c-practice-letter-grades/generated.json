@@ -1,0 +1,4 @@
+{
+  "bug": "score = int(input(\"Score: \"))\nif score < 0 or score > 100:\n    print(\"invalid\")\nelif score >= 90:\n    print(\"A\")\nelif score > 80:\n    print(\"B\")\nelif score >= 70:\n    print(\"C\")\nelif score >= 60:\n    print(\"D\")\nelse:\n    print(\"F\")\n",
+  "bugLine": 6
+}

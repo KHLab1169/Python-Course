@@ -1,0 +1,5 @@
+main      calls=     1  share of total time: little
+report    calls=     1  share of total time: little
+is_known  calls= 20000  share of total time: most
+parse     calls=     1  share of total time: little
+matches: 10000

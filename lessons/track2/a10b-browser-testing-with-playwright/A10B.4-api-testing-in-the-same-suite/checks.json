@@ -1,0 +1,21 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Why seed test data through the API instead of clicking through the UI?",
+    "options": [
+      "The UI can't create data.",
+      "Browsers can't run after API calls.",
+      "It's much faster and keeps the browser test focused on what it's checking.",
+      "API data is more realistic."
+    ],
+    "answer": 2,
+    "explain": "Use the fast door to set up state, and the browser only for the behaviour under test."
+  },
+  "example-2": {
+    "kind": "pick",
+    "q": "The request context POSTs JSON to an endpoint that exists, then GETs one that doesn't. What is the last line?",
+    "options": ["`200`", "`201 True application/json`", "`404`"],
+    "answer": 2,
+    "explain": "The API request context exposes status, headers and JSON without launching a browser, so API tests run in milliseconds."
+  }
+}

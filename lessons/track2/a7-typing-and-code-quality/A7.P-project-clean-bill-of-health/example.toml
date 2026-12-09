@@ -1,0 +1,12 @@
+# --- pyproject.toml ---
+[tool.mypy]
+strict = true
+python_version = "3.12"
+files = ["src", "tests"]
+
+# Third-party package without type hints? Silence only that package:
+[[tool.mypy.overrides]]
+module = ["some_untyped_lib.*"]
+ignore_missing_imports = true
+
+# With this in place, a bare `mypy` checks the whole project.

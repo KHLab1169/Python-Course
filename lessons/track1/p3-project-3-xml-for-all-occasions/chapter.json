@@ -1,0 +1,12 @@
+{
+  "id": "p3",
+  "n": "P3",
+  "book": 22,
+  "title": "Project 3: XML for all occasions",
+  "goal": "Generate a small website from a single XML file that describes its pages.",
+  "resources": [
+    ["xml.etree.ElementTree", "https://docs.python.org/3/library/xml.etree.elementtree.html"],
+    ["xml.sax", "https://docs.python.org/3/library/xml.sax.html"]
+  ],
+  "lessons": ["P3.1", "P3.2", "P3.3"]
+}

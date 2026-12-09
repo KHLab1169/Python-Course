@@ -1,0 +1,16 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "With `week = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\", \"Sun\"]`, what is `week[-2]`?",
+    "options": ["`'Sun'`", "`'Fri'`", "`'Tue'`", "`'Sat'`"],
+    "answer": 3,
+    "explain": "Negative indexes count from the end: -1 is the last item (Sun), so -2 is Saturday."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "With `grid = [[1, 2, 3], [4, 5, 6]]`, what is `grid[0][-1]`?",
+    "options": ["`6`", "`1`", "`[1, 2, 3]`", "`3`"],
+    "answer": 3,
+    "explain": "`grid[0]` is the first inner list, `[1, 2, 3]`, and `[-1]` takes its last item."
+  }
+}

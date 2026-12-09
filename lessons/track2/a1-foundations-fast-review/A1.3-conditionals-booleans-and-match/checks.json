@@ -1,0 +1,45 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 14,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(bool(\"\"), bool(\"0\"), bool([]), bool(0.0), bool(None))",
+      "options": [
+        "True False True True True",
+        "18 mild",
+        "False True False False False",
+        "'False True False False False'"
+      ],
+      "answer": 2,
+      "explain": "It prints False True False False False. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 16,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(name or \"anonymous\")",
+      "options": ["18 mild", "anonymous", "'anonymous'"],
+      "answer": 1,
+      "explain": "It prints anonymous. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "What does `0 and 1 / 0` give?",
+    "options": ["`ERROR: ZeroDivisionError: division by zero`", "`0`", "`False`", "`None`"],
+    "answer": 1,
+    "explain": "`and` stops at the first falsy operand and returns it, so the division is never evaluated."
+  },
+  "example-2": {
+    "kind": "pick",
+    "q": "The `match` has `case [\"take\", item]` and `case [\"take\", item, *more] if more`. What does \"take lamp key rope\" produce?",
+    "options": [
+      "`'take lamp key rope'   -> taking lamp and 2 more`",
+      "`'take lamp'            -> taking lamp`",
+      "`'dance'                -> unknown: 'dance'`"
+    ],
+    "answer": 0,
+    "explain": "The word list has four items, so it doesn't fit `[\"take\", item]`. `*more` collects the extra words and the guard checks there are some."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "example-1": {
+    "kind": "pick",
+    "q": "Results are collected with `as_completed`. One job raises an error. When does that error surface?",
+    "options": [
+      "`failed: broken did not answer`",
+      "`news: ok`",
+      "`about as long as the slowest job, not the sum: True`"
+    ],
+    "answer": 0,
+    "explain": "The error is stored in its future and raised when `result()` is called, without disturbing the other jobs."
+  },
+  "example-2": {
+    "kind": "pick",
+    "q": "Four threads each add 1,000 to a shared counter with a lock. What is the final value?",
+    "options": ["`expected: 4000`", "`no sharing at all: 10`", "`with a lock: 4000`"],
+    "answer": 2,
+    "explain": "The lock makes read-modify-write one indivisible step, so no update is lost."
+  }
+}

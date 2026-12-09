@@ -1,0 +1,6 @@
+cycle 1: simplest case         roman(1) == 'I': green
+cycle 2: repetition            roman(3) == 'III': green
+cycle 3: a new symbol          roman(5) == 'V': green
+cycle 4: subtraction           roman(4) == 'IV': green
+cycle 5: combinations          roman(14) == 'XIV': green
+cycle 6: generalise the table  roman(1994) == 'MCMXCIV': green

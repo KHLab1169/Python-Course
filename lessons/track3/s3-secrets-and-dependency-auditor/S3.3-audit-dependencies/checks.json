@@ -1,0 +1,26 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Why are dependency names normalised before comparing?",
+    "options": [
+      "To hide package names from attackers.",
+      "PyPI requires lower-case names in files.",
+      "So `Requests`/`requests` and `python_dateutil`/`python-dateutil` match as the same package.",
+      "To shorten long names."
+    ],
+    "answer": 2,
+    "explain": "Package names are case-insensitive and treat `-`, `_` and `.` alike, so normalising avoids missed matches."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What happens when the vulnerability API is unreachable?",
+    "options": [
+      "The scan reports no vulnerabilities.",
+      "It retries forever.",
+      "The program exits with an error immediately.",
+      "A warning is reported for that package instead of crashing, and earlier answers come from the cache."
+    ],
+    "answer": 3,
+    "explain": "A security tool should fail visibly, not silently: \"could not check\" is very different from \"no known vulnerabilities\"."
+  }
+}

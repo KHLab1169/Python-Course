@@ -1,0 +1,5 @@
+1. The click races the page: the element is not ready on slower CI machines. Prove with tracing or by slowing the network; fix with a web-first assertion or locator action that auto-waits (expect(...).to_be_visible()), never sleep.
+2. Order dependence through shared state (a global, a database row, a file left behind). Prove by running the suite in random order (pytest-randomly) and bisecting; fix with per-test fixtures and cleanup.
+3. Time zones: local evening is already tomorrow in UTC. Prove by freezing the clock at 23:30 local; fix by using UTC everywhere and injecting the clock.
+4. Shared staging environment: tests collide on the same records. Prove from logs and timestamps; fix with unique data per run (prefixes or UUIDs), or ephemeral environments.
+5. The test depends on the database contents. Prove by adding a record and rerunning; fix by seeding the data the test needs and asserting on that, not on the whole result set.

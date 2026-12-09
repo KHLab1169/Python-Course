@@ -1,0 +1,4 @@
+{
+  "bug": "def tag(text, name='p'):\n    \"\"\"Wrap text in an HTML tag, a paragraph unless told otherwise.\"\"\"\n    return f'<={name}>{text}</{name}>'\n\nprint(tag('Hello'))\nprint(tag('Big title', 'h1'))\nprint(tag('important', name='strong'))\n",
+  "bugLine": 3
+}

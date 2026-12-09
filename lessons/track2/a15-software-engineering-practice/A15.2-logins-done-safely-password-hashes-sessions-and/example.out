@@ -1,0 +1,4 @@
+plain sha256, same every time: 4104d36f8da2c254 4104d36f8da2c254
+salted: two users with the same password get equal hashes? False
+one slow hash costs an attacker far more per guess: True
+login check: True False

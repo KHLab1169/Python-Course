@@ -1,0 +1,49 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 27,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(Priority[\"HIGH\"], Priority(1).name, [p.name for p in Priority])",
+      "options": [
+        "Priority.HIGH LOW ['LOW', 'HIGH']",
+        "\"Priority.HIGH LOW ['LOW', 'HIGH']\"",
+        "frozen: cannot assign to field 'x'"
+      ],
+      "answer": 0,
+      "explain": "It prints Priority.HIGH LOW ['LOW', 'HIGH']. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 34,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(\"frozen:\", e)",
+      "options": [
+        "Priority.HIGH LOW ['LOW', 'HIGH']",
+        "frozen: cannot assign to field 'x'",
+        "\"frozen: cannot assign to field 'x'\""
+      ],
+      "answer": 1,
+      "explain": "It prints frozen: cannot assign to field 'x'. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "With `@dataclass(frozen=True) class Point: x: int; y: int`, what does `p.x = 5` do?",
+    "options": [
+      "It is silently ignored.",
+      "It raises `FrozenInstanceError`.",
+      "It creates a new Point.",
+      "It changes `x` to 5."
+    ],
+    "answer": 1,
+    "explain": "Frozen dataclasses refuse assignment. Use `dataclasses.replace(p, x=5)` to get a modified copy."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "With `from enum import StrEnum, auto` and `class Status(StrEnum): OPEN = auto()`, what is `Status.OPEN == \"open\"`?",
+    "options": ["`True`", "`'open'`", "`False`", "`ERROR: TypeError`"],
+    "answer": 0,
+    "explain": "StrEnum members are real strings, and `auto()` uses the lower-case member name as the value."
+  }
+}

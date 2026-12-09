@@ -1,0 +1,4 @@
+{
+  "bug": "o = {\"name\": input(), \"cups\": input()}\nprint(\"{name} ordered {cups} cups\".format_map(o))\n",
+  "bugLine": 1
+}

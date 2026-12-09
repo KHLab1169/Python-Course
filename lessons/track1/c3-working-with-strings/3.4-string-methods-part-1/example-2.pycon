@@ -1,0 +1,13 @@
+>>> text = "the cat sat on the mat"
+>>> text.find("cat"), text.find("dog")
+(4, -1)
+>>> text.count("at")
+3
+>>> text.replace("at", "og")
+'the cog sog on the mog'
+>>> text.replace("the", "a", 1)
+'a cat sat on the mat'
+>>> text.title()
+'The Cat Sat On The Mat'
+>>> "Menu".center(16, "*")
+'******Menu******'

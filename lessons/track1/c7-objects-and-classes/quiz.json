@@ -1,0 +1,137 @@
+[
+  {
+    "id": "c7-01",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "class Dog:\n    def __init__(self, name):\n        self.name = name\n\n    def speak(self):\n        return self.name + \" says woof\"\n\nprint(Dog(\"Rex\").speak())",
+    "options": ["An error", "self says woof", "Dog says woof", "Rex says woof"],
+    "answer": [3],
+    "explain": "__init__ stores the name on the instance and the method reads it back through self."
+  },
+  {
+    "id": "c7-02",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "class C:\n    count = 0\n\n    def __init__(self):\n        C.count += 1\n\nC()\nC()\nprint(C.count)",
+    "options": ["2", "0", "1", "An error"],
+    "answer": [0],
+    "explain": "count belongs to the class, so every instance updates the same value."
+  },
+  {
+    "id": "c7-03",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "class A:\n    def hi(self):\n        return \"A\"\n\nclass B(A):\n    def hi(self):\n        return \"B\"\n\nprint(B().hi(), isinstance(B(), A))",
+    "options": ["A True", "B True", "A False", "B False"],
+    "answer": [1],
+    "explain": "B overrides hi(), and a B instance is also an instance of its superclass A."
+  },
+  {
+    "id": "c7-04",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What happens when this runs?",
+    "code": "class S:\n    def __init__(self):\n        self.__secret = 1\n\ns = S()\nprint(s.__secret)",
+    "options": ["It raises NameError", "It prints None", "It raises AttributeError", "It prints 1"],
+    "answer": [2],
+    "explain": "Two leading underscores trigger name mangling: the attribute is stored as _S__secret, so s.__secret is not found."
+  },
+  {
+    "id": "c7-05",
+    "type": "multi",
+    "pool": "quiz",
+    "prompt": "Which statements about self are true? Select all that apply.",
+    "code": "",
+    "options": [
+      "It always refers to the class itself",
+      "It must be spelled self or Python raises an error",
+      "Python passes it automatically when you call obj.method()",
+      "It refers to the instance the method was called on"
+    ],
+    "answer": [2, 3],
+    "explain": "self is the instance, passed automatically. The name is only a strong convention."
+  },
+  {
+    "id": "c7-06",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "print(issubclass(bool, int), hasattr([], \"append\"))",
+    "options": ["True True", "False False", "False True", "True False"],
+    "answer": [0],
+    "explain": "bool is a subclass of int, and lists have an append attribute."
+  },
+  {
+    "id": "c7-07",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What happens when this runs?",
+    "code": "from abc import ABC, abstractmethod\n\nclass Animal(ABC):\n    @abstractmethod\n    def sound(self):\n        ...\n\nAnimal()",
+    "options": [
+      "It prints None",
+      "It raises TypeError",
+      "It raises NotImplementedError",
+      "It creates an Animal"
+    ],
+    "answer": [1],
+    "explain": "A class with an abstract method cannot be instantiated; only subclasses that implement sound() can."
+  },
+  {
+    "id": "c7-08",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "class S:\n    def __init__(self):\n        self.__x = 5\n\nprint(S()._S__x)",
+    "options": ["None", "An AttributeError", "5", "_S__x"],
+    "answer": [2],
+    "explain": "Name mangling stores __x as _S__x, which can still be reached from outside. It hides the name; it does not protect it."
+  },
+  {
+    "id": "c7-09",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "class P:\n    def __init__(self):\n        self.items = []\n\na = P()\nb = P()\na.items.append(1)\nprint(b.items)",
+    "options": ["An error", "None", "[1]", "[]"],
+    "answer": [3],
+    "explain": "items is created in __init__, so each instance gets its own list."
+  },
+  {
+    "id": "c7-10",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "class P:\n    items = []\n\na = P()\nb = P()\na.items.append(1)\nprint(b.items)",
+    "options": ["[1]", "An error", "None", "[]"],
+    "answer": [0],
+    "explain": "Here items is a class attribute, so both instances share one list."
+  },
+  {
+    "id": "c7-11",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "print(getattr(\"abc\", \"upper\")())",
+    "options": ["<built-in method upper>", "ABC", "An error", "abc"],
+    "answer": [1],
+    "explain": "getattr fetches the method by name and the trailing () calls it."
+  },
+  {
+    "id": "c7-12",
+    "type": "multi",
+    "pool": "exam",
+    "prompt": "Which of these are examples of polymorphism? Select all that apply.",
+    "code": "",
+    "options": [
+      "+ adds numbers and joins strings",
+      "A variable can be assigned a new value",
+      "A function calls .area() on any shape object that has that method",
+      "len() works on strings, lists and dictionaries"
+    ],
+    "answer": [0, 2, 3],
+    "explain": "Polymorphism means one operation working on different types. Reassigning a variable is not an example."
+  }
+]

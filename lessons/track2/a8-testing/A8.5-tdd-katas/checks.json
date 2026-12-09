@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "In test-driven development, what is the refactor step?",
+    "options": [
+      "Deleting tests that pass.",
+      "Improving the code's structure while all tests stay green.",
+      "Making a failing test pass with the simplest code.",
+      "Writing a new failing test."
+    ],
+    "answer": 1,
+    "explain": "Red (a failing test), green (simplest code to pass), refactor (clean up safely). The tests make the clean-up safe."
+  },
+  "example-2": {
+    "kind": "pick",
+    "q": "Version 1 of `add` only handles a single number. Which result appears for `add('1,2')` with v1?",
+    "options": [
+      "`add('1,2') == 3: RED (error: invalid literal for int() with base 10: '1,2')`",
+      "`add('1,2') == 3: green`",
+      "`add('4') == 4: green`"
+    ],
+    "answer": 0,
+    "explain": "v1 calls `int()` on the whole string, which fails for \"1,2\". The red test then drives the next version."
+  }
+}

@@ -1,0 +1,12 @@
+{
+ "counts": {
+  "failed": 1,
+  "passed": 2
+ },
+ "failures": [
+  "test_pricing.py::test_wrong_expectation assert 115 == 120"
+ ],
+ "missing_lines": [
+  3
+ ]
+}

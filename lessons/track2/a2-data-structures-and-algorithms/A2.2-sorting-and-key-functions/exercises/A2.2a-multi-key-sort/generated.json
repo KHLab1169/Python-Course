@@ -1,0 +1,4 @@
+{
+  "bug": "employees = [\n    {\"name\": \"Ada\", \"dept\": \"Eng\", \"salary\": 120_000},\n    {\"name\": \"Bo\", \"dept\": \"Sales\", \"salary\": 70_000},\n    {\"name\": \"Cy\", \"dept\": \"Eng\", \"salary\": 135_000},\n    {\"name\": \"Di\", \"dept\": \"Ops\", \"salary\": 80_000},\n    {\"name\": \"Ed\", \"dept\": \"Sales\", \"salary\": 95_000},\n]\n\n\ndef rank(staff):\n    return list(staff, key=lambda e: (e[\"dept\"], -e[\"salary\"]))\n\n\nif __name__ == \"__main__\":\n    ranked = rank(employees)\n    for e in ranked:\n        print(f\"{e['dept']:<6} {e['name']:<4} {e['salary']:>8,}\")\n    assert [e[\"name\"] for e in ranked] == [\"Cy\", \"Ada\", \"Di\", \"Ed\", \"Bo\"]\n",
+  "bugLine": 11
+}

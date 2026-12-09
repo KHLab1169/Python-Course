@@ -1,0 +1,46 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 20,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(\"Unknown item:\", err)",
+      "options": ["  checked desk", "\"Unknown item: 'desk'\"", "Unknown item: 'desk'"],
+      "answer": 2,
+      "explain": "It prints Unknown item: 'desk'. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 22,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(f\"Ordered {qty} {item}, {left} left\")",
+      "options": [
+        "Sorry: only 1 lamp left",
+        "Ordered 1 lamp, 2 left",
+        "Ordered 2 lamp, 1 left",
+        "Ordered 1 lamp, 1 left"
+      ],
+      "answer": 3,
+      "explain": "It prints Ordered 1 lamp, 1 left. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "pick",
+    "q": "For the input \"3/0\", which line is printed just before the result line?",
+    "options": ["`'3/4' = 0.750`", "`'3/0': the bottom number cannot be zero`", "`  (checked '3/0')`"],
+    "answer": 2,
+    "explain": "`finally` runs on the way out, even when the `except` block returns, so its message appears before the caller prints the result."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What does `raise ConfigError(\"port must be a whole number\") from error` keep?",
+    "options": [
+      "The original exception, in `__cause__`, shown in the traceback as the direct cause.",
+      "A copy of the program's variables.",
+      "Only the original's message, merged into the new one.",
+      "Nothing: the original is discarded."
+    ],
+    "answer": 0,
+    "explain": "Chaining translates a low-level error into one that makes sense for your program, without losing the details of what really happened."
+  }
+}

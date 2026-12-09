@@ -1,0 +1,8 @@
+{
+  "bug": "from itertools import islice\n\n\ndef fibonacci():\n    \"\"\"Yield the Fibonacci numbers forever: 0, 1, 1, 2, 3, 5, ...\"\"\"\n    a, b = 0, 1\n    while False:\n        yield a\n        a, b = b, a + b\n\n\nif __name__ == \"__main__\":\n    first_20 = list(islice(fibonacci(), 20))\n    print(first_20)\n    assert first_20[:6] == [0, 1, 1, 2, 3, 5]\n    assert first_20[-1] == 4181\n",
+  "bugLine": 7,
+  "mutants": [
+    "from itertools import islice\n\n\ndef fibonacci():\n    \"\"\"Yield the Fibonacci numbers forever: 0, 1, 1, 2, 3, 5, ...\"\"\"\n    a, b = 0, 1\n    while False:\n        yield a\n        a, b = b, a + b\n\n\nif __name__ == \"__main__\":\n    first_20 = list(islice(fibonacci(), 20))\n    print(first_20)\n    assert first_20[:6] == [0, 1, 1, 2, 3, 5]\n    assert first_20[-1] == 4181\n",
+    "from itertools import islice\n\n\ndef fibonacci():\n    \"\"\"Yield the Fibonacci numbers forever: 0, 1, 1, 2, 3, 5, ...\"\"\"\n    a, b = 0, 1\n    while True:\n        yield a\n        a, b = b, a - b\n\n\nif __name__ == \"__main__\":\n    first_20 = list(islice(fibonacci(), 20))\n    print(first_20)\n    assert first_20[:6] == [0, 1, 1, 2, 3, 5]\n    assert first_20[-1] == 4181\n"
+  ]
+}

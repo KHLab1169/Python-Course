@@ -1,0 +1,3 @@
+patched clock.now: True - shop kept its own reference
+patched shop.now: Good morning
+injected: Good afternoon | real clock still default: True

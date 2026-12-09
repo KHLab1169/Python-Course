@@ -1,0 +1,12 @@
+{
+  "id": "p9",
+  "n": "P9",
+  "book": 28,
+  "title": "Project 9: File sharing with a GUI",
+  "goal": "Give the file-sharing program a window.",
+  "resources": [
+    ["tkinter", "https://docs.python.org/3/library/tkinter.html"],
+    ["TkDocs tutorial", "https://tkdocs.com/tutorial/"]
+  ],
+  "lessons": ["P9.1", "P9.2", "P9.3"]
+}

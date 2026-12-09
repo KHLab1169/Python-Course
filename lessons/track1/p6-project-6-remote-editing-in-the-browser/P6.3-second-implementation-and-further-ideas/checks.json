@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Why does hashing the same password twice give different results?",
+    "options": [
+      "The hash function is broken.",
+      "Passwords are encrypted, not hashed.",
+      "The time of day is included.",
+      "Each hash includes a random salt, which defeats precomputed tables."
+    ],
+    "answer": 3,
+    "explain": "The salt is stored inside the hash string, so `check_password_hash` can still verify the password."
+  },
+  "example-2": {
+    "kind": "predict",
+    "q": "Two saves happen after logging in, each copying the previous version first. What does the final state show?",
+    "options": [
+      "`'version 3\\n' | backups: ['version 1', 'version 2']`",
+      "`'version 1\\n' | backups: ['version 2', 'version 3']`",
+      "`'version 3\\n' | backups: []`"
+    ],
+    "answer": 0,
+    "explain": "Every save backs up the current file before overwriting it, so earlier versions stay recoverable."
+  }
+}

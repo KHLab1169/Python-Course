@@ -1,0 +1,6 @@
+{
+  "mutants": [
+    "class Shape:\n    def describe(self):\n        return f\"Shape with area {round(self.area(), 2)}\"\nclass Rectangle(Shape):\n    def __init__(self, w, h):\n        self.width, self.height = w, h\n    def area(self):\n        return self.width * self.height\nclass Square(Rectangle):\n    def __init__(self, side):\n        super().__init__(side, side)\n",
+    "class Shape:\n    def describe(self):\n        return f\"{type(self).__name__} with area {round(self.area(), 2)}\"\nclass Rectangle(Shape):\n    def __init__(self, w, h):\n        self.width, self.height = w, h\n    def area(self):\n        return self.width * self.height\nclass Square(Shape):\n    def __init__(self, side):\n        self.width = self.height = side\n    def area(self):\n        return self.width ** 2\n"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Which problems did Ruff flag but not fix automatically?",
+    "options": [
+      "Import order.",
+      "Unused imports.",
+      "The mutable default, a file opened without `with`, and a bare `except`.",
+      "Old-style type hints."
+    ],
+    "answer": 2,
+    "explain": "Mechanical fixes are safe to apply automatically. Design problems need a human to decide the right change."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "After `pre-commit install`, what happens on `git commit`?",
+    "options": [
+      "The configured hooks (like Ruff) run first and stop the commit if problems remain.",
+      "The code is pushed to GitHub.",
+      "Tests run on every file in the repository.",
+      "Nothing until you run `pre-commit run`."
+    ],
+    "answer": 0,
+    "explain": "Hooks catch problems before they enter history, using the same rules as CI."
+  }
+}
