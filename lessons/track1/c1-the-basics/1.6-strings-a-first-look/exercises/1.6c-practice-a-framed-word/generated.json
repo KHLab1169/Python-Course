@@ -1,0 +1,4 @@
+{
+  "bug": "word = input()\nprint(\"***\" + word + \"***\")\nprint(len(word))\n",
+  "bugLine": 1
+}

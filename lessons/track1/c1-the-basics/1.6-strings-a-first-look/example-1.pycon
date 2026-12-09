@@ -1,0 +1,13 @@
+>>> print("Let's go")
+Let's go
+>>> print('She said "yes"')
+She said "yes"
+>>> print("Line one\nLine two")
+Line one
+Line two
+>>> print("Name:\tAda")
+Name:	Ada
+>>> print("C:\\Users\\ada")
+C:\Users\ada
+>>> print(r"C:\Users\ada")
+C:\Users\ada

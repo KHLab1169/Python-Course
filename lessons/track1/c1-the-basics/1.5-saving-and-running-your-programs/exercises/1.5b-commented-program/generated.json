@@ -1,0 +1,4 @@
+{
+  "bug": "# convert.py\n# Converts a temperature from degrees Celsius to degrees Fahrenheit.\n# Run it, type a number, and it prints the converted value.\n\ncelsius = float(input(\"Temperature in Celsius: \"))\nfahrenheit = celsius * 9 / 5 - 32   # standard formula: multiply by 9/5, then add 32\nprint(celsius, \"C =\", fahrenheit, \"F\")\n\n# Sample run:\n# Temperature in Celsius: 100\n# 100.0 C = 212.0 F\n",
+  "bugLine": 6
+}

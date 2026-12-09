@@ -1,0 +1,254 @@
+# Lesson folders
+
+Lessons live here as folders of ordinary files: Markdown for prose, real `.py` files for examples and
+model answers, and real test files. Ruff lints the Python, and every change shows up in a pull request as
+a readable diff.
+
+The build doesn't read this folder directly. `tools/coursepage.py` merges it with `page/data/*.json`
+whenever a tool loads the course data (`load_data`), so `tools.build`, `tools.check_all`,
+`tools.harness` and `tools.content.practice` all see one combined course. The code is in
+`tools/lessons.py`.
+
+Chapters not yet converted are still in `page/data/content.json` and `page/data/track*.json`; issue #8
+moves the rest.
+
+## Layout
+
+```
+lessons/
+  track1/                                   one folder per track: track1, track2, track3
+    c1-the-basics/                          one folder per chapter
+      chapter.json
+      recap.md                              optional
+      quiz.json                             optional
+      1.5-saving-and-running-your-programs/ one folder per lesson
+        lesson.json
+        lesson.md
+        examples.md
+        example.py   example.out  example.in      the worked example (.out and .in optional)
+        example-1.py example-1.out ...            the lesson's further examples, numbered from 1
+        checks.json                         optional
+        figure-1.html ...                   optional
+        exercises/
+          1.5w-warm-up-seconds-to-minutes-and-seconds/   one folder per exercise
+            exercise.json
+            exercise.md
+            solution.py
+            starter.py                      graded exercises only
+            tests.py                        graded exercises only
+            wrong/1.py wrong/2.py ...       planted wrong answers
+            generated.json                  written by the tools, never by hand
+```
+
+**Folder names are only labels.** Order comes from the metadata: `chapter.json` lists its lessons and
+`lesson.json` lists its exercises, by id. A lesson or exercise is found by the `id` in its JSON file, so
+renaming a folder changes nothing, and a folder missing from the list (or listed but missing) is an
+error. The converter names folders `<id>-<title>` so they sort sensibly.
+
+A track file in `page/data/` names a converted chapter by its folder, for example
+`"lessons/track1/c1-the-basics"`, in the place where the chapter used to be. That keeps the order of
+chapters within the track.
+
+## Files
+
+### chapter.json
+
+```json
+{
+  "id": "c1",
+  "n": "01",
+  "book": 1,
+  "title": "The basics",
+  "goal": "One sentence: what the learner can do after the chapter.",
+  "resources": [["Link text", "https://..."]],
+  "lessons": ["1.1", "1.2", "1.3"]
+}
+```
+
+### lesson.json
+
+```json
+{ "id": "1.5", "minutes": 85, "kind": "lesson", "exercises": ["1.5a", "1.5b", "1.5w", "1.5c"] }
+```
+
+### lesson.md
+
+```markdown
+# Lesson title
+
+One paragraph: what the lesson covers (shown in the lesson list).
+
+## Idea
+
+Paragraphs.
+
+## How
+
+- Bullet points.
+
+## Common mistakes
+
+Paragraphs.
+
+## Key points
+
+- Bullet points.
+
+## Figures
+
+One paragraph per figure: its alt text, describing figure-1.html, figure-2.html and so on.
+```
+
+Every section is optional, but sections appear in this order. **Idea** and **Common mistakes** are
+paragraphs; **How** and **Key points** are `- ` bullet lists. One paragraph or bullet is one item on the
+page: you can wrap a long one over several lines (the lines are joined with spaces), but an item can't
+contain a line break of its own.
+
+Prose is the page's own lightweight Markdown: `**bold**` and `` `code` ``. Figures are HTML fragments
+that go into the page exactly as written, so Prettier leaves them alone.
+
+### examples.md and the example files
+
+```markdown
+# Examples for 1.5
+
+## Worked example: A small saved program
+
+The note shown under the worked example: one paragraph.
+
+## Example 1: A complete small program
+
+The note for example-1.
+```
+
+Each heading names a code file in the same folder: `Worked example` is `example.<ext>`, and `Example N` is
+`example-N.<ext>`. The extension says how the page colours it: `.py` (Python), `.pycon` (a session at the
+`>>>` prompt), `.rs`, `.sh`, `.txt`. Next to it, `example.out` holds the output the page shows and
+`example.in` the input typed while it runs. All three are kept byte for byte, including whether the file
+ends with a newline.
+
+### checks.json
+
+The "predict the output" questions for the lesson's examples, keyed by the example's file name without
+the extension: `"example"` for the questions on the worked example (a list), `"example-1"` and so on for
+the further examples (one question each). The questions are the same shapes as in `content.json`.
+
+### quiz.json
+
+The chapter quiz: the list of questions, in the same shape as `content.json` uses.
+
+### recap.md
+
+```markdown
+# Recap: The basics
+
+## Summary
+
+- One bullet per point.
+
+## Functions
+
+| Call | What it does |
+| --- | --- |
+| print(value, ...) | Shows values on the screen. |
+
+## Next
+
+One paragraph about the next chapter.
+```
+
+A cell in the table can't contain `|`.
+
+### exercise.json and exercise.md
+
+```json
+{ "id": "1.5w", "main": true }
+```
+
+`main` is only there for graded exercises (the ones with a `tests.py`): `true` if the learner's code runs
+as a whole program, `false` if the tests call its functions.
+
+```markdown
+# Exercise title
+
+The prompt, kept exactly as written: paragraphs, "- " lists and line breaks are all shown as they are.
+It runs until the first "##" heading.
+
+## Hints
+
+- One bullet per hint, revealed one at a time.
+
+## Explanation
+
+One paragraph, shown after the exercise is solved.
+```
+
+### solution.py, starter.py and wrong/
+
+`solution.py` is the model answer, `starter.py` the code the editor starts with (it must fail at least one
+test). Each file in `wrong/` is a planted wrong answer. `tools.check_all` checks that the model answer
+passes every test and that each wrong answer fails at least one. The tools also use them to make "Find
+the bug" and "Write the tests". Like the examples, these files are shown or used exactly as written:
+`ruff check` lints them, but `ruff format` skips `lessons/`.
+
+### tests.py
+
+The hidden tests. Each function marked with `@case` is one graded case:
+
+```python
+from tools.lessons import case
+
+
+@case("61 seconds", stdin="61\n")
+def test_61_seconds():
+    assert rerun(stdin="61\n").split("\n")[-2] == "1 min 1 s"
+```
+
+`@case(name, ...)` gives the name the learner sees, then the case's options: `stdin` (what is typed while
+the program runs), `argv` (its command-line arguments), `setup` (code run first, in the test's folder)
+and `static=True` (read the code without running it). Option values must be literals.
+
+The function body is the test. The functions are never called: the tools read this file without running
+it (with Python's `ast` module), and the course's grader (`page/py/grader.py`) runs each body after the
+learner's program, with the learner's names in scope plus:
+
+| Name | What it is |
+| --- | --- |
+| `out` | everything the program printed |
+| `ns` | the program's names, as a dictionary |
+| `code` | the learner's code, as a string |
+| `capture(f, *args, stdin="")` | call `f` and return what it printed |
+| `rerun(stdin="", argv=None, source=None)` | run the program again and return what it printed |
+
+That's why Ruff is told these names are defined (see `pyproject.toml`). Write the body with four-space
+indentation, and use a failing `assert` with a message the learner can act on.
+
+### generated.json
+
+"Find the bug" (`bug`, `bugLine`) and "Write the tests" (`mutants`) data, written by
+`uv run python -m tools.content.practice bugs` and `mutants`. Don't edit it by hand.
+
+## Editing and checking
+
+Edit the files, then run the usual checks from `CLAUDE.md`, starting with `uv run python -m tools.build`.
+A tool that tries to change hand-written content of a lesson folder through `page/data/` is stopped with
+a message pointing at the folder.
+
+## Converting a chapter
+
+```
+uv run python -m tools.lessons convert c2            # writes lessons/<track>/c2-<title>/, updates page/data/
+npx prettier --write "lessons/**/*.json"             # the converter writes JSON with plain indentation
+uv run python -m tools.build
+uv run python -m tools.lessons compare old-index.html index.html
+```
+
+The converter checks that the chapter reads back exactly as before, then removes it from `page/data/`.
+It copies the planted wrong answers from `tools/specs/`; take those exercises out of the spec files
+afterwards, so each exercise lives in one place. It refuses fields the format doesn't cover yet, rather
+than dropping them.
+
+`compare` checks that two built pages hold the same course: the HTML outside the data blocks must match
+byte for byte, and the data must be equal. Two differences are allowed because they change nothing: the
+order of keys inside JSON objects, and whether a test's code ends with a newline (a function body can't
+record that).

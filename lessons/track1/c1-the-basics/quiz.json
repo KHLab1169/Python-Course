@@ -1,0 +1,132 @@
+[
+  {
+    "id": "c1-01",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "print(7 / 2, 7 // 2, 7 % 2)",
+    "options": ["3.5 3 0", "3 3 1", "3.5 3.5 1", "3.5 3 1"],
+    "answer": [3],
+    "explain": "/ always gives a float, // rounds down to a whole number, and % gives the remainder."
+  },
+  {
+    "id": "c1-02",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "print(2 ** 3 ** 2)",
+    "options": ["512", "9", "36", "64"],
+    "answer": [0],
+    "explain": "** groups from the right, so this is 2 ** (3 ** 2), which is 2 ** 9."
+  },
+  {
+    "id": "c1-03",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "input() returned the text \"30\". What does this print?",
+    "code": "age = \"30\"  # what input() gives back when the user types 30\nprint(age * 2)",
+    "options": ["An error", "3030", "30 30", "60"],
+    "answer": [1],
+    "explain": "input() always gives text. Multiplying a string by 2 repeats it; convert with int() first to do arithmetic."
+  },
+  {
+    "id": "c1-04",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Which is the correct way to get the square root of 16 with the math module?",
+    "code": "",
+    "options": [
+      "import sqrt from math",
+      "sqrt(16) with no import",
+      "import math, then math.sqrt(16)",
+      "math(16).sqrt()"
+    ],
+    "answer": [2],
+    "explain": "Import the module, then call its functions with module.name. The other forms are not valid Python."
+  },
+  {
+    "id": "c1-05",
+    "type": "multi",
+    "pool": "quiz",
+    "prompt": "Which of these are valid string literals for the text It's? Select all that apply.",
+    "code": "",
+    "options": ["\"It's\"", "'It's'", "'''It's'''", "'It\\'s'"],
+    "answer": [0, 2, 3],
+    "explain": "Use double quotes, escape the apostrophe with a backslash, or use triple quotes. 'It's' ends the string too early."
+  },
+  {
+    "id": "c1-06",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "print(repr(\"Hi\\nthere\"))",
+    "options": ["'Hi\\nthere'", "Hi\nthere", "Hi\\nthere", "\"Hi there\""],
+    "answer": [0],
+    "explain": "repr() shows the string as you would write it in code, with quotes and the \\n escape visible."
+  },
+  {
+    "id": "c1-07",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "x = 5\nx = x + 2\nx * 3\nprint(x)",
+    "options": ["15", "7", "5", "21"],
+    "answer": [1],
+    "explain": "x * 3 is computed and thrown away because it is not stored. Only x = x + 2 changes x."
+  },
+  {
+    "id": "c1-08",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "print(-7 // 2, -7 % 2)",
+    "options": ["-3 1", "-4 -1", "-4 1", "-3 -1"],
+    "answer": [2],
+    "explain": "// rounds toward negative infinity, so -7 // 2 is -4, and the remainder keeps the sign of the divisor: -7 % 2 is 1."
+  },
+  {
+    "id": "c1-09",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "print(int(3.99), round(3.5), round(2.5))",
+    "options": ["4 4 3", "4 4 2", "3 4 3", "3 4 2"],
+    "answer": [3],
+    "explain": "int() cuts off the decimals. round() rounds halves to the nearest even number, so 3.5 becomes 4 and 2.5 becomes 2."
+  },
+  {
+    "id": "c1-10",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "print(0x1F + 0b11)",
+    "options": ["34", "1F11", "32", "An error"],
+    "answer": [0],
+    "explain": "0x1F is hexadecimal for 31 and 0b11 is binary for 3, so the sum is 34."
+  },
+  {
+    "id": "c1-11",
+    "type": "multi",
+    "pool": "exam",
+    "prompt": "Which statements about the interactive interpreter (the >>> prompt) are true? Select all that apply.",
+    "code": "",
+    "options": [
+      "You can leave it with exit() or quit()",
+      "It only accepts single lines, so loops cannot be typed",
+      "It shows the value of an expression without needing print()",
+      "Code typed there is saved to a .py file automatically"
+    ],
+    "answer": [0, 2],
+    "explain": "The prompt echoes expression values and is left with exit(). Nothing is saved automatically, and multi-line blocks work with ... continuation lines."
+  },
+  {
+    "id": "c1-12",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What happens when this runs?",
+    "code": "print(\"Total: \" + 5)",
+    "options": ["It raises SyntaxError", "It prints Total:5", "It raises TypeError", "It prints Total: 5"],
+    "answer": [2],
+    "explain": "You cannot join a string and an integer with +. Convert first: \"Total: \" + str(5), or use an f-string."
+  }
+]

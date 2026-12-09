@@ -1,0 +1,16 @@
+>>> 'single quotes'
+'single quotes'
+>>> "double quotes"
+'double quotes'
+>>> "Let's go"
+"Let's go"
+>>> 'Let\'s go'
+"Let's go"
+>>> "Py" + "thon"
+'Python'
+>>> print("one\ttwo")
+one	two
+>>> print(r"C:\nothing\to\see")
+C:\nothing\to\see
+>>> "café".encode("utf-8")
+b'caf\xc3\xa9'

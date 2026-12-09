@@ -1,0 +1,4 @@
+{
+  "bug": "# 1. Escape the inner double quotes with a backslash\nprint(\"She said \\\"It's fine\\\"\")\n\n# 2. Mix quote styles and join the pieces with +\nprint('She said \"It' - \"'s fine\" + '\"')\n\n# 3. Triple quotes can hold both kinds of quote\nprint('''She said \"It's fine\"''')\n",
+  "bugLine": 5
+}

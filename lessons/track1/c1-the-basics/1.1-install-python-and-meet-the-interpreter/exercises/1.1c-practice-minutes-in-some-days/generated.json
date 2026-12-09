@@ -1,0 +1,4 @@
+{
+  "bug": "days = input(\"Days: \")\nprint(days * 24 * 60)\n",
+  "bugLine": 1
+}
