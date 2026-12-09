@@ -1,0 +1,4 @@
+{
+  "bug": "distance = int(input())\nspeed = int(input())\nminutes = distance * 60 // speed\nprint(minutes // 60, \"h\", minutes // 60 % 60, \"min\")\n",
+  "bugLine": 1
+}

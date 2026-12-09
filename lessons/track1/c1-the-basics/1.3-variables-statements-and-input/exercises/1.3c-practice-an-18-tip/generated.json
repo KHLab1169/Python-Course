@@ -1,0 +1,4 @@
+{
+  "bug": "bill = float(input())\nprint(round(bill * 18, 2))\n",
+  "bugLine": 1
+}

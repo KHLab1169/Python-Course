@@ -1,0 +1,56 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 11,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(\"Each person gets\", total_slices // people, \"slices\")",
+      "options": [
+        "Total slices: 24",
+        "Each person gets 5 slices",
+        "Each person gets 4 slices",
+        "'Each person gets 4 slices'"
+      ],
+      "answer": 2,
+      "explain": "It prints Each person gets 4 slices. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 12,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(\"Slices left over:\", total_slices % people)",
+      "options": [
+        "Slices left over: 5",
+        "'Slices left over: 4'",
+        "Slices left over: 4",
+        "Each person gets 4 slices"
+      ],
+      "answer": 2,
+      "explain": "It prints Slices left over: 4. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "predict",
+    "q": "The bill is $86.40 with a 15% tip, shared by 3 people. What does the last line print?",
+    "options": [
+      "`Each person pays: 28.80`",
+      "`Each person pays: 33.1`",
+      "`Each person pays: 33.12`",
+      "`Each person pays: 99.36`"
+    ],
+    "answer": 2,
+    "explain": "The tip is 12.96, the total 99.36, and 99.36 / 3 is 33.12. The two-decimal format keeps it looking like money."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why is the constant written `SECONDS_PER_DAY` in capitals?",
+    "options": [
+      "Capital names run faster.",
+      "Python requires constants to be in capitals.",
+      "It makes the value impossible to change.",
+      "It's the usual way to mark a value that never changes."
+    ],
+    "answer": 3,
+    "explain": "The capitals are a convention for readers. Python doesn't stop you from reassigning it, but everyone knows not to."
+  }
+}

@@ -3,7 +3,7 @@
   uv run python -m tools.check_all
 
 1. Every autograded exercise in index.html: the model answer passes all of its tests.
-2. Every spec file: each planted wrong answer fails at least one test.
+2. Every spec file and lesson folder: each planted wrong answer fails at least one test.
 3. The page hangs together: lessons, exercises, grader specs, animations and pictures point at
    things that exist, and the content block parses.
 Uses the same grader the page runs (page/py/grader.py), in plain CPython, and checks that py-worker.js
@@ -18,7 +18,7 @@ import re
 import sys
 import tempfile
 
-from . import coursepage
+from . import coursepage, lessons
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HERE = os.path.join(ROOT, "tools")
@@ -94,6 +94,12 @@ def main():
                 res = json.loads(grade(bad, json.dumps(spec)))
                 if all(r["ok"] for r in res):
                     problems.append(f"{eid}: planted wrong answer #{i} passes every test")
+    for eid, bads in lessons.wrong_answers().items():  # exercises kept as lesson folders
+        for i, bad in enumerate(bads, start=1):
+            n_bad += 1
+            res = json.loads(grade(bad, json.dumps(c["grade"][eid])))
+            if all(r["ok"] for r in res):
+                problems.append(f"{eid}: wrong answer wrong/{i} passes every test")
     print(f"wrong answers: {n_bad} checked")
     # 3. structure
     ids, exs = lessons_in_page(modules)
