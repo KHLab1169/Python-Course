@@ -1,5 +1,6 @@
-"""Weekly chapter challenges for Track 1, chapters 1 to 11: one bigger exercise per chapter that mixes
-the chapter's lessons. Each uses only what that chapter and the ones before it teach."""
+"""Weekly chapter challenges for Track 1, chapters 2 to 11 (chapter 1's is in lessons/): one bigger
+exercise per chapter that mixes the chapter's lessons. Each uses only what that chapter and the ones
+before it teach."""
 
 SOLUTIONS, SPECS, BAD, META = {}, {}, {}, {}
 
@@ -41,36 +42,7 @@ def ex(lid, title, prompt, solution, cases, bad, hints, explain, starter="", mai
     }
 
 
-# ---------------------------------------------------------------- chapter 1
-ex(
-    "1.6",
-    "How long is the drive?",
-    "This challenge mixes chapter 1: input, int(), // and %, and printing several values.\n\n"
-    "Write a program that reads a distance in kilometres and an average speed in km/h, then prints how long the drive takes "
-    "in whole hours and minutes (drop any leftover seconds).\n\n"
-    "Input: two lines, the distance and the speed, both whole numbers.\n\n"
-    "Output: one line in exactly this form: 2 h 30 min\n\n"
-    "Examples:\n- 150 and 60 print 2 h 30 min\n- 100 and 100 print 1 h 0 min\n\n"
-    "Edge cases: a short trip, 5 km at 60 km/h, prints 0 h 5 min.",
-    'distance = int(input("Distance (km): "))\nspeed = int(input("Speed (km/h): "))\nminutes = distance * 60 // speed\nprint(minutes // 60, "h", minutes % 60, "min")\n',
-    [
-        case("150 km at 60", "150\n60\n", "2 h 30 min"),
-        case("100 km at 100", "100\n100\n", "1 h 0 min"),
-        case("5 km at 60", "5\n60\n", "0 h 5 min"),
-        case("200 km at 90", "200\n90\n", "2 h 13 min"),
-    ],
-    [
-        'distance = int(input())\nspeed = int(input())\nhours = distance / speed\nprint(hours, "h", 0, "min")\n',
-        'distance = int(input())\nspeed = int(input())\nminutes = distance * 60 // speed\nprint(minutes // 60, "h", minutes // 60 % 60, "min")\n',
-    ],
-    [
-        "Work in minutes first: the trip takes distance * 60 / speed minutes.",
-        "Use // so you keep whole minutes only.",
-        "Then split the minutes the same way as lesson 1.2: minutes // 60 hours, minutes % 60 left over.",
-    ],
-    "Converting to the smallest unit first, then splitting with // and %, is the pattern from lesson 1.2's making-change example. "
-    "Dividing hours directly gives 2.5, which you would still have to turn into 30 minutes.",
-)
+# Chapter 1 lives in lessons/track1/c1-the-basics/.
 
 # ---------------------------------------------------------------- chapter 2
 ex(

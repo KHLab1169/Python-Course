@@ -1,0 +1,21 @@
+{
+  "example-1": {
+    "kind": "predict",
+    "q": "The user types Ada and 36. What does the last line print?",
+    "options": [
+      "`That is 432 months old.`",
+      "`That is 36 months old.`",
+      "`That is 444 months old.`",
+      "`That is 3612 months old.`"
+    ],
+    "answer": 2,
+    "explain": "`age` was converted with `int()`, so `(age + 1) * 12` is arithmetic: 37 × 12 = 444. Without `int()`, the text \"36\" would have been repeated instead."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "With `answer = \"4\"`, what does `answer * 2 + \"!\"` give?",
+    "options": ["`'4 4!'`", "`'44!'`", "`9`", "`'8!'`"],
+    "answer": 1,
+    "explain": "Multiplying a string repeats it, so `\"4\" * 2` is `\"44\"`, and `+` joins text. To do arithmetic, convert first with `int(answer)`."
+  }
+}

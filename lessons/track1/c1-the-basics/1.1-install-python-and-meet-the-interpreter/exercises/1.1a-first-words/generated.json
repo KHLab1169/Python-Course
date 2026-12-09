@@ -1,0 +1,4 @@
+{
+  "bug": "print(\"Sam\")             # your own name here\nprint(2025 - 17)         # Python works out the sum first, then prints 2042\n\n# The typo on purpose, now turned into a comment so the program can run:\n# prnt(\"hi\")\n# Running it stopped the program with:\n#   Traceback (most recent call last):\n#     File \"solution.py\", line 5, in <module>\n#   NameError: name 'prnt' is not defined. Did you mean: 'print'?\n# The error names the line (5) and the unknown name (prnt).\n\n# Output:\n# Sam\n# 2042\n",
+  "bugLine": 2
+}

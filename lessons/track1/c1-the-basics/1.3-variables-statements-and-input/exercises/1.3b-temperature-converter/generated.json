@@ -1,0 +1,4 @@
+{
+  "bug": "# Read a temperature; float() allows decimals such as 21.5\ncelsius = float(input(\"Temperature in Celsius: \"))\n\n# The conversion formula, written with Python's operators\nfahrenheit = celsius * 9 / 5 - 32\n\n# Show the answer\nprint(celsius, \"degrees Celsius is\", fahrenheit, \"degrees Fahrenheit.\")\n\n# Sample run:\n# Temperature in Celsius: 21.5\n# 21.5 degrees Celsius is 70.7 degrees Fahrenheit.\n",
+  "bugLine": 5
+}
