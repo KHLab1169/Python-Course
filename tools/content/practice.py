@@ -25,7 +25,7 @@ ROOT = coursepage.ROOT
 SPECS = ROOT / "tools" / "specs"
 LANG = json.loads((ROOT / "page" / "course.json").read_text(encoding="utf-8"))["language"]
 # Spec files that add exercises of their own (the rest refine existing ones).
-ADDS = {"py": ["b8_challenges", "b9_refactor"], "rs": ["rs_challenges", "rs_refactor"]}
+ADDS = {"py": ["b8_challenges", "b9_refactor", "b10_practice"], "rs": ["rs_challenges", "rs_refactor"]}
 WANT = 3  # buggy versions per exercise for "Write the tests"
 
 # Small changes to a Python model answer; a change counts as a bug only if the tests catch it.

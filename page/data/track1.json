@@ -1764,7 +1764,7 @@
    {
     "id": "12.1",
     "t": "Tkinter basics",
-    "min": 60,
+    "min": 80,
     "learn": "A window, labels, buttons and entry fields, and arranging widgets with pack and grid.",
     "kind": "lesson",
     "ex": [
@@ -1777,13 +1777,18 @@
       "id": "12.1b",
       "t": "Converter window",
       "p": "A window that converts Celsius to Fahrenheit when the user types a number and presses a button."
+     },
+     {
+      "id": "12.1c",
+      "t": "Practice: The logic behind a calculator's buttons",
+      "p": "A GUI program is easiest to test when the widgets only pass clicks to plain functions. Write the function a calculator's buttons would call.\n\nSpecification: press(display, key) takes the text currently shown and the key pressed, and returns the new text.\n- A digit \"0\" to \"9\" is added at the end, except that a display of exactly \"0\" is replaced by the digit.\n- \".\" adds a decimal point, but only if the display has none yet.\n- \"C\" clears the display to \"0\".\n- \"<\" removes the last character; removing the only character gives \"0\".\n- Any other key leaves the display unchanged.\n\nExamples:\n- press(\"0\", \"7\") returns \"7\"\n- press(\"12\", \"3\") returns \"123\"\n- press(\"1.5\", \".\") returns \"1.5\"\n- press(\"8\", \"<\") returns \"0\""
      }
     ]
    },
    {
     "id": "12.2",
     "t": "Events and a small text editor",
-    "min": 75,
+    "min": 95,
     "learn": "Responding to events and key presses, using the Text widget, and building a tiny editor that loads and saves a file.",
     "kind": "lesson",
     "ex": [
@@ -1796,6 +1801,11 @@
       "id": "12.2b",
       "t": "Tiny editor",
       "p": "A window with a file name entry, Load and Save buttons and a text area that loads and saves the named file."
+     },
+     {
+      "id": "12.2c",
+      "t": "Practice: Undo and redo for the editor",
+      "p": "The text editor from this lesson keeps its text in a Text widget. Write the part behind the Edit menu's Undo and Redo, as a class that knows nothing about windows.\n\nSpecification: class Buffer.\n- Buffer() starts with empty text; the attribute text holds the current text.\n- type(s) adds s at the end. delete(n) removes the last n characters (all of them if n is larger).\n- undo() goes back one change and returns True, or returns False if there is nothing to undo.\n- redo() repeats the last undone change and returns True, or False if there is nothing to redo.\n- Any new type or delete clears the redo history.\n\nExample: type(\"hello\"), type(\" world\"), undo() leaves text \"hello\"; redo() brings back \"hello world\"."
      }
     ]
    }
@@ -1821,7 +1831,7 @@
    {
     "id": "13.1",
     "t": "The database API and SQLite",
-    "min": 60,
+    "min": 80,
     "learn": "Connections, cursors, execute, commit, fetching results, and why you must use placeholders instead of building SQL strings.",
     "kind": "lesson",
     "ex": [
@@ -1834,13 +1844,18 @@
       "id": "13.1b",
       "t": "Safe search",
       "p": "Ask for an author and print their books using a ? placeholder. Explain what could go wrong with string formatting."
+     },
+     {
+      "id": "13.1c",
+      "t": "Practice: A safe search",
+      "p": "Write a search over a books table that a user's text cannot break.\n\nSpecification: books_by(conn, text) takes an open sqlite3 connection with a table books (title TEXT, author TEXT, year INTEGER) and returns a list of (title, year) tuples for every book whose author contains text, ignoring case, oldest first.\n- Pass the user's text to execute as a parameter (a ? placeholder), never by building the SQL string from it.\n- An empty text matches every book.\n\nExample: with the books Emma (Jane Austen, 1815), Persuasion (Jane Austen, 1817) and Dune (Frank Herbert, 1965), books_by(conn, \"austen\") returns [(\"Emma\", 1815), (\"Persuasion\", 1817)].\n\nHint: SQLite's LIKE ignores case for ASCII letters, and || joins strings in SQL."
      }
     ]
    },
    {
     "id": "13.2",
     "t": "A small database application",
-    "min": 75,
+    "min": 95,
     "learn": "Importing data from a file into a table, then writing queries that answer real questions.",
     "kind": "lesson",
     "ex": [
@@ -1853,6 +1868,11 @@
       "id": "13.2b",
       "t": "Ask questions",
       "p": "Write a menu program that lets the user list foods under a calorie limit, search by name, or add a food."
+     },
+     {
+      "id": "13.2c",
+      "t": "Practice: Import a CSV file into a table",
+      "p": "Write the import step of a small database application: read a CSV file and load the good rows into a table.\n\nSpecification: import_scores(conn, path) reads the CSV file at path, whose first line is the header name,score, and returns the number of rows inserted.\n- Create the table scores (name TEXT, score INTEGER) if it does not exist.\n- Skip a row if its name is empty after stripping spaces, or if its score is not a whole number from 0 to 100.\n- Insert all good rows in one transaction (commit once at the end) using executemany.\n\nThen best(conn) returns (name, score) of the highest score, the first name alphabetically on a tie, or None for an empty table.\n\nExample: a file with the rows ada,90 / bob,abc / cy,75 inserts 2 rows, and best(conn) returns (\"ada\", 90)."
      }
     ]
    }
@@ -1882,7 +1902,7 @@
    {
     "id": "14.1",
     "t": "Sockets",
-    "min": 60,
+    "min": 80,
     "learn": "Clients and servers, hosts and ports, and a minimal server and client with the socket module.",
     "kind": "lesson",
     "ex": [
@@ -1895,13 +1915,18 @@
       "id": "14.1b",
       "t": "Time server",
       "p": "Write a server that replies with the current time to every client that connects."
+     },
+     {
+      "id": "14.1c",
+      "t": "Practice: Frame messages on a socket",
+      "p": "A TCP socket delivers a stream of bytes, not messages: one recv() may return half a message, or two and a bit. Programs therefore frame each message. Write the framing for a simple protocol: each message is sent as its length in 4 bytes (big-endian) followed by the message text in UTF-8.\n\nSpecification:\n- encode(message) returns the bytes to send, for example encode(\"hi\") is b\"\\x00\\x00\\x00\\x02hi\".\n- decode(buffer) takes all the bytes received so far and returns (messages, rest): a list of every complete message, and the bytes of an incomplete message still waiting for the rest.\n\nExamples:\n- decode(encode(\"hi\") + encode(\"yo\")) returns ([\"hi\", \"yo\"], b\"\")\n- decode(encode(\"hello\")[:6]) returns ([], the same 6 bytes)\n\nHint: int.to_bytes(4, \"big\") and int.from_bytes(b, \"big\") convert between numbers and bytes; lengths count bytes, not characters."
      }
     ]
    },
    {
     "id": "14.2",
     "t": "Fetching from the web with urllib",
-    "min": 45,
+    "min": 65,
     "learn": "Opening URLs, reading the response, handling errors, and downloading a file.",
     "kind": "lesson",
     "ex": [
@@ -1914,13 +1939,18 @@
       "id": "14.2b",
       "t": "Download",
       "p": "Download a file to disk and print its size, handling a bad URL with a clear message."
+     },
+     {
+      "id": "14.2c",
+      "t": "Practice: Build URLs and retry politely",
+      "p": "Two helpers every program that talks to a web API needs.\n\nSpecification:\n- api_url(base, path, params) joins base and path with exactly one / between them, and adds params (a dict) as a query string with urllib.parse.urlencode, keys in the order given. An empty dict adds no ?.\n- retry_delays(attempts, first=1.0, limit=30.0) returns the list of seconds to wait before each retry: first, then doubling each time, but never more than limit. attempts is the number of retries; 0 gives [].\n\nExamples:\n- api_url(\"https://api.example.com/\", \"/v1/search\", {\"q\": \"tea pot\", \"page\": 2}) returns \"https://api.example.com/v1/search?q=tea+pot&page=2\"\n- retry_delays(5, 1, 10) returns [1, 2, 4, 8, 10]"
      }
     ]
    },
    {
     "id": "14.3",
     "t": "Servers that handle many clients",
-    "min": 60,
+    "min": 80,
     "learn": "socketserver, threading so several clients can connect at once, and a first look at asyncio.",
     "kind": "lesson",
     "ex": [
@@ -1933,6 +1963,11 @@
       "id": "14.3b",
       "t": "Async echo",
       "p": "Write the same echo server with asyncio.start_server."
+     },
+     {
+      "id": "14.3c",
+      "t": "Practice: A chat room's rules",
+      "p": "A chat server that handles many clients does two jobs: moving bytes between sockets (socketserver or asyncio) and deciding who receives what. Write the second part as a class, so it can be tested without a network.\n\nSpecification: class ChatRoom.\n- join(name) adds a member and returns a dict mapping each member's name to the list of lines they should receive. The other members get \"* NAME joined\"; the newcomer gets \"Welcome, NAME. Here: A, B\" listing the other members alphabetically, or \"Welcome, NAME. Here: nobody else\". A name already in the room raises ValueError.\n- say(name, text) returns the same kind of dict: every other member gets \"NAME: TEXT\". A text starting with /who sends only the sender a line \"Here: \" plus all members alphabetically. An unknown name raises KeyError.\n- leave(name) removes the member and tells the others \"* NAME left\".\n- Members who should receive nothing are left out of the dict.\n\nExample: after join(\"ann\"), join(\"bo\") returns {\"ann\": [\"* bo joined\"], \"bo\": [\"Welcome, bo. Here: ann\"]}."
      }
     ]
    }
@@ -1962,7 +1997,7 @@
    {
     "id": "15.1",
     "t": "Screen scraping",
-    "min": 60,
+    "min": 80,
     "learn": "Reading HTML with html.parser, and when to reach for a library like Beautiful Soup instead.",
     "kind": "lesson",
     "ex": [
@@ -1975,13 +2010,18 @@
       "id": "15.1b",
       "t": "Table to data",
       "p": "Parse a small HTML table into a list of dictionaries."
+     },
+     {
+      "id": "15.1c",
+      "t": "Practice: Collect the links on a page",
+      "p": "Write a small scraper with html.parser: given the HTML of a page, collect where its links point.\n\nSpecification: links(html) returns the href values of all <a> tags, in the order they appear, each only once.\n- Skip <a> tags with no href, an empty href, or an href that starts with # (a link within the page).\n- Strip spaces around each href.\n- Use a subclass of html.parser.HTMLParser, not regular expressions.\n\nExample: links('<a href=\"/a\">A</a> <a href=\"#top\">top</a> <a href=\" /b \">B</a> <a href=\"/a\">again</a>') returns [\"/a\", \"/b\"]."
      }
     ]
    },
    {
     "id": "15.2",
     "t": "Dynamic web pages",
-    "min": 75,
+    "min": 95,
     "learn": "How a web server runs your code, the old CGI way the book describes, and the modern way with a small Flask app: routes, templates and forms.",
     "kind": "lesson",
     "ex": [
@@ -1994,13 +2034,18 @@
       "id": "15.2b",
       "t": "Guestbook form",
       "p": "A page with a form where visitors enter their name, showing all names entered so far."
+     },
+     {
+      "id": "15.2c",
+      "t": "Practice: Match a route like Flask does",
+      "p": "A web framework decides which function handles a request by matching its path against routes such as /users/<name>. Write that matcher.\n\nSpecification: match(route, path) returns a dict of the values captured by the <...> parts, or None if the path does not match.\n- Both are split on /. They match when they have the same number of parts and every fixed part is equal.\n- A part <name> captures any non-empty text. A part <int:name> captures only digits, stored as an int.\n- A trailing / is ignored on both, so /about and /about/ match.\n\nExamples:\n- match(\"/users/<name>\", \"/users/ada\") returns {\"name\": \"ada\"}\n- match(\"/posts/<int:id>\", \"/posts/42\") returns {\"id\": 42}\n- match(\"/posts/<int:id>\", \"/posts/latest\") returns None"
      }
     ]
    },
    {
     "id": "15.3",
     "t": "Web services",
-    "min": 45,
+    "min": 65,
     "learn": "Calling JSON APIs over HTTP with requests, reading the results, and returning JSON from your own Flask route.",
     "kind": "lesson",
     "ex": [
@@ -2013,6 +2058,11 @@
       "id": "15.3b",
       "t": "Your own API",
       "p": "Add an /api/names route to your guestbook that returns the names as JSON."
+     },
+     {
+      "id": "15.3c",
+      "t": "Practice: Read a JSON API reply carefully",
+      "p": "Data from a web service can be missing fields or have the wrong types. Write the function that turns a weather API reply into the few values your program needs, and refuses bad data clearly.\n\nSpecification: summarise(text) takes the reply body (a JSON string) shaped like {\"city\": \"Oslo\", \"days\": [{\"min\": -3, \"max\": 2}, ...]} and returns a dict {\"city\": ..., \"low\": ..., \"high\": ...} with the lowest min and the highest max over all days.\n- Raise ValueError with a message if the text is not valid JSON, if city is missing or not a string, if days is missing or empty, or if any day lacks a numeric min or max.\n- Numbers may be int or float (but True and False are not numbers here).\n\nExample: summarise('{\"city\": \"Oslo\", \"days\": [{\"min\": -3, \"max\": 2}, {\"min\": -5, \"max\": 4}]}') returns {\"city\": \"Oslo\", \"low\": -5, \"high\": 4}."
      }
     ]
    }
@@ -2042,7 +2092,7 @@
    {
     "id": "16.1",
     "t": "Test first with doctest",
-    "min": 45,
+    "min": 65,
     "learn": "Writing tests before code, requirements as tests, and putting runnable examples in docstrings with doctest.",
     "kind": "lesson",
     "ex": [
@@ -2055,13 +2105,18 @@
       "id": "16.1b",
       "t": "Test first",
       "p": "Write the doctests for is_palindrome first, watch them fail, then write the function."
+     },
+     {
+      "id": "16.1c",
+      "t": "Practice: Examples that test themselves",
+      "p": "Write slugify(title), which turns a title into the lower-case, hyphenated form used in web addresses, and document it with doctest examples that run.\n\nSpecification:\n- Lower-case the title, turn every run of characters that are not letters or digits into a single hyphen, and remove hyphens at the start and end.\n- Letters and digits means str.isalnum() is True, so accented letters stay.\n- The docstring must contain at least three >>> examples, including one with an empty or punctuation-only title, and all of them must pass when run with doctest.\n\nExamples:\n- slugify(\"Hello, World!\") returns \"hello-world\"\n- slugify(\"  Python 3.14 is out  \") returns \"python-3-14-is-out\"\n- slugify(\"Café crème\") returns \"café-crème\"\n- slugify(\"!!!\") returns \"\""
      }
     ]
    },
    {
     "id": "16.2",
     "t": "unittest",
-    "min": 60,
+    "min": 80,
     "learn": "Test cases, assertion methods, setUp, and running the tests.",
     "kind": "lesson",
     "ex": [
@@ -2074,13 +2129,18 @@
       "id": "16.2b",
       "t": "setUp",
       "p": "Test your Account class with a setUp method that creates a fresh account for each test."
+     },
+     {
+      "id": "16.2c",
+      "t": "Practice: Write the unit tests",
+      "p": "This time the function is written for you and the tests are your job. shipping_cost(weight_kg, express=False) is already in the starter code; do not change it. Below it, write class TestShippingCost(unittest.TestCase).\n\nThe function's rules:\n- Up to and including 1 kg costs 500 cents.\n- Every started kilogram above 1 kg adds 200 cents (1.2 kg costs 700, 2 kg costs 700, 2.01 kg costs 900).\n- express=True doubles the price.\n- A weight of 0 or less raises ValueError.\n\nYour tests pass if they all pass on the real function, and if they catch four buggy versions of it, one per rule (the grader swaps them in). Write at least four test methods; use assertEqual and assertRaises."
      }
     ]
    },
    {
     "id": "16.3",
     "t": "Beyond unit tests: linting and profiling",
-    "min": 45,
+    "min": 65,
     "learn": "Checking style and common mistakes with a linter, and finding slow spots with cProfile and timeit.",
     "kind": "lesson",
     "ex": [
@@ -2093,6 +2153,11 @@
       "id": "16.3b",
       "t": "Profile it",
       "p": "Use cProfile to find the slowest function in a small program, and timeit to compare two ways of building a list."
+     },
+     {
+      "id": "16.3c",
+      "t": "Practice: Find and fix the slow spot",
+      "p": "A profiler showed that this function takes most of a report's time:\n\n    def shared_users(today, yesterday):\n        return sorted(u for u in today if u in yesterday)\n\nWith 100,000 users on each day it searches the whole yesterday list for every user in today: about 10 billion comparisons.\n\nSpecification: rewrite shared_users(today, yesterday) so it returns the same result, the sorted list of users in both lists (each user once), but never searches through a list. The grader passes lists that count how much searching your code does.\n\nExample: shared_users([\"cy\", \"ann\", \"bo\"], [\"bo\", \"dee\", \"cy\"]) returns [\"bo\", \"cy\"].\n\nEdge cases: duplicates appear once; either list may be empty."
      }
     ]
    }
@@ -2122,7 +2187,7 @@
    {
     "id": "17.1",
     "t": "Why and when to extend",
-    "min": 30,
+    "min": 50,
     "learn": "Using Python for most of a program and something faster for the hot spot, and why you measure before you optimise.",
     "kind": "lesson",
     "ex": [
@@ -2135,13 +2200,18 @@
       "id": "17.1b",
       "t": "Find the hot spot",
       "p": "Profile a program that does three different jobs and say which one deserves optimising."
+     },
+     {
+      "id": "17.1c",
+      "t": "Practice: Is the speed-up worth it? Amdahl's law",
+      "p": "Before rewriting part of a program in C or Rust, estimate what you will gain. If a fraction p of the run time is spent in the part you speed up by a factor s, Amdahl's law gives the whole program's speed-up: 1 / ((1 - p) + p / s).\n\nSpecification:\n- speedup(p, s) returns that number. p must be from 0 to 1 and s greater than 0; otherwise raise ValueError.\n- worth_it(p, s, goal) returns True if speedup(p, s) is at least goal.\n- best_possible(p) returns the speed-up if that part took no time at all: 1 / (1 - p), or float('inf') when p is 1.\n\nExamples:\n- speedup(0.5, 2) returns 1.333... (halving half the work saves a quarter)\n- speedup(0.9, 10) returns 5.263...\n- best_possible(0.9) returns 10.0"
      }
     ]
    },
    {
     "id": "17.2",
     "t": "Calling C code with ctypes",
-    "min": 60,
+    "min": 80,
     "learn": "Loading a C library, calling its functions with ctypes, and a look at Cython and C extensions.",
     "kind": "lesson",
     "ex": [
@@ -2154,6 +2224,11 @@
       "id": "17.2b",
       "t": "Compile and call",
       "p": "Write a tiny C function that adds two integers, compile it as a shared library, and call it from Python with ctypes."
+     },
+     {
+      "id": "17.2c",
+      "t": "Practice: Pack data the way C lays it out",
+      "p": "When Python talks to C code (with ctypes, or through a file or network format written in C), the data must have exactly the layout the C side expects. The struct module converts between Python values and such bytes.\n\nA C program stores readings as\n\n    struct reading { uint16_t sensor; int32_t value; char unit[4]; };\n\npacked with no padding, little-endian: 2 + 4 + 4 = 10 bytes.\n\nSpecification:\n- pack_reading(sensor, value, unit) returns those 10 bytes. unit is text of at most 4 ASCII characters, padded with zero bytes; a longer unit raises ValueError.\n- unpack_readings(data) takes any number of such records back to back and returns a list of (sensor, value, unit) tuples, with the padding removed from unit. If the length is not a multiple of 10, raise ValueError.\n\nExample: pack_reading(7, -40, \"C\") returns b\"\\x07\\x00\\xd8\\xff\\xff\\xffC\\x00\\x00\\x00\"."
      }
     ]
    }
@@ -2179,7 +2254,7 @@
    {
     "id": "18.1",
     "t": "Packaging basics",
-    "min": 60,
+    "min": 80,
     "learn": "Project layout, pyproject.toml, installing your own package in a virtual environment, and console scripts.",
     "kind": "lesson",
     "ex": [
@@ -2192,13 +2267,18 @@
       "id": "18.1b",
       "t": "A command",
       "p": "Add a console script so typing greet in a terminal runs your program."
+     },
+     {
+      "id": "18.1c",
+      "t": "Practice: Check a pyproject.toml",
+      "p": "Before building a package, a quick check of pyproject.toml catches the mistakes that make a build fail or an install misbehave. Python reads TOML with the standard library module tomllib.\n\nSpecification: check_project(text) takes the text of a pyproject.toml and returns a dict {\"name\": ..., \"version\": ..., \"scripts\": {command: target}} if it is valid. Otherwise it raises ValueError with a message listing every problem found, joined with \"; \".\nProblems to look for:\n- the text is not valid TOML (\"not valid TOML\", and stop there);\n- no [project] table (\"no [project] table\", and stop there);\n- project.name missing, or containing characters other than letters, digits, \".\", \"-\" and \"_\" (\"bad name\");\n- project.version missing (\"no version\");\n- a script target without exactly one \":\" between a module and a function (\"bad script NAME\").\nA missing [project.scripts] table means no scripts.\n\nExample: for a file with name = \"tea-timer\", version = \"1.4.0\" and tea = \"tea_timer.cli:main\" under [project.scripts], check_project returns {\"name\": \"tea-timer\", \"version\": \"1.4.0\", \"scripts\": {\"tea\": \"tea_timer.cli:main\"}}."
      }
     ]
    },
    {
     "id": "18.2",
     "t": "Building and sharing",
-    "min": 45,
+    "min": 65,
     "learn": "Building wheels, uploading to TestPyPI, and making a standalone program with PyInstaller.",
     "kind": "lesson",
     "ex": [
@@ -2211,6 +2291,11 @@
       "id": "18.2b",
       "t": "Standalone program",
       "p": "Use PyInstaller to turn a small script into a single executable and run it."
+     },
+     {
+      "id": "18.2c",
+      "t": "Practice: Version bumps and wheel names",
+      "p": "Releasing a package means choosing the next version number and building a wheel whose file name follows a fixed pattern.\n\nSpecification:\n- bump(version, part) takes a version of the form MAJOR.MINOR.PATCH (three non-negative whole numbers) and part, one of \"major\", \"minor\" or \"patch\", and returns the next version: a major bump resets minor and patch to 0, a minor bump resets patch. Anything else raises ValueError.\n- wheel_name(name, version) returns the file name of a pure-Python wheel: the name with every run of \"-\", \"_\" and \".\" replaced by a single \"_\" and lower-cased, then \"-\", the version, and \"-py3-none-any.whl\".\n\nExamples:\n- bump(\"1.4.2\", \"minor\") returns \"1.5.0\"\n- bump(\"1.4.2\", \"major\") returns \"2.0.0\"\n- wheel_name(\"Tea-Timer\", \"1.5.0\") returns \"tea_timer-1.5.0-py3-none-any.whl\""
      }
     ]
    }
@@ -2236,7 +2321,7 @@
    {
     "id": "19.1",
     "t": "Prototyping and flexibility",
-    "min": 30,
+    "min": 50,
     "learn": "Why Python suits trying ideas quickly, writing a rough version first, and improving it in small steps.",
     "kind": "lesson",
     "ex": [
@@ -2249,13 +2334,18 @@
       "id": "19.1b",
       "t": "Improve in steps",
       "p": "Make the three improvements one at a time, running the program after each."
+     },
+     {
+      "id": "19.1c",
+      "t": "Practice: A command table you can grow",
+      "p": "Python makes it easy to start rough and stay flexible. One habit that helps: instead of a long if/elif chain, keep commands in a dict that maps a name to a function, so a new command is one new entry.\n\nSpecification: run(lines) processes a list of commands for a counter that starts at 0, and returns the list of lines printed.\n- \"add N\" and \"sub N\" change the counter by the whole number N; \"show\" prints the counter as text; \"reset\" sets it to 0.\n- Commands are matched case-insensitively and surrounding spaces are ignored; empty lines are skipped.\n- An unknown command prints \"unknown: WORD\", and a missing or non-numeric N prints \"bad number: LINE\"; processing continues either way.\n- Keep the commands in a dict COMMANDS mapping each name to a function.\n\nExample: run([\"add 5\", \"sub 2\", \"show\", \"jump\", \"show\"]) returns [\"3\", \"unknown: jump\", \"3\"]."
      }
     ]
    },
    {
     "id": "19.2",
     "t": "Configuration files",
-    "min": 45,
+    "min": 65,
     "learn": "Moving settings out of your code into a configuration file with configparser.",
     "kind": "lesson",
     "ex": [
@@ -2268,13 +2358,18 @@
       "id": "19.2b",
       "t": "Defaults",
       "p": "Give the program sensible defaults when the settings file or a setting is missing."
+     },
+     {
+      "id": "19.2c",
+      "t": "Practice: Settings with defaults and checks",
+      "p": "Read an application's settings from an INI file with configparser, falling back to defaults and refusing bad values.\n\nSpecification: load_settings(text) reads INI text and returns a dict with exactly these keys, from the [server] section:\n- host: text, default \"127.0.0.1\"\n- port: a whole number from 1 to 65535, default 8080\n- debug: a boolean, default False (configparser accepts yes/no, on/off, true/false, 1/0)\n- workers: a whole number of at least 1, default 4\nA missing [server] section or missing keys use the defaults. A value of the wrong type or out of range raises ValueError whose message names the key. Keys other than these are ignored.\n\nExample: load_settings(\"[server]\\nport = 9000\\ndebug = yes\\n\") returns {\"host\": \"127.0.0.1\", \"port\": 9000, \"debug\": True, \"workers\": 4}."
      }
     ]
    },
    {
     "id": "19.3",
     "t": "Logging",
-    "min": 45,
+    "min": 65,
     "learn": "Recording what your program does with the logging module instead of print, log levels, and logging to a file.",
     "kind": "lesson",
     "ex": [
@@ -2287,6 +2382,11 @@
       "id": "19.3b",
       "t": "Log to a file",
       "p": "Send log messages to a file with the time and level on each line."
+     },
+     {
+      "id": "19.3c",
+      "t": "Practice: Log at the right level",
+      "p": "Replace print with logging in an order-processing function, using the level that fits each event.\n\nSpecification: process(orders, log) takes a list of (item, quantity, price_cents) tuples and a logging.Logger, and returns the total in cents of the valid orders.\n- For each valid order (quantity at least 1), log at INFO: \"ITEM x QUANTITY = TOTAL\" with the line total in cents.\n- A quantity of 0 is skipped with a WARNING: \"ITEM: quantity 0, skipped\".\n- A negative quantity is skipped with an ERROR: \"ITEM: negative quantity Q\".\n- At the end, log at DEBUG: \"processed N orders, total T\" where N counts every order seen.\n- Use the logger you are given; print nothing.\n\nExample: process([(\"tea\", 2, 350), (\"cake\", 0, 400)], log) returns 700 and logs INFO \"tea x 2 = 700\", WARNING \"cake: quantity 0, skipped\" and DEBUG \"processed 2 orders, total 700\"."
      }
     ]
    }

@@ -942,6 +942,16 @@
      "lang": "python",
      "solution": "import tkinter as tk\n\n\ndef convert(text):\n    \"\"\"Turn Celsius text into a Fahrenheit message.\"\"\"\n    try:\n        celsius = float(text)\n    except ValueError:\n        return \"Please type a number\"\n    fahrenheit = celsius * 9 / 5 + 32\n    return f\"{celsius:g} °C = {fahrenheit:.1f} °F\"\n\n\ndef build_window():\n    window = tk.Tk()\n    window.title(\"Celsius to Fahrenheit\")\n\n    entry = tk.Entry(window, width=10)\n    entry.grid(row=0, column=0, padx=5, pady=5)\n    tk.Label(window, text=\"°C\").grid(row=0, column=1)\n\n    result = tk.Label(window, text=\"\")\n    result.grid(row=1, column=0, columnspan=3, pady=5)\n\n    def on_click():\n        result.config(text=convert(entry.get()))\n\n    tk.Button(window, text=\"Convert\", command=on_click).grid(row=0, column=2, padx=5)\n    return window\n\n\nif __name__ == \"__main__\":\n    # The logic can be checked without a window\n    assert convert(\"100\") == \"100 °C = 212.0 °F\"\n    assert convert(\"abc\") == \"Please type a number\"\n    build_window().mainloop()",
      "explain": "Keeping the arithmetic in convert() means you can test it with plain asserts, while the window code only moves text around. This split between logic and interface is a habit worth keeping in every GUI program. Without the try block, typing a letter would print an error in the terminal and the label would never change."
+    },
+    "12.1c": {
+     "hints": [
+      "Handle the special keys first, each with its own if and return.",
+      "display[:-1] removes the last character; `or \"0\"` turns an empty result into \"0\".",
+      "Check a digit with key in \"0123456789\" and len(key) == 1, because \"\" and \"12\" are also \"in\" that string."
+     ],
+     "lang": "python",
+     "solution": "def press(display, key):\n    \"\"\"The new display text after pressing key.\"\"\"\n    if key == \"C\":\n        return \"0\"\n    if key == \"<\":\n        return display[:-1] or \"0\"\n    if key == \".\":\n        return display if \".\" in display else display + \".\"\n    if key in \"0123456789\" and len(key) == 1:\n        return key if display == \"0\" else display + key\n    return display\n",
+     "explain": "With the logic in press(), each button's command is one line, such as command=lambda: show(press(shown.get(), \"7\")), and every rule can be tested without opening a window. The len(key) == 1 check matters because the in operator on strings looks for substrings: \"\" and \"12\" are both in \"0123456789\"."
     }
    }
   },
@@ -973,6 +983,16 @@
      "lang": "python",
      "solution": "import tkinter as tk\nfrom tkinter import messagebox\n\n\ndef load_file(path):\n    with open(path, encoding=\"utf-8\") as f:\n        return f.read()\n\n\ndef save_file(path, text):\n    with open(path, \"w\", encoding=\"utf-8\") as f:\n        f.write(text)\n\n\ndef build_editor():\n    window = tk.Tk()\n    window.title(\"Tiny editor\")\n\n    top = tk.Frame(window)\n    top.pack(fill=\"x\")\n    filename = tk.Entry(top)\n    filename.pack(side=\"left\", fill=\"x\", expand=True, padx=5, pady=5)\n    text = tk.Text(window, width=60, height=20, wrap=\"word\")\n    text.pack(fill=\"both\", expand=True, padx=5, pady=(0, 5))\n\n    def on_load():\n        try:\n            content = load_file(filename.get())\n        except OSError as error:\n            messagebox.showerror(\"Could not open file\", str(error))\n            return\n        text.delete(\"1.0\", \"end\")\n        text.insert(\"1.0\", content)\n\n    def on_save():\n        try:\n            save_file(filename.get(), text.get(\"1.0\", \"end-1c\"))\n        except OSError as error:\n            messagebox.showerror(\"Could not save file\", str(error))\n            return\n        window.title(f\"Tiny editor - saved {filename.get()}\")\n\n    tk.Button(top, text=\"Load\", command=on_load).pack(side=\"left\")\n    tk.Button(top, text=\"Save\", command=on_save).pack(side=\"left\", padx=5)\n    return window\n\n\nif __name__ == \"__main__\":\n    # Check the file helpers without a window\n    save_file(\"editor_test.txt\", \"line one\\nline two\")\n    assert load_file(\"editor_test.txt\") == \"line one\\nline two\"\n    build_editor().mainloop()",
      "explain": "The two file functions are ordinary code you can test on their own, and the buttons just pass text between them and the widgets. \"end-1c\" matters: plain \"end\" includes a newline that Tkinter always keeps at the end, so every save would add one more blank line. Catching OSError covers missing files, missing folders and permission problems in one place."
+    },
+    "12.2c": {
+     "hints": [
+      "Keep two lists: texts you can go back to (undo) and texts you can go forward to (redo).",
+      "Every change pushes the current text onto the undo list and clears the redo list.",
+      "undo moves the current text to the redo list and pops the undo list; redo does the opposite."
+     ],
+     "lang": "python",
+     "solution": "class Buffer:\n    \"\"\"Editor text with undo and redo.\"\"\"\n\n    def __init__(self):\n        self.text = \"\"\n        self._undo = []\n        self._redo = []\n\n    def _change(self, new_text):\n        self._undo.append(self.text)\n        self._redo.clear()  # a new change makes the old future unreachable\n        self.text = new_text\n\n    def type(self, s):\n        self._change(self.text + s)\n\n    def delete(self, n):\n        self._change(self.text[: max(len(self.text) - n, 0)])\n\n    def undo(self):\n        if not self._undo:\n            return False\n        self._redo.append(self.text)\n        self.text = self._undo.pop()\n        return True\n\n    def redo(self):\n        if not self._redo:\n            return False\n        self._undo.append(self.text)\n        self.text = self._redo.pop()\n        return True\n",
+     "explain": "Two stacks are the classic undo design: going back pushes onto the redo stack, going forward pushes onto the undo stack, and a new edit clears the redo stack because that future can no longer be reached. Storing whole texts is simple and fine for small documents; real editors store the changes themselves (the command pattern) so they use less memory. The slice self.text[:-n] is a trap: with n = 0 it returns an empty string instead of the whole text."
     }
    }
   },
@@ -1004,6 +1024,16 @@
      "lang": "python",
      "solution": "import sqlite3\n\nconn = sqlite3.connect(\":memory:\")\ncur = conn.cursor()\ncur.execute(\"CREATE TABLE books (title TEXT, author TEXT, year INTEGER)\")\ncur.executemany(\"INSERT INTO books VALUES (?, ?, ?)\", [\n    (\"Dune\", \"Frank Herbert\", 1965),\n    (\"A Wizard of Earthsea\", \"Ursula K. Le Guin\", 1968),\n    (\"The Dispossessed\", \"Ursula K. Le Guin\", 1974),\n])\n\nauthor = input(\"Author: \")\n\n# The ? placeholder: sqlite3 passes the text as data, never as SQL\ncur.execute(\"SELECT title, year FROM books WHERE author = ? ORDER BY year\", (author,))\nrows = cur.fetchall()\n\nif rows:\n    for title, year in rows:\n        print(f\"{title} ({year})\")\nelse:\n    print(\"No books by\", author)\n\n# Why not an f-string? If someone typed:  x' OR '1'='1\n# the query f\"... WHERE author = '{author}'\" would become\n#   ... WHERE author = 'x' OR '1'='1'\n# which matches every row. With ?, that text is just an author name.",
      "explain": "Building SQL with f-strings lets the user's text become part of the command, which is called SQL injection and is one of the most common security bugs. With a placeholder, the database receives the command and the data separately. The comma in (author,) is easy to forget; without it Python passes a plain string and sqlite3 complains about the number of bindings."
+    },
+    "13.1c": {
+     "hints": [
+      "The query is SELECT title, year FROM books WHERE author LIKE ... ORDER BY year.",
+      "Build the pattern inside SQL: '%' || ? || '%', and pass (text,) as the second argument to execute.",
+      "fetchall() gives the list of tuples."
+     ],
+     "lang": "python",
+     "solution": "def books_by(conn, text):\n    \"\"\"(title, year) of books whose author contains text, oldest first.\"\"\"\n    rows = conn.execute(\n        \"SELECT title, year FROM books WHERE author LIKE '%' || ? || '%' ORDER BY year\",\n        (text,),\n    )\n    return rows.fetchall()\n",
+     "explain": "With a placeholder the database receives the text as a value, so quotes and semicolons in it are just characters; with an f-string, the text becomes part of the SQL and a user can rewrite the query (SQL injection, still one of the most common security bugs). Building the pattern with || inside the SQL keeps the placeholder whole; building it in Python with '%' + text + '%' and passing that as the parameter is just as safe."
     }
    }
   },
@@ -1035,6 +1065,16 @@
      "lang": "python",
      "solution": "import sqlite3\n\n\ndef setup(conn):\n    conn.execute(\"CREATE TABLE IF NOT EXISTS foods (name TEXT, calories INTEGER)\")\n    if conn.execute(\"SELECT COUNT(*) FROM foods\").fetchone()[0] == 0:\n        conn.executemany(\"INSERT INTO foods VALUES (?, ?)\",\n                         [(\"apple\", 95), (\"banana\", 105), (\"bagel\", 245), (\"yogurt\", 150)])\n        conn.commit()\n\n\ndef show(rows):\n    if not rows:\n        print(\"  Nothing found.\")\n    for name, calories in rows:\n        print(f\"  {name:12} {calories:4} kcal\")\n\n\ndef list_under(conn):\n    limit = int(input(\"Calorie limit: \"))\n    show(conn.execute(\"SELECT name, calories FROM foods WHERE calories <= ? ORDER BY calories\",\n                      (limit,)).fetchall())\n\n\ndef search(conn):\n    text = input(\"Name contains: \")\n    show(conn.execute(\"SELECT name, calories FROM foods WHERE name LIKE ? ORDER BY name\",\n                      (f\"%{text}%\",)).fetchall())\n\n\ndef add_food(conn):\n    name = input(\"Food name: \").strip().lower()\n    calories = int(input(\"Calories: \"))\n    conn.execute(\"INSERT INTO foods VALUES (?, ?)\", (name, calories))\n    conn.commit()\n    print(f\"  Added {name}.\")\n\n\ndef main():\n    conn = sqlite3.connect(\"foods.db\")\n    setup(conn)\n    actions = {\"1\": list_under, \"2\": search, \"3\": add_food}\n    while True:\n        choice = input(\"\\n1) Under a limit  2) Search  3) Add  4) Quit\\nChoice: \")\n        if choice == \"4\":\n            break\n        action = actions.get(choice)\n        if action is None:\n            print(\"  Please choose 1, 2, 3 or 4.\")\n            continue\n        try:\n            action(conn)\n        except ValueError:\n            print(\"  Please type a whole number.\")\n    conn.close()\n\n\nif __name__ == \"__main__\":\n    main()",
      "explain": "Each menu choice is a small function, and a dictionary maps the typed choice to the function, which keeps the loop short. LIKE with % on both sides finds the text anywhere in the name, and it still uses a placeholder so the input stays safe. Forgetting conn.commit() after adding makes new foods disappear the next time you start the program."
+    },
+    "13.2c": {
+     "hints": [
+      "csv.DictReader(f) gives each row as a dict keyed by the header: row['name'], row['score'].",
+      "raw.isdigit() is True only for whole numbers without a sign or a point; then check int(raw) <= 100.",
+      "Collect good rows in a list, then conn.executemany('INSERT INTO scores VALUES (?, ?)', good) and conn.commit(). For best: ORDER BY score DESC, name LIMIT 1 and fetchone()."
+     ],
+     "lang": "python",
+     "solution": "import csv\n\n\ndef import_scores(conn, path):\n    \"\"\"Load the good rows of a name,score CSV file into the scores table; return how many.\"\"\"\n    conn.execute(\"CREATE TABLE IF NOT EXISTS scores (name TEXT, score INTEGER)\")\n    good = []\n    with open(path, newline=\"\", encoding=\"utf-8\") as f:\n        for row in csv.DictReader(f):\n            name = (row.get(\"name\") or \"\").strip()\n            raw = (row.get(\"score\") or \"\").strip()\n            if not name or not raw.isdigit() or int(raw) > 100:\n                continue\n            good.append((name, int(raw)))\n    conn.executemany(\"INSERT INTO scores VALUES (?, ?)\", good)\n    conn.commit()\n    return len(good)\n\n\ndef best(conn):\n    \"\"\"(name, score) of the highest score, or None.\"\"\"\n    return conn.execute(\"SELECT name, score FROM scores ORDER BY score DESC, name LIMIT 1\").fetchone()\n",
+     "explain": "Real data files always contain some bad rows, so an import validates each row and reports how many it kept rather than stopping at the first problem. executemany with one commit is far faster than committing row by row, and it makes the import all-or-nothing. Without the commit, another connection (or the next run of the program) sees an empty table, which is why the last test opens a second connection. ORDER BY score DESC, name makes the tie-break explicit; without it SQLite may return either row."
     }
    }
   },
@@ -1066,6 +1106,16 @@
      "lang": "python",
      "solution": "# --- time_server.py ---\n# Replies with the current time to every client, then hangs up.\nimport socket\nfrom datetime import datetime\n\nHOST = \"127.0.0.1\"\nPORT = 12346\n\nserver = socket.socket()\nserver.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)  # allow a quick restart on the same port\nserver.bind((HOST, PORT))\nserver.listen()\nprint(f\"Time server on {HOST}:{PORT}\")\n\nwhile True:\n    conn, address = server.accept()\n    with conn:\n        now = datetime.now().strftime(\"%Y-%m-%d %H:%M:%S\")\n        conn.sendall((now + \"\\n\").encode(\"utf-8\"))   # the client does not need to send anything\n\n# --- time_client.py ---\nimport socket\n\nwith socket.create_connection((\"127.0.0.1\", 12346)) as client:\n    print(\"The time on the server is\", client.recv(1024).decode(\"utf-8\").strip())\n\n# You can also test it without a client program:\n#   nc 127.0.0.1 12346        (macOS and Linux)\n# Sample run:\n# The time on the server is 2026-10-31 09:42:07\n",
      "explain": "The server sends first and closes, so the client only has to connect and read. The setsockopt line matters: without it, restarting the server right after stopping it often fails with 'Address already in use', because the operating system keeps the old port reserved for a short while."
+    },
+    "14.1c": {
+     "hints": [
+      "encode: data = message.encode(\"utf-8\"), then len(data).to_bytes(4, \"big\") + data.",
+      "decode: loop while at least 4 bytes are there; read the size from the first 4.",
+      "If fewer than 4 + size bytes are there, stop and return what is left; otherwise take the message and slice it off the front."
+     ],
+     "lang": "python",
+     "solution": "def encode(message):\n    \"\"\"Length-prefixed bytes for one message.\"\"\"\n    data = message.encode(\"utf-8\")\n    return len(data).to_bytes(4, \"big\") + data\n\n\ndef decode(buffer):\n    \"\"\"(complete messages, leftover bytes) from the bytes received so far.\"\"\"\n    messages = []\n    while len(buffer) >= 4:\n        size = int.from_bytes(buffer[:4], \"big\")\n        if len(buffer) < 4 + size:\n            break  # the rest of this message has not arrived yet\n        messages.append(buffer[4 : 4 + size].decode(\"utf-8\"))\n        buffer = buffer[4 + size :]\n    return messages, buffer\n",
+     "explain": "Length prefixes are how many real protocols frame messages (PostgreSQL, Kafka, gRPC over HTTP/2, WebSocket frames). The bug this exercise trains against is assuming one recv() returns one message: on a fast local test it usually does, so the program works until it runs over a real network. Counting characters instead of bytes is the second classic: it works for English and breaks on the first é. A socket loop then becomes: buffer += sock.recv(4096); messages, buffer = decode(buffer)."
     }
    }
   },
@@ -1097,6 +1147,16 @@
      "lang": "python",
      "solution": "# Download a file and report its size.\nimport os\nfrom urllib.error import HTTPError, URLError\nfrom urllib.request import urlretrieve\n\nURL = \"https://www.python.org/static/img/python-logo.png\"\nFILENAME = \"python-logo.png\"\n\ntry:\n    urlretrieve(URL, FILENAME)                 # download straight into a file\nexcept HTTPError as error:                     # the server answered, but with an error code\n    print(f\"The server refused: {error.code} {error.reason}\")\nexcept URLError as error:                      # could not reach the server at all\n    print(f\"Could not connect: {error.reason}\")\nelse:                                          # runs only when the download worked\n    size = os.path.getsize(FILENAME)\n    print(f\"Saved {FILENAME} ({size:,} bytes)\")\n\n# Sample runs:\n# Saved python-logo.png (15,770 bytes)\n# The server refused: 404 Not Found          <- with a wrong address\n",
      "explain": "The else block runs only when no exception happened, so the size is reported only for a real download. The order of the except clauses matters: HTTPError is a subclass of URLError, so if URLError came first it would also catch the 404 and give a less helpful message."
+    },
+    "14.2c": {
+     "hints": [
+      "Strip the slashes where the parts meet: base.rstrip(\"/\") + \"/\" + path.lstrip(\"/\").",
+      "urlencode(params) escapes spaces, & and non-ASCII characters for you; add it after a ? only if params is not empty.",
+      "retry_delays: first * 2 ** i for each retry i, passed through min(..., limit)."
+     ],
+     "lang": "python",
+     "solution": "from urllib.parse import urlencode\n\n\ndef api_url(base, path, params):\n    \"\"\"base + / + path, with params as a query string.\"\"\"\n    url = base.rstrip(\"/\") + \"/\" + path.lstrip(\"/\")\n    if params:\n        url += \"?\" + urlencode(params)\n    return url\n\n\ndef retry_delays(attempts, first=1.0, limit=30.0):\n    \"\"\"Seconds to wait before each retry: doubling, capped at limit.\"\"\"\n    return [min(first * 2**i, limit) for i in range(attempts)]\n",
+     "explain": "Gluing strings for URLs breaks on the first value containing a space, & or an accented letter; urlencode escapes them so the server reads what you meant. Exponential back-off with a cap is the polite way to retry: a struggling server gets more breathing room each time instead of a flood of instant retries. Production clients also add random jitter so thousands of clients do not retry at the same moment."
     }
    }
   },
@@ -1128,6 +1188,16 @@
      "lang": "python",
      "solution": "# Echo server written with asyncio instead of threads.\nimport asyncio\n\nHOST, PORT = \"127.0.0.1\", 12345\n\nasync def handle_client(reader, writer):\n    address = writer.get_extra_info(\"peername\")\n    print(\"Client connected:\", address)\n    while True:\n        line = await reader.readline()      # wait for a line without blocking other clients\n        if not line:                        # empty bytes means the client hung up\n            break\n        writer.write(line)                  # queue the echo\n        await writer.drain()                # wait until it is actually sent\n    print(\"Client left:\", address)\n    writer.close()\n    await writer.wait_closed()\n\nasync def main():\n    server = await asyncio.start_server(handle_client, HOST, PORT)\n    print(f\"Async echo server on {HOST}:{PORT} (Ctrl+C to stop)\")\n    async with server:\n        await server.serve_forever()\n\nasyncio.run(main())\n\n# Test it with the chat_client.py from the threaded exercise; it works unchanged.\n",
      "explain": "asyncio handles many clients in a single thread: every await is a point where Python can switch to another client that has data waiting. A common mistake is calling a blocking function such as time.sleep() inside the handler, which freezes every client; use await asyncio.sleep() instead."
+    },
+    "14.3c": {
+     "hints": [
+      "Keep the members in a set. A helper that builds {member: [line]} for everyone except the sender saves repeating yourself.",
+      "In join, take sorted(self.members) before adding the newcomer, so the welcome lists only the others.",
+      "', '.join(names) or 'nobody else' gives the fallback when the list is empty."
+     ],
+     "lang": "python",
+     "solution": "class ChatRoom:\n    \"\"\"Who receives which line; the server only moves the bytes.\"\"\"\n\n    def __init__(self):\n        self.members = set()\n\n    def _to_others(self, sender, line):\n        return {m: [line] for m in self.members if m != sender}\n\n    def join(self, name):\n        if name in self.members:\n            raise ValueError(f\"{name} is already here\")\n        others = sorted(self.members)\n        self.members.add(name)\n        out = self._to_others(name, f\"* {name} joined\")\n        out[name] = [f\"Welcome, {name}. Here: {', '.join(others) or 'nobody else'}\"]\n        return out\n\n    def say(self, name, text):\n        if name not in self.members:\n            raise KeyError(name)\n        if text.startswith(\"/who\"):\n            return {name: [\"Here: \" + \", \".join(sorted(self.members))]}\n        return self._to_others(name, f\"{name}: {text}\")\n\n    def leave(self, name):\n        self.members.remove(name)\n        return self._to_others(name, f\"* {name} left\")\n",
+     "explain": "Splitting a server into an I/O layer and a pure rules layer is how networked programs stay testable: the socketserver or asyncio handler reads a line, calls room.say(name, line), and writes each returned line to the matching connection. The same ChatRoom works unchanged whether the I/O layer uses threads (socketserver.ThreadingTCPServer, where you would protect it with a Lock) or asyncio, and its tests run in milliseconds with no ports involved."
     }
    }
   },
@@ -1159,6 +1229,16 @@
      "lang": "python",
      "solution": "# Turn a small HTML table into a list of dictionaries.\nfrom html.parser import HTMLParser\n\nclass TableParser(HTMLParser):\n    def __init__(self):\n        super().__init__()\n        self.rows = []          # one list of cell texts per <tr>\n        self.in_cell = False\n\n    def handle_starttag(self, tag, attrs):\n        if tag == \"tr\":\n            self.rows.append([])            # a new, empty row\n        elif tag in (\"td\", \"th\"):\n            self.in_cell = True\n            self.rows[-1].append(\"\")        # a new, empty cell in the current row\n\n    def handle_endtag(self, tag):\n        if tag in (\"td\", \"th\"):\n            self.in_cell = False\n\n    def handle_data(self, data):\n        if self.in_cell:\n            self.rows[-1][-1] += data.strip()   # add the text to the current cell\n\nTABLE = \"\"\"\n<table>\n  <tr><th>Tea</th><th>Origin</th><th>Price</th></tr>\n  <tr><td>Sencha</td><td>Japan</td><td>12.50</td></tr>\n  <tr><td>Assam</td><td>India</td><td>9.00</td></tr>\n  <tr><td>Rooibos</td><td>South Africa</td><td>7.25</td></tr>\n</table>\n\"\"\"\n\nparser = TableParser()\nparser.feed(TABLE)\n\nheaders = parser.rows[0]                       # the first row holds the column names\nrecords = [dict(zip(headers, row)) for row in parser.rows[1:]]\n\nfor record in records:\n    print(record)\nprint(\"Cheapest:\", min(records, key=lambda r: float(r[\"Price\"]))[\"Tea\"])\n",
      "explain": "Each <tr> starts a new list and each cell adds an empty string that handle_data fills in, so the structure of the rows follows the structure of the table. Adding to the current cell (+=) instead of replacing it matters, because the parser can deliver the text of one cell in several pieces."
+    },
+    "15.1c": {
+     "hints": [
+      "Subclass HTMLParser, call super().__init__() in your __init__, and keep a list of what you found.",
+      "handle_starttag(self, tag, attrs) is called for every opening tag; tag is lower-cased for you and attrs is a list of (name, value) pairs, so dict(attrs).get('href') reads the link.",
+      "In links(), make a parser, feed(html), and return its list."
+     ],
+     "lang": "python",
+     "solution": "from html.parser import HTMLParser\n\n\nclass _LinkParser(HTMLParser):\n    def __init__(self):\n        super().__init__()\n        self.found = []\n\n    def handle_starttag(self, tag, attrs):\n        if tag != \"a\":\n            return\n        href = (dict(attrs).get(\"href\") or \"\").strip()\n        if href and not href.startswith(\"#\") and href not in self.found:\n            self.found.append(href)\n\n\ndef links(html):\n    \"\"\"The distinct link targets in html, in order.\"\"\"\n    parser = _LinkParser()\n    parser.feed(html)\n    parser.close()\n    return parser.found\n",
+     "explain": "HTMLParser deals with what real pages contain and regular expressions miss: upper-case tags, unquoted or single-quoted attributes, attributes in any order, and entities such as &amp; (decoded for you). It also hands you the tag name, so a <link> stylesheet is not mistaken for a link. For bigger jobs Beautiful Soup or lxml give you a searchable tree, but they rest on the same idea: parse first, then ask questions."
     }
    }
   },
@@ -1190,6 +1270,16 @@
      "lang": "python",
      "solution": "# guestbook.py: visitors sign with their name; everyone who signed is listed.\nfrom flask import Flask, redirect, render_template_string, request, url_for\n\napp = Flask(__name__)\nnames = []   # kept in memory, so the list is empty again after a restart\n\nPAGE = \"\"\"<!doctype html>\n<title>Guestbook</title>\n<h1>Guestbook</h1>\n<form method=\"post\">\n  <label>Your name <input name=\"name\" required></label>\n  <button>Sign</button>\n</form>\n<h2>Signed so far</h2>\n<ul>\n{% for name in names %}  <li>{{ name }}</li>\n{% else %}  <li>No one yet. Be the first!</li>\n{% endfor %}</ul>\n\"\"\"\n\n@app.route(\"/\", methods=[\"GET\", \"POST\"])\ndef guestbook():\n    if request.method == \"POST\":                     # the form was submitted\n        name = request.form.get(\"name\", \"\").strip()\n        if name:\n            names.append(name)\n        return redirect(url_for(\"guestbook\"))        # go back to the page with a fresh GET\n    return render_template_string(PAGE, names=names) # {{ name }} is escaped automatically\n\nif __name__ == \"__main__\":\n    app.run(debug=True)\n",
      "explain": "A form with method='post' sends its fields to the same address, where request.method tells you it is a submission. Redirecting after the POST means that refreshing the page shows the list instead of asking to send the form again. The list lives in memory, so it disappears when the server stops; chapter 13's SQLite is the fix."
+    },
+    "15.2c": {
+     "hints": [
+      "Remove a trailing / with rstrip(\"/\") and split both strings on \"/\"; different lengths mean no match.",
+      "Walk the two lists together with zip. A part like <int:id> can be split with pattern[1:-1].rpartition(\":\"), which gives (\"int\", \":\", \"id\"), or (\"\", \"\", \"name\") for <name>.",
+      "part.isdigit() checks an int capture; return None as soon as anything does not fit."
+     ],
+     "lang": "python",
+     "solution": "def match(route, path):\n    \"\"\"Captured values if path fits route, else None.\"\"\"\n    want = route.rstrip(\"/\").split(\"/\")\n    got = path.rstrip(\"/\").split(\"/\")\n    if len(want) != len(got):\n        return None\n    found = {}\n    for pattern, part in zip(want, got):\n        if pattern.startswith(\"<\") and pattern.endswith(\">\"):\n            kind, _, name = pattern[1:-1].rpartition(\":\")\n            if not part or (kind == \"int\" and not part.isdigit()):\n                return None\n            found[name] = int(part) if kind == \"int\" else part\n        elif pattern != part:\n            return None\n    return found\n",
+     "explain": "This is a simplified version of what Flask (through Werkzeug) does for @app.route(\"/posts/<int:id>\"): the captured values become the view function's arguments, already converted, and a path that does not convert gives a 404 instead of a crash inside your view. zip stops at the shorter list, which is why the length check must come first; without it /users would match /users/<name>."
     }
    }
   },
@@ -1221,6 +1311,16 @@
      "lang": "python",
      "solution": "# guestbook.py with a JSON API added.\nfrom flask import Flask, jsonify, redirect, render_template_string, request, url_for\n\napp = Flask(__name__)\nnames = []\n\nPAGE = \"\"\"<!doctype html>\n<title>Guestbook</title>\n<h1>Guestbook</h1>\n<form method=\"post\">\n  <label>Your name <input name=\"name\" required></label>\n  <button>Sign</button>\n</form>\n<ul>\n{% for name in names %}  <li>{{ name }}</li>\n{% endfor %}</ul>\n<p>Programs can read the list at <a href=\"/api/names\">/api/names</a>.</p>\n\"\"\"\n\n@app.route(\"/\", methods=[\"GET\", \"POST\"])\ndef guestbook():\n    if request.method == \"POST\":\n        name = request.form.get(\"name\", \"\").strip()\n        if name:\n            names.append(name)\n        return redirect(url_for(\"guestbook\"))\n    return render_template_string(PAGE, names=names)\n\n@app.route(\"/api/names\")\ndef api_names():\n    # jsonify turns Python data into a JSON response with the right Content-Type\n    return jsonify({\"count\": len(names), \"names\": names})\n\nif __name__ == \"__main__\":\n    app.run(debug=True)\n\n# Another program can now read the guestbook:\n#   requests.get(\"http://127.0.0.1:5000/api/names\").json()\n#   -> {'count': 2, 'names': ['Ada', 'Grace']}\n",
      "explain": "jsonify converts the dictionary to JSON text and sets the Content-Type header to application/json, so other programs know how to read it. The human page and the API share the same names list, which is how most web apps work: one set of data, two ways to look at it."
+    },
+    "15.3c": {
+     "hints": [
+      "Catch json.JSONDecodeError around json.loads and raise ValueError instead.",
+      "Check each field with isinstance before using it: isinstance(data, dict), isinstance(city, str), a non-empty list for days.",
+      "In Python, True is an int (isinstance(True, int) is True), so reject bool before accepting int or float."
+     ],
+     "lang": "python",
+     "solution": "import json\n\n\ndef _number(day, key):\n    value = day.get(key) if isinstance(day, dict) else None\n    if isinstance(value, bool) or not isinstance(value, (int, float)):\n        raise ValueError(f\"each day needs a numeric {key}\")\n    return value\n\n\ndef summarise(text):\n    \"\"\"City, lowest min and highest max from a weather reply.\"\"\"\n    try:\n        data = json.loads(text)\n    except json.JSONDecodeError as e:\n        raise ValueError(f\"not JSON: {e}\") from None\n    if not isinstance(data, dict) or not isinstance(data.get(\"city\"), str):\n        raise ValueError(\"city is missing\")\n    days = data.get(\"days\")\n    if not isinstance(days, list) or not days:\n        raise ValueError(\"days is missing or empty\")\n    return {\n        \"city\": data[\"city\"],\n        \"low\": min(_number(d, \"min\") for d in days),\n        \"high\": max(_number(d, \"max\") for d in days),\n    }\n",
+     "explain": "An API reply is input from outside your program, so it gets the same suspicion as anything a user types: a server under load returns an HTML error page, a new API version renames a field. Turning every such problem into one exception type with a clear message means the caller needs a single except ValueError, and the error says what was wrong rather than surfacing as a KeyError three functions later. The bool check is a real Python quirk: JSON true becomes True, which is an int."
     }
    }
   },
@@ -1252,6 +1352,16 @@
      "lang": "python",
      "solution": "def is_palindrome(text):\n    \"\"\"Return True if text reads the same backwards and forwards,\n    ignoring upper and lower case, spaces and punctuation.\n\n    >>> is_palindrome(\"racecar\")\n    True\n    >>> is_palindrome(\"Racecar\")\n    True\n    >>> is_palindrome(\"A man, a plan, a canal: Panama!\")\n    True\n    >>> is_palindrome(\"python\")\n    False\n    >>> is_palindrome(\"\")\n    True\n    \"\"\"\n    letters = [ch.lower() for ch in text if ch.isalnum()]   # keep letters and digits only\n    return letters == letters[::-1]                        # same list when reversed?\n\n\nif __name__ == \"__main__\":\n    import doctest\n    result = doctest.testmod()\n    if result.failed == 0:\n        print(f\"All {result.attempted} examples passed.\")\n\n\n# Step 1: with only the docstring and  pass  as the body, running the file printed\n# a failure for every example, ending with:\n# ***Test Failed*** 5 failures.\n# Step 2: after writing the two real lines:\n# All 5 examples passed.\n",
      "explain": "Writing the examples first forced the decisions about case, spaces and punctuation, and the failing run proved the tests can actually fail. The empty string is a useful edge case to think about; here it counts as a palindrome, and the test records that decision."
+    },
+    "16.1c": {
+     "hints": [
+      "Build the words yourself: walk the lower-cased title, add letters and digits to the current word, and when you meet anything else, finish the current word if there is one.",
+      "Join the words with \"-\". Empty words never get added, so there are no double or edge hyphens.",
+      "A doctest example is a line starting with >>> followed by the exact repr of the result on the next line, for example 'hello-world' with quotes."
+     ],
+     "lang": "python",
+     "solution": "def slugify(title):\n    \"\"\"Turn a title into a lower-case, hyphenated slug.\n\n    >>> slugify(\"Hello, World!\")\n    'hello-world'\n    >>> slugify(\"  Python 3.14 is out  \")\n    'python-3-14-is-out'\n    >>> slugify(\"!!!\")\n    ''\n    \"\"\"\n    words, current = [], \"\"\n    for ch in title.lower():\n        if ch.isalnum():\n            current += ch\n        elif current:\n            words.append(current)\n            current = \"\"\n    if current:\n        words.append(current)\n    return \"-\".join(words)\n",
+     "explain": "Doctests make the documentation honest: the examples a reader sees are run, so they cannot silently go out of date. They suit small pure functions like this one; larger behaviour belongs in unittest or pytest. Writing the examples first, as the lesson suggests, is test-driven development in its lightest form. The third wrong answer shows the other edge: a doctest that documents the wrong output fails, which is exactly what you want."
     }
    }
   },
@@ -1283,6 +1393,16 @@
      "lang": "python",
      "solution": "# --- account.py ---\nclass Account:\n    def __init__(self, owner, balance=0):\n        self.owner = owner\n        self.balance = balance\n\n    def deposit(self, amount):\n        if amount <= 0:\n            raise ValueError(\"Deposit must be positive\")\n        self.balance += amount\n\n    def withdraw(self, amount):\n        if amount > self.balance:\n            raise ValueError(\"Not enough money in the account\")\n        self.balance -= amount\n\n# --- test_account.py ---\nimport unittest\nfrom account import Account\n\nclass AccountTest(unittest.TestCase):\n    def setUp(self):\n        # Runs before EVERY test, so each test starts with a fresh account.\n        self.account = Account(\"Ada\", 100)\n\n    def test_starting_balance(self):\n        self.assertEqual(self.account.balance, 100)\n\n    def test_deposit(self):\n        self.account.deposit(50)\n        self.assertEqual(self.account.balance, 150)\n\n    def test_withdraw(self):\n        self.account.withdraw(30)\n        self.assertEqual(self.account.balance, 70)\n\n    def test_withdraw_too_much(self):\n        with self.assertRaises(ValueError):\n            self.account.withdraw(500)\n        self.assertEqual(self.account.balance, 100)   # nothing changed\n\n    def test_negative_deposit(self):\n        with self.assertRaises(ValueError):\n            self.account.deposit(-5)\n\nif __name__ == \"__main__\":\n    unittest.main()\n\n# Run with:  python -m unittest -v\n",
      "explain": "Because setUp runs before every test, each test gets its own fresh account with 100 in it, and one test's deposit can never affect another test. A common mistake is creating the account once at class level, which makes tests depend on the order they run in."
+    },
+    "16.2c": {
+     "hints": [
+      "Each rule needs at least one test, and the edges matter most: exactly 1 kg, just above 1 kg (such as 1.2), a whole number of kilograms (2), and just above it (2.01).",
+      "For express, check a weight where doubling and adding a fixed amount give different answers, for example 3 kg: 900 doubled is 1800.",
+      "with self.assertRaises(ValueError): shipping_cost(0) checks the error."
+     ],
+     "lang": "python",
+     "solution": "def shipping_cost(weight_kg, express=False):\n    \"\"\"Cost in cents: 500 up to 1 kg, plus 200 per started kg above that; express doubles it.\"\"\"\n    if weight_kg <= 0:\n        raise ValueError(\"weight must be positive\")\n    extra = 0 if weight_kg <= 1 else -(-(weight_kg - 1) // 1)\n    cost = 500 + 200 * int(extra)\n    return cost * 2 if express else cost\n\n\nimport unittest\n\n\nclass TestShippingCost(unittest.TestCase):\n    def test_up_to_one_kg(self):\n        self.assertEqual(shipping_cost(0.5), 500)\n        self.assertEqual(shipping_cost(1), 500)\n\n    def test_each_started_kg(self):\n        self.assertEqual(shipping_cost(1.2), 700)\n        self.assertEqual(shipping_cost(2), 700)\n        self.assertEqual(shipping_cost(2.01), 900)\n\n    def test_express_doubles(self):\n        self.assertEqual(shipping_cost(1, express=True), 1000)\n        self.assertEqual(shipping_cost(3, express=True), 1800)\n\n    def test_bad_weight(self):\n        with self.assertRaises(ValueError):\n            shipping_cost(0)\n        with self.assertRaises(ValueError):\n            shipping_cost(-2)\n",
+     "explain": "This is how the grader of this course judges tests, and how mutation testing tools such as mutmut judge them: good tests fail when the code is wrong. A test suite can pass and still be weak; the first wrong answer has four passing tests and misses three of the four bugs because it never checks exactly 1 kg, a fractional kilogram or a bad weight. Boundary values (exactly at a limit, just above it) catch most real bugs, because that is where < and <= differ."
     }
    }
   },
@@ -1314,6 +1434,16 @@
      "lang": "python",
      "solution": "# profile_me.py: three jobs; which one is slow?\nimport cProfile\nimport pstats\nimport timeit\n\ndef make_numbers(n):\n    return list(range(n))\n\ndef count_primes(numbers):\n    count = 0\n    for n in numbers:\n        if n < 2:\n            continue\n        is_prime = True\n        for d in range(2, n):            # checks every divisor: slow on purpose\n            if n % d == 0:\n                is_prime = False\n                break\n        if is_prime:\n            count += 1\n    return count\n\ndef total(numbers):\n    return sum(numbers)\n\ndef main():\n    numbers = make_numbers(5000)\n    print(\"Primes:\", count_primes(numbers))\n    print(\"Total:\", total(numbers))\n\n# 1. Find the slowest function with cProfile.\ncProfile.run(\"main()\", \"profile.out\")\nstats = pstats.Stats(\"profile.out\")\nstats.sort_stats(\"cumulative\").print_stats(6)   # the 6 most expensive entries\n\n# 2. Compare two ways of building a list with timeit.\ndef with_loop():\n    result = []\n    for i in range(1000):\n        result.append(i * i)\n    return result\n\ndef with_comprehension():\n    return [i * i for i in range(1000)]\n\nprint(\"loop:         \", round(timeit.timeit(with_loop, number=2000), 3), \"seconds\")\nprint(\"comprehension:\", round(timeit.timeit(with_comprehension, number=2000), 3), \"seconds\")\n\n# Sample run (times vary from computer to computer):\n# Primes: 669\n# Total: 12497500\n#          10 function calls in 0.120 seconds\n#    ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n#         1    0.119    0.119    0.119    0.119 profile_me.py:10(count_primes)\n#         1    0.000    0.000    0.000    0.000 profile_me.py:7(make_numbers)\n# loop:          0.104 seconds\n# comprehension: 0.124 seconds\n#\n# count_primes takes nearly all the time, so it is the only function worth optimising.\n",
      "explain": "The profile shows that count_primes uses almost all the time while making the list and adding it up are nearly free, so only that one function deserves attention. timeit runs each version many times to smooth out noise. Never guess which part is slow; programmers are wrong about this surprisingly often."
+    },
+    "16.3c": {
+     "hints": [
+      "x in some_list looks at every item until it finds x; x in some_set is a single hash lookup.",
+      "set(today) & set(yesterday) gives the users in both, with duplicates gone.",
+      "sorted() of a set returns a sorted list."
+     ],
+     "lang": "python",
+     "solution": "def shared_users(today, yesterday):\n    \"\"\"Sorted users present in both lists, each once.\"\"\"\n    return sorted(set(today) & set(yesterday))\n",
+     "explain": "Profiling tells you where the time goes; very often the answer is a membership test or lookup inside a loop, turning an O(n) job into O(n²). Converting to a set once costs O(n) and makes every later lookup O(1) on average. Note the second wrong answer: it is fast, but keeps duplicates from today, so the speed-up changed the result. A good optimisation keeps the old tests green, which is why the first test is the same check the slow version passed."
     }
    }
   },
@@ -1346,6 +1476,16 @@
      "lang": "python",
      "solution": "# hotspot.py: three jobs. Profile first, then fix only the slow one.\nimport cProfile\nimport pstats\nimport random\n\ndef load_words(n):\n    random.seed(1)                                        # same words every run\n    return [\"\".join(random.choice(\"abcdefgh\") for _ in range(4)) for _ in range(n)]\n\ndef unique_slow(words):\n    seen = []\n    for w in words:\n        if w not in seen:            # searching a list: gets slower as the list grows\n            seen.append(w)\n    return seen\n\ndef unique_fast(words):\n    return list(dict.fromkeys(words))   # a dictionary remembers what it has seen, instantly\n\ndef report(words):\n    return \", \".join(sorted(words)[:5])\n\ndef main(unique):\n    words = load_words(20_000)\n    distinct = unique(words)\n    print(len(distinct), \"distinct words; first five:\", report(distinct))\n\nfor version in (unique_slow, unique_fast):\n    print(\"Using\", version.__name__)\n    cProfile.run(f\"main({version.__name__})\", \"hotspot.prof\")\n    pstats.Stats(\"hotspot.prof\").sort_stats(\"cumulative\").print_stats(4)\n\n# Sample run (times vary):\n# Using unique_slow\n# 4078 distinct words; first five: aaaa, aaab, aaac, aaad, aaae\n#          683942 function calls in 0.788 seconds\n#    ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n#         1    0.000    0.000    0.787    0.787 hotspot.py:24(main)\n#         1    0.552    0.552    0.553    0.553 hotspot.py:11(unique_slow)\n# Using unique_fast\n# 4078 distinct words; first five: aaaa, aaab, aaac, aaad, aaae\n#          679865 function calls in 0.226 seconds\n#    ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n#         1    0.000    0.000    0.225    0.225 hotspot.py:24(main)\n#         1    0.011    0.011    0.221    0.221 hotspot.py:7(load_words)\n#\n# With unique_slow, that one function takes most of the time. Switching it to\n# unique_fast (a dictionary instead of a list search) removes the hot spot entirely,\n# with no C code needed.\n",
      "explain": "The profile shows one function, the list-based duplicate check, using most of the time, because 'w not in seen' rereads the whole list for every word. Replacing it with a dictionary, which finds keys instantly, fixes the problem in one line. This is the usual outcome: the hot spot is fixed with a better idea, not with C."
+    },
+    "17.1c": {
+     "hints": [
+      "Write the formula exactly: 1 / ((1 - p) + p / s). The part you do not touch still takes 1 - p of the old time.",
+      "Check the inputs first: not 0 <= p <= 1 or s <= 0 means raise ValueError.",
+      "best_possible is the same formula with p / s gone; handle p == 1 separately to avoid dividing by zero."
+     ],
+     "lang": "python",
+     "solution": "def speedup(p, s):\n    \"\"\"Whole-program speed-up when a fraction p of the time gets s times faster.\"\"\"\n    if not 0 <= p <= 1 or s <= 0:\n        raise ValueError(\"p must be between 0 and 1, and s positive\")\n    return 1 / ((1 - p) + p / s)\n\n\ndef worth_it(p, s, goal):\n    return speedup(p, s) >= goal\n\n\ndef best_possible(p):\n    \"\"\"The limit as s grows without bound.\"\"\"\n    return float(\"inf\") if p == 1 else 1 / (1 - p)\n",
+     "explain": "Amdahl's law is why measuring comes before extending: if the profiler says 20% of the time is in the loop you want to write in C, even an infinitely fast version only makes the program 1.25 times faster. The part you do not optimise sets the ceiling. That is also why parallel code (lesson A09 in Track 2) stops scaling: the serial part becomes the bottleneck."
     }
    }
   },
@@ -1377,6 +1517,16 @@
      "lang": "python",
      "solution": "# --- add.c ---\n/* A tiny C function to call from Python. */\nint add(int a, int b) {\n    return a + b;\n}\n\n# --- build (run in a terminal) ---\n# Linux:   gcc -shared -fPIC -o libadd.so add.c\n# macOS:   gcc -shared -fPIC -o libadd.dylib add.c\n# Windows: cl /LD add.c        (creates add.dll; needs Visual Studio's build tools)\n\n# --- use_add.py ---\nimport ctypes\nimport sys\nfrom pathlib import Path\n\nnames = {\"win32\": \"add.dll\", \"darwin\": \"libadd.dylib\"}\nlibrary_file = Path(__file__).parent / names.get(sys.platform, \"libadd.so\")\n\nlib = ctypes.CDLL(str(library_file))   # load our own compiled library\nlib.add.argtypes = [ctypes.c_int, ctypes.c_int]\nlib.add.restype = ctypes.c_int\n\nprint(\"2 + 3 =\", lib.add(2, 3))\nprint(\"-10 + 4 =\", lib.add(-10, 4))\n\n# Output:\n# 2 + 3 = 5\n# -10 + 4 = -6\n",
      "explain": "-shared makes a library other programs can load instead of a standalone program, and -fPIC lets it be loaded at any memory address. Loading by full path avoids 'cannot open shared object file' errors, which happen when the library is not in a folder the system searches. For bigger jobs, Cython lets you write Python-like code that compiles to C without writing C at all."
+    },
+    "17.2c": {
+     "hints": [
+      "The format \"<Hi4s\" means: little-endian with no padding (<), unsigned 16-bit (H), signed 32-bit (i), 4 raw bytes (4s).",
+      "struct.pack pads a 4s field with zero bytes but silently cuts a longer one, so check the length yourself first.",
+      "struct.iter_unpack(FORMAT, data) walks records back to back; strip the zero bytes with rstrip(b\"\\0\") before decoding."
+     ],
+     "lang": "python",
+     "solution": "import struct\n\nFORMAT = \"<Hi4s\"  # little-endian, no padding: uint16, int32, 4 bytes\nSIZE = struct.calcsize(FORMAT)\n\n\ndef pack_reading(sensor, value, unit):\n    raw = unit.encode(\"ascii\")\n    if len(raw) > 4:\n        raise ValueError(\"unit is at most 4 characters\")\n    return struct.pack(FORMAT, sensor, value, raw)  # 4s pads with zero bytes\n\n\ndef unpack_readings(data):\n    if len(data) % SIZE:\n        raise ValueError(f\"length must be a multiple of {SIZE}\")\n    return [\n        (sensor, value, unit.rstrip(b\"\\0\").decode(\"ascii\"))\n        for sensor, value, unit in struct.iter_unpack(FORMAT, data)\n    ]\n",
+     "explain": "Without the < prefix struct uses the computer's native layout, which adds 2 bytes of padding after the uint16 so the int32 starts on a 4-byte boundary, just as a C compiler would: 12 bytes instead of 10, and the C side reads garbage. Declaring byte order and packing explicitly is what file formats and network protocols do, and it is the same knowledge you need for ctypes.Structure (_pack_ = 1) when a C library expects a packed struct."
     }
    }
   },
@@ -1408,6 +1558,16 @@
      "lang": "bash",
      "solution": "# --- pyproject.toml ---\n[build-system]\nrequires = [\"setuptools>=68\"]\nbuild-backend = \"setuptools.build_meta\"\n\n[project]\nname = \"greetings\"\nversion = \"0.1.0\"\ndescription = \"Friendly greetings\"\nrequires-python = \">=3.10\"\n\n[project.scripts]\ngreet = \"greetings.cli:main\"\n\n# --- src/greetings/cli.py ---\n\"\"\"Command-line entry point for the greet command.\"\"\"\nimport argparse\n\nfrom greetings import greet\n\ndef main():\n    parser = argparse.ArgumentParser(description=\"Greet someone.\")\n    parser.add_argument(\"name\", help=\"who to greet\")\n    parser.add_argument(\"--shout\", action=\"store_true\", help=\"greet in capitals\")\n    args = parser.parse_args()\n    message = greet(args.name)\n    print(message.upper() if args.shout else message)\n\n# --- terminal ---\n# Reinstall so pip creates the command:\n(.venv) $ pip install -e .\n(.venv) $ greet Ada\nHello, Ada!\n(.venv) $ greet --shout Grace\nHELLO, GRACE!\n(.venv) $ greet --help\nusage: greet [-h] [--shout] name\n\nGreet someone.\n\npositional arguments:\n  name        who to greet\n\noptions:\n  -h, --help  show this help message and exit\n  --shout     greet in capitals\n",
      "explain": "When pip installs the package it creates a small greet program in the environment's bin (or Scripts) folder that imports greetings.cli and calls main(). The command only exists after reinstalling, which is the step people most often forget. The name before = is what users type, so pick something short and unlikely to clash."
+    },
+    "18.1c": {
+     "hints": [
+      "tomllib.loads(text) parses the text into dicts and lists; catch tomllib.TOMLDecodeError around it.",
+      "Collect problems in a list instead of raising at the first one, then raise ValueError('; '.join(problems)) at the end if there are any.",
+      "target.partition(\":\") gives (module, \":\", function); check that both sides are non-empty and that the function part has no further \":\"."
+     ],
+     "lang": "python",
+     "solution": "import tomllib\n\n\ndef check_project(text):\n    \"\"\"The name, version and scripts of a valid pyproject.toml; ValueError listing all problems otherwise.\"\"\"\n    try:\n        data = tomllib.loads(text)\n    except tomllib.TOMLDecodeError:\n        raise ValueError(\"not valid TOML\") from None\n    project = data.get(\"project\")\n    if not isinstance(project, dict):\n        raise ValueError(\"no [project] table\")\n    problems = []\n    name = project.get(\"name\")\n    if not isinstance(name, str) or not name or not all(c.isalnum() or c in \".-_\" for c in name):\n        problems.append(\"bad name\")\n    if \"version\" not in project:\n        problems.append(\"no version\")\n    scripts = project.get(\"scripts\", {})\n    for command, target in scripts.items():\n        module, sep, func = target.partition(\":\")\n        if not sep or not module or not func or \":\" in func:\n            problems.append(f\"bad script {command}\")\n    if problems:\n        raise ValueError(\"; \".join(problems))\n    return {\"name\": name, \"version\": project[\"version\"], \"scripts\": dict(scripts)}\n",
+     "explain": "Reporting every problem at once saves round trips: fixing one error only to meet the next is the frustrating experience this check avoids, and real validators such as validate-pyproject work the same way. The script check matches what pip does when it creates the tea command: it imports tea_timer.cli and calls main, so a dot where the colon should be gives an installed command that crashes on first use."
     }
    }
   },
@@ -1439,6 +1599,16 @@
      "lang": "bash",
      "solution": "# --- hello.py ---\nname = input(\"What is your name? \")\nprint(f\"Hello, {name}! This program runs without Python installed.\")\ninput(\"Press Enter to close.\")\n\n# --- terminal ---\n$ pip install pyinstaller\n$ pyinstaller --onefile hello.py\n...\n$ ls dist\nhello                  # hello.exe on Windows\n$ ./dist/hello          # Windows: dist\\hello.exe\nWhat is your name? Ada\nHello, Ada! This program runs without Python installed.\nPress Enter to close.\n\n# Copy dist/hello to another computer with the same operating system: it runs without Python.\n# Build on each system you want to support; a Windows .exe must be built on Windows.\n",
      "explain": "PyInstaller copies your script, the modules it imports and a Python interpreter into one file, so the person running it does not need Python. The file is large (several megabytes) because Python is inside it. It only runs on the kind of system it was built on, and antivirus programs sometimes flag such files, which is normal for unsigned programs."
+    },
+    "18.2c": {
+     "hints": [
+      "Split on \".\" and check there are exactly three pieces, each made only of digits (str.isdigit()), before converting with int.",
+      "A major bump gives f\"{major + 1}.0.0\"; a minor bump resets only the patch.",
+      "For the wheel name, walk the lower-cased name and write one _ for each run of -, _ and . characters."
+     ],
+     "lang": "python",
+     "solution": "def bump(version, part):\n    \"\"\"The next MAJOR.MINOR.PATCH version.\"\"\"\n    pieces = version.split(\".\")\n    if len(pieces) != 3 or not all(p.isdigit() for p in pieces):\n        raise ValueError(f\"not a MAJOR.MINOR.PATCH version: {version!r}\")\n    major, minor, patch = (int(p) for p in pieces)\n    if part == \"major\":\n        return f\"{major + 1}.0.0\"\n    if part == \"minor\":\n        return f\"{major}.{minor + 1}.0\"\n    if part == \"patch\":\n        return f\"{major}.{minor}.{patch + 1}\"\n    raise ValueError(f\"part must be major, minor or patch, not {part!r}\")\n\n\ndef wheel_name(name, version):\n    \"\"\"The file name of a pure-Python wheel.\"\"\"\n    normal, last_sep = \"\", False\n    for ch in name.lower():\n        if ch in \"-_.\":\n            if not last_sep:\n                normal += \"_\"\n            last_sep = True\n        else:\n            normal += ch\n            last_sep = False\n    return f\"{normal}-{version}-py3-none-any.whl\"\n",
+     "explain": "Semantic versioning tells users what to expect: a patch release fixes bugs, a minor one adds features without breaking anything, a major one may break existing code, so the lower numbers reset. Comparing versions as text goes wrong for the same reason this exercise tests 0.9.9 → 0.9.10: as text, \"0.9.10\" sorts before \"0.9.9\". Wheel names follow the binary distribution format, where the name is normalised so that Tea-Timer, tea_timer and tea.timer are recognised as the same project."
     }
    }
   },
@@ -1470,6 +1640,16 @@
      "lang": "python",
      "solution": "# todo_v2.py: version 1 after three small improvements, made one at a time.\nimport json\nfrom pathlib import Path\n\nFILE = Path(\"todos.json\")\n\n# Improvement 1: load what was saved last time...\ntodos = json.loads(FILE.read_text()) if FILE.exists() else []\n\ndef save():\n    # ...and save after every change.\n    FILE.write_text(json.dumps(todos, indent=2))\n\nwhile True:\n    # Improvement 3: accept \"Add\", \" add \" and so on.\n    command = input(\"add, list, done or quit? \").strip().lower()\n    if command == \"add\":\n        todos.append(input(\"What needs doing? \"))\n        save()\n    elif command == \"list\":\n        if not todos:\n            print(\"Nothing to do!\")\n        for number, item in enumerate(todos, start=1):   # Improvement 3: numbered items\n            print(f\"{number}. {item}\")\n    elif command == \"done\":                              # Improvement 2: mark as done\n        number = input(\"Which number is done? \")\n        if number.isdigit() and 1 <= int(number) <= len(todos):\n            print(\"Well done:\", todos.pop(int(number) - 1))\n            save()\n        else:\n            print(\"There is no item with that number.\")\n    elif command == \"quit\":\n        break\n    else:\n        print(\"Unknown command.\")\n\n# Sample run (the second time the program starts, the list is still there):\n# add, list, done or quit? list\n# 1. Buy tea\n# 2. Call Grace\n# add, list, done or quit? done\n# Which number is done? 1\n# Well done: Buy tea\n# add, list, done or quit? list\n# 1. Call Grace\n# add, list, done or quit? quit\n",
      "explain": "Each improvement touched only a few lines, so when something broke it was obvious which change caused it. Saving after every change, instead of only on quit, means nothing is lost if the program crashes or the window is closed. A common mistake is forgetting that the list shown to users starts at 1 while Python's indexes start at 0."
+    },
+    "19.1c": {
+     "hints": [
+      "Write one small function per command, each taking the counter and the argument text and returning the new counter.",
+      "COMMANDS = {\"add\": ..., \"sub\": ..., \"reset\": ...}; look the name up with in, and call the function you find.",
+      "Check the number before converting: arg.lstrip(\"-\").isdigit() accepts 5 and -6 but not x or an empty string."
+     ],
+     "lang": "python",
+     "solution": "def _add(n, arg):\n    return n + int(arg)\n\n\ndef _sub(n, arg):\n    return n - int(arg)\n\n\ndef _reset(n, arg):\n    return 0\n\n\n# name -> (function taking (counter, argument) and returning the new counter, needs a number?)\nCOMMANDS = {\"add\": (_add, True), \"sub\": (_sub, True), \"reset\": (_reset, False)}\n\n\ndef run(lines):\n    \"\"\"Run counter commands; return what was printed.\"\"\"\n    counter, printed = 0, []\n    for line in lines:\n        words = line.strip().split()\n        if not words:\n            continue\n        name, arg = words[0].lower(), (words[1] if len(words) > 1 else \"\")\n        if name == \"show\":\n            printed.append(str(counter))\n        elif name not in COMMANDS:\n            printed.append(f\"unknown: {words[0]}\")\n        else:\n            func, needs_number = COMMANDS[name]\n            if needs_number and not arg.lstrip(\"-\").isdigit():\n                printed.append(f\"bad number: {line.strip()}\")\n            else:\n                counter = func(counter, arg)\n    return printed\n",
+     "explain": "A dispatch table turns adding a command into adding a dict entry, and the same table can drive a help message or tab completion. It is the shape of many real programs: the subcommands of git or pip, the routes of a web framework (lesson 15.2), the handlers of a chat server. Keeping each command a small function also makes each one testable on its own, which matters once the rough prototype starts to grow."
     }
    }
   },
@@ -1501,6 +1681,16 @@
      "lang": "python",
      "solution": "# --- greet.py ---\n# greet.py: works with a full settings file, a partial one, or none at all.\nimport configparser\n\nDEFAULTS = {\"message\": \"Hello\", \"name\": \"world\", \"repeat\": \"1\"}\n\nconfig = configparser.ConfigParser()\nconfig.read_dict({\"greeting\": DEFAULTS})          # 1. start with the defaults\nfound = config.read(\"settings.ini\")               # 2. the file overrides them, if it exists\nif not found:\n    print(\"(No settings.ini found, using the defaults.)\")\n\nsection = config[\"greeting\"]\nmessage = section.get(\"message\")\nname = section.get(\"name\")\ntry:\n    repeat = section.getint(\"repeat\")\nexcept ValueError:                                 # e.g. repeat = lots\n    print(f\"(repeat should be a whole number, not {section.get('repeat')!r}; using 1.)\")\n    repeat = 1\n\nfor _ in range(repeat):\n    print(f\"{message}, {name}!\")\n\n# Three test runs:\n# 1. No settings.ini at all:\n#    (No settings.ini found, using the defaults.)\n#    Hello, world!\n# 2. settings.ini with only  name = Grace  and  repeat = 2  (message keeps its default):\n#    Hello, Grace!\n#    Hello, Grace!\n# 3. settings.ini with  message = Hi  and  repeat = lots:\n#    (repeat should be a whole number, not 'lots'; using 1.)\n#    Hi, world!\n",
      "explain": "Loading the defaults first and the file second gives a simple rule: the file wins where it says something, the defaults fill every gap. Values in read_dict must be strings, just as they would be in the file. Telling the user when a default was used saves a lot of confusion when a setting seems to be ignored."
+    },
+    "19.2c": {
+     "hints": [
+      "Load the defaults first with parser.read_dict({\"server\": DEFAULTS}) (all values as text), then parser.read_string(text) on top: the file overrides what it sets.",
+      "section.getint(\"port\") and section.getboolean(\"debug\") convert the text and raise ValueError on bad input.",
+      "Wrap each conversion in try/except ValueError and raise a new ValueError that names the key; then check the ranges."
+     ],
+     "lang": "python",
+     "solution": "import configparser\n\nDEFAULTS = {\"host\": \"127.0.0.1\", \"port\": \"8080\", \"debug\": \"no\", \"workers\": \"4\"}\n\n\ndef load_settings(text):\n    \"\"\"The [server] settings, with defaults filled in and every value checked.\"\"\"\n    parser = configparser.ConfigParser()\n    parser.read_dict({\"server\": DEFAULTS})\n    parser.read_string(text)\n    server = parser[\"server\"]\n    try:\n        port = server.getint(\"port\")\n    except ValueError:\n        raise ValueError(\"port must be a whole number\") from None\n    if not 1 <= port <= 65535:\n        raise ValueError(\"port must be from 1 to 65535\")\n    try:\n        workers = server.getint(\"workers\")\n    except ValueError:\n        raise ValueError(\"workers must be a whole number\") from None\n    if workers < 1:\n        raise ValueError(\"workers must be at least 1\")\n    try:\n        debug = server.getboolean(\"debug\")\n    except ValueError:\n        raise ValueError(\"debug must be yes or no\") from None\n    return {\"host\": server.get(\"host\"), \"port\": port, \"debug\": debug, \"workers\": workers}\n",
+     "explain": "Checking settings once at start-up, with messages that name the key, turns a confusing crash an hour later into an immediate, fixable error. Reading defaults into the parser first means there is one place that lists every setting and its default, and getboolean already understands the yes/no, on/off spellings people actually write in config files."
     }
    }
   },
@@ -1532,6 +1722,16 @@
      "lang": "python",
      "solution": "# Send log messages to a file, with the time and level on each line.\nimport logging\n\nlogging.basicConfig(\n    filename=\"app.log\",                              # write to this file instead of the screen\n    level=logging.DEBUG,                             # keep everything in the file\n    format=\"%(asctime)s %(levelname)-8s %(message)s\",\n    datefmt=\"%Y-%m-%d %H:%M:%S\",\n)\n\nlogging.info(\"Program started\")\nfor step in range(1, 4):\n    logging.debug(\"Working on step %d\", step)\nlogging.warning(\"Disk almost full (pretend)\")\nlogging.info(\"Program finished\")\n\nwith open(\"app.log\") as log_file:                     # show what was written\n    print(log_file.read(), end=\"\")\n\n# Output (your times will differ):\n# 2026-10-31 09:38:43 INFO     Program started\n# 2026-10-31 09:38:43 DEBUG    Working on step 1\n# 2026-10-31 09:38:43 DEBUG    Working on step 2\n# 2026-10-31 09:38:43 DEBUG    Working on step 3\n# 2026-10-31 09:38:43 WARNING  Disk almost full (pretend)\n# 2026-10-31 09:38:43 INFO     Program finished\n",
      "explain": "With filename set, every message goes to app.log with a timestamp, which is invaluable when you need to know what a program did while nobody was watching. The file is opened in append mode, so it grows each run; pass filemode='w' to start fresh each time. Put the log file somewhere sensible, not in a folder that gets synced or shared by accident."
+    },
+    "19.3c": {
+     "hints": [
+      "log.info, log.warning, log.error and log.debug each log at their level.",
+      "Pass values as arguments rather than building the text yourself: log.info(\"%s x %d = %d\", item, quantity, line).",
+      "Check quantity == 0 before quantity < 0, and log the summary after the loop with len(orders)."
+     ],
+     "lang": "python",
+     "solution": "def process(orders, log):\n    \"\"\"Total of the valid orders, logging each one at a fitting level.\"\"\"\n    total = 0\n    for item, quantity, price in orders:\n        if quantity == 0:\n            log.warning(\"%s: quantity 0, skipped\", item)\n        elif quantity < 0:\n            log.error(\"%s: negative quantity %d\", item, quantity)\n        else:\n            line = quantity * price\n            total += line\n            log.info(\"%s x %d = %d\", item, quantity, line)\n    log.debug(\"processed %d orders, total %d\", len(orders), total)\n    return total\n",
+     "explain": "Levels let the person running the program choose how much to see: a production server might show WARNING and above, while you debug with DEBUG on, without touching the code. Passing the values as arguments (lazy formatting) means the message is only built if that level is enabled, and log tools can group identical messages. The function takes the logger as a parameter, which is what made it testable here: the test hands in a logger with a handler that keeps every record."
     }
    }
   },
@@ -17704,6 +17904,592 @@
      "static": true,
      "check": "_pg = {}\nexec('\"\"\"\\'How a pro writes it\\' notes for Python: idioms an experienced developer would use, beyond the tests.\\npro_notes(code) -> list of {line, rule, title, msg, ex}. Each rule names the course concept it relies on,\\nso the page only shows notes for things already taught.\"\"\"\\n\\nimport ast\\n\\n\\ndef _src(n):\\n    try:\\n        return ast.unparse(n)\\n    except Exception:  # noqa: BLE001\\n        return \"?\"\\n\\n\\ndef _is_name(n, name=None):\\n    return isinstance(n, ast.Name) and (name is None or n.id == name)\\n\\n\\ndef _call(n, fname=None):\\n    return isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and (fname is None or n.func.id == fname)\\n\\n\\ndef _meth(n, m=None):\\n    return isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and (m is None or n.func.attr == m)\\n\\n\\ndef _const(n, v=...):\\n    return isinstance(n, ast.Constant) and (v is ... or (type(n.value) is type(v) and n.value == v))\\n\\n\\ndef _empty_list(n):\\n    return (isinstance(n, ast.List) and not n.elts) or (_call(n, \"list\") and not n.args)\\n\\n\\ndef _assign1(st):\\n    \"\"\"x = value with one plain name target -> (name, value)\"\"\"\\n    if isinstance(st, ast.Assign) and len(st.targets) == 1 and _is_name(st.targets[0]):\\n        return st.targets[0].id, st.value\\n    return None, None\\n\\n\\ndef _uses(node, name):\\n    return any(_is_name(x, name) for x in ast.walk(node))\\n\\n\\ndef _bodies(tree):\\n    for node in ast.walk(tree):\\n        for field in (\"body\", \"orelse\", \"finalbody\"):\\n            b = getattr(node, field, None)\\n            if isinstance(b, list) and b and isinstance(b[0], ast.stmt):\\n                yield b\\n\\n\\nR = []\\n\\n\\ndef rule(rid, concept, title, msg, ex):\\n    def deco(fn):\\n        R.append((rid, concept, title, msg, ex, fn))\\n        return fn\\n\\n    return deco\\n\\n\\n@rule(\\n    \"comp\",\\n    \"comprehensions\",\\n    \"Build the list with a comprehension\",\\n    \"An empty list filled by a for loop that only appends is what a list comprehension says in one line.\",\\n    \"squares = [n * n for n in numbers if n > 0]\",\\n)\\ndef _comp(tree):\\n    for body in _bodies(tree):\\n        for a, b in zip(body, body[1:]):\\n            name, val = _assign1(a)\\n            if not name or not _empty_list(val) or not isinstance(b, ast.For) or b.orelse:\\n                continue\\n            inner = b.body\\n            if len(inner) == 1 and isinstance(inner[0], ast.If) and not inner[0].orelse:\\n                inner = inner[0].body\\n            if (\\n                len(inner) == 1\\n                and isinstance(inner[0], ast.Expr)\\n                and _meth(inner[0].value, \"append\")\\n                and _is_name(inner[0].value.func.value, name)\\n                and len(inner[0].value.args) == 1\\n                and not _uses(inner[0].value.args[0], name)\\n            ):\\n                yield b.lineno\\n\\n\\n@rule(\\n    \"sumloop\",\\n    \"sum()\",\\n    \"Let sum() do the adding\",\\n    \"A total that starts at 0 and adds every item in a loop is exactly what sum() does.\",\\n    \"total = sum(prices)   # or sum(p * q for p, q in items)\",\\n)\\ndef _sumloop(tree):\\n    for body in _bodies(tree):\\n        for a, b in zip(body, body[1:]):\\n            name, val = _assign1(a)\\n            if not name or not (_const(val, 0) or _const(val, 0.0)) or not isinstance(b, ast.For) or b.orelse:\\n                continue\\n            if (\\n                len(b.body) == 1\\n                and isinstance(b.body[0], ast.AugAssign)\\n                and isinstance(b.body[0].op, ast.Add)\\n                and _is_name(b.body[0].target, name)\\n                and not _uses(b.body[0].value, name)\\n            ):\\n                yield b.lineno\\n\\n\\n@rule(\\n    \"join\",\\n    \"split/join\",\\n    \"Join the pieces instead of adding strings\",\\n    \"Adding to a string in a loop builds a new string every time. Collect the pieces and join them once.\",\\n    \\'line = \", \".join(names)\\',\\n)\\ndef _join(tree):\\n    for body in _bodies(tree):\\n        for a, b in zip(body, body[1:]):\\n            name, val = _assign1(a)\\n            if not name or not _const(val, \"\") or not isinstance(b, ast.For):\\n                continue\\n            for st in ast.walk(b):\\n                if isinstance(st, ast.AugAssign) and isinstance(st.op, ast.Add) and _is_name(st.target, name):\\n                    yield st.lineno\\n                    break\\n\\n\\n@rule(\\n    \"countget\",\\n    \"dict methods\",\\n    \"Count with get()\",\\n    \"The if-in-else dance for counting is one line with get() and a default of 0.\",\\n    \"counts[word] = counts.get(word, 0) + 1\",\\n)\\ndef _countget(tree):\\n    for node in ast.walk(tree):\\n        if not (isinstance(node, ast.If) and node.orelse and len(node.body) == 1 and len(node.orelse) == 1):\\n            continue\\n        t = node.test\\n        if not (isinstance(t, ast.Compare) and len(t.ops) == 1 and isinstance(t.ops[0], (ast.In, ast.NotIn))):\\n            continue\\n        a, b = (\\n            (node.body[0], node.orelse[0]) if isinstance(t.ops[0], ast.In) else (node.orelse[0], node.body[0])\\n        )\\n        if (\\n            isinstance(a, ast.AugAssign)\\n            and isinstance(a.target, ast.Subscript)\\n            and isinstance(b, ast.Assign)\\n            and len(b.targets) == 1\\n            and isinstance(b.targets[0], ast.Subscript)\\n            and _src(a.target) == _src(b.targets[0])\\n        ):\\n            yield node.lineno\\n\\n\\n@rule(\\n    \"getdefault\",\\n    \"dict methods\",\\n    \"Use get() with a default\",\\n    \"Checking for a key and then reading it, with a fallback otherwise, is what get(key, default) does.\",\\n    \"price = menu.get(item, 0)\",\\n)\\ndef _getdefault(tree):\\n    for node in ast.walk(tree):\\n        if not (isinstance(node, ast.If) and node.orelse and len(node.body) == 1 and len(node.orelse) == 1):\\n            continue\\n        t = node.test\\n        if not (isinstance(t, ast.Compare) and len(t.ops) == 1 and isinstance(t.ops[0], ast.In)):\\n            continue\\n        a, b = node.body[0], node.orelse[0]\\n        na, va = _assign1(a)\\n        nb, vb = _assign1(b)\\n        if (\\n            na\\n            and na == nb\\n            and isinstance(va, ast.Subscript)\\n            and _src(va.value) == _src(t.comparators[0])\\n            and _src(va.slice) == _src(t.left)\\n        ):\\n            yield node.lineno\\n\\n\\n@rule(\\n    \"items\",\\n    \"dict methods\",\\n    \"Loop over items()\",\\n    \"Looping over keys and then looking each value up is a second lookup every time. items() gives you both.\",\\n    \"for name, score in scores.items():\",\\n)\\ndef _items(tree):\\n    for node in ast.walk(tree):\\n        if not isinstance(node, ast.For) or not _is_name(node.target):\\n            continue\\n        it = node.iter\\n        if _meth(it, \"keys\") and not it.args:\\n            it = it.func.value\\n        k = node.target.id\\n        for sub in ast.walk(node):\\n            if (\\n                isinstance(sub, ast.Subscript)\\n                and isinstance(sub.ctx, ast.Load)\\n                and _src(sub.value) == _src(it)\\n                and _is_name(sub.slice, k)\\n            ):\\n                yield node.lineno\\n                break\\n\\n\\n@rule(\\n    \"keys\",\\n    \"dict methods\",\\n    \"Loop over the dictionary itself\",\\n    \"for key in d already goes through the keys; .keys() adds nothing.\",\\n    \"for name in scores:\",\\n)\\ndef _keys(tree):\\n    for node in ast.walk(tree):\\n        if isinstance(node, ast.For) and _meth(node.iter, \"keys\") and not node.iter.args:\\n            yield node.lineno\\n\\n\\n@rule(\\n    \"truthy\",\\n    \"if\",\\n    \"Let emptiness be false\",\\n    \"Empty strings, lists and dictionaries are already false, so len() comparisons with 0 aren\\'t needed.\",\\n    \"if not items:   # instead of if len(items) == 0\",\\n)\\ndef _truthy(tree):\\n    for node in ast.walk(tree):\\n        if isinstance(node, (ast.If, ast.While)) or (isinstance(node, ast.IfExp)):\\n            t = node.test\\n            if isinstance(t, ast.UnaryOp):\\n                t = t.operand\\n            if (\\n                isinstance(t, ast.Compare)\\n                and len(t.ops) == 1\\n                and _call(t.left, \"len\")\\n                and _const(t.comparators[0], 0)\\n                and isinstance(t.ops[0], (ast.Eq, ast.NotEq, ast.Gt))\\n            ):\\n                yield t.lineno\\n\\n\\n@rule(\\n    \"retbool\",\\n    \"def\",\\n    \"Return the condition itself\",\\n    \"if condition: return True else: return False is just return condition.\",\\n    \"return n % 2 == 0\",\\n)\\ndef _retbool(tree):\\n    for node in ast.walk(tree):\\n        if isinstance(node, ast.If) and len(node.body) == 1 and len(node.orelse) == 1:\\n            a, b = node.body[0], node.orelse[0]\\n            if (\\n                isinstance(a, ast.Return)\\n                and isinstance(b, ast.Return)\\n                and isinstance(a.value, ast.Constant)\\n                and isinstance(b.value, ast.Constant)\\n                and isinstance(a.value.value, bool)\\n                and isinstance(b.value.value, bool)\\n                and a.value.value != b.value.value\\n            ):\\n                yield node.lineno\\n\\n\\n@rule(\\n    \"aug\",\\n    \"augmented assignment\",\\n    \"Use +=\",\\n    \"x = x + 1 repeats the name; x += 1 says the same thing.\",\\n    \"count += 1\",\\n)\\ndef _aug(tree):\\n    for node in ast.walk(tree):\\n        name, val = _assign1(node)\\n        if (\\n            name\\n            and isinstance(val, ast.BinOp)\\n            and isinstance(val.op, (ast.Add, ast.Sub, ast.Mult))\\n            and _is_name(val.left, name)\\n            and not _uses(val.right, name)\\n        ):\\n            yield node.lineno\\n\\n\\n@rule(\\n    \"fstr\",\\n    \"f-strings\",\\n    \"Use an f-string\",\\n    \"Gluing text and str() pieces with + is hard to read. An f-string puts the values where they appear.\",\\n    \\'print(f\"{name} scored {score} points\")\\',\\n)\\ndef _fstr(tree):\\n    for node in ast.walk(tree):\\n        if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):\\n            parts, stack = [], [node]\\n            while stack:\\n                x = stack.pop()\\n                if isinstance(x, ast.BinOp) and isinstance(x.op, ast.Add):\\n                    stack += [x.left, x.right]\\n                else:\\n                    parts.append(x)\\n            if any(_call(p, \"str\") for p in parts) and any(\\n                _const(p) and isinstance(p.value, str) for p in parts\\n            ):\\n                yield node.lineno\\n\\n\\n@rule(\\n    \"inchain\",\\n    \"in (membership)\",\\n    \"Test membership with in\",\\n    \"x == a or x == b or ... reads better as x in (a, b, ...).\",\\n    \\'if answer in (\"y\", \"yes\"):\\',\\n)\\ndef _inchain(tree):\\n    for node in ast.walk(tree):\\n        if isinstance(node, ast.BoolOp) and isinstance(node.op, ast.Or) and len(node.values) >= 2:\\n            lefts = [\\n                _src(v.left)\\n                for v in node.values\\n                if isinstance(v, ast.Compare) and len(v.ops) == 1 and isinstance(v.ops[0], ast.Eq)\\n            ]\\n            if len(lefts) == len(node.values) and len(set(lefts)) == 1:\\n                yield node.lineno\\n\\n\\n@rule(\\n    \"nestedif\",\\n    \"and/or/not\",\\n    \"Join the conditions with and\",\\n    \"An if whose only statement is another if (and neither has an else) is one if with and.\",\\n    \"if age >= 18 and has_ticket:\",\\n)\\ndef _nestedif(tree):\\n    for node in ast.walk(tree):\\n        if (\\n            isinstance(node, ast.If)\\n            and not node.orelse\\n            and len(node.body) == 1\\n            and isinstance(node.body[0], ast.If)\\n            and not node.body[0].orelse\\n        ):\\n            yield node.lineno\\n\\n\\n@rule(\\n    \"swap\",\\n    \"tuple unpacking\",\\n    \"Swap with tuple unpacking\",\\n    \"A temporary variable isn\\'t needed to swap two values.\",\\n    \"a, b = b, a\",\\n)\\ndef _swap(tree):\\n    for body in _bodies(tree):\\n        for a, b, c in zip(body, body[1:], body[2:]):\\n            n1, v1 = _assign1(a)\\n            n2, v2 = _assign1(b)\\n            n3, v3 = _assign1(c)\\n            if (\\n                n1\\n                and n2\\n                and n3\\n                and _is_name(v1)\\n                and _is_name(v2)\\n                and _is_name(v3)\\n                and v1.id == n2\\n                and v2.id == n3\\n                and v3.id == n1\\n            ):\\n                yield a.lineno\\n\\n\\n@rule(\\n    \"unpack\",\\n    \"tuple unpacking\",\\n    \"Unpack in one line\",\\n    \"Taking items 0, 1, ... out of a sequence one by one is what unpacking does.\",\\n    \"name, price = row\",\\n)\\ndef _unpack(tree):\\n    for body in _bodies(tree):\\n        for a, b in zip(body, body[1:]):\\n            n1, v1 = _assign1(a)\\n            n2, v2 = _assign1(b)\\n            if (\\n                n1\\n                and n2\\n                and isinstance(v1, ast.Subscript)\\n                and isinstance(v2, ast.Subscript)\\n                and _src(v1.value) == _src(v2.value)\\n                and _const(v1.slice, 0)\\n                and _const(v2.slice, 1)\\n            ):\\n                yield a.lineno\\n\\n\\n@rule(\\n    \"whilecount\",\\n    \"range()\",\\n    \"Count with for and range()\",\\n    \"A counter that starts, is compared and is increased by hand is a for loop over range().\",\\n    \"for i in range(n):\",\\n)\\ndef _whilecount(tree):\\n    for body in _bodies(tree):\\n        for a, b in zip(body, body[1:]):\\n            name, val = _assign1(a)\\n            if not name or not _const(val) or not isinstance(b, ast.While):\\n                continue\\n            t = b.test\\n            if not (\\n                isinstance(t, ast.Compare)\\n                and _is_name(t.left, name)\\n                and isinstance(t.ops[0], (ast.Lt, ast.LtE))\\n            ):\\n                continue\\n            last = b.body[-1]\\n            others = b.body[:-1]\\n            if (\\n                isinstance(last, ast.AugAssign)\\n                and _is_name(last.target, name)\\n                and _const(last.value, 1)\\n                and not any(isinstance(x, (ast.Break, ast.Continue)) for o in others for x in ast.walk(o))\\n                and not any(\\n                    isinstance(x, (ast.Assign, ast.AugAssign))\\n                    and any(\\n                        _is_name(tg, name)\\n                        for tg in ast.walk(x)\\n                        if isinstance(tg, ast.Name) and isinstance(tg.ctx, ast.Store)\\n                    )\\n                    for o in others\\n                    for x in ast.walk(o)\\n                )\\n            ):\\n                yield b.lineno\\n\\n\\n@rule(\\n    \"enumcount\",\\n    \"enumerate/zip\",\\n    \"Number items with enumerate()\",\\n    \"A counter kept by hand next to a for loop is what enumerate() gives you.\",\\n    \"for number, line in enumerate(lines, start=1):\",\\n)\\ndef _enumcount(tree):\\n    for body in _bodies(tree):\\n        for a, b in zip(body, body[1:]):\\n            name, val = _assign1(a)\\n            if not name or not _const(val) or not isinstance(val.value, int) or not isinstance(b, ast.For):\\n                continue\\n            last = b.body[-1]\\n            if (\\n                isinstance(last, ast.AugAssign)\\n                and _is_name(last.target, name)\\n                and _const(last.value, 1)\\n                and any(_uses(x, name) for x in b.body[:-1])\\n                and not any(isinstance(x, (ast.Break, ast.Continue)) for x in ast.walk(b))\\n            ):\\n                yield b.lineno\\n\\n\\n@rule(\\n    \"sortedidx\",\\n    \"min()/max()\",\\n    \"Use min() or max()\",\\n    \"Sorting the whole list to take one end does more work than min() or max().\",\\n    \"lowest = min(scores)\",\\n)\\ndef _sortedidx(tree):\\n    for node in ast.walk(tree):\\n        if (\\n            isinstance(node, ast.Subscript)\\n            and _call(node.value, \"sorted\")\\n            and len(node.value.args) == 1\\n            and not node.value.keywords\\n            and (\\n                _const(node.slice, 0)\\n                or (isinstance(node.slice, ast.UnaryOp) and _const(node.slice.operand, 1))\\n            )\\n        ):\\n            yield node.lineno\\n\\n\\n@rule(\\n    \"maxloop\",\\n    \"min()/max()\",\\n    \"Use max() or min()\",\\n    \"Keeping the best value so far in a loop is what max() and min() do (with key= if you compare by something).\",\\n    \"longest = max(words, key=len)\",\\n)\\ndef _maxloop(tree):\\n    for body in _bodies(tree):\\n        for a, b in zip(body, body[1:]):\\n            name, val = _assign1(a)\\n            if (\\n                not name\\n                or not isinstance(b, ast.For)\\n                or len(b.body) != 1\\n                or not isinstance(b.body[0], ast.If)\\n            ):\\n                continue\\n            iff = b.body[0]\\n            t = iff.test\\n            if (\\n                not iff.orelse\\n                and len(iff.body) == 1\\n                and isinstance(t, ast.Compare)\\n                and len(t.ops) == 1\\n                and isinstance(t.ops[0], (ast.Gt, ast.Lt))\\n                and _is_name(b.target)\\n                and {_src(t.left), _src(t.comparators[0])} == {b.target.id, name}\\n            ):\\n                n2, v2 = _assign1(iff.body[0])\\n                if n2 == name and _is_name(v2, b.target.id):\\n                    yield b.lineno\\n\\n\\n@rule(\\n    \"lastidx\",\\n    \"len()\",\\n    \"Index from the end with -1\",\\n    \"x[len(x) - 1] is x[-1]: negative indexes count from the end.\",\\n    \"last = items[-1]\",\\n)\\ndef _lastidx(tree):\\n    for node in ast.walk(tree):\\n        if isinstance(node, ast.Subscript):\\n            s = node.slice\\n            if (\\n                isinstance(s, ast.BinOp)\\n                and isinstance(s.op, ast.Sub)\\n                and _call(s.left, \"len\")\\n                and len(s.left.args) == 1\\n                and _src(s.left.args[0]) == _src(node.value)\\n                and _const(s.right)\\n            ):\\n                yield node.lineno\\n\\n\\n@rule(\\n    \"maplambda\",\\n    \"comprehensions\",\\n    \"Prefer a comprehension to map/filter with lambda\",\\n    \"list(map(lambda ...)) and list(filter(lambda ...)) read more plainly as a comprehension.\",\\n    \"evens = [n for n in numbers if n % 2 == 0]\",\\n)\\ndef _maplambda(tree):\\n    for node in ast.walk(tree):\\n        if (\\n            _call(node, \"list\")\\n            and len(node.args) == 1\\n            and _call(node.args[0])\\n            and node.args[0].func.id in (\"map\", \"filter\")\\n            and node.args[0].args\\n            and isinstance(node.args[0].args[0], ast.Lambda)\\n        ):\\n            yield node.lineno\\n\\n\\n@rule(\\n    \"withopen\",\\n    \"with\",\\n    \"Open files with with\",\\n    \"with closes the file for you, even when an error happens halfway.\",\\n    \\'with open(path, encoding=\"utf-8\") as f:\\',\\n)\\ndef _withopen(tree):\\n    for node in ast.walk(tree):\\n        name, val = _assign1(node)\\n        if name and _call(val, \"open\"):\\n            yield node.lineno\\n\\n\\ndef pro_notes(code):\\n    try:\\n        tree = ast.parse(code)\\n    except SyntaxError:\\n        return []\\n    out, seen = [], set()\\n    for rid, concept, title, msg, ex, fn in R:\\n        try:\\n            lines = list(fn(tree))\\n        except Exception:  # noqa: BLE001\\n            continue\\n        for ln in lines[:1]:\\n            if (rid, ln) not in seen:\\n                seen.add((rid, ln))\\n                out.append(\\n                    {\"line\": ln, \"rule\": rid, \"concept\": concept, \"title\": title, \"msg\": msg, \"ex\": ex}\\n                )\\n    return sorted(out, key=lambda x: x[\"line\"])\\n', _pg)\n_left = [n for n in _pg['pro_notes'](code) if n['rule'] in ['withopen', 'join']]\nassert not _left, 'Still to clean up: ' + '; '.join('line %d: %s' % (n['line'], n['title']) for n in _left)\n"
     }
+   ]
+  },
+  "12.1c": {
+   "main": false,
+   "starter": "def press(display, key):\n    \"\"\"The new display text after pressing key.\"\"\"\n    pass\n",
+   "cases": [
+    {
+     "name": "Digits",
+     "check": "assert press(\"0\", \"7\") == \"7\", \"a lone 0 is replaced\"\nassert press(\"12\", \"3\") == \"123\"\nassert press(\"0.\", \"5\") == \"0.5\", \"only a display of exactly 0 is replaced\""
+    },
+    {
+     "name": "One decimal point",
+     "check": "assert press(\"1\", \".\") == \"1.\"\nassert press(\"1.5\", \".\") == \"1.5\"\nassert press(\"0\", \".\") == \"0.\""
+    },
+    {
+     "name": "Clear and backspace",
+     "check": "assert press(\"123\", \"C\") == \"0\"\nassert press(\"123\", \"<\") == \"12\"\nassert press(\"8\", \"<\") == \"0\"\nassert press(\"0\", \"<\") == \"0\""
+    },
+    {
+     "name": "Other keys",
+     "check": "assert press(\"42\", \"x\") == \"42\"\nassert press(\"42\", \"\") == \"42\"\nassert press(\"42\", \"12\") == \"42\""
+    }
+   ],
+   "bug": "def press(display, key):\n    if key == \"C\":\n        return \"0\"\n    if key == \"<\":\n        return display[:-1]\n    if key == \".\":\n        return display if \".\" in display else display + \".\"\n    if key in \"0123456789\" and len(key) == 1:\n        return key if display == \"0\" else display + key\n    return display\n",
+   "bugLine": 2,
+   "mutants": [
+    "def press(display, key):\n    if key == \"C\":\n        return \"0\"\n    if key == \"<\":\n        return display[:-1]\n    if key == \".\":\n        return display if \".\" in display else display + \".\"\n    if key in \"0123456789\" and len(key) == 1:\n        return key if display == \"0\" else display + key\n    return display\n",
+    "def press(display, key):\n    if key == \"C\":\n        return \"0\"\n    if key == \"<\":\n        return display[:-1] or \"0\"\n    if key == \".\":\n        return display + \".\"\n    if key in \"0123456789\" and len(key) == 1:\n        return key if display == \"0\" else display + key\n    return display\n",
+    "def press(display, key):\n    if key == \"C\":\n        return \"0\"\n    if key == \"<\":\n        return display[:-1] or \"0\"\n    if key == \".\":\n        return display if \".\" in display else display + \".\"\n    if key in \"0123456789\":\n        return key if display == \"0\" else display + key\n    return display\n"
+   ]
+  },
+  "12.2c": {
+   "main": false,
+   "starter": "class Buffer:\n    \"\"\"Editor text with undo and redo.\"\"\"\n\n    def __init__(self):\n        self.text = \"\"\n\n    def type(self, s):\n        pass\n\n    def delete(self, n):\n        pass\n\n    def undo(self):\n        pass\n\n    def redo(self):\n        pass\n",
+   "cases": [
+    {
+     "name": "Typing and deleting",
+     "check": "b = Buffer()\nassert b.text == \"\"\nb.type(\"hello\")\nb.type(\" world\")\nassert b.text == \"hello world\"\nb.delete(6)\nassert b.text == \"hello\"\nb.delete(0)\nassert b.text == \"hello\", \"deleting 0 characters changes nothing\"\nb.delete(99)\nassert b.text == \"\", \"deleting more than there is empties the text\""
+    },
+    {
+     "name": "Undo steps back one change at a time",
+     "check": "b = Buffer()\nb.type(\"a\")\nb.type(\"b\")\nb.delete(1)\nassert b.undo() is True and b.text == \"ab\"\nassert b.undo() is True and b.text == \"a\"\nassert b.undo() is True and b.text == \"\"\nassert b.undo() is False and b.text == \"\", \"nothing left to undo\""
+    },
+    {
+     "name": "Redo repeats what was undone",
+     "check": "b = Buffer()\nb.type(\"hello\")\nb.type(\" world\")\nb.undo()\nassert b.redo() is True and b.text == \"hello world\"\nassert b.redo() is False, \"nothing left to redo\""
+    },
+    {
+     "name": "A new change clears the redo history",
+     "check": "b = Buffer()\nb.type(\"one\")\nb.type(\"two\")\nb.undo()\nb.type(\"three\")\nassert b.text == \"onethree\"\nassert b.redo() is False, \"after a new change, the undone 'two' is gone\"\nassert b.undo() is True and b.text == \"one\""
+    }
+   ],
+   "bug": "class Buffer:\n    def __init__(self):\n        self.text = \"\"\n        self._undo = []\n        self._redo = []\n\n    def _change(self, new_text):\n        self._undo.append(self.text)\n        self.text = new_text\n\n    def type(self, s):\n        self._change(self.text + s)\n\n    def delete(self, n):\n        self._change(self.text[: max(len(self.text) - n, 0)])\n\n    def undo(self):\n        if not self._undo:\n            return False\n        self._redo.append(self.text)\n        self.text = self._undo.pop()\n        return True\n\n    def redo(self):\n        if not self._redo:\n            return False\n        self._undo.append(self.text)\n        self.text = self._redo.pop()\n        return True\n",
+   "bugLine": 2,
+   "mutants": [
+    "class Buffer:\n    def __init__(self):\n        self.text = \"\"\n        self._undo = []\n        self._redo = []\n\n    def _change(self, new_text):\n        self._undo.append(self.text)\n        self.text = new_text\n\n    def type(self, s):\n        self._change(self.text + s)\n\n    def delete(self, n):\n        self._change(self.text[: max(len(self.text) - n, 0)])\n\n    def undo(self):\n        if not self._undo:\n            return False\n        self._redo.append(self.text)\n        self.text = self._undo.pop()\n        return True\n\n    def redo(self):\n        if not self._redo:\n            return False\n        self._undo.append(self.text)\n        self.text = self._redo.pop()\n        return True\n",
+    "class Buffer:\n    def __init__(self):\n        self.text = \"\"\n        self._undo = []\n        self._redo = []\n\n    def _change(self, new_text):\n        self._undo.append(self.text)\n        self._redo.clear()\n        self.text = new_text\n\n    def type(self, s):\n        self._change(self.text + s)\n\n    def delete(self, n):\n        self._change(self.text[:-n])\n\n    def undo(self):\n        if not self._undo:\n            return False\n        self._redo.append(self.text)\n        self.text = self._undo.pop()\n        return True\n\n    def redo(self):\n        if not self._redo:\n            return False\n        self._undo.append(self.text)\n        self.text = self._redo.pop()\n        return True\n",
+    "class Buffer:\n    def __init__(self):\n        self.text = \"\"\n        self._undo = []\n        self._redo = []\n\n    def _change(self, new_text):\n        self._undo.append(self.text)\n        self._redo.clear()\n        self.text = new_text\n\n    def type(self, s):\n        self._change(self.text + s)\n\n    def delete(self, n):\n        self._change(self.text[: max(len(self.text) - n, 0)])\n\n    def undo(self):\n        if not self._undo:\n            return False\n        self.text = self._undo.pop()\n        return True\n\n    def redo(self):\n        if not self._redo:\n            return False\n        self._undo.append(self.text)\n        self.text = self._redo.pop()\n        return True\n"
+   ]
+  },
+  "13.1c": {
+   "main": false,
+   "starter": "def books_by(conn, text):\n    \"\"\"(title, year) of books whose author contains text, oldest first.\"\"\"\n    pass\n",
+   "cases": [
+    {
+     "name": "Finds by part of the name, any case",
+     "check": "import sqlite3\nconn = sqlite3.connect(':memory:')\nconn.execute('CREATE TABLE books (title TEXT, author TEXT, year INTEGER)')\nconn.executemany('INSERT INTO books VALUES (?, ?, ?)', [('Dune', 'Frank Herbert', 1965), ('Emma', 'Jane Austen', 1815), ('Persuasion', 'Jane Austen', 1817), ('Neuromancer', 'William Gibson', 1984)])\nassert books_by(conn, \"austen\") == [(\"Emma\", 1815), (\"Persuasion\", 1817)]\nassert books_by(conn, \"GIBSON\") == [(\"Neuromancer\", 1984)]"
+    },
+    {
+     "name": "Oldest first",
+     "check": "import sqlite3\nconn = sqlite3.connect(':memory:')\nconn.execute('CREATE TABLE books (title TEXT, author TEXT, year INTEGER)')\nconn.executemany('INSERT INTO books VALUES (?, ?, ?)', [('Dune', 'Frank Herbert', 1965), ('Emma', 'Jane Austen', 1815), ('Persuasion', 'Jane Austen', 1817), ('Neuromancer', 'William Gibson', 1984)])\nyears = [y for _, y in books_by(conn, \"\")]\nassert years == sorted(years) and len(years) == 4, \"an empty text matches every book, oldest first\""
+    },
+    {
+     "name": "No match",
+     "check": "import sqlite3\nconn = sqlite3.connect(':memory:')\nconn.execute('CREATE TABLE books (title TEXT, author TEXT, year INTEGER)')\nconn.executemany('INSERT INTO books VALUES (?, ?, ?)', [('Dune', 'Frank Herbert', 1965), ('Emma', 'Jane Austen', 1815), ('Persuasion', 'Jane Austen', 1817), ('Neuromancer', 'William Gibson', 1984)])\nassert books_by(conn, \"Tolkien\") == []"
+    },
+    {
+     "name": "The text cannot change the query",
+     "check": "import sqlite3\nconn = sqlite3.connect(':memory:')\nconn.execute('CREATE TABLE books (title TEXT, author TEXT, year INTEGER)')\nconn.executemany('INSERT INTO books VALUES (?, ?, ?)', [('Dune', 'Frank Herbert', 1965), ('Emma', 'Jane Austen', 1815), ('Persuasion', 'Jane Austen', 1817), ('Neuromancer', 'William Gibson', 1984)])\nassert books_by(conn, \"x' OR '1'='1\") == [], \"a quote in the text must be treated as text, not SQL\"\nassert books_by(conn, \"'; DROP TABLE books; --\") == []\nassert len(books_by(conn, \"\")) == 4, \"the table must still be there\""
+    },
+    {
+     "name": "Uses a placeholder",
+     "check": "assert \"?\" in code, \"pass the text with a ? placeholder\"\nassert \"f\\\"\" not in code and \"f'\" not in code and \"%s\" not in code and \".format(\" not in code, \"do not build the SQL from the text\""
+    }
+   ],
+   "mutants": [
+    "def books_by(conn, text):\n    rows = conn.execute(f\"SELECT title, year FROM books WHERE author LIKE '%{text}%' ORDER BY year\")\n    return rows.fetchall()\n",
+    "def books_by(conn, text):\n    rows = conn.execute(\"SELECT title, year FROM books WHERE author LIKE '%' || ? || '%'\", (text,))\n    return rows.fetchall()\n",
+    "def books_by(conn, text):\n    rows = conn.execute(\"SELECT title, year FROM books WHERE author = ? ORDER BY year\", (text,))\n    return rows.fetchall()\n"
+   ]
+  },
+  "13.2c": {
+   "main": false,
+   "starter": "import csv\n\n\ndef import_scores(conn, path):\n    \"\"\"Load the good rows of a name,score CSV file into the scores table; return how many.\"\"\"\n    pass\n\n\ndef best(conn):\n    \"\"\"(name, score) of the highest score, or None.\"\"\"\n    pass\n",
+   "cases": [
+    {
+     "name": "Imports the good rows",
+     "check": "import sqlite3\nconn = sqlite3.connect(':memory:')\nopen('s.csv', 'w', encoding='utf-8').write('name,score\\nada,90\\nbob,abc\\ncy,75\\n')\nassert import_scores(conn, 's.csv') == 2\nassert sorted(conn.execute('SELECT name, score FROM scores').fetchall()) == [('ada', 90), ('cy', 75)]"
+    },
+    {
+     "name": "Skips bad names and scores",
+     "check": "import sqlite3\nconn = sqlite3.connect(':memory:')\nopen('s.csv', 'w', encoding='utf-8').write('name,score\\n  ,50\\ndee,101\\neve,-3\\nfay,7.5\\ngus, 100 \\nhal,0\\n')\nassert import_scores(conn, 's.csv') == 2, 'only gus (100, spaces stripped) and hal (0) are good'\nassert sorted(conn.execute('SELECT name, score FROM scores').fetchall()) == [('gus', 100), ('hal', 0)]"
+    },
+    {
+     "name": "The best score, ties by name",
+     "check": "import sqlite3\nconn = sqlite3.connect(':memory:')\nopen('s.csv', 'w', encoding='utf-8').write('name,score\\nzed,88\\namy,88\\nbo,12\\n')\nimport_scores(conn, 's.csv')\nassert best(conn) == ('amy', 88)"
+    },
+    {
+     "name": "An empty table and a second import",
+     "check": "import sqlite3\nconn = sqlite3.connect(':memory:')\nopen('s.csv', 'w', encoding='utf-8').write('name,score\\n')\nassert import_scores(conn, 's.csv') == 0\nassert best(conn) is None\nopen('t.csv', 'w', encoding='utf-8').write('name,score\\nkim,60\\n')\nassert import_scores(conn, 't.csv') == 1, 'importing again adds to the same table'\nassert best(conn) == ('kim', 60)"
+    },
+    {
+     "name": "Committed",
+     "check": "import sqlite3, os\nif os.path.exists('db.sqlite'):\n    os.remove('db.sqlite')\nconn = sqlite3.connect('db.sqlite')\nopen('s.csv', 'w', encoding='utf-8').write('name,score\\nada,90\\n')\nimport_scores(conn, 's.csv')\nother = sqlite3.connect('db.sqlite')\nassert other.execute('SELECT COUNT(*) FROM scores').fetchone() == (1,), 'commit, so another connection sees the rows'\nother.close()\nconn.close()"
+    }
+   ],
+   "bug": "import csv\n\n\ndef import_scores(conn, path):\n    conn.execute(\"CREATE TABLE IF NOT EXISTS scores (name TEXT, score INTEGER)\")\n    good = []\n    with open(path, newline=\"\", encoding=\"utf-8\") as f:\n        for row in csv.DictReader(f):\n            name = (row.get(\"name\") or \"\").strip()\n            raw = (row.get(\"score\") or \"\").strip()\n            if not name or not raw.isdigit():\n                continue\n            good.append((name, int(raw)))\n    conn.executemany(\"INSERT INTO scores VALUES (?, ?)\", good)\n    conn.commit()\n    return len(good)\n\n\ndef best(conn):\n    return conn.execute(\"SELECT name, score FROM scores ORDER BY score DESC, name LIMIT 1\").fetchone()\n",
+   "bugLine": 5,
+   "mutants": [
+    "import csv\n\n\ndef import_scores(conn, path):\n    conn.execute(\"CREATE TABLE IF NOT EXISTS scores (name TEXT, score INTEGER)\")\n    good = []\n    with open(path, newline=\"\", encoding=\"utf-8\") as f:\n        for row in csv.DictReader(f):\n            name = (row.get(\"name\") or \"\").strip()\n            raw = (row.get(\"score\") or \"\").strip()\n            if not name or not raw.isdigit():\n                continue\n            good.append((name, int(raw)))\n    conn.executemany(\"INSERT INTO scores VALUES (?, ?)\", good)\n    conn.commit()\n    return len(good)\n\n\ndef best(conn):\n    return conn.execute(\"SELECT name, score FROM scores ORDER BY score DESC, name LIMIT 1\").fetchone()\n",
+    "import csv\n\n\ndef import_scores(conn, path):\n    conn.execute(\"CREATE TABLE IF NOT EXISTS scores (name TEXT, score INTEGER)\")\n    good = []\n    with open(path, newline=\"\", encoding=\"utf-8\") as f:\n        for row in csv.DictReader(f):\n            name = (row.get(\"name\") or \"\").strip()\n            raw = (row.get(\"score\") or \"\").strip()\n            if not name or not raw.isdigit() or int(raw) > 100:\n                continue\n            good.append((name, int(raw)))\n    conn.executemany(\"INSERT INTO scores VALUES (?, ?)\", good)\n    return len(good)\n\n\ndef best(conn):\n    return conn.execute(\"SELECT name, score FROM scores ORDER BY score DESC, name LIMIT 1\").fetchone()\n",
+    "import csv\n\n\ndef import_scores(conn, path):\n    conn.execute(\"CREATE TABLE IF NOT EXISTS scores (name TEXT, score INTEGER)\")\n    good = []\n    with open(path, newline=\"\", encoding=\"utf-8\") as f:\n        for row in csv.DictReader(f):\n            name = (row.get(\"name\") or \"\").strip()\n            raw = (row.get(\"score\") or \"\").strip()\n            if not name or not raw.isdigit() or int(raw) > 100:\n                continue\n            good.append((name, int(raw)))\n    conn.executemany(\"INSERT INTO scores VALUES (?, ?)\", good)\n    conn.commit()\n    return len(good)\n\n\ndef best(conn):\n    return conn.execute(\"SELECT name, score FROM scores ORDER BY score DESC LIMIT 1\").fetchone()\n"
+   ]
+  },
+  "14.1c": {
+   "main": false,
+   "starter": "def encode(message):\n    \"\"\"Length-prefixed bytes for one message.\"\"\"\n    pass\n\n\ndef decode(buffer):\n    \"\"\"(complete messages, leftover bytes) from the bytes received so far.\"\"\"\n    pass\n",
+   "cases": [
+    {
+     "name": "Encoding",
+     "check": "assert encode(\"hi\") == b\"\\x00\\x00\\x00\\x02hi\"\nassert encode(\"\") == b\"\\x00\\x00\\x00\\x00\"\nassert encode(\"é\") == b\"\\x00\\x00\\x00\\x02\\xc3\\xa9\", \"the length counts bytes: é is 2 bytes in UTF-8\""
+    },
+    {
+     "name": "Several messages in one read",
+     "check": "assert decode(encode(\"hi\") + encode(\"yo\")) == ([\"hi\", \"yo\"], b\"\")\nassert decode(encode(\"\") + encode(\"x\")) == ([\"\", \"x\"], b\"\")"
+    },
+    {
+     "name": "Partial messages wait for the rest",
+     "check": "data = encode(\"hello\") + encode(\"world\")\nfirst, rest = decode(data[:12])\nassert first == [\"hello\"], \"the first message is complete\"\nassert rest == data[9:12], \"the start of the second is kept\"\nmore, rest = decode(rest + data[12:])\nassert (more, rest) == ([\"world\"], b\"\")\nassert decode(b\"\\x00\\x00\") == ([], b\"\\x00\\x00\"), \"even the length can arrive in pieces\""
+    },
+    {
+     "name": "Byte by byte",
+     "check": "data = encode(\"one\") + encode(\"två\") + encode(\"three\")\ngot, buf = [], b\"\"\nfor i in range(len(data)):\n    buf += data[i : i + 1]\n    msgs, buf = decode(buf)\n    got += msgs\nassert got == [\"one\", \"två\", \"three\"] and buf == b\"\""
+    }
+   ],
+   "bug": "def encode(message):\n    \"\"\"Length-prefixed bytes for one message.\"\"\"\n    data = message.encode(\"utf-8\")\n    return len(data).to_bytes(4, \"big\") + data\n\n\ndef decode(buffer):\n    \"\"\"(complete messages, leftover bytes) from the bytes received so far.\"\"\"\n    messages = []\n    while len(buffer) >= 4:\n        size = int.from_bytes(buffer[:4], \"big\")\n        if len(buffer) <= 4 + size:\n            break  # the rest of this message has not arrived yet\n        messages.append(buffer[4 : 4 + size].decode(\"utf-8\"))\n        buffer = buffer[4 + size :]\n    return messages, buffer\n",
+   "bugLine": 12,
+   "mutants": [
+    "def encode(message):\n    return len(message).to_bytes(4, \"big\") + message.encode(\"utf-8\")\n\n\ndef decode(buffer):\n    messages = []\n    while len(buffer) >= 4:\n        size = int.from_bytes(buffer[:4], \"big\")\n        if len(buffer) < 4 + size:\n            break\n        messages.append(buffer[4 : 4 + size].decode(\"utf-8\"))\n        buffer = buffer[4 + size :]\n    return messages, buffer\n",
+    "def encode(message):\n    data = message.encode(\"utf-8\")\n    return len(data).to_bytes(4, \"big\") + data\n\n\ndef decode(buffer):\n    messages = []\n    while len(buffer) >= 4:\n        size = int.from_bytes(buffer[:4], \"big\")\n        messages.append(buffer[4 : 4 + size].decode(\"utf-8\", \"replace\"))\n        buffer = buffer[4 + size :]\n    return messages, buffer\n",
+    "def encode(message):\n    data = message.encode(\"utf-8\")\n    return len(data).to_bytes(4, \"little\") + data\n\n\ndef decode(buffer):\n    messages = []\n    while len(buffer) >= 4:\n        size = int.from_bytes(buffer[:4], \"little\")\n        if len(buffer) < 4 + size:\n            break\n        messages.append(buffer[4 : 4 + size].decode(\"utf-8\"))\n        buffer = buffer[4 + size :]\n    return messages, buffer\n"
+   ]
+  },
+  "14.2c": {
+   "main": false,
+   "starter": "from urllib.parse import urlencode\n\n\ndef api_url(base, path, params):\n    \"\"\"base + / + path, with params as a query string.\"\"\"\n    pass\n\n\ndef retry_delays(attempts, first=1.0, limit=30.0):\n    \"\"\"Seconds to wait before each retry: doubling, capped at limit.\"\"\"\n    pass\n",
+   "cases": [
+    {
+     "name": "Joining with one slash",
+     "check": "for b, p in [(\"https://a.io/\", \"/x\"), (\"https://a.io\", \"x\"), (\"https://a.io/\", \"x\"), (\"https://a.io\", \"/x\")]:\n    assert api_url(b, p, {}) == \"https://a.io/x\", (b, p)"
+    },
+    {
+     "name": "Query strings",
+     "check": "assert api_url(\"https://api.example.com/\", \"/v1/search\", {\"q\": \"tea pot\", \"page\": 2}) == \"https://api.example.com/v1/search?q=tea+pot&page=2\"\nassert api_url(\"https://a.io\", \"s\", {\"name\": \"R&D\", \"x\": \"é\"}) == \"https://a.io/s?name=R%26D&x=%C3%A9\", \"special characters are escaped\""
+    },
+    {
+     "name": "Doubling delays with a cap",
+     "check": "assert retry_delays(5, 1, 10) == [1, 2, 4, 8, 10]\nassert retry_delays(3) == [1.0, 2.0, 4.0]\nassert retry_delays(4, 0.5, 100) == [0.5, 1.0, 2.0, 4.0]"
+    },
+    {
+     "name": "No retries",
+     "check": "assert retry_delays(0) == []\nassert retry_delays(8, 5, 5) == [5] * 8"
+    }
+   ],
+   "bug": "from urllib.parse import urlencode\n\n\ndef api_url(base, path, params):\n    url = base + \"/\" + path\n    if params:\n        url += \"?\" + urlencode(params)\n    return url\n\n\ndef retry_delays(attempts, first=1.0, limit=30.0):\n    return [min(first * 2**i, limit) for i in range(attempts)]\n",
+   "bugLine": 5,
+   "mutants": [
+    "from urllib.parse import urlencode\n\n\ndef api_url(base, path, params):\n    url = base + \"/\" + path\n    if params:\n        url += \"?\" + urlencode(params)\n    return url\n\n\ndef retry_delays(attempts, first=1.0, limit=30.0):\n    return [min(first * 2**i, limit) for i in range(attempts)]\n",
+    "def api_url(base, path, params):\n    url = base.rstrip(\"/\") + \"/\" + path.lstrip(\"/\")\n    if params:\n        url += \"?\" + \"&\".join(f\"{k}={v}\" for k, v in params.items())\n    return url\n\n\ndef retry_delays(attempts, first=1.0, limit=30.0):\n    return [min(first * 2**i, limit) for i in range(attempts)]\n",
+    "from urllib.parse import urlencode\n\n\ndef api_url(base, path, params):\n    url = base.rstrip(\"/\") + \"/\" + path.lstrip(\"/\")\n    if params:\n        url += \"?\" + urlencode(params)\n    return url\n\n\ndef retry_delays(attempts, first=1.0, limit=30.0):\n    return [first * 2**i for i in range(attempts)]\n"
+   ]
+  },
+  "14.3c": {
+   "main": false,
+   "starter": "class ChatRoom:\n    \"\"\"Who receives which line; the server only moves the bytes.\"\"\"\n\n    def __init__(self):\n        self.members = set()\n\n    def join(self, name):\n        pass\n\n    def say(self, name, text):\n        pass\n\n    def leave(self, name):\n        pass\n",
+   "cases": [
+    {
+     "name": "Joining",
+     "check": "room = ChatRoom()\nassert room.join(\"ann\") == {\"ann\": [\"Welcome, ann. Here: nobody else\"]}\nassert room.join(\"bo\") == {\"ann\": [\"* bo joined\"], \"bo\": [\"Welcome, bo. Here: ann\"]}\nassert room.join(\"al\")[\"al\"] == [\"Welcome, al. Here: ann, bo\"], \"the others, alphabetically\""
+    },
+    {
+     "name": "Duplicate names",
+     "check": "room = ChatRoom()\nroom.join(\"ann\")\ntry:\n    room.join(\"ann\")\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('a name already in the room raises ValueError')"
+    },
+    {
+     "name": "Messages go to everyone else",
+     "check": "room = ChatRoom()\nfor n in (\"ann\", \"bo\", \"cy\"):\n    room.join(n)\nassert room.say(\"bo\", \"hi all\") == {\"ann\": [\"bo: hi all\"], \"cy\": [\"bo: hi all\"]}\nsolo = ChatRoom()\nsolo.join(\"zed\")\nassert solo.say(\"zed\", \"anyone?\") == {}, \"nobody else to tell\""
+    },
+    {
+     "name": "/who and unknown senders",
+     "check": "room = ChatRoom()\nfor n in (\"cy\", \"ann\"):\n    room.join(n)\nassert room.say(\"cy\", \"/who\") == {\"cy\": [\"Here: ann, cy\"]}\ntry:\n    room.say(\"ghost\", \"boo\")\nexcept KeyError:\n    pass\nelse:\n    raise AssertionError('an unknown sender raises KeyError')"
+    },
+    {
+     "name": "Leaving",
+     "check": "room = ChatRoom()\nfor n in (\"ann\", \"bo\"):\n    room.join(n)\nassert room.leave(\"ann\") == {\"bo\": [\"* ann left\"]}\nassert room.say(\"bo\", \"/who\") == {\"bo\": [\"Here: bo\"]}\nassert room.join(\"ann\")[\"ann\"] == [\"Welcome, ann. Here: bo\"], \"the name is free again\""
+    }
+   ],
+   "bug": "class ChatRoom:\n    \"\"\"Who receives which line; the server only moves the bytes.\"\"\"\n\n    def __init__(self):\n        self.members = set()\n\n    def _to_others(self, sender, line):\n        return {m: [line] for m in self.members if m != sender}\n\n    def join(self, name):\n        if name in self.members:\n            raise ValueError(f\"{name} is already here\")\n        others = sorted(self.members)\n        self.members.add(name)\n        out = self._to_others(name, f\"* {name} joined\")\n        out[name] = [f\"Welcome, {name}. Here: {', '.join(others) and 'nobody else'}\"]\n        return out\n\n    def say(self, name, text):\n        if name not in self.members:\n            raise KeyError(name)\n        if text.startswith(\"/who\"):\n            return {name: [\"Here: \" + \", \".join(sorted(self.members))]}\n        return self._to_others(name, f\"{name}: {text}\")\n\n    def leave(self, name):\n        self.members.remove(name)\n        return self._to_others(name, f\"* {name} left\")\n",
+   "bugLine": 16,
+   "mutants": [
+    "class ChatRoom:\n    def __init__(self):\n        self.members = set()\n\n    def _to_others(self, sender, line):\n        return {m: [line] for m in self.members}\n\n    def join(self, name):\n        if name in self.members:\n            raise ValueError(name)\n        others = sorted(self.members)\n        self.members.add(name)\n        out = self._to_others(name, f\"* {name} joined\")\n        out[name] = [f\"Welcome, {name}. Here: {', '.join(others) or 'nobody else'}\"]\n        return out\n\n    def say(self, name, text):\n        if name not in self.members:\n            raise KeyError(name)\n        if text.startswith(\"/who\"):\n            return {name: [\"Here: \" + \", \".join(sorted(self.members))]}\n        return self._to_others(name, f\"{name}: {text}\")\n\n    def leave(self, name):\n        self.members.remove(name)\n        return self._to_others(name, f\"* {name} left\")\n",
+    "class ChatRoom:\n    def __init__(self):\n        self.members = set()\n\n    def _to_others(self, sender, line):\n        return {m: [line] for m in self.members if m != sender}\n\n    def join(self, name):\n        others = sorted(self.members)\n        self.members.add(name)\n        out = self._to_others(name, f\"* {name} joined\")\n        out[name] = [f\"Welcome, {name}. Here: {', '.join(others) or 'nobody else'}\"]\n        return out\n\n    def say(self, name, text):\n        if name not in self.members:\n            raise KeyError(name)\n        if text.startswith(\"/who\"):\n            return {name: [\"Here: \" + \", \".join(sorted(self.members))]}\n        return self._to_others(name, f\"{name}: {text}\")\n\n    def leave(self, name):\n        self.members.remove(name)\n        return self._to_others(name, f\"* {name} left\")\n",
+    "class ChatRoom:\n    def __init__(self):\n        self.members = set()\n\n    def _to_others(self, sender, line):\n        return {m: [line] for m in self.members if m != sender}\n\n    def join(self, name):\n        if name in self.members:\n            raise ValueError(name)\n        others = sorted(self.members)\n        self.members.add(name)\n        out = self._to_others(name, f\"* {name} joined\")\n        out[name] = [f\"Welcome, {name}. Here: {', '.join(others) or 'nobody else'}\"]\n        return out\n\n    def say(self, name, text):\n        if name not in self.members:\n            raise KeyError(name)\n        if text.startswith(\"/who\"):\n            return {name: [\"Here: \" + \", \".join(sorted(self.members))]}\n        return self._to_others(name, f\"{name}: {text}\")\n\n    def leave(self, name):\n        out = self._to_others(name, f\"* {name} left\")\n        return out\n"
+   ]
+  },
+  "15.1c": {
+   "main": false,
+   "starter": "from html.parser import HTMLParser\n\n\ndef links(html):\n    \"\"\"The distinct link targets in html, in order.\"\"\"\n    pass\n",
+   "cases": [
+    {
+     "name": "Basic links",
+     "check": "assert links('<a href=\"/a\">A</a> <a href=\"#top\">top</a> <a href=\" /b \">B</a> <a href=\"/a\">again</a>') == [\"/a\", \"/b\"]"
+    },
+    {
+     "name": "Tags and attributes written differently",
+     "check": "html = '<A HREF=\"/x\">x</A><a class=\"nav\" href=/y>y</a><a title=\"no link\">z</a><a href=\"\">e</a><link href=\"/style.css\">'\nassert links(html) == [\"/x\", \"/y\"], \"tag names in any case, unquoted values; <link> is not a link\""
+    },
+    {
+     "name": "Entities are decoded",
+     "check": "assert links('<a href=\"/search?a=1&amp;b=2\">s</a>') == [\"/search?a=1&b=2\"]"
+    },
+    {
+     "name": "No links",
+     "check": "assert links(\"<p>Nothing <b>here</b></p>\") == []\nassert links(\"\") == []"
+    },
+    {
+     "name": "Uses HTMLParser",
+     "check": "assert \"HTMLParser\" in code, \"subclass html.parser.HTMLParser\"\nassert \"re.findall\" not in code and \"re.search\" not in code, \"parse the HTML instead of matching it with regular expressions\""
+    }
+   ],
+   "bug": "from html.parser import HTMLParser\n\n\nclass _LinkParser(HTMLParser):\n    def __init__(self):\n        super().__init__()\n        self.found = []\n\n    def handle_starttag(self, tag, attrs):\n        if tag != \"a\":\n            return\n        href = (dict(attrs).get(\"href\") or \"\").strip()\n        if href and not href.startswith(\"#\"):\n            self.found.append(href)\n\n\ndef links(html):\n    parser = _LinkParser()\n    parser.feed(html)\n    return parser.found\n",
+   "bugLine": 13,
+   "mutants": [
+    "import re\n\n\ndef links(html):\n    out = []\n    for href in re.findall(r'href=\"([^\"]*)\"', html):\n        href = href.strip()\n        if href and not href.startswith(\"#\") and href not in out:\n            out.append(href)\n    return out\n\n\n# HTMLParser not used\n",
+    "from html.parser import HTMLParser\n\n\nclass _LinkParser(HTMLParser):\n    def __init__(self):\n        super().__init__()\n        self.found = []\n\n    def handle_starttag(self, tag, attrs):\n        href = (dict(attrs).get(\"href\") or \"\").strip()\n        if href and not href.startswith(\"#\") and href not in self.found:\n            self.found.append(href)\n\n\ndef links(html):\n    parser = _LinkParser()\n    parser.feed(html)\n    return parser.found\n",
+    "from html.parser import HTMLParser\n\n\nclass _LinkParser(HTMLParser):\n    def __init__(self):\n        super().__init__()\n        self.found = []\n\n    def handle_starttag(self, tag, attrs):\n        if tag != \"a\":\n            return\n        href = (dict(attrs).get(\"href\") or \"\").strip()\n        if href and not href.startswith(\"#\"):\n            self.found.append(href)\n\n\ndef links(html):\n    parser = _LinkParser()\n    parser.feed(html)\n    return parser.found\n"
+   ]
+  },
+  "15.2c": {
+   "main": false,
+   "starter": "def match(route, path):\n    \"\"\"Captured values if path fits route, else None.\"\"\"\n    pass\n",
+   "cases": [
+    {
+     "name": "Fixed routes",
+     "check": "assert match(\"/about\", \"/about\") == {}\nassert match(\"/about\", \"/about/\") == {}\nassert match(\"/\", \"/\") == {}\nassert match(\"/about\", \"/contact\") is None"
+    },
+    {
+     "name": "Captures",
+     "check": "assert match(\"/users/<name>\", \"/users/ada\") == {\"name\": \"ada\"}\nassert match(\"/users/<name>/posts/<slug>\", \"/users/bo/posts/hello-world\") == {\"name\": \"bo\", \"slug\": \"hello-world\"}"
+    },
+    {
+     "name": "Whole numbers",
+     "check": "assert match(\"/posts/<int:id>\", \"/posts/42\") == {\"id\": 42}\nassert match(\"/posts/<int:id>\", \"/posts/latest\") is None\nassert match(\"/posts/<int:id>\", \"/posts/-1\") is None"
+    },
+    {
+     "name": "Lengths must agree",
+     "check": "assert match(\"/users/<name>\", \"/users/ada/\") == {\"name\": \"ada\"}\nassert match(\"/users/<name>\", \"/users\") is None\nassert match(\"/users/<name>\", \"/users/ada/extra\") is None\nassert match(\"/users/<name>\", \"/users//\") is None, \"an empty part is not captured\""
+    }
+   ],
+   "bug": "def match(route, path):\n    want = route.split(\"/\")\n    got = path.split(\"/\")\n    if len(want) != len(got):\n        return None\n    found = {}\n    for pattern, part in zip(want, got):\n        if pattern.startswith(\"<\") and pattern.endswith(\">\"):\n            kind, _, name = pattern[1:-1].rpartition(\":\")\n            if not part or (kind == \"int\" and not part.isdigit()):\n                return None\n            found[name] = int(part) if kind == \"int\" else part\n        elif pattern != part:\n            return None\n    return found\n",
+   "bugLine": 2,
+   "mutants": [
+    "def match(route, path):\n    want = route.split(\"/\")\n    got = path.split(\"/\")\n    if len(want) != len(got):\n        return None\n    found = {}\n    for pattern, part in zip(want, got):\n        if pattern.startswith(\"<\") and pattern.endswith(\">\"):\n            kind, _, name = pattern[1:-1].rpartition(\":\")\n            if not part or (kind == \"int\" and not part.isdigit()):\n                return None\n            found[name] = int(part) if kind == \"int\" else part\n        elif pattern != part:\n            return None\n    return found\n",
+    "def match(route, path):\n    want = route.rstrip(\"/\").split(\"/\")\n    got = path.rstrip(\"/\").split(\"/\")\n    found = {}\n    for pattern, part in zip(want, got):\n        if pattern.startswith(\"<\") and pattern.endswith(\">\"):\n            kind, _, name = pattern[1:-1].rpartition(\":\")\n            if not part or (kind == \"int\" and not part.isdigit()):\n                return None\n            found[name] = int(part) if kind == \"int\" else part\n        elif pattern != part:\n            return None\n    return found\n",
+    "def match(route, path):\n    want = route.rstrip(\"/\").split(\"/\")\n    got = path.rstrip(\"/\").split(\"/\")\n    if len(want) != len(got):\n        return None\n    found = {}\n    for pattern, part in zip(want, got):\n        if pattern.startswith(\"<\") and pattern.endswith(\">\"):\n            kind, _, name = pattern[1:-1].rpartition(\":\")\n            found[name] = int(part) if kind == \"int\" else part\n        elif pattern != part:\n            return None\n    return found\n"
+   ]
+  },
+  "15.3c": {
+   "main": false,
+   "starter": "import json\n\n\ndef summarise(text):\n    \"\"\"City, lowest min and highest max from a weather reply.\"\"\"\n    pass\n",
+   "cases": [
+    {
+     "name": "A good reply",
+     "check": "r = summarise('{\"city\": \"Oslo\", \"days\": [{\"min\": -3, \"max\": 2}, {\"min\": -5, \"max\": 4}]}')\nassert r == {\"city\": \"Oslo\", \"low\": -5, \"high\": 4}\nassert summarise('{\"city\": \"Rome\", \"days\": [{\"min\": 11.5, \"max\": 19.25}]}') == {\"city\": \"Rome\", \"low\": 11.5, \"high\": 19.25}"
+    },
+    {
+     "name": "Not JSON",
+     "check": "try:\n    summarise(\"<html>Server error</html>\")\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('text that is not JSON raises ValueError')"
+    },
+    {
+     "name": "Missing or wrong fields",
+     "check": "try:\n    summarise('{\"days\": [{\"min\": 1, \"max\": 2}]}')\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('{\"days\": [{\"min\": 1, \"max\": 2}]} should raise ValueError')\ntry:\n    summarise('{\"city\": 7, \"days\": [{\"min\": 1, \"max\": 2}]}')\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('{\"city\": 7, \"days\": [{\"min\": 1, \"max\": 2}]} should raise ValueError')\ntry:\n    summarise('{\"city\": \"X\"}')\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('{\"city\": \"X\"} should raise ValueError')\ntry:\n    summarise('{\"city\": \"X\", \"days\": []}')\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('{\"city\": \"X\", \"days\": []} should raise ValueError')\ntry:\n    summarise('[1, 2]')\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('[1, 2] should raise ValueError')"
+    },
+    {
+     "name": "Bad days",
+     "check": "try:\n    summarise('{\"city\": \"X\", \"days\": [{\"min\": 1}]}')\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('{\"city\": \"X\", \"days\": [{\"min\": 1}]} should raise ValueError')\ntry:\n    summarise('{\"city\": \"X\", \"days\": [{\"min\": \"1\", \"max\": 2}]}')\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('{\"city\": \"X\", \"days\": [{\"min\": \"1\", \"max\": 2}]} should raise ValueError')\ntry:\n    summarise('{\"city\": \"X\", \"days\": [{\"min\": true, \"max\": 2}]}')\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('{\"city\": \"X\", \"days\": [{\"min\": true, \"max\": 2}]} should raise ValueError')\ntry:\n    summarise('{\"city\": \"X\", \"days\": [3]}')\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('{\"city\": \"X\", \"days\": [3]} should raise ValueError')"
+    }
+   ],
+   "bug": "import json\n\n\ndef _number(day, key):\n    value = day.get(key) if isinstance(day, dict) else None\n    if isinstance(value, bool) and not isinstance(value, (int, float)):\n        raise ValueError(f\"each day needs a numeric {key}\")\n    return value\n\n\ndef summarise(text):\n    \"\"\"City, lowest min and highest max from a weather reply.\"\"\"\n    try:\n        data = json.loads(text)\n    except json.JSONDecodeError as e:\n        raise ValueError(f\"not JSON: {e}\") from None\n    if not isinstance(data, dict) or not isinstance(data.get(\"city\"), str):\n        raise ValueError(\"city is missing\")\n    days = data.get(\"days\")\n    if not isinstance(days, list) or not days:\n        raise ValueError(\"days is missing or empty\")\n    return {\n        \"city\": data[\"city\"],\n        \"low\": min(_number(d, \"min\") for d in days),\n        \"high\": max(_number(d, \"max\") for d in days),\n    }\n",
+   "bugLine": 6,
+   "mutants": [
+    "import json\n\n\ndef summarise(text):\n    data = json.loads(text)\n    days = data[\"days\"]\n    return {\"city\": data[\"city\"], \"low\": min(d[\"min\"] for d in days), \"high\": max(d[\"max\"] for d in days)}\n",
+    "import json\n\n\ndef _number(day, key):\n    value = day.get(key) if isinstance(day, dict) else None\n    if not isinstance(value, (int, float)):\n        raise ValueError(key)\n    return value\n\n\ndef summarise(text):\n    try:\n        data = json.loads(text)\n    except json.JSONDecodeError as e:\n        raise ValueError(str(e)) from None\n    if not isinstance(data, dict) or not isinstance(data.get(\"city\"), str):\n        raise ValueError(\"city is missing\")\n    days = data.get(\"days\")\n    if not isinstance(days, list) or not days:\n        raise ValueError(\"days is missing or empty\")\n    return {\"city\": data[\"city\"], \"low\": min(_number(d, \"min\") for d in days), \"high\": max(_number(d, \"max\") for d in days)}\n",
+    "import json\n\n\ndef _number(day, key):\n    value = day.get(key) if isinstance(day, dict) else None\n    if isinstance(value, bool) or not isinstance(value, (int, float)):\n        raise ValueError(key)\n    return value\n\n\ndef summarise(text):\n    try:\n        data = json.loads(text)\n    except json.JSONDecodeError as e:\n        raise ValueError(str(e)) from None\n    if not isinstance(data, dict) or not isinstance(data.get(\"city\"), str):\n        raise ValueError(\"city is missing\")\n    days = data.get(\"days\") or [{\"min\": 0, \"max\": 0}]\n    return {\"city\": data[\"city\"], \"low\": min(_number(d, \"min\") for d in days), \"high\": max(_number(d, \"max\") for d in days)}\n"
+   ]
+  },
+  "16.1c": {
+   "main": false,
+   "starter": "def slugify(title):\n    \"\"\"Turn a title into a lower-case, hyphenated slug.\n\n    Write at least three examples here, each as a >>> line and the expected result.\n    \"\"\"\n    pass\n",
+   "cases": [
+    {
+     "name": "Slugs",
+     "check": "assert slugify(\"Hello, World!\") == \"hello-world\"\nassert slugify(\"  Python 3.14 is out  \") == \"python-3-14-is-out\"\nassert slugify(\"Café crème\") == \"café-crème\"\nassert slugify(\"a--b__c\") == \"a-b-c\""
+    },
+    {
+     "name": "Nothing left",
+     "check": "assert slugify(\"!!!\") == \"\"\nassert slugify(\"\") == \"\""
+    },
+    {
+     "name": "At least three examples in the docstring",
+     "check": "import doctest\nexamples = doctest.DocTestFinder().find(slugify)[0].examples\nassert len(examples) >= 3, f\"write at least three >>> examples in the docstring (found {len(examples)})\"\nassert any(e.want.strip() in (\"''\", '\"\"') for e in examples), \"include an example whose result is the empty string\""
+    },
+    {
+     "name": "The examples pass",
+     "check": "import doctest, io\ntest = doctest.DocTestFinder().find(slugify, globs={\"slugify\": slugify})[0]\nreport = io.StringIO()\nrunner = doctest.DocTestRunner(verbose=False)\nrunner.run(test, out=report.write)\nassert runner.tries >= 3, \"write at least three >>> examples\"\nassert runner.failures == 0, \"a docstring example fails:\\n\" + report.getvalue()[-600:]"
+    }
+   ],
+   "bug": "def slugify(title):\n    \"\"\"Turn a title into a slug.\n\n    >>> slugify(\"Hello, World!\")\n    'hello-world'\n    >>> slugify(\"Tea time\")\n    'tea time'\n    >>> slugify(\"!!!\")\n    ''\n    \"\"\"\n    words, current = [], \"\"\n    for ch in title.lower():\n        if ch.isalnum():\n            current += ch\n        elif current:\n            words.append(current)\n            current = \"\"\n    if current:\n        words.append(current)\n    return \"-\".join(words)\n",
+   "bugLine": 2,
+   "mutants": [
+    "def slugify(title):\n    \"\"\"Turn a title into a slug.\n\n    >>> slugify(\"Hello, World!\")\n    'hello-world'\n    >>> slugify(\"A b\")\n    'a-b'\n    >>> slugify(\"!!!\")\n    ''\n    \"\"\"\n    return \"-\".join(title.lower().split())\n",
+    "def slugify(title):\n    \"\"\"Turn a title into a slug.\n\n    >>> slugify(\"Hello, World!\")\n    'hello-world'\n    \"\"\"\n    words, current = [], \"\"\n    for ch in title.lower():\n        if ch.isalnum():\n            current += ch\n        elif current:\n            words.append(current)\n            current = \"\"\n    if current:\n        words.append(current)\n    return \"-\".join(words)\n",
+    "def slugify(title):\n    \"\"\"Turn a title into a slug.\n\n    >>> slugify(\"Hello, World!\")\n    'hello-world'\n    >>> slugify(\"Tea time\")\n    'tea time'\n    >>> slugify(\"!!!\")\n    ''\n    \"\"\"\n    words, current = [], \"\"\n    for ch in title.lower():\n        if ch.isalnum():\n            current += ch\n        elif current:\n            words.append(current)\n            current = \"\"\n    if current:\n        words.append(current)\n    return \"-\".join(words)\n"
+   ]
+  },
+  "16.2c": {
+   "main": false,
+   "starter": "def shipping_cost(weight_kg, express=False):\n    \"\"\"Cost in cents: 500 up to 1 kg, plus 200 per started kg above that; express doubles it.\"\"\"\n    if weight_kg <= 0:\n        raise ValueError(\"weight must be positive\")\n    extra = 0 if weight_kg <= 1 else -(-(weight_kg - 1) // 1)\n    cost = 500 + 200 * int(extra)\n    return cost * 2 if express else cost\n\n\nimport unittest\n\n\nclass TestShippingCost(unittest.TestCase):\n    # Write at least four test methods here, each starting with test_.\n    pass\n",
+   "cases": [
+    {
+     "name": "Your tests pass on the real function",
+     "check": "import unittest, io\ndef _run(impl_source):\n    if impl_source is not None:\n        scope = {}\n        exec(impl_source, scope)\n        ns['shipping_cost'] = scope['shipping_cost']\n    suite = unittest.defaultTestLoader.loadTestsFromTestCase(ns['TestShippingCost'])\n    result = unittest.TextTestRunner(stream=io.StringIO(), verbosity=0).run(suite)\n    return result.testsRun, len(result.failures) + len(result.errors)\nassert 'TestShippingCost' in ns, 'define class TestShippingCost(unittest.TestCase)'\nran, bad = _run(None)\nassert ran >= 4, f'write at least four test methods (found {ran})'\nassert bad == 0, f'{bad} of your tests fail on the correct function, so they expect the wrong thing'"
+    },
+    {
+     "name": "They catch bug 1: the second kilogram is free",
+     "check": "import unittest, io\ndef _run(impl_source):\n    if impl_source is not None:\n        scope = {}\n        exec(impl_source, scope)\n        ns['shipping_cost'] = scope['shipping_cost']\n    suite = unittest.defaultTestLoader.loadTestsFromTestCase(ns['TestShippingCost'])\n    result = unittest.TextTestRunner(stream=io.StringIO(), verbosity=0).run(suite)\n    return result.testsRun, len(result.failures) + len(result.errors)\nassert 'TestShippingCost' in ns, 'define class TestShippingCost(unittest.TestCase)'\n_ran, bad = _run('def shipping_cost(weight_kg, express=False):\\n    \"\"\"Cost in cents: 500 up to 1 kg, plus 200 per started kg above that; express doubles it.\"\"\"\\n    if weight_kg <= 0:\\n        raise ValueError(\"weight must be positive\")\\n    extra = 0 if weight_kg <= 2 else -(-(weight_kg - 2) // 1)\\n    cost = 500 + 200 * int(extra)\\n    return cost * 2 if express else cost\\n')\nassert bad > 0, 'All your tests still pass when the second kilogram is free. Add a test for that rule.'"
+    },
+    {
+     "name": "They catch bug 2: part of a kilogram above 1 kg is not charged",
+     "check": "import unittest, io\ndef _run(impl_source):\n    if impl_source is not None:\n        scope = {}\n        exec(impl_source, scope)\n        ns['shipping_cost'] = scope['shipping_cost']\n    suite = unittest.defaultTestLoader.loadTestsFromTestCase(ns['TestShippingCost'])\n    result = unittest.TextTestRunner(stream=io.StringIO(), verbosity=0).run(suite)\n    return result.testsRun, len(result.failures) + len(result.errors)\nassert 'TestShippingCost' in ns, 'define class TestShippingCost(unittest.TestCase)'\n_ran, bad = _run('def shipping_cost(weight_kg, express=False):\\n    \"\"\"Cost in cents: 500 up to 1 kg, plus 200 per started kg above that; express doubles it.\"\"\"\\n    if weight_kg <= 0:\\n        raise ValueError(\"weight must be positive\")\\n    extra = 0 if weight_kg <= 1 else (weight_kg - 1) // 1\\n    cost = 500 + 200 * int(extra)\\n    return cost * 2 if express else cost\\n')\nassert bad > 0, 'All your tests still pass when part of a kilogram above 1 kg is not charged. Add a test for that rule.'"
+    },
+    {
+     "name": "They catch bug 3: express adds 500 instead of doubling",
+     "check": "import unittest, io\ndef _run(impl_source):\n    if impl_source is not None:\n        scope = {}\n        exec(impl_source, scope)\n        ns['shipping_cost'] = scope['shipping_cost']\n    suite = unittest.defaultTestLoader.loadTestsFromTestCase(ns['TestShippingCost'])\n    result = unittest.TextTestRunner(stream=io.StringIO(), verbosity=0).run(suite)\n    return result.testsRun, len(result.failures) + len(result.errors)\nassert 'TestShippingCost' in ns, 'define class TestShippingCost(unittest.TestCase)'\n_ran, bad = _run('def shipping_cost(weight_kg, express=False):\\n    \"\"\"Cost in cents: 500 up to 1 kg, plus 200 per started kg above that; express doubles it.\"\"\"\\n    if weight_kg <= 0:\\n        raise ValueError(\"weight must be positive\")\\n    extra = 0 if weight_kg <= 1 else -(-(weight_kg - 1) // 1)\\n    cost = 500 + 200 * int(extra)\\n    return cost + 500 if express else cost\\n')\nassert bad > 0, 'All your tests still pass when express adds 500 instead of doubling. Add a test for that rule.'"
+    },
+    {
+     "name": "They catch bug 4: a weight of 0 or less is accepted",
+     "check": "import unittest, io\ndef _run(impl_source):\n    if impl_source is not None:\n        scope = {}\n        exec(impl_source, scope)\n        ns['shipping_cost'] = scope['shipping_cost']\n    suite = unittest.defaultTestLoader.loadTestsFromTestCase(ns['TestShippingCost'])\n    result = unittest.TextTestRunner(stream=io.StringIO(), verbosity=0).run(suite)\n    return result.testsRun, len(result.failures) + len(result.errors)\nassert 'TestShippingCost' in ns, 'define class TestShippingCost(unittest.TestCase)'\n_ran, bad = _run('def shipping_cost(weight_kg, express=False):\\n    \"\"\"Cost in cents: 500 up to 1 kg, plus 200 per started kg above that; express doubles it.\"\"\"\\n    extra = 0 if weight_kg <= 1 else -(-(weight_kg - 1) // 1)\\n    cost = 500 + 200 * int(extra)\\n    return cost * 2 if express else cost\\n')\nassert bad > 0, 'All your tests still pass when a weight of 0 or less is accepted. Add a test for that rule.'"
+    }
+   ],
+   "bug": "def shipping_cost(weight_kg, express=False):\n    \"\"\"Cost in cents: 500 up to 1 kg, plus 200 per started kg above that; express doubles it.\"\"\"\n    if weight_kg < 0:\n        raise ValueError(\"weight must be positive\")\n    extra = 0 if weight_kg <= 1 else -(-(weight_kg - 1) // 1)\n    cost = 500 + 200 * int(extra)\n    return cost * 2 if express else cost\n\n\nimport unittest\n\n\nclass TestShippingCost(unittest.TestCase):\n    def test_up_to_one_kg(self):\n        self.assertEqual(shipping_cost(0.5), 500)\n        self.assertEqual(shipping_cost(1), 500)\n\n    def test_each_started_kg(self):\n        self.assertEqual(shipping_cost(1.2), 700)\n        self.assertEqual(shipping_cost(2), 700)\n        self.assertEqual(shipping_cost(2.01), 900)\n\n    def test_express_doubles(self):\n        self.assertEqual(shipping_cost(1, express=True), 1000)\n        self.assertEqual(shipping_cost(3, express=True), 1800)\n\n    def test_bad_weight(self):\n        with self.assertRaises(ValueError):\n            shipping_cost(0)\n        with self.assertRaises(ValueError):\n            shipping_cost(-2)\n",
+   "bugLine": 3,
+   "mutants": [
+    "def shipping_cost(weight_kg, express=False):\n    \"\"\"Cost in cents: 500 up to 1 kg, plus 200 per started kg above that; express doubles it.\"\"\"\n    if weight_kg <= 0:\n        raise ValueError(\"weight must be positive\")\n    extra = 0 if weight_kg <= 1 else -(-(weight_kg - 1) // 1)\n    cost = 500 + 200 * int(extra)\n    return cost * 2 if express else cost\n\n\nimport unittest\n\n\nclass TestShippingCost(unittest.TestCase):\n    def test_light(self):\n        self.assertEqual(shipping_cost(0.5), 500)\n\n    def test_two(self):\n        self.assertEqual(shipping_cost(2), 700)\n\n    def test_three(self):\n        self.assertEqual(shipping_cost(3), 900)\n\n    def test_express(self):\n        self.assertEqual(shipping_cost(1, express=True), 1000)\n",
+    "def shipping_cost(weight_kg, express=False):\n    \"\"\"Cost in cents: 500 up to 1 kg, plus 200 per started kg above that; express doubles it.\"\"\"\n    if weight_kg <= 0:\n        raise ValueError(\"weight must be positive\")\n    extra = 0 if weight_kg <= 1 else -(-(weight_kg - 1) // 1)\n    cost = 500 + 200 * int(extra)\n    return cost * 2 if express else cost\n\n\nimport unittest\n\n\nclass TestShippingCost(unittest.TestCase):\n    def test_up_to_one_kg(self):\n        self.assertEqual(shipping_cost(1), 500)\n\n    def test_each_started_kg(self):\n        self.assertEqual(shipping_cost(1.2), 600)\n\n    def test_express_doubles(self):\n        self.assertEqual(shipping_cost(1, express=True), 1000)\n\n    def test_bad_weight(self):\n        with self.assertRaises(ValueError):\n            shipping_cost(0)\n",
+    "def shipping_cost(weight_kg, express=False):\n    \"\"\"Cost in cents: 500 up to 1 kg, plus 200 per started kg above that; express doubles it.\"\"\"\n    if weight_kg < 0:\n        raise ValueError(\"weight must be positive\")\n    extra = 0 if weight_kg <= 1 else -(-(weight_kg - 1) // 1)\n    cost = 500 + 200 * int(extra)\n    return cost * 2 if express else cost\n\n\nimport unittest\n\n\nclass TestShippingCost(unittest.TestCase):\n    def test_up_to_one_kg(self):\n        self.assertEqual(shipping_cost(0.5), 500)\n        self.assertEqual(shipping_cost(1), 500)\n\n    def test_each_started_kg(self):\n        self.assertEqual(shipping_cost(1.2), 700)\n        self.assertEqual(shipping_cost(2), 700)\n        self.assertEqual(shipping_cost(2.01), 900)\n\n    def test_express_doubles(self):\n        self.assertEqual(shipping_cost(1, express=True), 1000)\n        self.assertEqual(shipping_cost(3, express=True), 1800)\n\n    def test_bad_weight(self):\n        with self.assertRaises(ValueError):\n            shipping_cost(0)\n        with self.assertRaises(ValueError):\n            shipping_cost(-2)\n"
+   ]
+  },
+  "16.3c": {
+   "main": false,
+   "starter": "def shared_users(today, yesterday):\n    \"\"\"Sorted users present in both lists, each once.\"\"\"\n    return sorted(u for u in today if u in yesterday)\n",
+   "cases": [
+    {
+     "name": "Same answers as before",
+     "check": "assert shared_users([\"cy\", \"ann\", \"bo\"], [\"bo\", \"dee\", \"cy\"]) == [\"bo\", \"cy\"]\nassert shared_users([\"a\", \"a\", \"b\"], [\"a\", \"a\"]) == [\"a\"], \"each user once\"\nassert shared_users([], [\"x\"]) == [] and shared_users([\"x\"], []) == []"
+    },
+    {
+     "name": "No searching through lists",
+     "check": "class CountingList(list):\n    lookups = 0\n    def __contains__(self, item):\n        CountingList.lookups += len(self)  # what a search through a list costs\n        return list.__contains__(self, item)\n    def index(self, *a):\n        CountingList.lookups += len(self)\n        return list.index(self, *a)\n    def count(self, *a):\n        CountingList.lookups += len(self)\n        return list.count(self, *a)\ntoday = CountingList(f\"user{i}\" for i in range(2000))\nyesterday = CountingList(f\"user{i}\" for i in range(1000, 3000))\nresult = shared_users(today, yesterday)\nassert result == sorted(f\"user{i}\" for i in range(1000, 2000))\nassert CountingList.lookups < 10_000, f\"your code searched lists {CountingList.lookups:,} item-steps deep; turn them into sets first\""
+    },
+    {
+     "name": "Fast on big inputs",
+     "check": "import time\ntoday = [f\"u{i}\" for i in range(100_000)]\nyesterday = [f\"u{i}\" for i in range(50_000, 150_000)]\nstart = time.perf_counter()\nr = shared_users(today, yesterday)\nassert len(r) == 50_000 and r[0] == \"u50000\", \"same result: sorted as text\"\nassert time.perf_counter() - start < 5, \"100,000 users each should take well under a second\""
+    }
+   ],
+   "bug": "def shared_users(today, yesterday):\n    return sorted(u for u in set(today) if u in yesterday)\n",
+   "bugLine": 2,
+   "mutants": [
+    "def shared_users(today, yesterday):\n    return sorted(u for u in set(today) if u in yesterday)\n",
+    "def shared_users(today, yesterday):\n    seen = set(yesterday)\n    return sorted(u for u in today if u in seen)\n",
+    "def shared_users(today, yesterday):\n    \"\"\"Sorted users present in both lists, each once.\"\"\"\n    return list(set(today) & set(yesterday))\n"
+   ]
+  },
+  "17.1c": {
+   "main": false,
+   "starter": "def speedup(p, s):\n    \"\"\"Whole-program speed-up when a fraction p of the time gets s times faster.\"\"\"\n    pass\n\n\ndef worth_it(p, s, goal):\n    pass\n\n\ndef best_possible(p):\n    \"\"\"The limit as s grows without bound.\"\"\"\n    pass\n",
+   "cases": [
+    {
+     "name": "Speed-ups",
+     "check": "assert abs(speedup(0.5, 2) - 4 / 3) < 1e-9\nassert abs(speedup(0.9, 10) - 1 / 0.19) < 1e-9\nassert speedup(0, 100) == 1, 'speeding up nothing changes nothing'\nassert speedup(1, 8) == 8, 'speeding up everything gives the full factor'"
+    },
+    {
+     "name": "Worth it?",
+     "check": "assert worth_it(0.9, 10, 5) is True\nassert worth_it(0.2, 1000, 1.5) is False, 'only 20% of the time: at best 1.25x'\nassert worth_it(0.5, 2, 4 / 3) is True, 'exactly the goal counts'"
+    },
+    {
+     "name": "The ceiling",
+     "check": "assert abs(best_possible(0.9) - 10) < 1e-9\nassert abs(best_possible(0.75) - 4) < 1e-9\nassert best_possible(1) == float('inf')\nassert best_possible(0) == 1"
+    },
+    {
+     "name": "Bad inputs",
+     "check": "try:\n    speedup(1.5, 2)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('speedup(1.5, 2) should raise ValueError')\ntry:\n    speedup(-0.1, 2)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('speedup(-0.1, 2) should raise ValueError')\ntry:\n    speedup(0.5, 0)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('speedup(0.5, 0) should raise ValueError')\ntry:\n    speedup(0.5, -3)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('speedup(0.5, -3) should raise ValueError')"
+    }
+   ],
+   "bug": "def speedup(p, s):\n    \"\"\"Whole-program speed-up when a fraction p of the time gets s times faster.\"\"\"\n    if not 0 < p <= 1 or s <= 0:\n        raise ValueError(\"p must be between 0 and 1, and s positive\")\n    return 1 / ((1 - p) + p / s)\n\n\ndef worth_it(p, s, goal):\n    return speedup(p, s) >= goal\n\n\ndef best_possible(p):\n    \"\"\"The limit as s grows without bound.\"\"\"\n    return float(\"inf\") if p == 1 else 1 / (1 - p)\n",
+   "bugLine": 3,
+   "mutants": [
+    "def speedup(p, s):\n    if not 0 <= p <= 1 or s <= 0:\n        raise ValueError(\"bad input\")\n    return 1 / (1 - p + p * s)\n\n\ndef worth_it(p, s, goal):\n    return speedup(p, s) >= goal\n\n\ndef best_possible(p):\n    return float(\"inf\") if p == 1 else 1 / (1 - p)\n",
+    "def speedup(p, s):\n    return 1 / ((1 - p) + p / s)\n\n\ndef worth_it(p, s, goal):\n    return speedup(p, s) >= goal\n\n\ndef best_possible(p):\n    return float(\"inf\") if p == 1 else 1 / (1 - p)\n",
+    "def speedup(p, s):\n    if not 0 <= p <= 1 or s <= 0:\n        raise ValueError(\"bad input\")\n    return 1 / ((1 - p) + p / s)\n\n\ndef worth_it(p, s, goal):\n    return speedup(p, s) > goal\n\n\ndef best_possible(p):\n    return float(\"inf\") if p == 1 else 1 / (1 - p)\n"
+   ]
+  },
+  "17.2c": {
+   "main": false,
+   "starter": "import struct\n\n\ndef pack_reading(sensor, value, unit):\n    pass\n\n\ndef unpack_readings(data):\n    pass\n",
+   "cases": [
+    {
+     "name": "Packing",
+     "check": "assert pack_reading(7, -40, \"C\") == b\"\\x07\\x00\\xd8\\xff\\xff\\xffC\\x00\\x00\\x00\"\nassert len(pack_reading(65535, 2**31 - 1, \"kPa\")) == 10"
+    },
+    {
+     "name": "Round trip",
+     "check": "data = pack_reading(1, 21, \"C\") + pack_reading(2, -5, \"hPa\") + pack_reading(300, 0, \"\")\nassert unpack_readings(data) == [(1, 21, \"C\"), (2, -5, \"hPa\"), (300, 0, \"\")]\nassert unpack_readings(b\"\") == []"
+    },
+    {
+     "name": "Units of four characters",
+     "check": "assert unpack_readings(pack_reading(9, 1, \"mbar\")) == [(9, 1, \"mbar\")]\ntry:\n    pack_reading(9, 1, \"volts\")\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('a unit longer than 4 characters raises ValueError')"
+    },
+    {
+     "name": "Wrong lengths",
+     "check": "try:\n    unpack_readings(b\"\\x00\" * 15)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('15 bytes is not a whole number of 10-byte records')\ntry:\n    unpack_readings(b\"\\x00\" * 9)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('9 bytes is too short')"
+    }
+   ],
+   "bug": "import struct\n\nFORMAT = \"<Hi4s\"  # little-endian, no padding: uint16, int32, 4 bytes\nSIZE = struct.calcsize(FORMAT)\n\n\ndef pack_reading(sensor, value, unit):\n    raw = unit.encode(\"ascii\")\n    if len(raw) >= 4:\n        raise ValueError(\"unit is at most 4 characters\")\n    return struct.pack(FORMAT, sensor, value, raw)  # 4s pads with zero bytes\n\n\ndef unpack_readings(data):\n    if len(data) % SIZE:\n        raise ValueError(f\"length must be a multiple of {SIZE}\")\n    return [\n        (sensor, value, unit.rstrip(b\"\\0\").decode(\"ascii\"))\n        for sensor, value, unit in struct.iter_unpack(FORMAT, data)\n    ]\n",
+   "bugLine": 9,
+   "mutants": [
+    "import struct\n\nFORMAT = \"Hi4s\"\nSIZE = struct.calcsize(FORMAT)\n\n\ndef pack_reading(sensor, value, unit):\n    raw = unit.encode(\"ascii\")\n    if len(raw) > 4:\n        raise ValueError(\"unit is at most 4 characters\")\n    return struct.pack(FORMAT, sensor, value, raw)\n\n\ndef unpack_readings(data):\n    if len(data) % SIZE:\n        raise ValueError(\"bad length\")\n    return [(s, v, u.rstrip(b\"\\0\").decode(\"ascii\")) for s, v, u in struct.iter_unpack(FORMAT, data)]\n",
+    "import struct\n\nFORMAT = \"<Hi4s\"\nSIZE = struct.calcsize(FORMAT)\n\n\ndef pack_reading(sensor, value, unit):\n    return struct.pack(FORMAT, sensor, value, unit.encode(\"ascii\"))\n\n\ndef unpack_readings(data):\n    if len(data) % SIZE:\n        raise ValueError(\"bad length\")\n    return [(s, v, u.rstrip(b\"\\0\").decode(\"ascii\")) for s, v, u in struct.iter_unpack(FORMAT, data)]\n",
+    "import struct\n\nFORMAT = \"<Hi4s\"\nSIZE = struct.calcsize(FORMAT)\n\n\ndef pack_reading(sensor, value, unit):\n    raw = unit.encode(\"ascii\")\n    if len(raw) > 4:\n        raise ValueError(\"unit is at most 4 characters\")\n    return struct.pack(FORMAT, sensor, value, raw)\n\n\ndef unpack_readings(data):\n    return [(s, v, u.decode(\"ascii\")) for s, v, u in struct.iter_unpack(FORMAT, data)]\n"
+   ]
+  },
+  "18.1c": {
+   "main": false,
+   "starter": "import tomllib\n\n\ndef check_project(text):\n    \"\"\"The name, version and scripts of a valid pyproject.toml; ValueError listing all problems otherwise.\"\"\"\n    pass\n",
+   "cases": [
+    {
+     "name": "A valid project",
+     "check": "assert check_project('[project]\\nname = \"tea-timer\"\\nversion = \"1.4.0\"\\nrequires-python = \">=3.12\"\\ndependencies = [\"click>=8\"]\\n\\n[project.scripts]\\ntea = \"tea_timer.cli:main\"\\n') == {\"name\": \"tea-timer\", \"version\": \"1.4.0\", \"scripts\": {\"tea\": \"tea_timer.cli:main\"}}\nassert check_project('[project]\\nname = \"x\"\\nversion = \"0.1\"\\n') == {\"name\": \"x\", \"version\": \"0.1\", \"scripts\": {}}, \"no scripts table means no scripts\""
+    },
+    {
+     "name": "Broken files",
+     "check": "try:\n    check_project('[project\\nname = 1')\nexcept ValueError as e:\n    assert str(e) == 'not valid TOML', 'say not valid TOML: ' + str(e)\nelse:\n    raise AssertionError('invalid TOML raises ValueError')\ntry:\n    check_project('[tool.black]\\nline-length = 88\\n')\nexcept ValueError as e:\n    assert str(e) == 'no [project] table', str(e)\nelse:\n    raise AssertionError('a file without [project] raises ValueError')"
+    },
+    {
+     "name": "Every problem is listed",
+     "check": "try:\n    check_project('[project]\\nname = \"tea timer\"\\n[project.scripts]\\ntea = \"tea_timer.cli.main\"\\nok = \"a:b\"\\n')\nexcept ValueError as e:\n    assert str(e) == 'bad name; no version; bad script tea', str(e)\nelse:\n    raise AssertionError('three problems should raise ValueError')"
+    },
+    {
+     "name": "Script targets",
+     "check": "for target in ('m:f', 'pkg.mod:main'):\n    check_project(f'[project]\\nname = \"x\"\\nversion = \"1\"\\n[project.scripts]\\nc = \"{target}\"\\n')\nfor target in (':f', 'm:', 'a:b:c', 'nothing'):\n    try:\n        check_project(f'[project]\\nname = \"x\"\\nversion = \"1\"\\n[project.scripts]\\nc = \"{target}\"\\n')\n    except ValueError:\n        pass\n    else:\n        raise AssertionError('a bad script target raises ValueError')"
+    }
+   ],
+   "bug": "import tomllib\n\n\ndef check_project(text):\n    try:\n        data = tomllib.loads(text)\n    except tomllib.TOMLDecodeError:\n        raise ValueError(\"not valid TOML\") from None\n    project = data.get(\"project\")\n    if not isinstance(project, dict):\n        raise ValueError(\"no [project] table\")\n    problems = []\n    name = project.get(\"name\")\n    if not isinstance(name, str) or not name or not all(c.isalnum() or c in \".-_\" for c in name):\n        problems.append(\"bad name\")\n    if \"version\" not in project:\n        problems.append(\"no version\")\n    scripts = project.get(\"scripts\", {})\n    for command, target in scripts.items():\n        if \":\" not in target:\n            problems.append(f\"bad script {command}\")\n    if problems:\n        raise ValueError(\"; \".join(problems))\n    return {\"name\": name, \"version\": project[\"version\"], \"scripts\": dict(scripts)}\n",
+   "bugLine": 5,
+   "mutants": [
+    "import tomllib\n\n\ndef check_project(text):\n    data = tomllib.loads(text)\n    project = data.get(\"project\")\n    if not isinstance(project, dict):\n        raise ValueError(\"no [project] table\")\n    problems = []\n    name = project.get(\"name\")\n    if not isinstance(name, str) or not name or not all(c.isalnum() or c in \".-_\" for c in name):\n        problems.append(\"bad name\")\n    if \"version\" not in project:\n        problems.append(\"no version\")\n    scripts = project.get(\"scripts\", {})\n    for command, target in scripts.items():\n        module, sep, func = target.partition(\":\")\n        if not sep or not module or not func or \":\" in func:\n            problems.append(f\"bad script {command}\")\n    if problems:\n        raise ValueError(\"; \".join(problems))\n    return {\"name\": name, \"version\": project[\"version\"], \"scripts\": dict(scripts)}\n",
+    "import tomllib\n\n\ndef check_project(text):\n    try:\n        data = tomllib.loads(text)\n    except tomllib.TOMLDecodeError:\n        raise ValueError(\"not valid TOML\") from None\n    project = data.get(\"project\")\n    if not isinstance(project, dict):\n        raise ValueError(\"no [project] table\")\n    name = project.get(\"name\")\n    if not isinstance(name, str) or not name or not all(c.isalnum() or c in \".-_\" for c in name):\n        raise ValueError(\"bad name\")\n    if \"version\" not in project:\n        raise ValueError(\"no version\")\n    scripts = project.get(\"scripts\", {})\n    for command, target in scripts.items():\n        module, sep, func = target.partition(\":\")\n        if not sep or not module or not func or \":\" in func:\n            raise ValueError(f\"bad script {command}\")\n    return {\"name\": name, \"version\": project[\"version\"], \"scripts\": dict(scripts)}\n",
+    "import tomllib\n\n\ndef check_project(text):\n    try:\n        data = tomllib.loads(text)\n    except tomllib.TOMLDecodeError:\n        raise ValueError(\"not valid TOML\") from None\n    project = data.get(\"project\")\n    if not isinstance(project, dict):\n        raise ValueError(\"no [project] table\")\n    problems = []\n    name = project.get(\"name\")\n    if not isinstance(name, str) or not name or not all(c.isalnum() or c in \".-_\" for c in name):\n        problems.append(\"bad name\")\n    if \"version\" not in project:\n        problems.append(\"no version\")\n    scripts = project.get(\"scripts\", {})\n    for command, target in scripts.items():\n        if \":\" not in target:\n            problems.append(f\"bad script {command}\")\n    if problems:\n        raise ValueError(\"; \".join(problems))\n    return {\"name\": name, \"version\": project[\"version\"], \"scripts\": dict(scripts)}\n"
+   ]
+  },
+  "18.2c": {
+   "main": false,
+   "starter": "def bump(version, part):\n    \"\"\"The next MAJOR.MINOR.PATCH version.\"\"\"\n    pass\n\n\ndef wheel_name(name, version):\n    \"\"\"The file name of a pure-Python wheel.\"\"\"\n    pass\n",
+   "cases": [
+    {
+     "name": "Bumps",
+     "check": "assert bump(\"1.4.2\", \"patch\") == \"1.4.3\"\nassert bump(\"1.4.2\", \"minor\") == \"1.5.0\"\nassert bump(\"1.4.2\", \"major\") == \"2.0.0\"\nassert bump(\"0.9.9\", \"patch\") == \"0.9.10\", \"numbers, not digits: 9 + 1 is 10\"\nassert bump(\"0.0.0\", \"minor\") == \"0.1.0\""
+    },
+    {
+     "name": "Bad versions and parts",
+     "check": "try:\n    bump(\"1.4\", \"patch\")\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('bump(\"1.4\", \"patch\") should raise ValueError')\ntry:\n    bump(\"1.4.2.1\", \"patch\")\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('bump(\"1.4.2.1\", \"patch\") should raise ValueError')\ntry:\n    bump(\"1.x.2\", \"patch\")\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('bump(\"1.x.2\", \"patch\") should raise ValueError')\ntry:\n    bump(\"1.-4.2\", \"minor\")\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('bump(\"1.-4.2\", \"minor\") should raise ValueError')\ntry:\n    bump(\"1.4.2\", \"micro\")\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('bump(\"1.4.2\", \"micro\") should raise ValueError')"
+    },
+    {
+     "name": "Wheel names",
+     "check": "assert wheel_name(\"Tea-Timer\", \"1.5.0\") == \"tea_timer-1.5.0-py3-none-any.whl\"\nassert wheel_name(\"my.cool__pkg\", \"0.1.0\") == \"my_cool_pkg-0.1.0-py3-none-any.whl\"\nassert wheel_name(\"plain\", \"2.0.0\") == \"plain-2.0.0-py3-none-any.whl\""
+    }
+   ],
+   "bug": "def bump(version, part):\n    \"\"\"The next MAJOR.MINOR.PATCH version.\"\"\"\n    pieces = version.split(\".\")\n    if len(pieces) != 3 or not all(p.isdigit() for p in pieces):\n        raise ValueError(f\"not a MAJOR.MINOR.PATCH version: {version!r}\")\n    major, minor, patch = (int(p) for p in pieces)\n    if part != \"major\":\n        return f\"{major + 1}.0.0\"\n    if part == \"minor\":\n        return f\"{major}.{minor + 1}.0\"\n    if part == \"patch\":\n        return f\"{major}.{minor}.{patch + 1}\"\n    raise ValueError(f\"part must be major, minor or patch, not {part!r}\")\n\n\ndef wheel_name(name, version):\n    \"\"\"The file name of a pure-Python wheel.\"\"\"\n    normal, last_sep = \"\", False\n    for ch in name.lower():\n        if ch in \"-_.\":\n            if not last_sep:\n                normal += \"_\"\n            last_sep = True\n        else:\n            normal += ch\n            last_sep = False\n    return f\"{normal}-{version}-py3-none-any.whl\"\n",
+   "bugLine": 7,
+   "mutants": [
+    "def bump(version, part):\n    major, minor, patch = (int(p) for p in version.split(\".\"))\n    if part == \"major\":\n        return f\"{major + 1}.0.0\"\n    if part == \"minor\":\n        return f\"{major}.{minor + 1}.0\"\n    if part == \"patch\":\n        return f\"{major}.{minor}.{patch + 1}\"\n    raise ValueError(part)\n\n\ndef wheel_name(name, version):\n    normal, last_sep = \"\", False\n    for ch in name.lower():\n        if ch in \"-_.\":\n            if not last_sep:\n                normal += \"_\"\n            last_sep = True\n        else:\n            normal += ch\n            last_sep = False\n    return f\"{normal}-{version}-py3-none-any.whl\"\n",
+    "def bump(version, part):\n    pieces = version.split(\".\")\n    if len(pieces) != 3 or not all(p.isdigit() for p in pieces):\n        raise ValueError(version)\n    major, minor, patch = (int(p) for p in pieces)\n    if part == \"major\":\n        return f\"{major + 1}.{minor}.{patch}\"\n    if part == \"minor\":\n        return f\"{major}.{minor + 1}.{patch}\"\n    if part == \"patch\":\n        return f\"{major}.{minor}.{patch + 1}\"\n    raise ValueError(part)\n\n\ndef wheel_name(name, version):\n    normal, last_sep = \"\", False\n    for ch in name.lower():\n        if ch in \"-_.\":\n            if not last_sep:\n                normal += \"_\"\n            last_sep = True\n        else:\n            normal += ch\n            last_sep = False\n    return f\"{normal}-{version}-py3-none-any.whl\"\n",
+    "def bump(version, part):\n    pieces = version.split(\".\")\n    if len(pieces) != 3 or not all(p.isdigit() for p in pieces):\n        raise ValueError(version)\n    major, minor, patch = (int(p) for p in pieces)\n    if part == \"major\":\n        return f\"{major + 1}.0.0\"\n    if part == \"minor\":\n        return f\"{major}.{minor + 1}.0\"\n    if part == \"patch\":\n        return f\"{major}.{minor}.{patch + 1}\"\n    raise ValueError(part)\n\n\ndef wheel_name(name, version):\n    return f\"{name.replace('-', '_')}-{version}-py3-none-any.whl\"\n"
+   ]
+  },
+  "19.1c": {
+   "main": false,
+   "starter": "COMMANDS = {}\n\n\ndef run(lines):\n    \"\"\"Run counter commands; return what was printed.\"\"\"\n    pass\n",
+   "cases": [
+    {
+     "name": "Counting",
+     "check": "assert run([\"add 5\", \"sub 2\", \"show\"]) == [\"3\"]\nassert run([\"add 10\", \"reset\", \"add 1\", \"show\"]) == [\"1\"]\nassert run([\"sub 4\", \"show\", \"add -6\", \"show\"]) == [\"-4\", \"-10\"], \"negative numbers work\""
+    },
+    {
+     "name": "Case, spaces and blank lines",
+     "check": "assert run([\"  ADD 2 \", \"\", \"Show\"]) == [\"2\"]"
+    },
+    {
+     "name": "Mistakes are reported and skipped",
+     "check": "assert run([\"add 5\", \"jump\", \"show\"]) == [\"unknown: jump\", \"5\"]\nassert run([\"add\", \"add x\", \"add 1\", \"show\"]) == [\"bad number: add\", \"bad number: add x\", \"1\"]"
+    },
+    {
+     "name": "A dict of commands",
+     "check": "assert isinstance(COMMANDS, dict) and {\"add\", \"sub\", \"reset\"} <= set(COMMANDS), \"keep add, sub and reset in a dict called COMMANDS\""
+    }
+   ],
+   "bug": "def _add(n, arg):\n    return n + int(arg)\n\n\ndef _sub(n, arg):\n    return n - int(arg)\n\n\ndef _reset(n, arg):\n    return 0\n\n\n# name -> (function taking (counter, argument) and returning the new counter, needs a number?)\nCOMMANDS = {\"add\": (_add, True), \"sub\": (_sub, True), \"reset\": (_reset, False)}\n\n\ndef run(lines):\n    \"\"\"Run counter commands; return what was printed.\"\"\"\n    counter, printed = 0, []\n    for line in lines:\n        words = line.strip().split()\n        if not words:\n            continue\n        name, arg = words[0].lower(), (words[1] if len(words) >= 1 else \"\")\n        if name == \"show\":\n            printed.append(str(counter))\n        elif name not in COMMANDS:\n            printed.append(f\"unknown: {words[0]}\")\n        else:\n            func, needs_number = COMMANDS[name]\n            if needs_number and not arg.lstrip(\"-\").isdigit():\n                printed.append(f\"bad number: {line.strip()}\")\n            else:\n                counter = func(counter, arg)\n    return printed\n",
+   "bugLine": 24,
+   "mutants": [
+    "COMMANDS = {}\n\n\ndef run(lines):\n    counter, printed = 0, []\n    for line in lines:\n        words = line.strip().split()\n        if not words:\n            continue\n        name = words[0].lower()\n        if name == \"show\":\n            printed.append(str(counter))\n        elif name == \"add\":\n            counter += int(words[1])\n        elif name == \"sub\":\n            counter -= int(words[1])\n        elif name == \"reset\":\n            counter = 0\n        else:\n            printed.append(f\"unknown: {words[0]}\")\n    return printed\n",
+    "def _add(n, arg):\n    return n + int(arg)\n\n\ndef _sub(n, arg):\n    return n - int(arg)\n\n\ndef _reset(n, arg):\n    return 0\n\n\nCOMMANDS = {\"add\": (_add, True), \"sub\": (_sub, True), \"reset\": (_reset, False)}\n\n\ndef run(lines):\n    counter, printed = 0, []\n    for line in lines:\n        words = line.split()\n        if not words:\n            continue\n        name, arg = words[0], (words[1] if len(words) > 1 else \"\")\n        if name == \"show\":\n            printed.append(str(counter))\n        elif name not in COMMANDS:\n            printed.append(f\"unknown: {words[0]}\")\n        else:\n            func, needs_number = COMMANDS[name]\n            if needs_number and not arg.lstrip(\"-\").isdigit():\n                printed.append(f\"bad number: {line.strip()}\")\n            else:\n                counter = func(counter, arg)\n    return printed\n",
+    "def _add(n, arg):\n    return n + int(arg)\n\n\ndef _sub(n, arg):\n    return n - int(arg)\n\n\ndef _reset(n, arg):\n    return 0\n\n\n# name -> (function taking (counter, argument) and returning the new counter, needs a number?)\nCOMMANDS = {\"add\": (_add, True), \"sub\": (_sub, True), \"reset\": (_reset, False)}\n\n\ndef run(lines):\n    \"\"\"Run counter commands; return what was printed.\"\"\"\n    counter, printed = 0, []\n    for line in lines:\n        words = line.strip().split()\n        if not words:\n            continue\n        name, arg = words[0].lower(), (words[1] if len(words) >= 1 else \"\")\n        if name == \"show\":\n            printed.append(str(counter))\n        elif name not in COMMANDS:\n            printed.append(f\"unknown: {words[0]}\")\n        else:\n            func, needs_number = COMMANDS[name]\n            if needs_number and not arg.lstrip(\"-\").isdigit():\n                printed.append(f\"bad number: {line.strip()}\")\n            else:\n                counter = func(counter, arg)\n    return printed\n"
+   ]
+  },
+  "19.2c": {
+   "main": false,
+   "starter": "import configparser\n\n\ndef load_settings(text):\n    \"\"\"The [server] settings, with defaults filled in and every value checked.\"\"\"\n    pass\n",
+   "cases": [
+    {
+     "name": "Values from the file",
+     "check": "assert load_settings(\"[server]\\nhost = 0.0.0.0\\nport = 9000\\ndebug = yes\\nworkers = 8\\n\") == {\"host\": \"0.0.0.0\", \"port\": 9000, \"debug\": True, \"workers\": 8}"
+    },
+    {
+     "name": "Defaults",
+     "check": "d = {\"host\": \"127.0.0.1\", \"port\": 8080, \"debug\": False, \"workers\": 4}\nassert load_settings(\"\") == d, \"an empty file gives every default\"\nassert load_settings(\"[other]\\nx = 1\\n\") == d, \"no [server] section gives every default\"\nassert load_settings(\"[server]\\nport = 9000\\ndebug = on\\n\") == dict(d, port=9000, debug=True)\nassert load_settings(\"[server]\\ncolour = blue\\n\") == d, \"unknown keys are ignored\""
+    },
+    {
+     "name": "Bad values name the key",
+     "check": "try:\n    load_settings('[server]\\nport = abc\\n')\nexcept ValueError as e:\n    assert 'port' in str(e), f'the message should name port: {e}'\nelse:\n    raise AssertionError('[server]\\nport = abc\\n' + ' should raise ValueError')\ntry:\n    load_settings('[server]\\nport = 70000\\n')\nexcept ValueError as e:\n    assert 'port' in str(e), f'the message should name port: {e}'\nelse:\n    raise AssertionError('[server]\\nport = 70000\\n' + ' should raise ValueError')\ntry:\n    load_settings('[server]\\nport = 0\\n')\nexcept ValueError as e:\n    assert 'port' in str(e), f'the message should name port: {e}'\nelse:\n    raise AssertionError('[server]\\nport = 0\\n' + ' should raise ValueError')\ntry:\n    load_settings('[server]\\nworkers = 0\\n')\nexcept ValueError as e:\n    assert 'workers' in str(e), f'the message should name workers: {e}'\nelse:\n    raise AssertionError('[server]\\nworkers = 0\\n' + ' should raise ValueError')\ntry:\n    load_settings('[server]\\ndebug = maybe\\n')\nexcept ValueError as e:\n    assert 'debug' in str(e), f'the message should name debug: {e}'\nelse:\n    raise AssertionError('[server]\\ndebug = maybe\\n' + ' should raise ValueError')"
+    }
+   ],
+   "bug": "import configparser\n\nDEFAULTS = {\"host\": \"127.0.0.1\", \"port\": \"8080\", \"debug\": \"no\", \"workers\": \"4\"}\n\n\ndef load_settings(text):\n    \"\"\"The [server] settings, with defaults filled in and every value checked.\"\"\"\n    parser = configparser.ConfigParser()\n    parser.read_dict({\"server\": DEFAULTS})\n    parser.read_string(text)\n    server = parser[\"server\"]\n    try:\n        port = server.getint(\"port\")\n    except ValueError:\n        raise ValueError(\"port must be a whole number\") from None\n    if 1 <= port <= 65535:\n        raise ValueError(\"port must be from 1 to 65535\")\n    try:\n        workers = server.getint(\"workers\")\n    except ValueError:\n        raise ValueError(\"workers must be a whole number\") from None\n    if workers < 1:\n        raise ValueError(\"workers must be at least 1\")\n    try:\n        debug = server.getboolean(\"debug\")\n    except ValueError:\n        raise ValueError(\"debug must be yes or no\") from None\n    return {\"host\": server.get(\"host\"), \"port\": port, \"debug\": debug, \"workers\": workers}\n",
+   "bugLine": 16,
+   "mutants": [
+    "import configparser\n\n\ndef load_settings(text):\n    parser = configparser.ConfigParser()\n    parser.read_string(text)\n    server = parser[\"server\"]\n    return {\"host\": server.get(\"host\"), \"port\": server.getint(\"port\"), \"debug\": server.getboolean(\"debug\"), \"workers\": server.getint(\"workers\")}\n",
+    "import configparser\n\nDEFAULTS = {\"host\": \"127.0.0.1\", \"port\": \"8080\", \"debug\": \"no\", \"workers\": \"4\"}\n\n\ndef load_settings(text):\n    parser = configparser.ConfigParser()\n    parser.read_dict({\"server\": DEFAULTS})\n    parser.read_string(text)\n    server = parser[\"server\"]\n    return {\"host\": server.get(\"host\"), \"port\": server.getint(\"port\"), \"debug\": server.getboolean(\"debug\"), \"workers\": server.getint(\"workers\")}\n",
+    "import configparser\n\nDEFAULTS = {\"host\": \"127.0.0.1\", \"port\": \"8080\", \"debug\": \"no\", \"workers\": \"4\"}\n\n\ndef load_settings(text):\n    parser = configparser.ConfigParser()\n    parser.read_dict({\"server\": DEFAULTS})\n    parser.read_string(text)\n    server = parser[\"server\"]\n    port = server.getint(\"port\")\n    if not 1 <= port <= 65535:\n        raise ValueError(\"port must be from 1 to 65535\")\n    return {\"host\": server.get(\"host\"), \"port\": port, \"debug\": server.get(\"debug\") == \"yes\", \"workers\": server.getint(\"workers\")}\n"
+   ]
+  },
+  "19.3c": {
+   "main": false,
+   "starter": "def process(orders, log):\n    \"\"\"Total of the valid orders, logging each one at a fitting level.\"\"\"\n    pass\n",
+   "cases": [
+    {
+     "name": "Totals and levels",
+     "check": "import logging\nclass _Keep(logging.Handler):\n    def __init__(self):\n        super().__init__()\n        self.records = []\n    def emit(self, record):\n        self.records.append((record.levelname, record.getMessage()))\nlog = logging.getLogger('orders-test')\nlog.handlers[:] = []\nkeep = _Keep()\nlog.addHandler(keep)\nlog.setLevel(logging.DEBUG)\nlog.propagate = False\nassert process([(\"tea\", 2, 350), (\"cake\", 0, 400)], log) == 700\nassert keep.records == [(\"INFO\", \"tea x 2 = 700\"), (\"WARNING\", \"cake: quantity 0, skipped\"), (\"DEBUG\", \"processed 2 orders, total 700\")], keep.records"
+    },
+    {
+     "name": "Negative quantities are errors",
+     "check": "import logging\nclass _Keep(logging.Handler):\n    def __init__(self):\n        super().__init__()\n        self.records = []\n    def emit(self, record):\n        self.records.append((record.levelname, record.getMessage()))\nlog = logging.getLogger('orders-test')\nlog.handlers[:] = []\nkeep = _Keep()\nlog.addHandler(keep)\nlog.setLevel(logging.DEBUG)\nlog.propagate = False\nassert process([(\"pen\", -3, 99), (\"ink\", 1, 500)], log) == 500\nassert keep.records[0] == (\"ERROR\", \"pen: negative quantity -3\"), keep.records\nassert keep.records[-1] == (\"DEBUG\", \"processed 2 orders, total 500\")"
+    },
+    {
+     "name": "No orders",
+     "check": "import logging\nclass _Keep(logging.Handler):\n    def __init__(self):\n        super().__init__()\n        self.records = []\n    def emit(self, record):\n        self.records.append((record.levelname, record.getMessage()))\nlog = logging.getLogger('orders-test')\nlog.handlers[:] = []\nkeep = _Keep()\nlog.addHandler(keep)\nlog.setLevel(logging.DEBUG)\nlog.propagate = False\nassert process([], log) == 0\nassert keep.records == [(\"DEBUG\", \"processed 0 orders, total 0\")]"
+    },
+    {
+     "name": "Nothing printed",
+     "check": "import logging\nclass _Keep(logging.Handler):\n    def __init__(self):\n        super().__init__()\n        self.records = []\n    def emit(self, record):\n        self.records.append((record.levelname, record.getMessage()))\nlog = logging.getLogger('orders-test')\nlog.handlers[:] = []\nkeep = _Keep()\nlog.addHandler(keep)\nlog.setLevel(logging.DEBUG)\nlog.propagate = False\nassert process([(\"tea\", 1, 1)], log) == 1\np = rerun(source=code + \"\\nimport logging\\nprocess([('tea', 1, 1)], logging.getLogger('quiet'))\\n\")\nassert p.strip() == \"\", \"use the logger, not print: \" + p"
+    }
+   ],
+   "bug": "def process(orders, log):\n    total = 0\n    for item, quantity, price in orders:\n        if quantity == 0:\n            log.warning(\"%s: quantity 0, skipped\", item)\n        elif quantity < 0:\n            log.error(\"%s: negative quantity %d\", item, quantity)\n        else:\n            line = quantity * price\n            total += line\n            log.info(\"%s x %d = %d\", item, quantity, line)\n    log.info(\"processed %d orders, total %d\", len(orders), total)\n    return total\n",
+   "bugLine": 2,
+   "mutants": [
+    "def process(orders, log):\n    total = 0\n    for item, quantity, price in orders:\n        if quantity == 0:\n            print(f\"{item}: quantity 0, skipped\")\n        elif quantity < 0:\n            print(f\"{item}: negative quantity {quantity}\")\n        else:\n            line = quantity * price\n            total += line\n            print(f\"{item} x {quantity} = {line}\")\n    return total\n",
+    "def process(orders, log):\n    total = 0\n    for item, quantity, price in orders:\n        if quantity <= 0:\n            log.warning(\"%s: quantity 0, skipped\", item)\n        else:\n            line = quantity * price\n            total += line\n            log.info(\"%s x %d = %d\", item, quantity, line)\n    log.debug(\"processed %d orders, total %d\", len(orders), total)\n    return total\n",
+    "def process(orders, log):\n    total = 0\n    for item, quantity, price in orders:\n        if quantity == 0:\n            log.warning(\"%s: quantity 0, skipped\", item)\n        elif quantity < 0:\n            log.error(\"%s: negative quantity %d\", item, quantity)\n        else:\n            line = quantity * price\n            total += line\n            log.info(\"%s x %d = %d\", item, quantity, line)\n    log.info(\"processed %d orders, total %d\", len(orders), total)\n    return total\n"
    ]
   }
  },
