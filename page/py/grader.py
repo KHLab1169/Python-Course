@@ -37,6 +37,12 @@ import tempfile
 import traceback
 import types
 
+# The refactoring exercises' tests import pro_notes (the "How a pro writes it" notes). On the page,
+# py-worker.js installs page/py/pro_notes.py into Pyodide; when the course's tools run this file in
+# CPython, the import finds it here, next to this file.
+if "__file__" in globals():
+    sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+
 _MAX_OUT = 20000
 _ECHO = [False]  # Run button: echo typed answers so the console reads like a terminal
 

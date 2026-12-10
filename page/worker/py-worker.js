@@ -1,7 +1,9 @@
 // Python Course: runs learner code in Pyodide, off the main thread
 import { loadPyodide } from "./pyodide/pyodide.mjs";   // Pyodide 314 runs in module workers
-// The grader is page/py/grader.py; tools/build.py puts its text here.
+// The grader is page/py/grader.py, and pro_notes is page/py/pro_notes.py (the "How a pro writes it"
+// notes, which the refactoring exercises' tests import); tools/build.py puts their text here.
 const GRADER = __GRADER_SOURCE__;
+const PRO_NOTES = __PRO_NOTES_SOURCE__;
 let py = null;
 (async () => {
   try {
@@ -14,6 +16,7 @@ let py = null;
       const r = await fetch(base + "tzdata.whl.wasm");
       if (r.ok) py.unpackArchive(await r.arrayBuffer(), "zip", { extractDir: py.runPython("import site; site.getsitepackages()[0]") });
     } catch (e) { /* zoneinfo then reports the missing zone itself */ }
+    py.FS.writeFile(py.runPython("import site; site.getsitepackages()[0]") + "/pro_notes.py", PRO_NOTES);
     py.runPython(GRADER);
     postMessage({ type: "ready" });
   } catch (e) { postMessage({ type: "fail", error: String(e && e.message || e) }); }
