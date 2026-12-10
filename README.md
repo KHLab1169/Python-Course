@@ -176,6 +176,7 @@ and npm (Prettier and Playwright from `package.json`):
     node tools/smoke.js 8765 1.2,6.6                  # open the app in a browser and play animations
     uv run python -m unittest discover -s tests       # the local server (courseapp.py) and start.py
     uv run ruff format . && npx prettier --write .    # formatting (CI checks it)
+    npx eslint .                                      # JavaScript lint (CI checks it)
 
 Every chapter, lesson and exercise is a folder of real files in `lessons/` (see `lessons/README.md`):
 each exercise has its model answer, its tests and wrong answers that must fail. After changing an
