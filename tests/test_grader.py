@@ -41,3 +41,33 @@ class BuiltinNamesTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ModuleChangesTest(unittest.TestCase):
+    """The page keeps one Python for the whole visit: what one answer changes in a module must not
+    reach the next answer, or the grader itself (#53)."""
+
+    def test_a_patched_module_is_put_back(self):
+        sqrt_works = "import math\nassert math.sqrt(9) == 3"
+        grade("import math\nmath.sqrt = lambda v: -1\n", sqrt_works)
+        self.assertTrue(grade("x = 1\n", sqrt_works)[0]["ok"])
+
+    def test_a_patched_builtin_is_put_back(self):
+        results = grade("import builtins\nbuiltins.len = lambda v: 0\n", "assert True")
+        self.assertEqual(len(results), 1)  # the grader's own json still works
+        self.assertTrue(grade("x = 1\n", "assert len([1, 2]) == 2")[0]["ok"])
+
+    def test_a_deleted_attribute_comes_back_and_submodules_stay(self):
+        grade("import json\ndel json.dumps\nimport xml.dom\n", "assert True")
+        self.assertTrue(
+            grade(
+                "import json\nimport xml.dom\nprint(json.dumps(xml.dom.Node.ELEMENT_NODE))\n",
+                "assert out == '1\\n'",
+            )[0]["ok"]
+        )
+
+    def test_the_run_button_puts_modules_back_too(self):
+        GRADER.run("import math\nmath.pi = 3\n")
+        import math
+
+        self.assertNotEqual(math.pi, 3)
