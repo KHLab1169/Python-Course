@@ -1,16 +1,13 @@
 # Lesson folders
 
-Lessons live here as folders of ordinary files: Markdown for prose, real `.py` files for examples and
-model answers, and real test files. Ruff lints the Python, and every change shows up in a pull request as
-a readable diff.
+Lessons live here as folders of ordinary files: Markdown for prose, real code files for examples and
+model answers (`.py` in the Python course, `.rs` in the Rust course), and real test files. Every change
+shows up in a pull request as a readable diff. This file is the same in both courses.
 
 The build doesn't read this folder directly. `tools/coursepage.py` merges it with `page/data/*.json`
-whenever a tool loads the course data (`load_data`), so `tools.build`, `tools.check_all`,
-`tools.harness` and `tools.content.practice` all see one combined course. The code is in
-`tools/lessons.py`.
-
-Chapters not yet converted are still in `page/data/content.json` and `page/data/track*.json`; issue #8
-moves the rest.
+whenever a tool loads the course data (`load_data`), so `tools.build`, `tools.check_all`, the harness
+(`tools.harness` or `tools.rs_harness`) and `tools.content.practice` all see one combined course. The
+code is in `tools/lessons.py`.
 
 ## Layout
 
@@ -28,6 +25,7 @@ lessons/
         example.py   example.out  example.in      the worked example (.out and .in optional)
         example-1.py example-1.out ...            the lesson's further examples, numbered from 1
         checks.json                         optional
+        labels.json                         optional
         figure-1.html ...                   optional
         exercises/
           1.5w-warm-up-seconds-to-minutes-and-seconds/   one folder per exercise
@@ -35,7 +33,8 @@ lessons/
             exercise.md
             solution.py
             starter.py                      graded exercises only
-            tests.py                        graded exercises only
+            tests.py                        graded exercises only (tests.rs in the Rust course)
+            mutation.json                   Rust "write the tests" exercises only
             wrong/1.py wrong/2.py ...       planted wrong answers
             generated.json                  written by the tools, never by hand
 ```
@@ -126,12 +125,17 @@ The note for example-1.
 
 Each heading names a code file in the same folder: `Worked example` is `example.<ext>`, and `Example N` is
 `example-N.<ext>`. The extension says how the page colours it: `.py` (Python), `.pycon` (a session at the
-`>>>` prompt), `.rs`, `.sh`, `.txt`, `.toml`, `.yaml`, `.xml`, `.sql`, `.dockerfile`, `.md`. Next to it,
+`>>>` prompt), `.rs`, `.sh`, `.txt`, `.toml`, `.yaml`, `.xml`, `.sql`, `.dockerfile`, `.md`, `.ini`. Next to it,
 `example.out` holds the output the page shows and `example.in` the input typed while it runs. Output that
 differs from run to run (timings, addresses) goes in `example.sample.out` instead, and the page labels it
 "Sample output". All of them are kept byte for byte, including whether the file ends with a newline, and
 `.gitattributes` keeps git from changing line endings in `.out` and `.in` files: a program that writes CSV
 prints `\r\n`.
+
+### labels.json
+
+What an example's output is called, when it isn't the program's own output, keyed like `checks.json`:
+`{ "example-1": "Compiler output" }`. Without it the page says "Output".
 
 ### checks.json
 
@@ -183,7 +187,7 @@ Write a `|` inside a table cell as `\|`.
 { "id": "1.5w", "main": true }
 ```
 
-`main` is only there for graded exercises (the ones with a `tests.py`): `true` if the learner's code runs
+In the Python course, `main` is only there for graded exercises (the ones with a `tests.py`): `true` if the learner's code runs
 as a whole program, `false` if the tests call its functions. `"partial": true` marks a project exercise
 whose tests are only basic checks: the page says "Run basic checks" instead of "Submit answer", and the
 exercise is done when its checklist (below) is ticked off too. It is also left out of "Find the bug".
@@ -215,7 +219,7 @@ passes every test and that each wrong answer fails at least one. The tools also 
 the bug" and "Write the tests". Like the examples, these files are shown or used exactly as written:
 `ruff check` lints them, but `ruff format` skips `lessons/`.
 
-### tests.py
+### tests.py (Python course)
 
 The hidden tests. Each function marked with `@case` is one graded case:
 
@@ -244,8 +248,52 @@ learner's program, with the learner's names in scope plus:
 | `capture(f, *args, stdin="")` | call `f` and return what it printed |
 | `rerun(stdin="", argv=None, source=None)` | run the program again and return what it printed |
 
-That's why Ruff is told these names are defined (see `pyproject.toml`). Write the body with four-space
+Write the body with four-space
 indentation, and use a failing `assert` with a message the learner can act on.
+
+### tests.rs (Rust course)
+
+The hidden tests of a Rust exercise. Each case is one `#[test]` function, named by the `///` line above
+it:
+
+```rust
+//! Hidden tests for exercise 9.1c, "Percent".
+
+fn helper_shared_by_the_cases() -> u32 {
+    5
+}
+
+/// Half of ten
+#[test]
+fn case_01() {
+    assert_eq!(percent(5, 10), 50, "percent(5, 10)");
+}
+
+/// Zero whole panics
+#[test]
+#[should_panic(expected = "whole must not be zero")]
+fn case_02() {
+    percent(5, 0);
+}
+
+/// Cleaned up
+// forbid: [["\\.push\\(", "a push loop (use filter, map and collect)"]]
+```
+
+- Code between the `//!` header and the first case is shared by every case (the spec's `prelude`).
+- One attribute line may follow `#[test]`.
+- The body is indented by four spaces, and the function ends at a `}` in the first column.
+- The function names don't matter: the course's grader (`rsgrade.py`) builds the test module from the
+  cases, so `tests.rs` isn't compiled on its own.
+- A `// forbid:` case has no function. It is a list of `[pattern, message]` pairs, and it fails when the
+  learner's code matches a pattern.
+
+In a "write the tests" exercise the learner writes the tests: the cases have empty bodies, and
+`mutation.json` holds the code under test (`impl`) and the broken versions their tests must catch
+(`mutants`).
+
+In `exercise.json`, `"loose": true` lets the planted wrong answers fail to compile instead of failing a
+test (refactoring exercises); `tools.rs_harness` checks the rest.
 
 ### generated.json
 
