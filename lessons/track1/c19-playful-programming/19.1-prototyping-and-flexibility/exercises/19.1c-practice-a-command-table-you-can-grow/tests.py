@@ -25,6 +25,17 @@ def test_mistakes_are_reported_and_skipped():
     assert run(["add", "add x", "add 1", "show"]) == ["bad number: add", "bad number: add x", "1"]
 
 
+@case('Not quite a number')
+def test_not_quite_a_number():
+    assert run(["add --5", "sub 1.5", "show"]) == ["bad number: add --5", "bad number: sub 1.5", "0"]
+
+
 @case('A dict of commands')
 def test_a_dict_of_commands():
     assert isinstance(COMMANDS, dict) and {"add", "sub", "reset"} <= set(COMMANDS), "keep add, sub and reset in a dict called COMMANDS"
+    assert all(callable(COMMANDS[name]) for name in ("add", "sub", "reset")), "each entry in COMMANDS should be a function"
+    COMMANDS["double"] = lambda counter, arg: counter * 2
+    try:
+        assert run(["add 3", "double", "show"]) == ["6"], "run should look commands up in COMMANDS, so a new entry is a new command"
+    finally:
+        del COMMANDS["double"]

@@ -6,15 +6,15 @@ Specification: run(lines) processes a list of commands for a counter that starts
 - "add N" and "sub N" change the counter by the whole number N; "show" prints the counter as text; "reset" sets it to 0.
 - Commands are matched case-insensitively and surrounding spaces are ignored; empty lines are skipped.
 - An unknown command prints "unknown: WORD", and a missing or non-numeric N prints "bad number: LINE"; processing continues either way.
-- Keep the commands in a dict COMMANDS mapping each name to a function.
+- Keep add, sub and reset in a dict COMMANDS that maps each name to a function. Each function takes the counter and the argument text (an empty string if there is none) and returns the new counter, and run looks every command up in COMMANDS, so adding an entry adds a command.
 
 Example: run(["add 5", "sub 2", "show", "jump", "show"]) returns ["3", "unknown: jump", "3"].
 
 ## Hints
 
-- Write one small function per command, each taking the counter and the argument text and returning the new counter.
-- COMMANDS = {"add": ..., "sub": ..., "reset": ...}; look the name up with in, and call the function you find.
-- Check the number before converting: arg.lstrip("-").isdigit() accepts 5 and -6 but not x or an empty string.
+- Write one small function per command, such as def add(counter, arg): return counter + int(arg).
+- COMMANDS = {"add": add, "sub": sub, "reset": reset}; look the name up with in, and call the function you find.
+- int(arg) raises ValueError for x, an empty string or --5: catch it around the call and print the message.
 
 ## Explanation
 

@@ -13,7 +13,7 @@ Examples:
 
 ## Hints
 
-- Split on "." and check there are exactly three pieces, each made only of digits (str.isdigit()), before converting with int.
+- Split on "." and check there are exactly three pieces, each made only of digits (str.isdecimal(): str.isdigit() also accepts characters such as ², which int() refuses), before converting with int.
 - A major bump gives f"{major + 1}.0.0"; a minor bump resets only the patch.
 - For the wheel name, walk the lower-cased name and write one _ for each run of -, _ and . characters.
 
