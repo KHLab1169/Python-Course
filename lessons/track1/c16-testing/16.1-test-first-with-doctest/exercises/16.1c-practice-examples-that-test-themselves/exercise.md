@@ -21,4 +21,4 @@ Examples:
 
 ## Explanation
 
-Doctests make the documentation honest: the examples a reader sees are run, so they cannot silently go out of date. They suit small pure functions like this one; larger behaviour belongs in unittest or pytest. Writing the examples first, as the lesson suggests, is test-driven development in its lightest form. The third wrong answer shows the other edge: a doctest that documents the wrong output fails, which is exactly what you want.
+Doctests make the documentation honest: the examples a reader sees are run, so they cannot silently go out of date. They suit small pure functions like this one; larger behaviour belongs in unittest or pytest. Writing the examples first, as the lesson suggests, is test-driven development in its lightest form. It works the other way too: a doctest that documents the wrong output, such as 'tea time' for slugify("Tea time"), fails, which is exactly what you want.

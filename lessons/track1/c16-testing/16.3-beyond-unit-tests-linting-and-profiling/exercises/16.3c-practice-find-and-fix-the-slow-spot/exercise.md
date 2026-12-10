@@ -21,4 +21,4 @@ Edge cases: duplicates appear once; either list may be empty.
 
 ## Explanation
 
-Profiling tells you where the time goes; very often the answer is a membership test or lookup inside a loop, turning an O(n) job into O(n²). Converting to a set once costs O(n) and makes every later lookup O(1) on average. Note the second wrong answer: it is fast, but keeps duplicates from today, so the speed-up changed the result. A good optimisation keeps the old tests green, which is why the first test is the same check the slow version passed.
+Profiling tells you where the time goes; very often the answer is a membership test or lookup inside a loop, turning an O(n) job into O(n²). Converting to a set once costs O(n) and makes every later lookup O(1) on average. Watch for a fix that is fast but loops over today without removing its duplicates: the speed-up would change the result. A good optimisation keeps the old tests green, which is why the first test is the same check the slow version passed.

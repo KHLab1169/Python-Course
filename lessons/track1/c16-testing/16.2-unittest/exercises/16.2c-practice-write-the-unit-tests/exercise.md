@@ -18,4 +18,4 @@ Your tests pass if they all pass on the real function, and if they catch four bu
 
 ## Explanation
 
-This is how the grader of this course judges tests, and how mutation testing tools such as mutmut judge them: good tests fail when the code is wrong. A test suite can pass and still be weak; the first wrong answer has four passing tests and misses three of the four bugs because it never checks exactly 1 kg, a fractional kilogram or a bad weight. Boundary values (exactly at a limit, just above it) catch most real bugs, because that is where < and <= differ.
+This is how the grader of this course judges tests, and how mutation testing tools such as mutmut judge them: good tests fail when the code is wrong. A test suite can pass and still be weak: four tests that check 0.5, 2 and 3 kg and one express parcel all pass, yet miss three of the four bugs because they never check exactly 1 kg, a fractional kilogram or a bad weight. Boundary values (exactly at a limit, just above it) catch most real bugs, because that is where < and <= differ.
