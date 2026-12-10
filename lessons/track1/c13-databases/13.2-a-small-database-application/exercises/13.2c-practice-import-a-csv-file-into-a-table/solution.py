@@ -9,7 +9,7 @@ def import_scores(conn, path):
         for row in csv.DictReader(f):
             name = (row.get("name") or "").strip()
             raw = (row.get("score") or "").strip()
-            if not name or not raw.isdigit() or int(raw) > 100:
+            if not name or not raw.isdecimal() or int(raw) > 100:
                 continue
             good.append((name, int(raw)))
     conn.executemany("INSERT INTO scores VALUES (?, ?)", good)
