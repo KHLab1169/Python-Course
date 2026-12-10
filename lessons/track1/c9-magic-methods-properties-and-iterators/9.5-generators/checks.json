@@ -1,0 +1,41 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 10,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(next(gen), next(gen))",
+      "options": ["5 15", "2... Go!", "1... Go!", "'1... Go!'"],
+      "answer": 2,
+      "explain": "It prints 1... Go!. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 13,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(sum(squares))",
+      "options": ["60", "30.0", "29", "30"],
+      "answer": 3,
+      "explain": "It prints 30. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "pick",
+    "q": "A generator function prints \"(starting)\" at the top of its body. After `g = gen()`, what is printed first?",
+    "options": ["`  (starting)`", "`3`", "`created, nothing has run yet`"],
+    "answer": 2,
+    "explain": "Calling a generator function only creates the generator. Its body runs when the first `next` asks for a value."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What does `yield from flatten(item)` do inside a recursive generator?",
+    "options": [
+      "It yields a generator object.",
+      "It passes along every value produced by the recursive call, one by one.",
+      "It stops the generator.",
+      "It returns the whole nested list at once."
+    ],
+    "answer": 1,
+    "explain": "`yield from` delegates to another iterable, so nested lists of any depth come out flat."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "What does adding a new detection scenario require?",
+    "options": [
+      "A new test function and a new detector.",
+      "Changing every existing test.",
+      "A new configuration file.",
+      "One realistic log file and one row in the parametrized table."
+    ],
+    "answer": 3,
+    "explain": "Table-driven end-to-end tests make new cases cheap and read like a specification."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What distinguishes a strong CV bullet from \"made a security tool\"?",
+    "options": [
+      "It uses more adjectives.",
+      "It lists every file in the project.",
+      "It names the techniques and a measurable outcome.",
+      "It mentions the programming language only."
+    ],
+    "answer": 2,
+    "explain": "Specific techniques and results show what you can do; vague claims don't."
+  }
+}

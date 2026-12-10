@@ -1,0 +1,4 @@
+{
+  "bug": "import os\n\nprint(\"Current folder:\", os.getcwd())\nprint(\"Home folder:   \", os.path.expanduser(\"~\"))\n\nprint(\"Contents:\")\nfor name in sorted(os.listdir(\".\")):\n    # Mark folders with a slash so they stand out\n    marker = \"/\" if os.path.isdir(name) else \"\"\n    print(\"  \" - name + marker)\n",
+  "bugLine": 10
+}

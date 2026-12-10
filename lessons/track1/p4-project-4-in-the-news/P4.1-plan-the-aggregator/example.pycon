@@ -1,0 +1,9 @@
+>>> from email.utils import parsedate_to_datetime
+>>> when = parsedate_to_datetime('Fri, 30 Oct 2026 14:00:00 GMT')
+>>> when
+datetime.datetime(2026, 10, 30, 14, 0, tzinfo=datetime.timezone.utc)
+>>> when.strftime('%A %d %B, %H:%M')
+'Friday 30 October, 14:00'
+>>> later = parsedate_to_datetime('Sat, 31 Oct 2026 09:00:00 +0000')
+>>> later > when
+True

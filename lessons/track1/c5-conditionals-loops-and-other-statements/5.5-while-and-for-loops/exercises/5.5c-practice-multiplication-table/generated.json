@@ -1,0 +1,4 @@
+{
+  "bug": "n = int(input())\nfor i in range(1, 10):\n    print(n, \"x\", i, \"=\", n * i)\n",
+  "bugLine": 1
+}

@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "In `pyproject.toml`, what does `teatime = \"teatime.cli:main\"` under `[project.scripts]` do?",
+    "options": [
+      "It runs `main` every time Python starts.",
+      "Installing the package creates a `teatime` command that calls `main` in `teatime/cli.py`.",
+      "It names the package on PyPI.",
+      "It imports `main` into every module."
+    ],
+    "answer": 1,
+    "explain": "Entry points let pip generate a small launcher script, so users type `teatime` instead of `python -m teatime.cli`."
+  },
+  "example-2": {
+    "kind": "predict",
+    "q": "`main([\"rooibos\"])` is called, and rooibos isn't a known tea. What exit status is reported?",
+    "options": [
+      "`$ teatime rooibos -> exit 2`",
+      "`$ teatime rooibos -> exit 0`",
+      "`$ teatime rooibos -> exit 1`"
+    ],
+    "answer": 2,
+    "explain": "`main` returns 1 for an unknown tea, which becomes the program's exit status: non-zero means something went wrong."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Which tkinter geometry manager suits form-like layouts with rows and columns?",
+    "options": ["`grid`", "`frame`", "`pack` only", "`place` only"],
+    "answer": 0,
+    "explain": "`grid` positions widgets by row and column, which keeps labels, boxes and buttons aligned."
+  },
+  "example-2": {
+    "kind": "pick",
+    "q": "The stand-in peer is asked for a file nobody has. What message comes back?",
+    "options": ["`You already have recipe.txt`", "`Nobody has song.mp3`", "`Fetched recipe.txt (6 bytes)`"],
+    "answer": 1,
+    "explain": "Building against a stand-in lets every case be tested before the GUI and the network exist."
+  }
+}

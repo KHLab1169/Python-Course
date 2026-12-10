@@ -1,0 +1,15 @@
+add_v1
+  add('') == 0: green
+  add('4') == 4: green
+  add('1,2') == 3: RED (error: invalid literal for int() with base 10: '1,2')
+  add('1\n2,3') == 6: RED (error: invalid literal for int() with base 10: '1\n2,3')
+add_v2
+  add('') == 0: green
+  add('4') == 4: green
+  add('1,2') == 3: green
+  add('1\n2,3') == 6: RED (error: invalid literal for int() with base 10: '1\n2')
+add_v3
+  add('') == 0: green
+  add('4') == 4: green
+  add('1,2') == 3: green
+  add('1\n2,3') == 6: green

@@ -1,0 +1,4 @@
+280 320 220
+[True, False, False]
+0 - index of the first rock that hits
+<rect(210, 365, 30, 30)> after moving down 100

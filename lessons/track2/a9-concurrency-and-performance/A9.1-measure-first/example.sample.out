@@ -1,0 +1,2 @@
+sorted(data)[0]    1397.4 us per call
+min(data)           139.1 us per call

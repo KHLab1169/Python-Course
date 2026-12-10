@@ -1,0 +1,3 @@
+'  YES\n' -> 'yes' agreed: True
+' y ' -> 'y' agreed: True
+'maybe' -> 'maybe' agreed: False

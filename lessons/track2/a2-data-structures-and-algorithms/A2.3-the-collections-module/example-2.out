@@ -1,0 +1,4 @@
+['blog', 'about', 'contact']
+deque.popleft faster than list.pop(0): True
+Point(x=3, y=4) 7 Point(x=3, y=0) (3, 4)
+dark 14 {'theme': 'dark', 'font': 14}

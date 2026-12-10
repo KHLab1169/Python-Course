@@ -1,0 +1,12 @@
+{
+  "id": "p1",
+  "n": "P1",
+  "book": 20,
+  "title": "Project 1: Instant markup",
+  "goal": "Turn plain text with a few simple conventions into an HTML page.",
+  "resources": [
+    ["re", "https://docs.python.org/3/library/re.html"],
+    ["html", "https://docs.python.org/3/library/html.html"]
+  ],
+  "lessons": ["P1.1", "P1.2", "P1.3"]
+}

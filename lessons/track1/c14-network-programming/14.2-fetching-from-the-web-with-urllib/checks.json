@@ -1,0 +1,26 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "How does `urllib.request.urlopen` report a page that doesn't exist?",
+    "options": [
+      "It returns `None`.",
+      "It prints a warning and continues.",
+      "It raises an `HTTPError` whose `code` is 404.",
+      "It returns a response with an empty body."
+    ],
+    "answer": 2,
+    "explain": "Error statuses become exceptions. The error object still has the status code and the response body."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why is `HTTPError` caught before `URLError`?",
+    "options": [
+      "URLError handlers must always come last by Python's rules.",
+      "It makes the download faster.",
+      "HTTPError is a kind of URLError, so a URLError handler listed first would catch it too.",
+      "HTTPError can't be caught after URLError."
+    ],
+    "answer": 2,
+    "explain": "`except` clauses are tried in order, and a parent class matches its subclasses. Specific handlers go first."
+  }
+}

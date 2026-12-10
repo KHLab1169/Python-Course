@@ -1,0 +1,9 @@
+{
+  "bug": "import re\n\nLEVEL = re.compile(r\"^\\[([A-Z]+)\\]\")\n\n\ndef level_counts(lines):\n    \"\"\"Count log lines by their [LEVEL] prefix.\"\"\"\n    counts = {}\n    for line in lines:\n        m = LEVEL.match(line)\n        if m:\n            level = m.group(1)\n            counts[level] = counts.get(level, 0) \n    return dict(sorted(counts.items()))\n",
+  "bugLine": 13,
+  "mutants": [
+    "import re\ndef level_counts(lines):\n    counts = {}\n    for line in lines:\n        m = re.search(r\"\\[([A-Z]+)\\]\", line)\n        if m:\n            counts[m.group(1)] = counts.get(m.group(1), 0) + 1\n    return dict(sorted(counts.items()))\n",
+    "import re\ndef level_counts(lines):\n    counts = {}\n    for line in lines:\n        m = re.match(r\"\\[([A-Z]+)\\]\", line)\n        if m:\n            counts[m.group(1)] = counts.get(m.group(1), 0) + 1\n    return counts\n",
+    "import re\n\nLEVEL = re.compile(r\"^\\[([A-Z]+)\\]\")\n\n\ndef level_counts(lines):\n    \"\"\"Count log lines by their [LEVEL] prefix.\"\"\"\n    counts = {}\n    for line in lines:\n        m = LEVEL.match(line)\n        if m:\n            level = m.group(1)\n            counts[level] = counts.get(level, 0) \n    return dict(sorted(counts.items()))\n"
+  ]
+}

@@ -1,0 +1,4 @@
+Point(x=3, y=4) 3 Point(x=3, y=10)
+['docs', 'blog', 'about']
+dark 14
+[('i', 4), ('s', 4)]

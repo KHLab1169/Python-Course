@@ -1,0 +1,8 @@
+>>> import html
+>>> html.escape('Fish & chips <cheap>')
+'Fish &amp; chips &lt;cheap&gt;'
+>>> text = 'Title\n\nFirst line.\nSecond line.\n'
+>>> text.splitlines()
+['Title', '', 'First line.', 'Second line.']
+>>> [line.strip() for line in text.splitlines() if line.strip()]
+['Title', 'First line.', 'Second line.']

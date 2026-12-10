@@ -1,0 +1,21 @@
+{
+  "example-1": {
+    "kind": "predict",
+    "q": "Four tests run: three parametrized slug cases and one error test. The accented title fails. What is the summary line?",
+    "options": ["`1 failed, 3 passed`", "`4 passed`", "`1 failed, 0 passed`", "`3 failed, 1 passed`"],
+    "answer": 0,
+    "explain": "Each row of a parametrize table is its own test, so one failing row doesn't hide or stop the others."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why can a plain `assert result == expected` produce a detailed diff in pytest?",
+    "options": [
+      "The test used `assertEqual` behind the scenes.",
+      "`assert` always prints both values in Python.",
+      "Dictionaries print their differences automatically.",
+      "pytest rewrites assert statements before running them, so it can show both values and their differences."
+    ],
+    "answer": 3,
+    "explain": "Assertion rewriting is why pytest tests can use the plain `assert` keyword instead of special assertion methods."
+  }
+}

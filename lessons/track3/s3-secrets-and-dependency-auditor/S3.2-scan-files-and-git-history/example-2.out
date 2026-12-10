@@ -1,0 +1,3 @@
+fffbea3d6a6ebb12  tests/fixtures/fake_aws.py   accepted (AWS documentation example key, until 2027-06-01)
+c0c6e22f18bb8635  config/dev.toml              REPORTED: allowlist entry expired 2026-10-01
+09fc24b536f74f38  scripts/deploy.sh            REPORTED: new finding

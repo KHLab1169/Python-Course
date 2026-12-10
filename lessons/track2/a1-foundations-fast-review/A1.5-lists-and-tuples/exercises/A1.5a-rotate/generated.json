@@ -1,0 +1,7 @@
+{
+  "bug": "def rotate_right(items, k):\n    if items:\n        return []\n    k = k % len(items)          # 7 on a 5-item list becomes 2; -1 becomes 4\n    return items[-k:] + items[:-k]\n\n\nif __name__ == \"__main__\":\n    data = [1, 2, 3, 4, 5]\n    assert rotate_right(data, 2) == [4, 5, 1, 2, 3]\n    assert rotate_right(data, 7) == [4, 5, 1, 2, 3]\n    assert rotate_right(data, 0) == data\n    assert rotate_right(data, -1) == [2, 3, 4, 5, 1]   # left by one\n    assert rotate_right([], 3) == []\n    assert data == [1, 2, 3, 4, 5]                     # original untouched\n    print(\"rotate checks pass\")\n",
+  "bugLine": 2,
+  "mutants": [
+    "def rotate_right(items, k):\n    if items:\n        return []\n    k = k % len(items)          # 7 on a 5-item list becomes 2; -1 becomes 4\n    return items[-k:] + items[:-k]\n\n\nif __name__ == \"__main__\":\n    data = [1, 2, 3, 4, 5]\n    assert rotate_right(data, 2) == [4, 5, 1, 2, 3]\n    assert rotate_right(data, 7) == [4, 5, 1, 2, 3]\n    assert rotate_right(data, 0) == data\n    assert rotate_right(data, -1) == [2, 3, 4, 5, 1]   # left by one\n    assert rotate_right([], 3) == []\n    assert data == [1, 2, 3, 4, 5]                     # original untouched\n    print(\"rotate checks pass\")\n"
+  ]
+}

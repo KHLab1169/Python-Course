@@ -1,0 +1,21 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Why is the set version thousands of times faster than comparing every pair?",
+    "options": [
+      "The set version skips half the data.",
+      "It looks at each item once, while pair-by-pair does millions of comparisons.",
+      "It uses several CPU cores.",
+      "Sets are written in a faster language than lists."
+    ],
+    "answer": 1,
+    "explain": "Improving the algorithm (from O(n²) to O(n)) beats any constant-factor speed-up from rewriting the code in another language."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What does `\"\".join([\"a\", \"b\", \"c\"])` give?",
+    "options": ["`'a,b,c'`", "`'a b c'`", "`['abc']`", "`'abc'`"],
+    "answer": 3,
+    "explain": "`join` puts its separator (here empty) between the pieces. It's done in C, so it's much faster than `+=` in a loop."
+  }
+}

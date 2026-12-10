@@ -1,0 +1,17 @@
+>>> def connect(host, port=80, timeout=5, secure=False):
+...     return f"{host}:{port} timeout={timeout} secure={secure}"
+...
+>>> connect("example.com")
+'example.com:80 timeout=5 secure=False'
+>>> connect("example.com", 443, secure=True)
+'example.com:443 timeout=5 secure=True'
+>>> connect("example.com", secure=True, port=8443)
+'example.com:8443 timeout=5 secure=True'
+>>> connect("example.com", 443, 10, True, "extra")
+Traceback (most recent call last):
+  ...
+TypeError: connect() takes from 1 to 4 positional arguments but 5 were given
+>>> connect(port=8080, "example.com")
+Traceback (most recent call last):
+  ...
+SyntaxError: positional argument follows keyword argument (<stdin>, line 1)

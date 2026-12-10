@@ -1,0 +1,26 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "What does `item.findtext(\"title\")` return?",
+    "options": [
+      "The attribute named title.",
+      "The text of the item's `<title>` child, or None if there isn't one.",
+      "The whole `<title>` element.",
+      "A list of all titles."
+    ],
+    "answer": 1,
+    "explain": "`findtext` combines finding a child and reading its text, which is the common case with RSS."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why give every headline the same dataclass shape, whatever its source?",
+    "options": [
+      "To make the program longer.",
+      "RSS requires dataclasses.",
+      "Dataclasses download feeds faster.",
+      "Items from RSS and APIs can be sorted and displayed together in one timeline."
+    ],
+    "answer": 3,
+    "explain": "Converting each source into one item type at the edge keeps the rest of the program simple."
+  }
+}

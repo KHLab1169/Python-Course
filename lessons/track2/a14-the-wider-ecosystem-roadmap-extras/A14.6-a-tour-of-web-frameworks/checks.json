@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "pick",
+    "q": "What happens to the path shifts/abc/?",
+    "options": [
+      "`shifts/abc/            -> shift_list()`",
+      "`shifts/abc/            -> shift_detail(pk='abc')`",
+      "`shifts/abc/            -> 404`"
+    ],
+    "answer": 2,
+    "explain": "The int converter only matches digits, and shift_list's route ends at shifts/, which the \\Z anchor requires to be the whole path. No route matches, so it is a 404."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Which framework answers /shifts/abc with a validation error and detailed message, without any code of yours?",
+    "options": [
+      "Flask, because of the <int:pk> converter",
+      "FastAPI, because it validates the pk: int type hint",
+      "All three in the same way",
+      "Django, because of JsonResponse"
+    ],
+    "answer": 1,
+    "explain": "FastAPI reads type hints to validate requests and returns a 422 with details. Django's and Flask's int converters simply do not match, so those requests get a plain 404."
+  }
+}

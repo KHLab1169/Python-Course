@@ -1,0 +1,36 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 8,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(\"{} scored {:.1f} points\".format(name, score))",
+      "options": ["Mina scored 88.5 points", "'Mina scored 87.5 points'", "Mina scored 87.5 points"],
+      "answer": 2,
+      "explain": "It prints Mina scored 87.5 points. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 11,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(\"%s scored %.1f points\" % (name, score))",
+      "options": ["Mina scored 87.5 points", "'Mina scored 87.5 points'", "Mina scored 88.5 points"],
+      "answer": 0,
+      "explain": "It prints Mina scored 87.5 points. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "predict",
+    "q": "Four notebooks at $3.50 each cost $14.00. What does `print(f\"{total=}\")` show?",
+    "options": ["`total=14.00`", "`total`", "`total=14.0`", "`14.0`"],
+    "answer": 2,
+    "explain": "`{total=}` prints the expression, an equals sign and the value's repr. The float 14.0 shows as `14.0`, without the two-decimal formatting."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What does `\"{} has {} items\".format(\"cart\", 3)` give?",
+    "options": ["`'cart has items'`", "`'3 has cart items'`", "`'cart has 3 items'`", "`'{} has {} items'`"],
+    "answer": 2,
+    "explain": "Empty braces are filled in order by the arguments to `format`."
+  }
+}

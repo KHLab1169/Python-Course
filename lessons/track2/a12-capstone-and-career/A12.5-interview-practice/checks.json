@@ -1,0 +1,20 @@
+{
+  "example-1": {
+    "kind": "predict",
+    "q": "Two-sum with a dictionary on `[-4, 10, 5, 9]` and target 5. Which pair of indexes is returned?",
+    "options": [
+      "`[-4, 10, 5, 9]     target   5 -> (2, 3)`",
+      "`[-4, 10, 5, 9]     target   5 -> None`",
+      "`[-4, 10, 5, 9]     target   5 -> (0, 3)`"
+    ],
+    "answer": 2,
+    "explain": "−4 + 9 = 5. When 9 is reached, its complement −4 was already seen at index 0. One pass, O(n)."
+  },
+  "example-2": {
+    "kind": "pick",
+    "q": "The longest substring without repeats is computed for \"dvdf\". What is printed?",
+    "options": ["`'dvdf'       -> (3, 'vdf')`", "`'bbbb'       -> (1, 'b')`", "`'pwwkew'     -> (3, 'wke')`"],
+    "answer": 0,
+    "explain": "When the second \"d\" arrives, the window's left edge jumps just past the first \"d\", leaving \"vd\", then grows to \"vdf\"."
+  }
+}

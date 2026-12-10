@@ -1,0 +1,41 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 10,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(list(recent))",
+      "options": [
+        "['docs', 'blog', 'about']",
+        "['about', 'blog', 'docs']",
+        "['docs', 'blog']",
+        "[('i', 4), ('s', 4)]"
+      ],
+      "answer": 0,
+      "explain": "It prints ['docs', 'blog', 'about']. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 15,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(settings[\"theme\"], settings[\"font\"])",
+      "options": ["'dark 14'", "dark 15", "Point(x=3, y=4) 3 Point(x=3, y=10)", "dark 14"],
+      "answer": 3,
+      "explain": "It prints dark 14. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "With `from collections import Counter`, what is `Counter(\"aab\")[\"z\"]`?",
+    "options": ["`None`", "`0`", "`ERROR: KeyError: 'z'`", "`''`"],
+    "answer": 1,
+    "explain": "A Counter returns 0 for missing keys instead of raising, which is what you want for counts."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "With `from collections import ChainMap`, what is `ChainMap({\"a\": 1}, {\"a\": 2, \"b\": 3})[\"a\"]`?",
+    "options": ["`3`", "`2`", "`1`", "`[1, 2]`"],
+    "answer": 2,
+    "explain": "A ChainMap searches its mappings in order and returns the first match, which makes it ideal for user settings over defaults."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "pick",
+    "q": "A POST to create a tea has an empty name and a negative price. What does the API return?",
+    "options": [
+      "`422 [('name', 'String should have at least 1 character'), ('price', 'Input should be greater than 0')]`",
+      "`404 {'detail': 'tea 9 not found'}`",
+      "`201`"
+    ],
+    "answer": 0,
+    "explain": "Pydantic validates the body before the route function runs and reports every problem with a 422."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "How did the test replace the real store without touching a database?",
+    "options": [
+      "With `app.dependency_overrides[get_store] = lambda: fake_store`.",
+      "By mocking the database driver.",
+      "By editing the route function.",
+      "By setting an environment variable."
+    ],
+    "answer": 0,
+    "explain": "Routes ask for dependencies instead of creating them, so tests can swap any dependency with one line."
+  }
+}

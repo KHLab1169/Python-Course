@@ -1,0 +1,58 @@
+--- .github/workflows/ci.yml ---
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check . && ruff format --check .
+      - name: Type check
+        run: mypy --strict src tests
+      - name: Test
+        run: pytest -q
+
+--- add to pyproject.toml ---
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]   # errors, pyflakes, imports, bugbear, pyupgrade, simplify
+
+# FastAPI's Depends(...) and Query(...) defaults are intentional, not the B008 bug
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query"]
+
+[tool.mypy]
+strict = true
+plugins = ["pydantic.mypy"]
+
+--- .pre-commit-config.yaml (optional, catches problems before you push) ---
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.6.9
+    hooks:
+      - id: ruff
+      - id: ruff-format
+
+--- README badge ---
+![CI](https://github.com/<you>/shelf/actions/workflows/ci.yml/badge.svg)
+
+--- check it locally before pushing ---
+ruff check . && ruff format --check . && mypy --strict src tests && pytest -q

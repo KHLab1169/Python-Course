@@ -1,0 +1,7 @@
+{
+  "bug": "import itertools\n\n\ndef evens():\n    n = 0\n    while True:          # endless, but safe: it only runs when asked\n        yield n\n        n += 2\n\n\ngen = evens()\nfirst_ten = [next(gen) for _ in range(10 - 1)]\nprint(first_ten)                              # [0, 2, 4, ..., 18]\n\nprint(list(itertools.islice(evens(), 5)))     # [0, 2, 4, 6, 8]\n",
+  "bugLine": 12,
+  "mutants": [
+    "import itertools\n\n\ndef evens():\n    n = 0\n    while True:          # endless, but safe: it only runs when asked\n        yield n\n        n += 2\n\n\ngen = evens()\nfirst_ten = [next(gen) for _ in range(10 - 1)]\nprint(first_ten)                              # [0, 2, 4, ..., 18]\n\nprint(list(itertools.islice(evens(), 5)))     # [0, 2, 4, 6, 8]\n"
+  ]
+}

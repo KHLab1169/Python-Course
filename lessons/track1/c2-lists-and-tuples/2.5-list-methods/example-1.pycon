@@ -1,0 +1,11 @@
+>>> queue = ["Ada", "Ben"]
+>>> queue.append("Cy")
+>>> queue.insert(0, "Dee")
+>>> queue
+['Dee', 'Ada', 'Ben', 'Cy']
+>>> served = queue.pop(0)
+>>> served, queue
+('Dee', ['Ada', 'Ben', 'Cy'])
+>>> queue.remove("Ben")
+>>> queue.index("Cy"), queue.count("Ada")
+(1, 1)

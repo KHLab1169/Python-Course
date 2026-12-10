@@ -1,0 +1,6 @@
+PASS  first shift is saved: (201, 'saved')
+PASS  overlap is refused: (409, 'Ana already works then.')
+PASS  back-to-back is fine: (201, 'saved')
+PASS  other people may overlap: (201, 'saved')
+PASS  end before start is refused: (400, 'A shift must end after it starts.')
+saved shifts: 3

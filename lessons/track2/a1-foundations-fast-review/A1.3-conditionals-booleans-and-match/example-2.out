@@ -1,0 +1,7 @@
+'go north'             -> walking north
+'go up'                -> unknown: 'go up'
+'take lamp'            -> taking lamp
+'take lamp key rope'   -> taking lamp and 2 more
+'exit'                 -> bye
+''                     -> say something
+'dance'                -> unknown: 'dance'

@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "The key was removed in the latest commit. Why must it still be rotated?",
+    "options": [
+      "Rotation is required every month anyway.",
+      "The key was never really removed.",
+      "It remains in the git history, where anyone with the repository can find it.",
+      "Removing it isn't possible."
+    ],
+    "answer": 2,
+    "explain": "History scans find secrets in old commits. Once pushed, assume a secret is compromised."
+  },
+  "example-2": {
+    "kind": "pick",
+    "q": "An allowlist entry for a dev password expired last month. How is that finding reported?",
+    "options": [
+      "`09fc24b536f74f38  scripts/deploy.sh            REPORTED: new finding`",
+      "`c0c6e22f18bb8635  config/dev.toml              REPORTED: allowlist entry expired 2026-10-01`",
+      "`fffbea3d6a6ebb12  tests/fixtures/fake_aws.py   accepted (AWS documentation example key, until 2027-06-01)`"
+    ],
+    "answer": 1,
+    "explain": "Expiry dates stop \"temporary\" exceptions from becoming permanent; someone must look again."
+  }
+}

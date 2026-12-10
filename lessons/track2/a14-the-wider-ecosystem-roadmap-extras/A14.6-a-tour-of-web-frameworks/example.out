@@ -1,0 +1,2 @@
+('200 OK', 'ok')
+('404 Not Found', 'no route for /shifts/42')

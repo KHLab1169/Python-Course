@@ -1,0 +1,2 @@
+(200, {'database': 'ok', 'uptime_s': 42})
+(503, {'database': 'failed: unable to open database file', 'uptime_s': 43})

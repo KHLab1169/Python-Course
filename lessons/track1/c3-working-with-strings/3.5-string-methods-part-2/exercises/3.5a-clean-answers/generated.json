@@ -1,0 +1,4 @@
+{
+  "bug": "answer = input(\"Do you want to continue? (yes/no) \")\n\n# Remove surrounding spaces, then make it lowercase so YES, Yes and yes all match\ncleaned = answer.strip()\n\n# 'in' checks the cleaned answer against the accepted spellings.\n# Acting on the answer with if comes in chapter 5.\nprint(\"You said yes:\", cleaned in [\"y\", \"yes\"])\n\n# Sample run:\n# Do you want to continue? (yes/no)   YES\n# You said yes: True\n",
+  "bugLine": 4
+}

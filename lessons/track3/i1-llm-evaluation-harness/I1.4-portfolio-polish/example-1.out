@@ -1,0 +1,8 @@
+recall@1: 83%
+recall@3: 83%
+ok   Can I return an item I haven't used?               -> returns-1
+ok   Can I return opened software?                      -> returns-2
+ok   Do you offer international shipping to France?     -> shipping-2
+ok   How fast is express shipping?                      -> shipping-1
+ok   Can I send something back for a refund?            -> returns-1
+MISS My headphones broke after six months, what now?    -> (nothing)

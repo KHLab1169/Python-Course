@@ -1,0 +1,45 @@
+Choosing a concurrency model
+
+Step 1. Measure first. Profile the slow part (cProfile, timeit). If it is fast
+enough, stop: sequential code is the easiest to read, test and debug.
+
+Step 2. Ask where the time goes while the program is "busy":
+  - waiting on something outside the process (network, disk, database, sleep)?
+    -> I/O-bound
+  - running Python code on the CPU (loops, parsing, maths)?
+    -> CPU-bound
+  A quick check: watch CPU use. Near 0% while slow means waiting; one core at
+  100% means computing.
+
+Step 3. Pick from the table.
+
+  Work type                       First choice             Why
+  ------------------------------  -----------------------  --------------------------------------------
+  I/O-bound, a few to ~100 tasks  ThreadPoolExecutor       Works with blocking libraries (requests,
+                                                            sqlite3); waiting threads release the GIL.
+  I/O-bound, hundreds to          asyncio + async          One thread juggles thousands of waits
+  thousands of connections        libraries (httpx,        cheaply. Needs async libraries throughout:
+                                  asyncpg)                 one blocking call stalls everything.
+  CPU-bound, pure Python          ProcessPoolExecutor      Each process has its own interpreter and
+                                                            GIL, so cores run in parallel.
+  CPU-bound, numeric arrays       NumPy / vectorise first  Often 10-100x faster before any
+                                                            parallelism; NumPy releases the GIL.
+  Mixed: fetch then crunch        asyncio or threads for   Combine: loop.run_in_executor or
+                                  I/O, a process pool for  executor.submit from the I/O side.
+                                  the CPU step
+  Many tiny tasks (microseconds)  Batch them, or stay      Scheduling and pickling overhead is larger
+                                  sequential               than the work. Send chunks, not items.
+
+Step 4. Check the costs before committing.
+  - Processes: start-up time, and every argument and result is pickled.
+    Worth it when each task takes at least tens of milliseconds.
+  - Threads: shared data needs locks; races are intermittent and hard to test.
+  - asyncio: "async all the way down"; mixing in blocking calls defeats it.
+  - Limit concurrency (max_workers, Semaphore) so you do not overload the
+    other side or run out of sockets or memory.
+
+Step 5. Measure again with the real workload and keep the simplest version
+that meets the target.
+
+Note: free-threaded Python builds (3.13t and later) can run threads on several
+cores at once. On the standard build, the table above holds.

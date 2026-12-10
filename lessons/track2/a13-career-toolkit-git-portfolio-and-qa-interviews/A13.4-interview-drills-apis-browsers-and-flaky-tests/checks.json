@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "pick",
+    "q": "The second response comes back with status 200, id \"7\" as text, and no due field. Which line reports it?",
+    "options": [
+      "`['status 200, expected 201', \"'id' is str\", \"missing field 'due'\"]`",
+      "`[\"'done' is str\", \"unexpected fields ['debug']\"]`",
+      "`['ok']`"
+    ],
+    "answer": 0,
+    "explain": "A contract check catches the wrong status, the wrong type and the missing field all at once, which a happy-path test would miss."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "A date test fails every evening between 19:00 and midnight in Toronto. What's the most likely cause?",
+    "options": [
+      "Python's datetime is unreliable after 19:00.",
+      "Local and UTC dates are mixed: in the evening, UTC is already the next day.",
+      "The CI servers are slower in the evening.",
+      "Someone runs a cron job at 19:00."
+    ],
+    "answer": 1,
+    "explain": "Toronto is UTC−5 in winter, so from 19:00 local time the UTC date has moved on. Inject the clock and compare in one time zone."
+  }
+}

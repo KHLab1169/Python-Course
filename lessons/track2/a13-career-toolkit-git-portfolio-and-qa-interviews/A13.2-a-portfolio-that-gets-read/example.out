@@ -1,0 +1,7 @@
+| module | coverage % | mutation score | run time |
+|---|---:|---:|---:|
+| pricing (pure functions) | 100 | 0.92 | 1.8 s |
+| csv parser | 94 | 0.81 | 3.1 s |
+| scheduler (time and I/O) | 72 | 0.55 | 6.4 s |
+
+Limitation to state in the README: scheduler (time and I/O) is the weakest area.

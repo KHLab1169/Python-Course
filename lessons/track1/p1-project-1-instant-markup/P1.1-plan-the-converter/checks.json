@@ -1,0 +1,26 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Why does the block generator yield one last block after the loop ends?",
+    "options": [
+      "Generators must always yield after a loop.",
+      "The final block has no blank line after it, so it would otherwise be lost.",
+      "To repeat the first block.",
+      "To add an empty block at the end."
+    ],
+    "answer": 1,
+    "explain": "Blocks are emitted when a blank line ends them. The text's last block is ended by the end of the input instead."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "With `import re`, what does `re.sub(r\"\\*(.+?)\\*\", r\"<em>\\1</em>\", \"*a* and *b*\")` give?",
+    "options": [
+      "`'<em>a and b</em>'`",
+      "`'<em>a* and *b</em>'`",
+      "`'*a* and *b*'`",
+      "`'<em>a</em> and <em>b</em>'`"
+    ],
+    "answer": 3,
+    "explain": "The lazy `.+?` stops at the first closing star, so each emphasis is separate. The greedy `.+` would swallow \" and \" into one."
+  }
+}

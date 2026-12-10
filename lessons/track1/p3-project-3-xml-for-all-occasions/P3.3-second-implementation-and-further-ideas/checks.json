@@ -1,0 +1,26 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "How does the SAX handler know each page's folder?",
+    "options": [
+      "It reads the folder from each page's attributes.",
+      "It scans the file twice.",
+      "It keeps a stack of folder names: push on `<directory>`, pop on `</directory>`.",
+      "SAX passes the full path to every handler."
+    ],
+    "answer": 2,
+    "explain": "The stack mirrors the current depth in the document, which gives each page its path."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why do links on pages inside `recipes/` start with `../`?",
+    "options": [
+      "It's required by HTML.",
+      "To hide the folder name.",
+      "`../` makes links open in a new tab.",
+      "They must climb back up one folder to reach pages at the top level."
+    ],
+    "answer": 3,
+    "explain": "Relative links are resolved from the current page's folder, so the menu must adjust for depth."
+  }
+}

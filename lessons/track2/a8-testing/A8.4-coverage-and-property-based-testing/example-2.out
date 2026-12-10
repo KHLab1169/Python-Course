@@ -1,0 +1,2 @@
+property failed; minimal example: (1, 2)
+after the fix: 200 generated cases pass

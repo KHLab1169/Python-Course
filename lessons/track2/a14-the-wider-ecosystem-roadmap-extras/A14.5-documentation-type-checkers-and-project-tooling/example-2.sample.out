@@ -1,0 +1,16 @@
+nox > Running session tests-3.11
+nox > pytest -q --doctest-modules
+42 passed in 1.31s
+nox > Session tests-3.11 was successful.
+nox > Running session tests-3.12
+...
+nox > Running session lint
+nox > ruff check .
+All checks passed!
+nox > mypy src
+Success: no issues found in 12 source files
+nox > Ran multiple sessions:
+nox > * tests-3.11: success
+nox > * tests-3.12: success
+nox > * tests-3.13: success
+nox > * lint: success

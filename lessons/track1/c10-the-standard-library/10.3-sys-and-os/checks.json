@@ -1,0 +1,16 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "With `sys.argv = [\"total.py\", \"4.50\", \"12\"]`, what is `sys.argv[1] + sys.argv[2]`?",
+    "options": ["`'4.5012'`", "`16.5`", "`ERROR: TypeError`", "`'16.50'`"],
+    "answer": 0,
+    "explain": "Command-line arguments are always strings, so `+` joins them. Convert with `float()` before doing arithmetic."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "With `from pathlib import Path`, what is `Path(\"data/feb.csv\").stem`?",
+    "options": ["`'feb.csv'`", "`'.csv'`", "`'feb'`", "`'data'`"],
+    "answer": 2,
+    "explain": "`stem` is the file name without its suffix. `suffix` is \".csv\" and `parent` is the folder."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Why does the example start a local test server?",
+    "options": [
+      "urllib only works with localhost.",
+      "So the program can be run repeatedly while developing, without depending on a real news site.",
+      "Local servers are faster to parse.",
+      "Real news sites forbid Python."
+    ],
+    "answer": 1,
+    "explain": "A local stand-in makes runs reproducible and offline, which is ideal for development and tests."
+  },
+  "example-2": {
+    "kind": "pick",
+    "q": "One feed contains broken XML. What is reported for it?",
+    "options": [
+      "`Empty feed: no items`",
+      "`Broken XML: could not read the feed (mismatched tag: line 1, column 33)`",
+      "`Good feed: ['All fine']`"
+    ],
+    "answer": 1,
+    "explain": "The ParseError is caught and reported with the feed's name, and the loop carries on with the next feed."
+  }
+}

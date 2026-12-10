@@ -1,0 +1,9 @@
+{
+  "bug": "from collections import defaultdict\n\n\ndef group_by_letter(words):\n    \"\"\"Group words by lower-case first letter, each group sorted case-insensitively.\"\"\"\n    groups = defaultdict(list)\n    for word in words:\n        if word:\n            groups[word[0]].append(word)\n    return {letter: sorted(groups[letter], key=str.lower) for letter in sorted(groups)}\n",
+  "bugLine": 9,
+  "mutants": [
+    "from collections import defaultdict\ndef group_by_letter(words):\n    g = defaultdict(list)\n    for w in words:\n        g[w[0]].append(w)\n    return dict(g)\n",
+    "from collections import defaultdict\ndef group_by_letter(words):\n    g = defaultdict(list)\n    for w in words:\n        if w:\n            g[w[0].lower()].append(w)\n    return g\n",
+    "from collections import defaultdict\n\n\ndef group_by_letter(words):\n    \"\"\"Group words by lower-case first letter, each group sorted case-insensitively.\"\"\"\n    groups = defaultdict(list)\n    for word in words:\n        if word:\n            groups[word[0]].append(word)\n    return {letter: sorted(groups[letter], key=str.lower) for letter in sorted(groups)}\n"
+  ]
+}

@@ -1,0 +1,9 @@
+>>> import math
+>>> math.__name__
+'math'
+>>> [name for name in dir(math) if name.startswith("is")]
+['isclose', 'isfinite', 'isinf', 'isnan', 'isqrt']
+>>> print(math.isqrt.__doc__)
+Return the integer part of the square root of the input.
+>>> math.isqrt(20)
+4

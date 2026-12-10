@@ -1,0 +1,36 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 2,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print('2026', '10', '31', sep='-')",
+      "options": ["Loading", "2026-10-31", "2026-9-31", "'2026-10-31'"],
+      "answer": 1,
+      "explain": "It prints 2026-10-31. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 7,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(m.floor(3.7))",
+      "options": ["3", "4", "-3", "2"],
+      "answer": 0,
+      "explain": "It prints 3. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "predict",
+    "q": "`print(\"Loading\", end=\"\")` is followed by three `print(\".\", end=\"\")` calls and then `print(\" done\")`. What line appears?",
+    "options": ["`Loading... done`", "`Loading . . . done`", "`Loading`", "`. done`"],
+    "answer": 0,
+    "explain": "`end=\"\"` replaces the usual newline with nothing, so everything stays on one line until the final print ends it."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "After `from math import sqrt as square_root`, which call works?",
+    "options": ["`square_root(50)`", "`math.square_root(50)`", "`math.sqrt(50)`", "`sqrt(50)`"],
+    "answer": 0,
+    "explain": "`as` gives the imported function a new name in your file. Only that name exists; neither `sqrt` nor `math` was imported."
+  }
+}

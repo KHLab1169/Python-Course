@@ -1,0 +1,14 @@
+{
+  "id": "s3",
+  "n": "S3",
+  "title": "Secrets and dependency auditor",
+  "repo": "repo-auditor",
+  "goal": "Stop leaked passwords and API keys from reaching your repositories, and flag dependencies with known vulnerabilities, as a command-line tool, a pre-commit hook and a CI step.",
+  "resources": [
+    ["OSV API", "https://google.github.io/osv.dev/api/"],
+    ["pre-commit", "https://pre-commit.com/"],
+    ["Gitleaks (reference tool)", "https://github.com/gitleaks/gitleaks"],
+    ["subprocess", "https://docs.python.org/3/library/subprocess.html"]
+  ],
+  "lessons": ["S3.1", "S3.2", "S3.3", "S3.4"]
+}

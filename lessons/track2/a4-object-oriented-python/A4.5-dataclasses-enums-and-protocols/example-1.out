@@ -1,0 +1,5 @@
+Task(priority=1, title='fix outage', tags=['urgent'])
+True - titles are excluded from comparison
+ValueError: priority must be 1-5, got 9
+FrozenInstanceError: cannot assign to field 'x'
+Point(x=5, y=2) Point(x=1, y=2) {Point(x=1, y=2)}

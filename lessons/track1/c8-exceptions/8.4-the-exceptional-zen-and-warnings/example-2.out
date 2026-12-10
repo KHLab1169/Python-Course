@@ -1,0 +1,4 @@
+DeprecationWarning: area_old() is deprecated, use area() instead
+12
+12
+now an error: area_old() is deprecated, use area() instead

@@ -1,0 +1,9 @@
+{
+  "bug": "def speedup(p, s):\n    \"\"\"Whole-program speed-up when a fraction p of the time gets s times faster.\"\"\"\n    if not 0 < p <= 1 or s <= 0:\n        raise ValueError(\"p must be between 0 and 1, and s positive\")\n    return 1 / ((1 - p) + p / s)\n\n\ndef worth_it(p, s, goal):\n    return speedup(p, s) >= goal\n\n\ndef best_possible(p):\n    \"\"\"The limit as s grows without bound.\"\"\"\n    return float(\"inf\") if p == 1 else 1 / (1 - p)\n",
+  "bugLine": 3,
+  "mutants": [
+    "def speedup(p, s):\n    if not 0 <= p <= 1 or s <= 0:\n        raise ValueError(\"bad input\")\n    return 1 / (1 - p + p * s)\n\n\ndef worth_it(p, s, goal):\n    return speedup(p, s) >= goal\n\n\ndef best_possible(p):\n    return float(\"inf\") if p == 1 else 1 / (1 - p)\n",
+    "def speedup(p, s):\n    return 1 / ((1 - p) + p / s)\n\n\ndef worth_it(p, s, goal):\n    return speedup(p, s) >= goal\n\n\ndef best_possible(p):\n    return float(\"inf\") if p == 1 else 1 / (1 - p)\n",
+    "def speedup(p, s):\n    if not 0 <= p <= 1 or s <= 0:\n        raise ValueError(\"bad input\")\n    return 1 / ((1 - p) + p / s)\n\n\ndef worth_it(p, s, goal):\n    return speedup(p, s) > goal\n\n\ndef best_possible(p):\n    return float(\"inf\") if p == 1 else 1 / (1 - p)\n"
+  ]
+}

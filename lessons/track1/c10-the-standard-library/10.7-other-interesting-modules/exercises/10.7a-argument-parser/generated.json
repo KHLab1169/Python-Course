@@ -1,0 +1,4 @@
+{
+  "bug": "import argparse\n\nparser = argparse.ArgumentParser(description=\"Greet someone by name.\")\nparser.add_argument(\"name\", help=\"the person to greet\")\nparser.add_argument(\"--shout\", action=\"store_true\", help=\"greet in capital letters\")\nargs = parser.parse_args()\n\nmessage = f\"Hello, {args.name}!\"\nif args.shout:\n    message = message.lower()\nprint(message)\n\n# Sample runs:\n# $ python greet.py Ada            -> Hello, Ada!\n# $ python greet.py Ada --shout    -> HELLO, ADA!\n# $ python greet.py                -> an error saying name is required\n",
+  "bugLine": 10
+}

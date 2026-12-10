@@ -1,0 +1,12 @@
+>>> name, score = "Mina", 87.456
+>>> f"{name} scored {score:.1f}"
+'Mina scored 87.5'
+>>> "{} scored {:.1f}".format(name, score)
+'Mina scored 87.5'
+>>> "{n} scored {s:.1f}".format(n=name, s=score)
+'Mina scored 87.5'
+>>> "%s scored %.1f" % (name, score)
+'Mina scored 87.5'
+>>> template = "Dear {who}, your order {num} has shipped."
+>>> template.format(who="Ada", num=1042)
+'Dear Ada, your order 1042 has shipped.'

@@ -1,0 +1,6 @@
+# Write each file after a marker line, for example:
+# --- shapes/__init__.py ---
+# --- shapes/circle.py ---     def area(radius): ...
+# --- shapes/square.py ---     def area(side): ...
+# --- use_shapes.py ---        import from the package and print some areas
+# (The last file is the one that runs.)

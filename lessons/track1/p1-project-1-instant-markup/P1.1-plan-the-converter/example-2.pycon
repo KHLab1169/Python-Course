@@ -1,0 +1,9 @@
+>>> import html, re
+>>> raw = "Fish & chips cost *less* than <5 dollars"
+>>> safe = html.escape(raw)
+>>> safe
+'Fish &amp; chips cost *less* than &lt;5 dollars'
+>>> re.sub(r"\*(.+?)\*", r"<em>\1</em>", safe)
+'Fish &amp; chips cost <em>less</em> than &lt;5 dollars'
+>>> re.sub(r"\*(.+)\*", r"<em>\1</em>", "*a* and *b*")
+'<em>a* and *b</em>'

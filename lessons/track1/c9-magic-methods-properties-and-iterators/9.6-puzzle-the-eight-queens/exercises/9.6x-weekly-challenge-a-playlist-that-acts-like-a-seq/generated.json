@@ -1,0 +1,9 @@
+{
+  "bug": "class Playlist:\n    def __init__(self, songs):\n        self.songs = list(songs)\n\n    def __len__(self):\n        return len(self.songs)\n\n    def __getitem__(self, index):\n        return self.songs[index][0]\n\n    def __iter__(self):\n        for title, seconds in self.songs:\n            yield title\n\n    @property\n    def duration(self):\n        total = sum(seconds for title, seconds in self.songs)\n        return f\"{total / 60}:{total % 60:02d}\"\n",
+  "bugLine": 18,
+  "mutants": [
+    "class Playlist:\n    def __init__(self, songs):\n        self.songs = list(songs)\n    def __len__(self):\n        return len(self.songs)\n    def __getitem__(self, i):\n        return self.songs[i][0]\n    def __iter__(self):\n        for t, s in self.songs:\n            yield t\n    @property\n    def duration(self):\n        total = sum(s for t, s in self.songs)\n        return f\"{total // 60}:{total % 60}\"\n",
+    "class Playlist:\n    def __init__(self, songs):\n        self.songs = list(songs)\n        self.it = iter([t for t, s in self.songs])\n    def __len__(self):\n        return len(self.songs)\n    def __getitem__(self, i):\n        return self.songs[i][0]\n    def __iter__(self):\n        return self.it\n    @property\n    def duration(self):\n        total = sum(s for t, s in self.songs)\n        return f\"{total // 60}:{total % 60:02d}\"\n",
+    "class Playlist:\n    def __init__(self, songs):\n        self.songs = list(songs)\n\n    def __len__(self):\n        return len(self.songs)\n\n    def __getitem__(self, index):\n        return self.songs[index][0]\n\n    def __iter__(self):\n        for title, seconds in self.songs:\n            yield title\n\n    @property\n    def duration(self):\n        total = sum(seconds for title, seconds in self.songs)\n        return f\"{total / 60}:{total % 60:02d}\"\n"
+  ]
+}

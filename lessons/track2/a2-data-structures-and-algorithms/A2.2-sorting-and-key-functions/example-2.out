@@ -1,0 +1,3 @@
+['Ben', 'Ada', 'Dee', 'Eve', 'Cy']
+[('Ada', 'eng', 70), ('Ben', 'eng', 70)]
+[('Eve', 'eng', 55), ('Ada', 'eng', 70), ('Ben', 'eng', 70), ('Cy', 'sales', 50), ('Dee', 'sales', 65)]

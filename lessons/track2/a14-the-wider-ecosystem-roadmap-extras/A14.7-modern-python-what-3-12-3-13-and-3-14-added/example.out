@@ -1,0 +1,5 @@
+str -> <p>Hello <img src=x onerror=alert(1)>!</p>
+is a Template: True | text: ('<p>Hello ', '!</p>') | values: ('<img src=x onerror=alert(1)>',)
+  text  '<p>Hello '
+  value '<img src=x onerror=alert(1)>' from the expression name
+  text  '!</p>'

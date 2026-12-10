@@ -1,0 +1,14 @@
+{
+  "id": "i3",
+  "n": "I3",
+  "title": "Test-writing agent",
+  "repo": "testpilot-agent",
+  "goal": "An agent that reads a Python module, writes pytest tests, runs them, reads failures and coverage, and keeps improving until it reaches a target or a limit.",
+  "resources": [
+    ["Tool use with Claude", "https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview"],
+    ["coverage.py", "https://coverage.readthedocs.io/"],
+    ["ast", "https://docs.python.org/3/library/ast.html"],
+    ["subprocess", "https://docs.python.org/3/library/subprocess.html"]
+  ],
+  "lessons": ["I3.1", "I3.2", "I3.3", "I3.4"]
+}

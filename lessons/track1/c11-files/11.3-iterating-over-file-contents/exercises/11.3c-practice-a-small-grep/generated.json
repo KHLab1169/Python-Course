@@ -1,0 +1,9 @@
+{
+  "bug": "def grep(path, word):\n    \"\"\"Return 'n: line' for each line containing word, case-insensitively.\"\"\"\n    word = word\n    matches = []\n    with open(path, encoding=\"utf-8\") as f:\n        for number, line in enumerate(f, start=1):\n            if word in line.lower():\n                matches.append(f\"{number}: {line.rstrip(chr(10))}\")\n    return matches\n",
+  "bugLine": 3,
+  "mutants": [
+    "def grep(path, word):\n    out = []\n    with open(path, encoding=\"utf-8\") as f:\n        for n, line in enumerate(f, start=1):\n            if word in line:\n                out.append(f\"{n}: {line.rstrip()}\")\n    return out\n",
+    "def grep(path, word):\n    try:\n        with open(path, encoding=\"utf-8\") as f:\n            return [f\"{n}: {l.rstrip()}\" for n, l in enumerate(f, start=1) if word.lower() in l.lower()]\n    except FileNotFoundError:\n        return []\n",
+    "def grep(path, word):\n    \"\"\"Return 'n: line' for each line containing word, case-insensitively.\"\"\"\n    word = word\n    matches = []\n    with open(path, encoding=\"utf-8\") as f:\n        for number, line in enumerate(f, start=1):\n            if word in line.lower():\n                matches.append(f\"{number}: {line.rstrip(chr(10))}\")\n    return matches\n"
+  ]
+}

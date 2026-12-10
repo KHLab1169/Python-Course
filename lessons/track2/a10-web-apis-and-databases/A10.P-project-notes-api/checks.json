@@ -1,0 +1,21 @@
+{
+  "example-1": {
+    "kind": "pick",
+    "q": "Ben requests Ada's private note. What status does he get?",
+    "options": ["`404 another user gets not found`", "`401 no token`", "`200 owner reads it`"],
+    "answer": 0,
+    "explain": "Returning 404 instead of 403 means Ben can't even learn that the note exists."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why are \"no token\", \"forged token\" and \"someone else's note\" tested deliberately?",
+    "options": [
+      "They're exactly what attackers try, so each access rule needs its own test.",
+      "They make the test suite faster.",
+      "pytest requires negative tests.",
+      "They are the most common user mistakes."
+    ],
+    "answer": 0,
+    "explain": "Security rules that aren't tested tend to break silently. A table of every rule with its reason keeps them visible."
+  }
+}

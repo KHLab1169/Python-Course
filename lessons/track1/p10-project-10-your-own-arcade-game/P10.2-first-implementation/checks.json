@@ -1,0 +1,26 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "A falling rock's bottom edge sits exactly at the player's top edge. Does `colliderect` report a hit?",
+    "options": [
+      "Only if the rock is moving.",
+      "It raises an error.",
+      "No: rectangles that merely touch don't count as colliding.",
+      "Yes: touching counts as a collision."
+    ],
+    "answer": 2,
+    "explain": "Rect collision requires overlap. That boundary matters when tuning how forgiving a game feels."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why does the scripted game use a fixed random seed?",
+    "options": [
+      "To make rocks fall faster.",
+      "pygame requires a seed.",
+      "To make the game harder.",
+      "The same rocks fall every time, so each run is reproducible and testable."
+    ],
+    "answer": 3,
+    "explain": "Determinism turns a game into something you can test: same inputs, same results."
+  }
+}

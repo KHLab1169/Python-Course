@@ -1,0 +1,26 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "A task's CPU time is far below its wall-clock time. What kind of task is it?",
+    "options": [
+      "Broken: it should be restarted.",
+      "Memory-bound: add more RAM.",
+      "I/O-bound: threads or asyncio will help.",
+      "CPU-bound: use processes."
+    ],
+    "answer": 2,
+    "explain": "Low CPU use means the task is mostly waiting. CPU-bound work keeps the processor busy and needs processes for parallelism."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "How does async code run a blocking library call without freezing the event loop?",
+    "options": [
+      "By calling the function directly inside `async def`.",
+      "By wrapping it in `asyncio.sleep(0)`.",
+      "With `await asyncio.to_thread(func, ...)` or `loop.run_in_executor`.",
+      "By marking the function `async`."
+    ],
+    "answer": 2,
+    "explain": "The blocking call runs in a worker thread, and the event loop awaits its result while serving other tasks."
+  }
+}

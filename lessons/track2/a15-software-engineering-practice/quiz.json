@@ -1,0 +1,157 @@
+[
+  {
+    "id": "a15-01",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Which join keeps customers who have no orders?",
+    "code": "",
+    "options": ["LEFT JOIN from customers to orders", "INNER JOIN", "JOIN with a WHERE clause", "CROSS JOIN"],
+    "answer": [0],
+    "explain": "A LEFT JOIN keeps every row of the left table and fills the missing right-hand columns with NULL."
+  },
+  {
+    "id": "a15-02",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does a transaction guarantee for a money transfer?",
+    "code": "",
+    "options": [
+      "Both updates happen or neither does",
+      "The transfer is faster",
+      "The tables are backed up",
+      "Nobody else can read the database"
+    ],
+    "answer": [0],
+    "explain": "Atomicity: if anything fails before the commit, the database rolls back to how it was."
+  },
+  {
+    "id": "a15-03",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "A query filters on a column of a table with ten million rows. What usually makes it fast?",
+    "code": "",
+    "options": ["An index on that column", "SELECT *", "A bigger LIMIT", "Running it twice"],
+    "answer": [0],
+    "explain": "An index lets the database jump to matching rows instead of scanning the whole table, at the cost of slightly slower writes."
+  },
+  {
+    "id": "a15-04",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "How should a web application store passwords?",
+    "code": "",
+    "options": [
+      "As a salted hash from a deliberately slow function such as Argon2, scrypt or PBKDF2",
+      "Encrypted, so support can read them",
+      "As plain SHA-256",
+      "In a cookie"
+    ],
+    "answer": [0],
+    "explain": "A slow, salted hash makes each guess expensive and stops one cracked password revealing every user who chose it."
+  },
+  {
+    "id": "a15-05",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "A signed token's payload is changed by the user. What happens when the server reads it?",
+    "code": "",
+    "options": [
+      "The signature no longer matches, so the server rejects it",
+      "The server accepts the new payload",
+      "The token becomes encrypted",
+      "The expiry is extended"
+    ],
+    "answer": [0],
+    "explain": "The signature is computed from the body with a secret only the server knows; any change breaks it."
+  },
+  {
+    "id": "a15-06",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Where do you start reading a Python traceback?",
+    "code": "",
+    "options": [
+      "At the bottom: the error type and message, then the frame just above",
+      "At the top, always",
+      "In the middle",
+      "Only the file names matter"
+    ],
+    "answer": [0],
+    "explain": "The last line says what went wrong and the frame above it says where; earlier frames show how the program got there."
+  },
+  {
+    "id": "a15-07",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "A bug appeared somewhere in the last 1,000 commits. About how many builds does git bisect need?",
+    "code": "",
+    "options": ["10", "100", "500", "1,000"],
+    "answer": [0],
+    "explain": "Each test halves the range, and 2 to the power 10 is 1,024."
+  },
+  {
+    "id": "a15-08",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Why read configuration from environment variables?",
+    "code": "",
+    "options": [
+      "The same code and image run everywhere; only the settings differ, and secrets stay out of the repository",
+      "They are faster than files",
+      "Python requires it",
+      "They are encrypted automatically"
+    ],
+    "answer": [0],
+    "explain": "This is the Twelve-Factor config rule: strict separation of config from code."
+  },
+  {
+    "id": "a15-09",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "In a Dockerfile, why copy requirements.txt and install before copying the rest of the code?",
+    "code": "",
+    "options": [
+      "The dependency layer is cached, so code changes rebuild in seconds",
+      "It makes the image smaller",
+      "Docker requires that order",
+      "It hides the code"
+    ],
+    "answer": [0],
+    "explain": "Layers are rebuilt from the first changed step onwards, so put what changes least first."
+  },
+  {
+    "id": "a15-10",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Which review comment is most useful to the author?",
+    "code": "",
+    "options": [
+      "blocking: this divides by zero when the team has no hours; return [] or raise a clear error",
+      "This is wrong.",
+      "I would never write it like this.",
+      "LGTM (without reading it)"
+    ],
+    "answer": [0],
+    "explain": "Good comments say what happens, why it matters, how serious it is and what would fix it."
+  },
+  {
+    "id": "a15-11",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "A cache has a 90% hit rate. What share of reads still reach the database?",
+    "code": "",
+    "options": ["10%", "90%", "50%", "0%"],
+    "answer": [0],
+    "explain": "Only the misses go to the database, which is why hit rate is the number to watch."
+  },
+  {
+    "id": "a15-12",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "A service gets 8.6 million requests a day. Roughly how many per second on average?",
+    "code": "",
+    "options": ["100", "10", "1,000", "10,000"],
+    "answer": [0],
+    "explain": "A day has 86,400 seconds, so 8.64 million a day is 100 a second; the peak may be several times higher."
+  }
+]

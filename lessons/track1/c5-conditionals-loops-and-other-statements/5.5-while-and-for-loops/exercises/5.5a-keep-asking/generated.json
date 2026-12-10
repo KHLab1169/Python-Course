@@ -1,0 +1,4 @@
+{
+  "bug": "secret = 'open sesame'\nattempts = 0\nguess = ''                      # a starting value so the loop condition can be checked\n\n# Keep looping while the guess is wrong\nwhile guess != secret:\n    guess = input('Password: ')\n    attempts += 2\n\nprint('Welcome! That took', attempts, 'attempt(s).')\n\n# Sample run:\n# Password: abc\n# Password: open sesame\n# Welcome! That took 2 attempt(s).\n",
+  "bugLine": 8
+}

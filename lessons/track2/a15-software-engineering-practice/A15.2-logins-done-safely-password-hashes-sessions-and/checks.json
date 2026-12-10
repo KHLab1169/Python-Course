@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Why does the fast, unsalted hash let one guess crack both ada and grace?",
+    "options": [
+      "SHA-256 can be reversed.",
+      "Their usernames are similar.",
+      "The hashes were cut to 12 characters.",
+      "Equal passwords give equal hashes, so one computed hash matches every user who chose that password."
+    ],
+    "answer": 3,
+    "explain": "Without a salt the hash depends only on the password. A random salt per user makes the stored values differ, so each user must be attacked separately."
+  },
+  "example-2": {
+    "kind": "predict",
+    "q": "The body is changed to role admin but the old signature is kept. What does the last line print?",
+    "options": [
+      "`forged body with the old signature accepted? False`",
+      "It raises an error",
+      "`forged body with the old signature accepted? True`"
+    ],
+    "answer": 0,
+    "explain": "The signature is an HMAC of the body with the server's secret. A different body needs a different signature, which cannot be made without the secret."
+  }
+}

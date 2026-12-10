@@ -1,0 +1,16 @@
+{
+  "example-1": {
+    "kind": "predict",
+    "q": "`b.club = \"Go\"` is set on one member, while the class attribute `club` is \"Chess\". What does the second line show for `a.club, b.club, Member.club`?",
+    "options": ["`Chess Go Go`", "`Go Go Chess`", "`Go Go Go`", "`Chess Go Chess`"],
+    "answer": 3,
+    "explain": "Assigning through an instance creates an attribute on that instance only, hiding the shared class attribute for `b`."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What is the actual attribute name behind `self.__calibration` in class `Thermostat`?",
+    "options": ["`_Thermostat__calibration`", "`_calibration`", "`calibration`", "`__calibration`"],
+    "answer": 0,
+    "explain": "Double-underscore names are mangled with the class name to avoid clashes in subclasses. It isn't truly private; it's renamed."
+  }
+}

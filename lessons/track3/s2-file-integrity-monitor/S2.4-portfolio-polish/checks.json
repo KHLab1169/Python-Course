@@ -1,0 +1,26 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Why is the mode-change test skipped on Windows?",
+    "options": [
+      "pytest can't run on Windows.",
+      "Windows doesn't have Unix permission bits.",
+      "tmp_path doesn't exist on Windows.",
+      "Windows files can't change."
+    ],
+    "answer": 1,
+    "explain": "`pytest.mark.skipif` keeps the suite honest across platforms without failing tests that can't apply."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "How do meaningful exit codes help when the scan runs from cron?",
+    "options": [
+      "cron ignores exit codes.",
+      "They make the scan faster.",
+      "They hide errors.",
+      "cron can be set to mail only when the scan reports changes."
+    ],
+    "answer": 3,
+    "explain": "Composable tools signal results through exit codes, so schedulers and scripts can react."
+  }
+}

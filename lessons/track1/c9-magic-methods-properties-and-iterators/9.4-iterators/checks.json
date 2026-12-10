@@ -1,0 +1,36 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 20,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(list(PowersOfTwo(20)))",
+      "options": ["[16, 8, 4, 2, 1]", "[1, 2, 4, 8]", "(1, 2, 4, 8, 16)", "[1, 2, 4, 8, 16]"],
+      "answer": 3,
+      "explain": "It prints [1, 2, 4, 8, 16]. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 22,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(next(numbers), next(numbers))",
+      "options": ["11 20", "10 21", "10 20", "'10 20'"],
+      "answer": 2,
+      "explain": "It prints 10 20. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "With `it = iter([1, 2])`, what does `next(it); next(it); next(it, \"done\")` give?",
+    "options": ["`'done'`", "`None`", "`ERROR: StopIteration`", "`2`"],
+    "answer": 0,
+    "explain": "The iterator is exhausted after two values. With a default, `next` returns it instead of raising StopIteration."
+  },
+  "example-2": {
+    "kind": "predict",
+    "q": "The Fibonacci loop breaks after printing 89, when it reaches 144. What does `next(fib)` give afterwards?",
+    "options": ["`next after the loop: 233`", "`next after the loop: 0`", "`next after the loop: 144`"],
+    "answer": 0,
+    "explain": "The iterator keeps its state. The loop already took 144 (the value that triggered `break`), so the next value is 233."
+  }
+}

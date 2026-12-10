@@ -1,0 +1,4 @@
+{
+  "bug": "v = float(input())\nprint(f\"{v:<15,.2f}\")\n",
+  "bugLine": 1
+}

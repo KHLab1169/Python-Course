@@ -1,0 +1,20 @@
+# Bowling score
+
+TDD the full ten-pin scoring and commit after every cycle.
+
+## Hints
+
+- Represent the game as a flat list of rolls and score it frame by frame. Start with the gutter game (all zeros) and all ones.
+- Keep an index into the rolls. A spare adds the next roll as a bonus and moves the index forward 2; a strike adds the next two rolls and moves it forward 1.
+- Loop exactly 10 times, once per frame. The extra rolls in the tenth frame are only read as bonuses, never scored as frames of their own.
+
+## Explanation
+
+Looping over frames instead of rolls is the key: the bonus rolls in the tenth frame are counted once, through the strike or spare that earned them. Moving the index forward 1 after a strike and 2 otherwise handles every case without special code for the last frame. A common bug is looping over every roll, which double-counts the tenth-frame bonuses and gives 330 for a perfect game.
+
+## Checklist
+
+- TDD the full ten-pin scoring and commit after every cycle
+- It runs from a fresh start without errors
+- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
+- The code is split into functions with clear names, and has no leftover debug prints

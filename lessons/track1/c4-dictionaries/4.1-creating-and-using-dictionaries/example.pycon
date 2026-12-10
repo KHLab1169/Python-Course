@@ -1,0 +1,17 @@
+>>> ages = {'Ana': 34, 'Ben': 28}
+>>> ages['Ana']
+34
+>>> ages['Cleo'] = 41
+>>> len(ages)
+3
+>>> 'Ben' in ages
+True
+>>> del ages['Ben']
+>>> ages
+{'Ana': 34, 'Cleo': 41}
+>>> ages['Zed']
+Traceback (most recent call last):
+  ...
+KeyError: 'Zed'
+>>> dict(name='Maya', city='Montreal')
+{'name': 'Maya', 'city': 'Montreal'}

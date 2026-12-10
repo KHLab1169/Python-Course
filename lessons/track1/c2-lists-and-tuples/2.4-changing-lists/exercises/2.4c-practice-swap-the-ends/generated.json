@@ -1,0 +1,4 @@
+{
+  "bug": "items = [input(), input(), input(), input()]\nitems[0] = items[-1]\nitems[-1] = items[0]\nprint(items)\n",
+  "bugLine": 2
+}

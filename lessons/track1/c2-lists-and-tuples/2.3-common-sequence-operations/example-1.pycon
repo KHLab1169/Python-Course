@@ -1,0 +1,11 @@
+>>> scores = [72, 88, 95, 61, 79]
+>>> 95 in scores, 100 in scores
+(True, False)
+>>> len(scores), min(scores), max(scores)
+(5, 61, 95)
+>>> sum(scores) / len(scores)
+79.0
+>>> "ss" in "Mississippi", "ss" in ["Mississippi"]
+(True, False)
+>>> "@" not in "ada.example.com"
+True

@@ -1,0 +1,4 @@
+{
+  "bug": "from collections import Counter\n\nwith open(\"text.txt\", \"w\") as f:\n    f.write(\"The cat sat. The cat ran!\\nA dog saw the cat, and the dog barked.\\n\")\n\ncounts = Counter()\nwith open(\"text.txt\") as f:\n    for line in f:\n        words = [word.strip(\".,!?;:\\\"'\") for word in line.split()]\n        counts.update(word for word in words if word)\n\nfor word, times in counts.most_common(5):\n    print(f\"{word:6} {times}\")\n",
+  "bugLine": 9
+}

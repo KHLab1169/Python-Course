@@ -1,0 +1,36 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 18,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(shell.onecmd(\"exit\"))",
+      "options": ["False", "'True'", "True", "None"],
+      "answer": 2,
+      "explain": "It prints True. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "How does `cmd.Cmd` turn methods into commands?",
+    "options": [
+      "Every method becomes a command.",
+      "Commands must be registered with a decorator.",
+      "Commands are listed in a configuration file.",
+      "Every `do_name` method becomes a command called `name`, and its docstring becomes its help."
+    ],
+    "answer": 3,
+    "explain": "The naming convention gives a full shell with help and error replies for very little code."
+  },
+  "example-2": {
+    "kind": "pick",
+    "q": "A client asks for `../../etc/passwd`. What does the peer answer?",
+    "options": [
+      "`recipe.txt         OK             'scones'`",
+      "`../../etc/passwd   ACCESS_DENIED  ''`",
+      "`pie.txt            NOT_FOUND      ''`"
+    ],
+    "answer": 1,
+    "explain": "Paths outside the shared folder are refused with a distinct code, different from a file that simply doesn't exist."
+  }
+}

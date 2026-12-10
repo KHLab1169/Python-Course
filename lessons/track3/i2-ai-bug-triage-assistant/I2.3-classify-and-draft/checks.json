@@ -1,0 +1,37 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 16,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(f\"{err.error_count()} problems:\")",
+      "options": ["3 problems:", "4 problems:", "'3 problems:'"],
+      "answer": 0,
+      "explain": "It prints 3 problems:. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "What does the labeller return when the model's reply fails validation twice?",
+    "options": [
+      "A random component and severity.",
+      "The invalid reply as is.",
+      "It raises an exception that crashes the endpoint.",
+      "An explicit \"needs human triage\" result with the reasons."
+    ],
+    "answer": 3,
+    "explain": "Passing nonsense downstream is worse than admitting uncertainty. An explicit fallback keeps the system trustworthy."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why does the confusion matrix matter beyond the accuracy number?",
+    "options": [
+      "It shows which levels get mixed up and how far off the mistakes are; calling S1 \"S4\" is far worse than \"S2\".",
+      "It makes the accuracy higher.",
+      "It counts the number of reports.",
+      "It replaces the need for a test set."
+    ],
+    "answer": 0,
+    "explain": "Not all errors are equal. The matrix guides better label definitions where confusion is concentrated."
+  }
+}

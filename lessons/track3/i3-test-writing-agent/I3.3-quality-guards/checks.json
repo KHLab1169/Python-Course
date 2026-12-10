@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "pick",
+    "q": "A generated test contains only `assert True`. What does the checker decide?",
+    "options": [
+      "`REJECT test_always                no meaningful assertion`",
+      "`REJECT test_sleepy_but_real       forbidden call time.sleep`",
+      "`keep   test_total_adds_prices`"
+    ],
+    "answer": 0,
+    "explain": "A test that can't fail adds coverage without checking anything, so the `ast` checker rejects it."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "A suite has full line coverage, yet two mutants survive. What does that mean?",
+    "options": [
+      "The code has no bugs.",
+      "The mutants are broken.",
+      "Coverage was measured wrongly.",
+      "The tests run the code but don't check behaviour precisely enough, here the boundary at 50."
+    ],
+    "answer": 3,
+    "explain": "Mutation testing measures whether tests notice bugs. Boundary tests at 50 and 49 kill the surviving mutants."
+  }
+}

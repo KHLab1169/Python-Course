@@ -1,0 +1,40 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 5,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(f\"  could not read {text!r}\")",
+      "options": ["\"could not read 'abc'\"", "  could not read 'abc'", "45% -> 0.45"],
+      "answer": 1,
+      "explain": "It prints   could not read 'abc'. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 8,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(f\"  read {value}\")",
+      "options": ["  read 45.0", "read 46.0", "  finished with '45%'", "'read 45.0'"],
+      "answer": 0,
+      "explain": "It prints   read 45.0. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "pick",
+    "q": "For the input \"abc\", the `except` block returns 10. Which line is printed right before the caller prints that 10?",
+    "options": ["`  not a number, using 10`", "`  done with 'abc'`", "`  ok`"],
+    "answer": 1,
+    "explain": "`finally` runs on the way out, even after a `return` in the `except` block, so its message comes just before the caller prints 10."
+  },
+  "example-2": {
+    "kind": "pick",
+    "q": "`parse_price(\"free\")` raises a ValueError deep in the call chain, and only `checkout` catches it. What is the last line?",
+    "options": [
+      "`total $6.75`",
+      "`could not check out: could not convert string to float: 'free'`",
+      "`ValueError: could not convert string to float: 'free'`"
+    ],
+    "answer": 1,
+    "explain": "The exception travels up through `order_total` untouched and is handled in `checkout`, the level that knows what to tell the user."
+  }
+}

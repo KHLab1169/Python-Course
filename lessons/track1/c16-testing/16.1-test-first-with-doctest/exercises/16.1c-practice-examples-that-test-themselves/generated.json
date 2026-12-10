@@ -1,0 +1,9 @@
+{
+  "bug": "def slugify(title):\n    \"\"\"Turn a title into a slug.\n\n    >>> slugify(\"Hello, World!\")\n    'hello-world'\n    >>> slugify(\"Tea time\")\n    'tea time'\n    >>> slugify(\"!!!\")\n    ''\n    \"\"\"\n    words, current = [], \"\"\n    for ch in title.lower():\n        if ch.isalnum():\n            current += ch\n        elif current:\n            words.append(current)\n            current = \"\"\n    if current:\n        words.append(current)\n    return \"-\".join(words)\n",
+  "bugLine": 2,
+  "mutants": [
+    "def slugify(title):\n    \"\"\"Turn a title into a slug.\n\n    >>> slugify(\"Hello, World!\")\n    'hello-world'\n    >>> slugify(\"A b\")\n    'a-b'\n    >>> slugify(\"!!!\")\n    ''\n    \"\"\"\n    return \"-\".join(title.lower().split())\n",
+    "def slugify(title):\n    \"\"\"Turn a title into a slug.\n\n    >>> slugify(\"Hello, World!\")\n    'hello-world'\n    \"\"\"\n    words, current = [], \"\"\n    for ch in title.lower():\n        if ch.isalnum():\n            current += ch\n        elif current:\n            words.append(current)\n            current = \"\"\n    if current:\n        words.append(current)\n    return \"-\".join(words)\n",
+    "def slugify(title):\n    \"\"\"Turn a title into a slug.\n\n    >>> slugify(\"Hello, World!\")\n    'hello-world'\n    >>> slugify(\"Tea time\")\n    'tea time'\n    >>> slugify(\"!!!\")\n    ''\n    \"\"\"\n    words, current = [], \"\"\n    for ch in title.lower():\n        if ch.isalnum():\n            current += ch\n        elif current:\n            words.append(current)\n            current = \"\"\n    if current:\n        words.append(current)\n    return \"-\".join(words)\n"
+  ]
+}

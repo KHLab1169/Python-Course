@@ -1,0 +1,4 @@
+WARNING payroll: skipping Grace: no hours recorded
+INFO payroll: computed 1 of 2 rates
+{'Ada': 30.0}
+KeyError raised in hourly_rate(), on the line: return staff["pay"] / staff["hours"]

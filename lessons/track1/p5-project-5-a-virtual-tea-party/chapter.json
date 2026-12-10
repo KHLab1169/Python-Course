@@ -1,0 +1,9 @@
+{
+  "id": "p5",
+  "n": "P5",
+  "book": 24,
+  "title": "Project 5: A virtual tea party",
+  "goal": "Build a chat server that several people can join from their terminals. The book uses asyncore, which Python 3.12 removed, so this version uses asyncio.",
+  "resources": [["asyncio streams", "https://docs.python.org/3/library/asyncio-stream.html"]],
+  "lessons": ["P5.1", "P5.2", "P5.3"]
+}

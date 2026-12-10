@@ -1,0 +1,4 @@
+shifts/                -> shift_list()
+shifts/42/             -> shift_detail(pk=42)
+staff/ada-l/shifts/    -> staff_shifts(handle='ada-l')
+shifts/abc/            -> 404

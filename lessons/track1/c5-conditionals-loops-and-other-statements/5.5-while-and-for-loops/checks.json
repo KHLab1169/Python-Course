@@ -1,0 +1,20 @@
+{
+  "example-1": {
+    "kind": "predict",
+    "q": "A while loop multiplies a $1,000 balance by 1.05 each year until it has doubled. What does the first line say?",
+    "options": [
+      "`Doubled after 14 years: $1,979.93`",
+      "`Doubled after 15 years: $2,078.93`",
+      "`Doubled after 20 years: $2,653.30`"
+    ],
+    "answer": 1,
+    "explain": "At 5% per year, the balance first passes double in year 15. `while` suits this because the number of years isn't known in advance."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What does `list(range(10, 0, -3))` give?",
+    "options": ["`[10, 7, 4]`", "`[10, 7, 4, 1]`", "`[10, 7, 4, 1, -2]`", "`[]`"],
+    "answer": 1,
+    "explain": "The range starts at 10, steps by -3 and stops before reaching 0."
+  }
+}

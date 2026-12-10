@@ -1,0 +1,2 @@
+sleep(0.5) then click: fails 63 of 200 runs
+poll every 0.1 s up to 5 s: fails 0 of 200 runs, waits 0.46 s on average

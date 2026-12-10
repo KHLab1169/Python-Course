@@ -1,0 +1,13 @@
+logtool/
+├── pyproject.toml          metadata, dependencies, [project.scripts]
+├── README.md               what it does, install, usage, examples
+├── CHANGELOG.md            what changed in each version
+├── LICENSE
+├── .gitignore
+├── src/
+│   └── logtool/
+│       ├── __init__.py     public API: parse_line, summarize
+│       ├── parser.py       pure functions, easy to test
+│       └── cli.py          argparse only; calls into parser.py
+└── tests/
+    └── test_parser.py

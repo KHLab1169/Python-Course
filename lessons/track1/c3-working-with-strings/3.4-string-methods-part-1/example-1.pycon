@@ -1,0 +1,10 @@
+>>> line = "Ada Lovelace, 1815, London"
+>>> name, year, city = line.split(", ")
+>>> name.split()
+['Ada', 'Lovelace']
+>>> int(year) + 200
+2015
+>>> " | ".join([city.upper(), year, name])
+'LONDON | 1815 | Ada Lovelace'
+>>> "-".join("2026 11 20".split())
+'2026-11-20'

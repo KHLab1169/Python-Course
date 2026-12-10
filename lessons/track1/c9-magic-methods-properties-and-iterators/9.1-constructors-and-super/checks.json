@@ -1,0 +1,51 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 20,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(Timer(\"Pasta\", 600).describe())",
+      "options": ["Pasta: 600 s", "Tea: 60 s", "'Pasta: 600 s'", "Pasta: 601 s"],
+      "answer": 0,
+      "explain": "It prints Pasta: 600 s. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 21,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(EggTimer().describe())",
+      "options": [
+        "Eggs: 300 s, beeps 4 times",
+        "Pasta: 600 s",
+        "Eggs: 300 s, beeps 3 times",
+        "Eggs: 301 s, beeps 3 times"
+      ],
+      "answer": 2,
+      "explain": "It prints Eggs: 300 s, beeps 3 times. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "Why does `BrokenTimer().describe()` raise an AttributeError for `label`?",
+    "options": [
+      "`label` is a reserved word.",
+      "Its `__init__` replaced the parent's without calling `super().__init__()`, so `label` was never set.",
+      "`describe` is private.",
+      "Subclasses can't use attributes from the parent."
+    ],
+    "answer": 1,
+    "explain": "Defining `__init__` in a subclass replaces the parent's entirely. Call `super().__init__(...)` to keep the parent's setup."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why does `__repr__` use `type(self).__name__` rather than writing \"Book\"?",
+    "options": [
+      "`type()` is faster than a string.",
+      "So subclasses like Ebook show their own class name automatically.",
+      "`__repr__` can't contain literal text.",
+      "\"Book\" would cause a recursion error."
+    ],
+    "answer": 1,
+    "explain": "The same method then works correctly for every subclass, which can extend the text with `super().__repr__()`."
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "bug": "# --- textstats.py ---\n\"\"\"Small text statistics.\"\"\"\n\n\ndef word_count(text):\n    return len(text.split())\n\n\ndef longest_word(text):\n    words = text.split()\n    return max(words, key=len) if words else \"\"\n\n\nif __name__ != \"__main__\":\n    print(word_count(\"one two\"), longest_word(\"one three\"))\n\n# --- main.py ---\nimport textstats\n\ntext = \"the quick brown fox jumps\"\nprint(textstats.word_count(text))\nprint(textstats.longest_word(text))\n",
+  "bugLine": 14
+}

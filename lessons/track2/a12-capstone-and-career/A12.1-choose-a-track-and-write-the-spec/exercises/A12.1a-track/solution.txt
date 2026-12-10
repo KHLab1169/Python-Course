@@ -1,0 +1,28 @@
+The three tracks
+
+Web API service
+  What you build: an HTTP API with a database, auth, tests and a deployment.
+  Shows: backend design, data modelling, testing, CI, operations basics.
+  Good for: backend, platform and QA automation roles that test APIs.
+  Risk: scope creep (users, permissions, admin screens). Keep v1 small.
+
+Data analysis product
+  What you build: a reproducible analysis or a small dashboard on real data.
+  Shows: pandas, cleaning judgement, visual communication, writing.
+  Good for: data analyst, analytics engineer, research roles.
+  Risk: ending with a notebook of charts and no clear conclusion.
+
+Automation toolchain
+  What you build: a CLI or set of tools that removes a real manual task,
+  packaged and tested (for example: a test-report aggregator, a release
+  checklist bot, a log triage tool).
+  Shows: packaging, robust I/O, error handling, concurrency, users other than you.
+  Good for: QA automation, DevOps, internal tools, SDET roles.
+  Risk: hard to demo if the output is invisible; plan a demo early.
+
+Worked choice
+  Choice: Web API service, "Shelf", a reading-list API.
+  Why: most job postings I am targeting ask for REST APIs, SQL and CI.
+  Why not data analysis: less relevant to the roles I want.
+  Why not automation: strong option, but harder to show in two minutes;
+  I will reuse the idea as a stretch goal (a CLI client for Shelf).

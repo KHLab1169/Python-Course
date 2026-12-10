@@ -1,0 +1,50 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 28,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print([cls.__name__ for cls in EmailNotifier.__mro__])",
+      "options": [
+        "('EmailNotifier', 'Notifier', 'object')",
+        "['object', 'Notifier', 'EmailNotifier']",
+        "['EmailNotifier', 'Notifier', 'object']",
+        "['EmailNotifier', 'Notifier']"
+      ],
+      "answer": 2,
+      "explain": "It prints ['EmailNotifier', 'Notifier', 'object']. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 29,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(isinstance(SMSNotifier(\"x\"), Notifier))",
+      "options": ["'True'", "True", "False", "None"],
+      "answer": 1,
+      "explain": "It prints True. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "predict",
+    "q": "`UrgentEmail` inherits from `Email`, which inherits from the abstract `Notifier`. What is its MRO?",
+    "options": [
+      "`['UrgentEmail', 'Email', 'Notifier', 'ABC', 'object']`",
+      "`['UrgentEmail', 'Email', 'object']`",
+      "`['UrgentEmail', 'Notifier', 'Email', 'ABC', 'object']`"
+    ],
+    "answer": 0,
+    "explain": "The method resolution order lists where Python looks for attributes: the class, then its parents in order, ending with `object`."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "How does the report switch from CSV to JSON output?",
+    "options": [
+      "By subclassing the report for each format.",
+      "By assigning a different exporter object; the report delegates to whichever it has.",
+      "By passing a format string to every method.",
+      "By editing the report's `export` method."
+    ],
+    "answer": 1,
+    "explain": "Composition swaps behaviour at run time with one assignment, and a new format is one small class instead of a subclass per report type."
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 15,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(f\"step {step}: model says: {reply['text']}\")",
+      "options": [
+        "step 1: model calls add(19, 23) -> 42",
+        "step 2: model says: The answer is 43.",
+        "step 2: model says: The answer is 42.",
+        "step 3: model says: The answer is 42."
+      ],
+      "answer": 2,
+      "explain": "It prints step 2: model says: The answer is 42.. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 18,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(f\"step {step}: model calls {reply['tool']}{tuple(reply['args'].values())} -> {result}\")",
+      "options": [
+        "step 2: model calls add(19, 23) -> 42",
+        "'step 1: model calls add(19, 23) -> 42'",
+        "step 2: model says: The answer is 42.",
+        "step 1: model calls add(19, 23) -> 42"
+      ],
+      "answer": 3,
+      "explain": "It prints step 1: model calls add(19, 23) -> 42. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "pick",
+    "q": "The second step's `write_test` contains a syntax error. What is logged for it?",
+    "options": [
+      "`3 write_test saved`",
+      "`2 write_test ERROR SyntaxError line 1: invalid syntax`",
+      "`4 stop target 90% reached`"
+    ],
+    "answer": 1,
+    "explain": "Tool errors are returned to the model as results instead of crashing the loop, so the model can fix them on the next step."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why send a compact summary of pytest results instead of the full output?",
+    "options": [
+      "Summaries are required by pytest.",
+      "Full output contains secrets.",
+      "The model can't read pytest output.",
+      "It keeps the model's context short and focused on failures and missing lines."
+    ],
+    "answer": 3,
+    "explain": "Concise, structured feedback (counts, failure locations, uncovered lines) tells the model exactly what to do next."
+  }
+}

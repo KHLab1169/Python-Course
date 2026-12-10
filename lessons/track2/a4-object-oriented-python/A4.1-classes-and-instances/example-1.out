@@ -1,0 +1,4 @@
+bad: ['tea'] ['tea']
+good: ['tea'] []
+{'owner': 'ada', 'items': ['tea']} 0.13 0.13
+{'owner': 'ada', 'items': ['tea'], 'tax_rate': 0.05} 0.13 0.13

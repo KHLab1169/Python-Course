@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "What's the difference between WHERE and HAVING in a grouped query?",
+    "options": [
+      "HAVING filters rows before grouping.",
+      "WHERE only works with numbers.",
+      "They're interchangeable.",
+      "WHERE filters rows before grouping; HAVING filters groups after aggregation."
+    ],
+    "answer": 3,
+    "explain": "HAVING can refer to aggregates like `SUM(total)`, which don't exist until rows are grouped."
+  },
+  "example-2": {
+    "kind": "predict",
+    "q": "A transfer would make Ben's balance negative, which a CHECK constraint forbids. What do the balances show afterwards?",
+    "options": [
+      "`rolled back (CHECK constraint failed: balance >= 0) {'ada': 70, 'ben': 50}`",
+      "`ok {'ada': 120, 'ben': 0}`",
+      "`rolled back (CHECK constraint failed: balance >= 0) {'ada': 120, 'ben': 50}`"
+    ],
+    "answer": 0,
+    "explain": "The transaction rolled back both updates, so the credit to Ada was undone too and no money appeared from nowhere."
+  }
+}

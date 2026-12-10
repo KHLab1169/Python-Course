@@ -1,0 +1,16 @@
+>>> for thing in ["abc", [1, 2], {"a": 1, "b": 2}, range(10)]:
+...     print(type(thing).__name__, len(thing))
+...
+str 3
+list 2
+dict 2
+range 10
+>>> 3 + 4, "3" + "4", [3] + [4]
+(7, '34', [3, 4])
+>>> "hello".upper(), [3, 1, 2].copy()
+('HELLO', [3, 1, 2])
+>>> def first_and_last(seq):
+...     return seq[0], seq[-1]
+...
+>>> first_and_last("python"), first_and_last([10, 20, 30]), first_and_last((True, False))
+(('p', 'n'), (10, 30), (True, False))

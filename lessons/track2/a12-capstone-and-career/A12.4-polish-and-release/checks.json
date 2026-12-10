@@ -1,0 +1,26 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "With Conventional Commits, what does `feat!: ISO times in the shifts API` signal?",
+    "options": [
+      "A documentation change.",
+      "A chore that users don't see.",
+      "A bug fix.",
+      "A new feature with a breaking change, which calls for a major version bump."
+    ],
+    "answer": 3,
+    "explain": "The `!` marks a breaking change. Tools group commits by type to write release notes and choose the SemVer bump."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why follow your own README in a fresh clone before a release?",
+    "options": [
+      "To reset the git history.",
+      "It reveals steps your familiarity hides, like a missing environment variable or a forgotten setup step.",
+      "To make the repository larger.",
+      "GitHub requires it."
+    ],
+    "answer": 1,
+    "explain": "Every failure in the fresh clone is a fix to make before someone else hits it."
+  }
+}

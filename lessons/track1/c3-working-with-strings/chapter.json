@@ -1,0 +1,13 @@
+{
+  "id": "c3",
+  "n": "03",
+  "book": 3,
+  "title": "Working with strings",
+  "goal": "Format text cleanly and use the most useful string methods.",
+  "resources": [
+    ["String methods", "https://docs.python.org/3/library/stdtypes.html#string-methods"],
+    ["Format specification", "https://docs.python.org/3/library/string.html#formatspec"],
+    ["Input and output", "https://docs.python.org/3/tutorial/inputoutput.html"]
+  ],
+  "lessons": ["3.1", "3.2", "3.3", "3.4", "3.5"]
+}

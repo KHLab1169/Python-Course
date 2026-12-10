@@ -1,0 +1,14 @@
+{
+  "id": "s2",
+  "n": "S2",
+  "title": "File integrity monitor",
+  "repo": "integrity-guard",
+  "goal": "Detect unexpected changes to important files on your own machines by keeping a signed baseline of hashes and comparing against it, like a small version of Tripwire or AIDE.",
+  "resources": [
+    ["hashlib", "https://docs.python.org/3/library/hashlib.html"],
+    ["hmac", "https://docs.python.org/3/library/hmac.html"],
+    ["pathlib", "https://docs.python.org/3/library/pathlib.html"],
+    ["watchdog", "https://python-watchdog.readthedocs.io/"]
+  ],
+  "lessons": ["S2.1", "S2.2", "S2.3", "S2.4"]
+}

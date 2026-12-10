@@ -1,0 +1,19 @@
+>>> class Safe:
+...     opened = 0                    # one value shared by the whole class
+...     def __combination(self):      # two underscores: name is mangled
+...         return "12-34-56"
+...     def open(self):
+...         Safe.opened += 1
+...         return "Opened with " + self.__combination()
+...
+>>> s = Safe()
+>>> s.open()
+'Opened with 12-34-56'
+>>> Safe.opened
+1
+>>> s.__combination()
+Traceback (most recent call last):
+  ...
+AttributeError: 'Safe' object has no attribute '__combination'. Did you mean: '_Safe__combination'?
+>>> s._Safe__combination()
+'12-34-56'

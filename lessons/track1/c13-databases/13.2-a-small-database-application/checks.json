@@ -1,0 +1,21 @@
+{
+  "example-1": {
+    "kind": "pick",
+    "q": "Sales are summed with `GROUP BY shop`. Which line shows Montreal's total?",
+    "options": ["`  Montreal   152.00`", "`  Montreal    91.50`", "`  Toronto     60.50`"],
+    "answer": 1,
+    "explain": "`GROUP BY` produces one row per shop, with `SUM` adding up that shop's sales, so each shop gets a single total."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why does the menu use a dictionary of functions with `.get(choice, unknown)`?",
+    "options": [
+      "`get` caches query results.",
+      "Dictionaries run SQL faster.",
+      "It maps each choice to a function without a long if/elif chain, and the default handles unknown choices.",
+      "Functions can't be called from `if` statements."
+    ],
+    "answer": 2,
+    "explain": "Functions are values, so a dictionary can dispatch to them. Adding a menu entry is one new line."
+  }
+}

@@ -1,0 +1,5 @@
+<form action="/preview" method="post">
+  <textarea name="text">Fish &amp; chips &lt;today&gt;</textarea>
+  <button>Preview</button>
+</form>
+<p>You wrote 12 characters:</p><pre>&lt;b&gt;bold?&lt;/b&gt;</pre>

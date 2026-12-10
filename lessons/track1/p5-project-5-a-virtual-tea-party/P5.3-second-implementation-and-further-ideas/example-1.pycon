@@ -1,0 +1,10 @@
+>>> "/nick Captain Tea"[1:].partition(" ")
+('nick', ' ', 'Captain Tea')
+>>> "/who"[1:].partition(" ")
+('who', '', '')
+>>> line = "/join kitchen"
+>>> command, _, arg = line[1:].partition(" ")
+>>> command, arg
+('join', 'kitchen')
+>>> "hello everyone".startswith("/")
+False

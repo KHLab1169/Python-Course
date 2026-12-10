@@ -1,0 +1,11 @@
+{
+  "id": "a11",
+  "n": "A11",
+  "title": "Data with NumPy and pandas",
+  "goal": "Clean, reshape and visualise data, and report findings that someone else can rerun.",
+  "resources": [
+    ["NumPy basics", "https://numpy.org/doc/stable/user/absolute_beginners.html"],
+    ["pandas getting started", "https://pandas.pydata.org/docs/getting_started/index.html"]
+  ],
+  "lessons": ["A11.1", "A11.2", "A11.3", "A11.P"]
+}

@@ -1,0 +1,12 @@
+>>> import xml.etree.ElementTree as ET
+>>> xml = '<shelf><book year="2017">Python basics</book><book year="2024">Web apps</book></shelf>'
+>>> shelf = ET.fromstring(xml)
+>>> shelf.tag
+'shelf'
+>>> for book in shelf:
+...     print(book.get('year'), book.text)
+...
+2017 Python basics
+2024 Web apps
+>>> len(shelf.findall('book'))
+2

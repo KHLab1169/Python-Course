@@ -1,0 +1,8 @@
+about 65 words, roughly 0.5 minutes spoken
+SITUATION Regression testing took two testers three days before every release.
+TASK      Cut it to under a day without losing coverage of the risky flows.
+ACTION    Ranked 300 manual cases by risk and frequency
+          Automated the top 40 as API and browser tests in CI
+          Kept exploratory sessions for new features
+RESULT    Regression went from 3 days to half a day; releases moved from monthly to every two weeks.
+result has a number: True

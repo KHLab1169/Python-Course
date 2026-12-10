@@ -1,0 +1,26 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "What does `py3-none-any` in a wheel's file name mean?",
+    "options": [
+      "The wheel has no dependencies.",
+      "No Python version required.",
+      "Python 3 only on Linux.",
+      "Any Python 3, no compiled code, any operating system."
+    ],
+    "answer": 3,
+    "explain": "The tags record which interpreter, ABI and platform the wheel supports. Pure-Python packages work everywhere."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What kind of file is a wheel (`.whl`)?",
+    "options": [
+      "A Python script that installs the package.",
+      "A tar archive of the source code.",
+      "A compiled executable.",
+      "A ZIP archive with the package files and a `dist-info` folder of metadata."
+    ],
+    "answer": 3,
+    "explain": "Installing a wheel is mostly unzipping it into site-packages, which is why it's fast."
+  }
+}

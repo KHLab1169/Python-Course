@@ -1,0 +1,13 @@
+>>> letters = "abcdefgh"
+>>> letters[2:5]
+'cde'
+>>> letters[:3]
+'abc'
+>>> letters[5:]
+'fgh'
+>>> letters[::2]
+'aceg'
+>>> letters[::-1]
+'hgfedcba'
+>>> letters[-3:]
+'fgh'

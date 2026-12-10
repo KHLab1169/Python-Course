@@ -1,0 +1,3 @@
+21:30 in Toronto, compared in local time: False
+same moment in UTC: True
+test with a fixed clock, next day: True

@@ -1,0 +1,6 @@
+  read 45.0
+  finished with '45%'
+45% -> 0.45
+  could not read 'abc'
+  finished with 'abc'
+abc -> None

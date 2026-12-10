@@ -1,0 +1,3 @@
+['page0 (0.1s)', 'page1 (0.1s)', 'page2 (0.1s)'] ...
+never more than 3 at once: 3 | took about 3 rounds: True
+gave up on the slow page after 0.15 s

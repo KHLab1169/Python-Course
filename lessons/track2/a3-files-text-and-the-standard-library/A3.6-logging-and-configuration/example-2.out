@@ -1,0 +1,9 @@
+-- LOG_LEVEL=(unset)
+INFO app: started
+-- LOG_LEVEL=debug
+DEBUG app: details
+INFO app: started
+-- LOG_LEVEL=loud
+unknown LOG_LEVEL 'LOUD', using INFO
+INFO app: started
+this run's real LOG_LEVEL: (unset)

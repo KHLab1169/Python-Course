@@ -1,0 +1,6 @@
+1. Automate what is repeated, stable and high-risk (regression, smoke, API contracts, data checks); keep exploratory testing, usability and one-off checks manual. I start from risk and frequency, not from the UI.
+2. A fixture is reusable setup that pytest injects by name, with its own scope and cleanup after yield; setup copied into each test drifts and hides intent.
+3. Fake: a working lightweight version (an in-memory repository). Stub: returns canned answers. Mock: records calls so the test can assert how it was used. I prefer fakes and check outcomes; mocks only for interactions that are the point, like sending an email.
+4. Flaky means the result changes without a code change: timing, shared state, order dependence, environment, data. Confirm by rerunning, isolate, fix the cause; quarantine with an owner and a ticket if it cannot be fixed at once, never retry silently.
+5. POST with valid data and check 201, the response body against the schema and the Location header; then GET it back; then invalid input (400 or 422), duplicates (409), no auth (401), wrong user (403 or 404), and idempotency where it matters.
+6. Coverage shows what ran, not what was checked. I look at mutation score on critical code, defects that escaped to production, how fast the suite gives feedback, and the rate of false failures.

@@ -1,0 +1,4 @@
+{
+  "bug": "# greet.py -- run with:  python greet.py Ada\nimport sys\n\n\ndef main():\n    if len(sys.argv) <= 2:\n        print(\"usage: python greet.py NAME\")\n        sys.exit(1)  # a non-zero exit code tells the shell something went wrong\n    name = \" \".join(sys.argv[1:])\n    print(f\"Hello, {name}! Welcome to Python.\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+  "bugLine": 6
+}

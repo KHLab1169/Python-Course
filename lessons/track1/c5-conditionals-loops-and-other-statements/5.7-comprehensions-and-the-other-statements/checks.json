@@ -1,0 +1,21 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "What does `[x * x for x in range(6) if x % 2 == 0]` give?",
+    "options": ["`[1, 9, 25]`", "`[0, 4, 16]`", "`[0, 1, 4, 9, 16, 25]`", "`[4, 16]`"],
+    "answer": 1,
+    "explain": "The `if` keeps even numbers (0, 2, 4), and each is squared."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why use `ast.literal_eval` rather than `eval` to read `\"[1, 2, {'a': 3}]\"` from a file?",
+    "options": [
+      "`literal_eval` only accepts plain data and refuses anything that would run code.",
+      "`literal_eval` is faster.",
+      "`literal_eval` is the only one that can read lists.",
+      "`eval` can't read dictionaries."
+    ],
+    "answer": 0,
+    "explain": "`eval` runs any Python expression, so text from a file could delete files or worse. `literal_eval` parses numbers, strings, lists, dicts and similar, nothing else."
+  }
+}

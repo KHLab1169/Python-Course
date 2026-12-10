@@ -1,0 +1,3 @@
+mode change visible: -rw-r--r-- -> -rw-rw-rw-
+edit visible in size or mtime: False
+-> metadata alone is not enough; content needs a hash

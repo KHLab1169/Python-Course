@@ -1,0 +1,7 @@
+numeric columns: ['order_id', 'price']
+missing values per column: {'qty': 1, 'price': 1}
+ order_id     city  qty  revenue
+        1 Montréal  3.0     13.5
+        4   Québec  2.0     10.5
+        5  Toronto  4.0     24.0
+rows dropped: 2 | revenue: 48.0

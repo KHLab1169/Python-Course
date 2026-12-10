@@ -1,0 +1,21 @@
+{
+  "example-1": {
+    "kind": "predict",
+    "q": "overtime_pay(45, 2000) works 5 hours past the threshold of 40 at 1.5 times the rate. What is the last line?",
+    "options": ["`135000`", "`95000`", "`90000`"],
+    "answer": 1,
+    "explain": "40 hours at 2000 cents is 80000, and 5 overtime hours at 3000 cents is 15000, which makes 95000."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What does running nox add over running pytest, ruff and mypy directly in your own environment?",
+    "options": [
+      "nox formats the code automatically.",
+      "Each session runs in a fresh virtual environment, on each listed Python version, so missing dependencies and version-specific bugs show up.",
+      "nox makes the tests run faster.",
+      "nox replaces the need for tests."
+    ],
+    "answer": 1,
+    "explain": "Your own environment may have packages installed by hand that pyproject.toml forgot. Fresh environments per session and per version reproduce what CI and other developers will see."
+  }
+}

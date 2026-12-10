@@ -1,0 +1,41 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 6,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(a is b, a is c, a == c)",
+      "options": ["3 4 10 [20, 30, 40]", "False True True", "'True False False'", "True False False"],
+      "answer": 3,
+      "explain": "It prints True False False. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 15,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(grid)",
+      "options": [
+        "([1, 0, 0], [1, 0, 0])",
+        "[[1, 0, 0]]",
+        "[[1, 0, 0], [1, 0, 0]]",
+        "[1, 2, 3, 4] [1, 2, 3, 4] [1, 2, 3]"
+      ],
+      "answer": 2,
+      "explain": "It prints [[1, 0, 0], [1, 0, 0]]. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "What is `grid` after `grid = [[0] * 2] * 2; grid[0][0] = 9`?",
+    "options": ["`[[9, 0], [0, 0]]`", "`[[0, 0], [0, 0]]`", "`[[9, 9], [9, 9]]`", "`[[9, 0], [9, 0]]`"],
+    "answer": 3,
+    "explain": "`* 2` on the outer list repeats a reference to the same inner list. Build rows with a comprehension: `[[0] * 2 for _ in range(2)]`."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What is `middle` after `first, *middle, last = \"abcde\"`?",
+    "options": ["`('b', 'c', 'd')`", "`['a', 'b', 'c', 'd', 'e']`", "`'bcd'`", "`['b', 'c', 'd']`"],
+    "answer": 3,
+    "explain": "The starred name always collects into a list, even when unpacking a string."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Both loops find the same 5,000 duplicates. Why is the list version hundreds of times slower?",
+    "options": [
+      "Sets are written in C and lists are written in Python.",
+      "Lists use more memory than sets, and memory is slow.",
+      "`e in seen_list` scans the list item by item, so the loop does O(n) work for every email: O(n²) in total.",
+      "The list version appends, and append is O(n)."
+    ],
+    "answer": 2,
+    "explain": "Membership in a list is a linear scan, while a set hashes the value and jumps straight to it in O(1) on average. Inside a loop over n items, that is the difference between O(n²) and O(n)."
+  },
+  "example-2": {
+    "kind": "pick",
+    "q": "The shifts are sorted by name, then by day. Which line is printed second?",
+    "options": ["`('Grace', 'Mon', 6)`", "`('Linus', 'Mon', 8)`", "`('Ada', 'Tue', 4)`"],
+    "answer": 0,
+    "explain": "The day sort is stable, so within Monday the shifts keep the name order from the first sort: Ada, Grace, Linus."
+  }
+}

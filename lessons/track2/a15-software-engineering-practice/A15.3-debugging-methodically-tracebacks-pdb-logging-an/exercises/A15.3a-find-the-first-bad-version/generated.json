@@ -1,0 +1,9 @@
+{
+  "bug": "def first_bad(versions, is_bad):\n    \"\"\"Return the first version for which is_bad(version) is True, or None.\n\n    versions go from oldest to newest; once one is bad, every later one is bad too.\n    \"\"\"\n    lo, hi = 0, len(versions)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if is_bad(versions[mid]):\n            hi = mid\n        else:\n            lo = mid + 1\n    return versions[lo - 1] if lo else None\n",
+  "bugLine": 13,
+  "mutants": [
+    "def first_bad(versions, is_bad):\n    for v in versions:\n        if is_bad(v):\n            return v\n    return None\n",
+    "def first_bad(versions, is_bad):\n    \"\"\"Return the first version for which is_bad(version) is True, or None.\n\n    versions go from oldest to newest; once one is bad, every later one is bad too.\n    \"\"\"\n    lo, hi = 0, len(versions)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if is_bad(versions[mid]):\n            hi = mid\n        else:\n            lo = mid + 1\n    return versions[lo - 1] if lo else None\n",
+    "def first_bad(versions, is_bad):\n    \"\"\"Return the first version for which is_bad(version) is True, or None.\n\n    versions go from oldest to newest; once one is bad, every later one is bad too.\n    \"\"\"\n    lo, hi = 0, len(versions) - 1\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if is_bad(versions[mid]):\n            hi = mid\n        else:\n            lo = mid + 1\n    return versions[lo] if lo < len(versions) else None\n"
+  ]
+}

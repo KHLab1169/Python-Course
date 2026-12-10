@@ -1,0 +1,11 @@
+>>> import statistics
+>>> [n for n in dir(statistics) if n.startswith("m")]
+['math', 'mean', 'median', 'median_grouped', 'median_high', 'median_low', 'mode', 'multimode']
+>>> statistics.__doc__.strip().splitlines()[0]
+'Basic statistics module.'
+>>> print(statistics.median.__doc__.splitlines()[0])
+Return the median (middle value) of numeric data.
+>>> statistics.__file__.endswith("statistics.py")
+True
+>>> "mode" in statistics.__all__
+True

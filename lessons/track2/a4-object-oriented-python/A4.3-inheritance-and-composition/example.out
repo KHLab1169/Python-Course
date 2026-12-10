@@ -1,0 +1,4 @@
+[EmailNotifier] to kev@example.com: The nightly build passed all 412 tests (subject: Build)
+[SMSNotifier] to +15145550199: The nightly build pa
+['EmailNotifier', 'Notifier', 'object']
+True

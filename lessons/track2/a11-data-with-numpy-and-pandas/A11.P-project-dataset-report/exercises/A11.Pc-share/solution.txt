@@ -1,0 +1,45 @@
+--- README.md ---
+# When and how Montréal rides BIXI
+
+Three questions about bike-share use in May and June 2026: when people
+ride, whether weather changes trip length, and which stations empty out
+during the morning rush.
+
+## Data
+- Trips: BIXI Montréal open data (bixi.com, Open data). Put the CSV in `raw/`.
+- Weather: Environment and Climate Change Canada, daily data for Montréal.
+- Licences: see each provider's terms. Raw files are not committed.
+
+## Rerun everything
+    python -m venv .venv && source .venv/bin/activate
+    pip install -r requirements.txt
+    python analysis.py          # writes results/*.csv and results/*.png
+    jupyter lab report.ipynb    # the narrative version
+
+Runs in about 30 seconds on a laptop. Deleting `results/` and rerunning
+produces identical CSVs.
+
+## Cleaning rules
+- Trips under 60 seconds are treated as undocking mistakes and removed.
+- Trips over 3 hours are treated as unreturned bikes and removed.
+Counts of removed rows are printed on every run.
+
+## Findings
+See the summary below and `report.ipynb` for charts.
+
+## Limitations
+Two months of one season only. Correlation with temperature is not
+causation: warm days are also weekends and holidays more often.
+
+--- Summary paragraph ---
+(Numbers below are from the sample data that analysis.py generates;
+replace them with your own results.)
+Weekday BIXI use is a commuter pattern: trips peak at 17:00 with a
+second peak at 8:00, while weekends have one broad peak around 13:00.
+Warmer days go with longer trips (r = 0.93 between daily maximum
+temperature and median trip length), which suggests more leisure
+riding. During the weekday morning rush, downtown stations
+receive far more bikes than they send, so rebalancing trucks should
+move bikes from the plateau toward the residential areas after 10:00.
+These results cover May and June only; the full-season data may shift
+the weather effect.

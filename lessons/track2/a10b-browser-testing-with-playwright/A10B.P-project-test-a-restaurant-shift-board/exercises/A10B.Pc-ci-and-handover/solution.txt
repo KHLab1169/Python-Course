@@ -1,0 +1,76 @@
+# --- pytest.ini ---
+[pytest]
+testpaths = tests
+pythonpath = . tests
+addopts = --tracing=retain-on-failure --screenshot=only-on-failure
+
+# --- requirements.txt ---
+flask
+pytest
+pytest-playwright
+
+# --- .github/workflows/tests.yml ---
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  playwright:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15                 # a hung browser should not burn an hour
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip                    # reuse downloaded packages between runs
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt   # flask, pytest, pytest-playwright
+
+      - name: Install Chromium and the libraries it needs
+        run: python -m playwright install --with-deps chromium
+
+      - name: Run the tests
+        run: pytest                     # pytest.ini adds --tracing and --screenshot
+
+      - name: Keep traces and screenshots of failures
+        if: failure()                   # only when a step above failed
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-results
+          path: test-results/
+          retention-days: 7
+
+# --- README.md (testing section) ---
+## Running the tests
+
+    pip install -r requirements.txt
+    playwright install chromium
+    pytest                          # all tests, headless
+    pytest -k tips                  # only tests with "tips" in the name
+    pytest --headed --slowmo 500    # watch the browser tests run
+
+The tests start their own copy of the app on a free port, so nothing else
+needs to be running. Each test starts with an empty board.
+
+## Reading a failure
+
+A failing browser test leaves a folder in test-results/ with trace.zip and a
+screenshot. Open the trace with:
+
+    playwright show-trace test-results/<test-folder>/trace.zip
+
+It shows every action, the page before and after it, and the network calls.
+In CI, download the playwright-results artifact from the failed run.
+
+## Flaky tests
+
+A test that sometimes fails is a bug in the test or in the app, never noise.
+1. Do not rerun it until it passes. Open an issue with the trace.
+2. If it blocks other work, mark it @pytest.mark.skip(reason="flaky: #<issue>").
+3. Fix it within a week: usually a missing expect(), a shared piece of data,
+   or a locator that matches more than one element.

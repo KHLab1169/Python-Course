@@ -1,0 +1,3 @@
+Namespace(names=['Ana', 'Kev'], greeting='Bonjour', shout=True, times=1)
+BONJOUR, ANA!
+BONJOUR, KEV!

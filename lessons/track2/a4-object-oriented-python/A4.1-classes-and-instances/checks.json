@@ -1,0 +1,46 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 23,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(road.max_tracks, Playlist.max_tracks)",
+      "options": ["3 4", "Error: Road trip is full", "3 3", "'3 3'"],
+      "answer": 2,
+      "explain": "It prints 3 3. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 28,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(road.tracks)",
+      "options": [
+        "['Tunnel', 'Sunset', 'Highway']",
+        "('Highway', 'Sunset', 'Tunnel')",
+        "['Highway', 'Sunset', 'Tunnel']",
+        "['Highway', 'Sunset']"
+      ],
+      "answer": 2,
+      "explain": "It prints ['Highway', 'Sunset', 'Tunnel']. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "predict",
+    "q": "The bad Cart class defines `items = []` in the class body. Ada adds tea, Ben adds nothing. What do the two carts show?",
+    "options": ["`bad: ['tea'] []`", "`bad: [] []`", "`bad: ['tea'] ['tea']`"],
+    "answer": 2,
+    "explain": "A list defined in the class body is one object shared by every instance. Create per-object lists in `__init__` instead."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why does the Account raise a custom `InsufficientFunds` rather than a plain ValueError?",
+    "options": [
+      "ValueError can't carry a message.",
+      "Python requires a new exception per method.",
+      "Custom exceptions are faster.",
+      "Callers can handle \"not enough money\" separately from programming errors like a negative amount."
+    ],
+    "answer": 3,
+    "explain": "Different problems deserve different handling. A specific exception type lets callers catch exactly the case they can do something about."
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 5,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(describe_pet('Tom', 'cat'))",
+      "options": [
+        "Bo is a 3-year-old dog.",
+        "Tom is a 2-year-old cat.",
+        "'Tom is a 1-year-old cat.'",
+        "Tom is a 1-year-old cat."
+      ],
+      "answer": 3,
+      "explain": "It prints Tom is a 1-year-old cat.. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 7,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(describe_pet(age=3, name='Bo'))",
+      "options": [
+        "Bo is a 4-year-old dog.",
+        "Bo is a 3-year-old dog.",
+        "'Bo is a 3-year-old dog.'",
+        "Polly is a 12-year-old parrot."
+      ],
+      "answer": 1,
+      "explain": "It prints Bo is a 3-year-old dog.. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "predict",
+    "q": "`money(15, symbol=\"£\", per=\"month\")` uses the defaults for everything else, including 2 decimals. What is printed?",
+    "options": ["`$15.00 per month`", "`£15 per month`", "`£15.00 per month`", "`£15.00`"],
+    "answer": 2,
+    "explain": "Keyword arguments change only the options you name, in any order, and every other parameter keeps its default."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Given `def connect(host, port=80, timeout=5)`, which call is valid?",
+    "options": [
+      "`connect(\"example.com\", timeout=10)`",
+      "`connect(port=443, \"example.com\")`",
+      "`connect(timeout=10)`",
+      "`connect(\"example.com\", 443, 10, 5)`"
+    ],
+    "answer": 0,
+    "explain": "Named arguments can skip `port`. Positional arguments can't follow keyword ones, `host` has no default so it is required, and four values are one too many."
+  },
+  "example-3": {
+    "kind": "pick",
+    "q": "`def add_bad(item, bag=[])` appends to `bag` and returns it. It's called with \"a\", then \"b\". What does the line for these calls show?",
+    "options": ["`['a', 'b'] ['a', 'b']`", "`['a'] ['b']`", "`['a'] ['a', 'b']`"],
+    "answer": 0,
+    "explain": "The default list is created once, when `def` runs, and shared by every call. Both results are the same list. Use `bag=None` and create the list inside."
+  }
+}

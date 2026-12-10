@@ -1,0 +1,56 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 16,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(\"row 0 col 1 vs row 2 col 3:\", attack(0, 1, 2, 3))",
+      "options": [
+        ". . . Q ",
+        "row 0 col 1 vs row 2 col 3: True",
+        "row 0 col 1 vs row 2 col 3: False",
+        "'row 0 col 1 vs row 2 col 3: True'"
+      ],
+      "answer": 1,
+      "explain": "It prints row 0 col 1 vs row 2 col 3: True. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 17,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(\"row 0 col 1 vs row 1 col 3:\", attack(0, 1, 1, 3))",
+      "options": [
+        ". . . Q ",
+        "row 0 col 1 vs row 1 col 3: False",
+        "row 0 col 1 vs row 1 col 3: True",
+        "'row 0 col 1 vs row 1 col 3: False'"
+      ],
+      "answer": 1,
+      "explain": "It prints row 0 col 1 vs row 1 col 3: False. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "predict",
+    "q": "Queens sit at row 0, column 1 and row 1, column 3. Which square in row 2 is safe?",
+    "options": [
+      "`row 2, column 3: safe`",
+      "`row 2, column 1: safe`",
+      "`row 2, column 0: safe`",
+      "`row 2, column 2: safe`"
+    ],
+    "answer": 2,
+    "explain": "Column 1 and 3 are taken, and column 2 is on a diagonal with the queen at row 1, column 3. Only column 0 is safe."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "How does `sum(1 for _ in queens(8))` count the solutions?",
+    "options": [
+      "It adds 1 for each solution the generator yields, without storing them in a list.",
+      "It returns the first solution.",
+      "It counts the queens on the board.",
+      "It sums the column numbers of all queens."
+    ],
+    "answer": 0,
+    "explain": "A generator expression produces one value per solution, and `sum` adds them up as they arrive. That gives 92 for the full board."
+  }
+}

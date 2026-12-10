@@ -1,0 +1,32 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 15,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(\"inside\", a.name)",
+      "options": ["exit second, exception: KeyError", "'inside first'", "inside first"],
+      "answer": 2,
+      "explain": "It prints inside first. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "pick",
+    "q": "The block inside the transaction raises a ValueError. What is printed right after `  begin`?",
+    "options": ["`{'balance': 70}`", "`  commit`", "`  rollback (ValueError: overdrawn)`"],
+    "answer": 2,
+    "explain": "`__exit__` receives the exception, restores the snapshot and returns False, so the error still reaches the caller."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What does `contextlib.suppress(FileNotFoundError)` do around `os.remove(path)`?",
+    "options": [
+      "It ignores that one exception type if raised inside the block.",
+      "It ignores every exception.",
+      "It retries the removal.",
+      "It creates the file if it's missing."
+    ],
+    "answer": 0,
+    "explain": "`suppress` is a clear way to say \"it's fine if this specific error happens\", without a try/except/pass."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "bug": "def safe_average(items):\n    \"\"\"Average the items that are numbers; raise ValueError if there are none.\"\"\"\n    good = []\n    for item in items:\n        try:\n            value = float(item)\n        except ValueError:\n            continue\n        else:\n            good.append(value)\n    if good:\n        raise ValueError(\"no valid numbers\")\n    return round(sum(good) / len(good), 2)\n",
+  "bugLine": 11,
+  "mutants": [
+    "def safe_average(items):\n    good = []\n    for item in items:\n        try:\n            good.append(float(item))\n        except ValueError:\n            pass\n    return round(sum(good) / len(good), 2)\n",
+    "def safe_average(items):\n    good = []\n    for item in items:\n        try:\n            good.append(float(item))\n        except ValueError:\n            return 0\n    if not good:\n        raise ValueError(\"no valid numbers\")\n    return round(sum(good) / len(good), 2)\n"
+  ]
+}

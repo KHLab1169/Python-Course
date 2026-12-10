@@ -1,0 +1,19 @@
+import json
+
+
+def _number(day, key):
+    value = day.get(key) if isinstance(day, dict) else None
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError(key)
+    return value
+
+
+def summarise(text):
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError as e:
+        raise ValueError(str(e)) from None
+    if not isinstance(data, dict) or not isinstance(data.get("city"), str):
+        raise ValueError("city is missing")
+    days = data.get("days") or [{"min": 0, "max": 0}]
+    return {"city": data["city"], "low": min(_number(d, "min") for d in days), "high": max(_number(d, "max") for d in days)}

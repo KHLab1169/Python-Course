@@ -1,0 +1,16 @@
+{
+  "example-1": {
+    "kind": "predict",
+    "q": "The server upper-cases what it receives, and the client sends \"hello\" first. What is the first line?",
+    "options": ["`echo: HELLO`", "`echo: hello`", "`echo: b'HELLO'`"],
+    "answer": 0,
+    "explain": "The client encodes the text to bytes, the server upper-cases and sends them back, and the client decodes the reply into a string."
+  },
+  "example-2": {
+    "kind": "predict",
+    "q": "`handle` knows the commands ADD and UPPER. What does it reply to `PING`?",
+    "options": ["`'PING' -> 42`", "`'PING' -> PONG`", "`'PING' -> ERROR unknown command 'PING'`"],
+    "answer": 2,
+    "explain": "The protocol only defines ADD and UPPER, so anything else gets an error reply. Keeping the logic in `handle` lets it be tested without sockets."
+  }
+}

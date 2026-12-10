@@ -1,0 +1,46 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 2,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(stock.get(\"plums\", 0))",
+      "options": ["0.0", "None", "0", "1"],
+      "answer": 2,
+      "explain": "It prints 0. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 8,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(stock)",
+      "options": ["['apples', 'pears', 'plums']", "[3, 0, 5]", "{'apples': 3, 'pears': 0, 'plums': 5}"],
+      "answer": 2,
+      "explain": "It prints {'apples': 3, 'pears': 0, 'plums': 5}. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "What is `d` after `d = {}; d[1] = \"int\"; d[True] = \"bool\"; d[1.0] = \"float\"`?",
+    "options": [
+      "`{1: 'int', True: 'bool', 1.0: 'float'}`",
+      "`{1: 'float'}`",
+      "`{1.0: 'float'}`",
+      "`{True: 'float'}`"
+    ],
+    "answer": 1,
+    "explain": "`1 == True == 1.0` and their hashes match, so all three assignments use one key. The dict keeps the first key object and the last value."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What does `list(dict.fromkeys(\"banana\"))` give?",
+    "options": [
+      "`['b', 'a', 'n', 'a', 'n', 'a']`",
+      "`['b', 'a', 'n']`",
+      "`{'b', 'a', 'n'}`",
+      "`['a', 'b', 'n']`"
+    ],
+    "answer": 1,
+    "explain": "Dictionary keys are unique and keep insertion order, so this removes duplicates while keeping the first-seen order."
+  }
+}

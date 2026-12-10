@@ -1,0 +1,5 @@
+keep   test_total_adds_prices     
+REJECT test_runs                  no meaningful assertion
+REJECT test_always                no meaningful assertion
+REJECT test_sleepy_but_real       forbidden call time.sleep
+keep   test_error_is_raised       

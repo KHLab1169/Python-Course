@@ -1,0 +1,36 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 8,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(n)",
+      "options": ["6", "5", "5.0", "10"],
+      "answer": 1,
+      "explain": "It prints 5. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 9,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(shopping)",
+      "options": ["['extra', 'milk']", "['milk', 'extra']", "['milk']", "('milk', 'extra')"],
+      "answer": 1,
+      "explain": "It prints ['milk', 'extra']. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "predict",
+    "q": "`mutate(shopping)` runs `items.append(\"added\")` on the list it receives. What does the second line show?",
+    "options": ["`['milk']`", "`['milk', 'added']`", "`['added']`"],
+    "answer": 1,
+    "explain": "Both names refer to the same list, so a method that changes the list in place is visible to the caller. Reassigning the parameter would not be."
+  },
+  "example-2": {
+    "kind": "predict",
+    "q": "`apply_tax(original, 0.15)` changes each item of the list it receives. What does the last `print(original)` show?",
+    "options": ["`[11.5, 23.0]`", "`[10, 20]`", "`None`"],
+    "answer": 0,
+    "explain": "The parameter and `original` are two names for the same list, so changing its items through the parameter changes the caller's list."
+  }
+}

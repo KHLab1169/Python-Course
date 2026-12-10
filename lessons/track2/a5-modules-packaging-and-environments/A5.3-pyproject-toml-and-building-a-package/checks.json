@@ -1,0 +1,26 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "How do you install a project with its optional `dev` dependencies in editable mode?",
+    "options": [
+      "`pip install -e \".[dev]\"`",
+      "`pip install dev`",
+      "`pip install --dev .`",
+      "`pip install -r dev`"
+    ],
+    "answer": 0,
+    "explain": "Extras are named groups of optional dependencies, and `-e` installs the project so code changes take effect without reinstalling."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why test the built wheel in a fresh environment rather than only with an editable install?",
+    "options": [
+      "It's required to publish on PyPI.",
+      "Editable installs can't run tests.",
+      "Wheels run faster than source code.",
+      "It catches files missing from the package, which an editable install would hide."
+    ],
+    "answer": 3,
+    "explain": "An editable install reads straight from your folder, so a file left out of the package still works there but fails for real users."
+  }
+}

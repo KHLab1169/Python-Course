@@ -1,0 +1,13 @@
+{
+  "id": "a3",
+  "n": "A03",
+  "title": "Files, text and the standard library",
+  "goal": "Read and write real data, parse text, and build command-line tools that log properly.",
+  "resources": [
+    ["Input and output", "https://docs.python.org/3/tutorial/inputoutput.html"],
+    ["pathlib", "https://docs.python.org/3/library/pathlib.html"],
+    ["re howto", "https://docs.python.org/3/howto/regex.html"],
+    ["argparse", "https://docs.python.org/3/library/argparse.html"]
+  ],
+  "lessons": ["A3.1", "A3.2", "A3.3", "A3.4", "A3.5", "A3.6", "A3.P"]
+}

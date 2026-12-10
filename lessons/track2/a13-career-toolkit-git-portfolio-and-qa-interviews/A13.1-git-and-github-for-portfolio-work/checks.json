@@ -1,0 +1,21 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "What should a pull request description contain?",
+    "options": [
+      "The full diff, pasted as text.",
+      "A list of every file touched.",
+      "What changed, why, and how it was tested.",
+      "Only the ticket number."
+    ],
+    "answer": 2,
+    "explain": "Reviewers can see the diff already; the description explains intent and evidence, and it stays in the history for whoever reads it later."
+  },
+  "example-2": {
+    "kind": "predict",
+    "q": "The log contains a commit `feat(api)!: times are now ISO 8601 strings`. What version bump does the script choose?",
+    "options": ["`next version: minor bump`", "`next version: major bump`", "`next version: patch bump`"],
+    "answer": 1,
+    "explain": "The `!` marks a breaking change, which always means a major bump under semantic versioning, even though there are also features and fixes."
+  }
+}

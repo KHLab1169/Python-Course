@@ -1,0 +1,6 @@
+'abcabcbb'   -> (3, 'abc')
+'bbbb'       -> (1, 'b')
+'pwwkew'     -> (3, 'wke')
+''           -> (0, '')
+'dvdf'       -> (3, 'vdf')
+'Montréal'   -> (8, 'Montréal')

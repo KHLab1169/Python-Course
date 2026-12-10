@@ -1,0 +1,26 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "What does the XML-RPC client do when it calls `add(2, 3)`?",
+    "options": [
+      "It runs `add` locally.",
+      "It opens a browser.",
+      "It sends the call over the network to the server, which runs it and returns the result.",
+      "It downloads the function's source code."
+    ],
+    "answer": 2,
+    "explain": "Remote procedure calls look like local calls but run elsewhere; lists and dicts travel both ways."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why does each query carry the list of peers already asked?",
+    "options": [
+      "XML-RPC requires a history.",
+      "To count the total number of peers.",
+      "To encrypt the query.",
+      "So nobody is asked twice and the search can't go round in circles."
+    ],
+    "answer": 3,
+    "explain": "The visited list plus a length limit keeps the search finite in a network with cycles."
+  }
+}

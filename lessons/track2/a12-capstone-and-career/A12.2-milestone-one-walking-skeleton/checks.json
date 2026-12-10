@@ -1,0 +1,26 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "What is a walking skeleton?",
+    "options": [
+      "The thinnest feature that crosses every layer (database, API, page, tests, deployment) end to end.",
+      "A complete design with no code.",
+      "A list of every planned feature.",
+      "The first feature, fully polished."
+    ],
+    "answer": 0,
+    "explain": "Connecting all the pieces early exposes integration problems while they're cheap; features then extend parts that already work."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "When is the walking skeleton finished?",
+    "options": [
+      "When the UI looks polished.",
+      "When all tests are written.",
+      "When the slice works end to end and is deployed.",
+      "When every feature is planned."
+    ],
+    "answer": 2,
+    "explain": "The point is proving the pipeline works. New features wait for the next milestone."
+  }
+}

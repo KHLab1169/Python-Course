@@ -1,0 +1,4 @@
+recipe.txt         OK             'scones'
+pie.txt            NOT_FOUND      ''
+../../etc/passwd   ACCESS_DENIED  ''
+/etc/hostname      ACCESS_DENIED  ''

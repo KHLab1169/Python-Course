@@ -1,0 +1,14 @@
+{
+  "id": "s1",
+  "n": "S1",
+  "title": "Log-based intrusion detector",
+  "repo": "intrusion-watch",
+  "goal": "Watch your own server logs, flag repeated failed logins and unusual request patterns, and raise alerts. A defensive monitoring tool in the spirit of Fail2ban.",
+  "resources": [
+    ["OWASP Logging Cheat Sheet", "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"],
+    ["re", "https://docs.python.org/3/library/re.html"],
+    ["collections.deque", "https://docs.python.org/3/library/collections.html#collections.deque"],
+    ["Fail2ban (reference tool)", "https://github.com/fail2ban/fail2ban"]
+  ],
+  "lessons": ["S1.1", "S1.2", "S1.3", "S1.4"]
+}

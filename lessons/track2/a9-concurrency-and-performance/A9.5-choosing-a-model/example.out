@@ -1,0 +1,2 @@
+I/O-bound: sequential 0.41 s, 8 threads 0.05 s
+CPU-bound: sequential 0.13 s, 8 threads 0.16 s

@@ -1,0 +1,21 @@
+{
+  "example-1": {
+    "kind": "pick",
+    "q": "The generated code runs an infinite loop. What does the sandbox report?",
+    "options": ["`exit 0: 45`", "`exit 1: assertion failed`", "`timeout: killed after 2s`"],
+    "answer": 2,
+    "explain": "Each run is a separate process with a time limit, so a runaway program is killed instead of hanging the agent."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "The model asks `write_test` to save `../secrets.py`. What happens?",
+    "options": [
+      "The agent crashes.",
+      "The path is silently rewritten to `tests/`.",
+      "Validation rejects the path because it doesn't match `^tests/test_[a-z0-9_]+\\.py$`, and the error goes back to the model.",
+      "The file is written."
+    ],
+    "answer": 2,
+    "explain": "Every tool call is validated against its schema before it runs, which keeps the agent inside its scratch folder."
+  }
+}

@@ -1,3 +1,6 @@
 *.wasm binary
 *.bat text eol=crlf
 *.command text eol=lf
+# What an example prints, byte for byte: never change its line endings.
+lessons/**/*.out -text
+lessons/**/*.in -text

@@ -1,0 +1,4 @@
+{
+  "bug": "import random\n\ncounts = {}\nfor _ in range(1000):\n    total = random.randint(1, 6) + random.randint(1, 6)\n    counts[total] = counts.get(total, 0) \n\nfor total in range(2, 13):\n    count = counts.get(total, 0)\n    bar = \"#\" * (count // 10)        # one # for every 10 rolls\n    print(f\"{total:2}: {count:3} {bar}\")\n",
+  "bugLine": 6
+}

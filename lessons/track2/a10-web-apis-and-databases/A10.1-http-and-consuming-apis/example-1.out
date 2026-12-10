@@ -1,0 +1,4 @@
+  attempt 1: 503, waiting 0.05s
+  attempt 2: 503, waiting 0.10s
+{'CAD': 1.0, 'USD': 0.71}
+HTTPError: 404 {'error': 'not found'}

@@ -1,0 +1,32 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 14,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(sum(n * n for n in range(1_000_000)))",
+      "options": ["333332833333500000", "333332833333500000.0", "-333332833333500000", "333332833333500001"],
+      "answer": 0,
+      "explain": "It prints 333332833333500000. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "What does `[x if x > 0 else 0 for x in [3, -1, 2]]` give?",
+    "options": ["`[3, 2]`", "`[3, 0, 2]`", "`[3, -1, 2]`", "`[0, -1, 0]`"],
+    "answer": 1,
+    "explain": "An `if/else` at the front chooses a value for every item. An `if` at the end would filter items out instead."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why does `any(n > 100 for n in [5, 50, 500, 5000])` stop after checking 500?",
+    "options": [
+      "500 is the largest value.",
+      "`any` only checks the first three items.",
+      "Generators can only yield three values.",
+      "The generator produces values one at a time, and `any` stops as soon as it finds a true one."
+    ],
+    "answer": 3,
+    "explain": "Generator expressions are lazy, so short-circuiting functions like `any` and `all` never compute the rest."
+  }
+}

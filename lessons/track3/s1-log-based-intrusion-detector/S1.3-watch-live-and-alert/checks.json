@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "predict",
+    "q": "The log is rotated between polls; the old file had one more line. What does the second poll return?",
+    "options": [
+      "`poll 2: ['first line after rotation']`",
+      "`poll 2: ['three', 'last line of old file', 'first line after rotation']`",
+      "`poll 2: ['three']`"
+    ],
+    "answer": 1,
+    "explain": "The follower drains the renamed file before switching to the new one by inode, so no line is lost."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "The webhook endpoint is unreachable. What does the detector do?",
+    "options": [
+      "Reports the error and keeps running; the console line was already printed.",
+      "Crashes.",
+      "Retries forever, blocking detection.",
+      "Stops watching until the webhook returns."
+    ],
+    "answer": 0,
+    "explain": "Alert delivery must never stop detection; a chat outage shouldn't blind the monitor."
+  }
+}

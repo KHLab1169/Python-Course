@@ -1,0 +1,21 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "With `phones = {\"Ada\": \"555-0101\"}`, what does `\"555-0101\" in phones` give?",
+    "options": ["`KeyError`", "`'Ada'`", "`False`", "`True`"],
+    "answer": 2,
+    "explain": "`in` on a dictionary checks keys only. To search the values, use `\"555-0101\" in phones.values()`."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "After counting \"a b a c a b\" with `counts[w] = counts.get(w, 0) + 1`, what is `counts`?",
+    "options": [
+      "`{'a': 1, 'b': 1, 'c': 1}`",
+      "`{'a': 2, 'b': 2, 'c': 1}`",
+      "`{'a': 3, 'b': 2, 'c': 1}`",
+      "`{'c': 1, 'b': 2, 'a': 3}`"
+    ],
+    "answer": 2,
+    "explain": "`get(w, 0)` gives the count so far (0 the first time), and one is added. Dictionaries keep keys in insertion order, so \"a\" comes first."
+  }
+}

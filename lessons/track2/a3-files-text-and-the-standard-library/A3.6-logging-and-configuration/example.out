@@ -1,0 +1,4 @@
+INFO     inventory: loaded 3 items
+WARNING  inventory: low stock for tea
+ERROR    inventory.db: query took 2.4 s
+INFO     inventory: done

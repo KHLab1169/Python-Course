@@ -1,0 +1,17 @@
+>>> s = "banana"
+>>> s[0]
+'b'
+>>> s[1:4]
+'ana'
+>>> len(s)
+6
+>>> "nan" in s
+True
+>>> s + "!"
+'banana!'
+>>> s * 2
+'bananabanana'
+>>> s[0] = "B"
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: 'str' object does not support item assignment

@@ -1,0 +1,4 @@
+{
+  "bug": "word = input('Type a word: ')\n\n# Each vowel is a key; the string method count gives its value\nvowels = {\n    'a': word.count('a'),\n    'e': word.count('e'),\n    'i': word.count('i'),\n    'o': word.count('o'),\n    'u': word.count('u'),\n}\nprint(vowels)\n\n# Sample run:\n# Type a word: banana\n# {'a': 3, 'e': 0, 'i': 0, 'o': 0, 'u': 0}\n",
+  "bugLine": 1
+}

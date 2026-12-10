@@ -1,0 +1,4 @@
+{
+  "bug": "words = [\"banana\", \"fig\", \"apple\", \"kiwi\", \"cherry\"]\n\nwords.sort(key=len)                 # compare by length instead of alphabetically\nprint(\"Shortest first:\", words)\n\nwords.sort(key=len, reverse=False)   # same comparison, largest first\nprint(\"Longest first:\", words)\n",
+  "bugLine": 6
+}

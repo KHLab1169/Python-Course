@@ -1,0 +1,37 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 9,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(back == order, type(back[\"total\"]).__name__)",
+      "options": ["'True float'", "False float", "True float", "tea 2 str"],
+      "answer": 2,
+      "explain": "It prints True float. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "What does `json.dumps({\"tags\": {\"a\"}})` do?",
+    "options": [
+      "`'{\"tags\": [\"a\"]}'`",
+      "`'{\"tags\": \"a\"}'`",
+      "`'{\"tags\": {\"a\"}}'`",
+      "`ERROR: TypeError: Object of type set is not JSON serializable`"
+    ],
+    "answer": 3,
+    "explain": "JSON has no set type. A `default=` function can convert sets (and dates, Decimals) into JSON-friendly values."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why read CSV files with the `csv` module rather than `line.split(\",\")`?",
+    "options": [
+      "`split` can't handle numbers.",
+      "`csv` converts every value to the right type automatically.",
+      "It handles quoted fields that contain commas or doubled quotes.",
+      "It's the only way to read files with headers."
+    ],
+    "answer": 2,
+    "explain": "\"Tea, green\" in quotes is one field. The `csv` module follows the quoting rules, though you still convert numbers yourself."
+  }
+}

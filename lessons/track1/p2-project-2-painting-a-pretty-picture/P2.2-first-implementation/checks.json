@@ -1,0 +1,37 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 10,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(\"Days between first and last:\", gap.days)",
+      "options": [
+        "Days between first and last: 32",
+        "'Days between first and last: 32'",
+        "Days between first and last: 33",
+        "Mon 02 Nov is day 306 of the year"
+      ],
+      "answer": 0,
+      "explain": "It prints Days between first and last: 32. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "Why convert the date strings to real `date` objects before plotting?",
+    "options": [
+      "Text labels can't be plotted.",
+      "matplotlib only accepts dates.",
+      "A real time axis spaces points by the actual gaps between dates.",
+      "Dates take less memory."
+    ],
+    "answer": 2,
+    "explain": "With text labels, a missing day would be invisible; with dates, the gap shows."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What does `(date(2026, 11, 10) - date(2026, 11, 1)).days` give?",
+    "options": ["`10`", "`'9 days'`", "`9`", "`datetime.timedelta(days=9)`"],
+    "answer": 2,
+    "explain": "Subtracting dates gives a timedelta, and `.days` reads the whole number of days."
+  }
+}

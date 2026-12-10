@@ -1,0 +1,42 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 6,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(sorted(counts.items(), key=lambda pair: pair[1], reverse=True)[:3])",
+      "options": [
+        "[('the', 3), ('sat', 2)]",
+        "[('cat', 1), ('sat', 2), ('the', 3)]",
+        "(('the', 3), ('sat', 2), ('cat', 1))",
+        "[('the', 3), ('sat', 2), ('cat', 1)]"
+      ],
+      "answer": 3,
+      "explain": "It prints [('the', 3), ('sat', 2), ('cat', 1)]. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "Why do \"The\" and \"the\" appear as separate words in the prototype's counts?",
+    "options": [
+      "The prototype doesn't lower-case words, so they count as different strings.",
+      "Python sorts capitals separately.",
+      "Counter is case-insensitive only for nouns.",
+      "One of them has a trailing space."
+    ],
+    "answer": 0,
+    "explain": "The first version works but its answer is muddled, which shows exactly what to fix next: lower-casing and removing punctuation."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What is the main idea of growing the program in small versions?",
+    "options": [
+      "Each step is small and leaves a working program, so mistakes are easy to find.",
+      "Write everything at once, then test.",
+      "Rewrite the program from scratch for each feature.",
+      "Only the final version needs to work."
+    ],
+    "answer": 0,
+    "explain": "Small, tested steps keep you close to a working state and make the cause of any new problem obvious."
+  }
+}

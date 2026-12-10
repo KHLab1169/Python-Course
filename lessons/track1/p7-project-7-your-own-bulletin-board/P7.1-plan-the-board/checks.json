@@ -1,0 +1,26 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Why does `WHERE reply_to = NULL` find no rows?",
+    "options": [
+      "`reply_to` is never NULL.",
+      "NULL values are deleted automatically.",
+      "SQLite doesn't support NULL.",
+      "In SQL, comparing with NULL using `=` is never true; you must write `IS NULL`."
+    ],
+    "answer": 3,
+    "explain": "NULL means \"unknown\", so `= NULL` is unknown rather than true. `IS NULL` tests for it explicitly."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "How does the program print replies nested under their parents?",
+    "options": [
+      "It sorts messages by length.",
+      "The database returns them nested.",
+      "It groups messages by `reply_to`, then a recursive function prints each message and its replies one level deeper.",
+      "It uses a separate table per level."
+    ],
+    "answer": 2,
+    "explain": "A lookup from parent to children plus recursion handles any depth of nesting."
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 15,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(f\"I do not know how to say {word}.\")",
+      "options": ["I do not know how to say thanks.", "'I do not know how to say thanks.'", "Hello!"],
+      "answer": 0,
+      "explain": "It prints I do not know how to say thanks.. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "What does `getattr(handler, \"start_quote\", None)` return if the handler has no such method?",
+    "options": [
+      "It raises an AttributeError.",
+      "The string \"start_quote\".",
+      "`None`, so the caller can skip that kind of block.",
+      "An empty function."
+    ],
+    "answer": 2,
+    "explain": "The default argument avoids an error, which lets new block types be added before every handler supports them."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why do the rules only decide \"does this apply?\" while handlers decide \"how do I write it?\"",
+    "options": [
+      "Handlers run faster than rules.",
+      "The same rules can drive different output formats, like HTML or Markdown, by swapping the handler.",
+      "Rules can't produce text.",
+      "It makes the parser use less memory."
+    ],
+    "answer": 1,
+    "explain": "Separating recognition from output means adding a format is one new handler class, with no change to the rules."
+  }
+}

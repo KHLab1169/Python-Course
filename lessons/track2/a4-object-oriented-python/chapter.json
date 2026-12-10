@@ -1,0 +1,12 @@
+{
+  "id": "a4",
+  "n": "A04",
+  "title": "Object-oriented Python",
+  "goal": "Model problems with classes, protocols and dataclasses, and know when not to.",
+  "resources": [
+    ["Classes tutorial", "https://docs.python.org/3/tutorial/classes.html"],
+    ["Data model", "https://docs.python.org/3/reference/datamodel.html"],
+    ["dataclasses", "https://docs.python.org/3/library/dataclasses.html"]
+  ],
+  "lessons": ["A4.1", "A4.2", "A4.3", "A4.4", "A4.5", "A4.P"]
+}

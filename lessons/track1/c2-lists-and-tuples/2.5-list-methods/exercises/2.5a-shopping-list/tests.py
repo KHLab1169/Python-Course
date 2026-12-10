@@ -1,0 +1,19 @@
+"""Hidden tests for exercise 2.5a, "Shopping list".
+
+Each function is one graded case: @case gives its name and input, and the body is the check. The
+course's grader runs the body with the learner's names in scope, plus out, ns, capture, rerun and
+code (see lessons/README.md). The functions are never called here."""
+
+from tools.lessons import case
+
+
+@case('The rest is sorted')
+def test_the_rest_is_sorted():
+    lists = [v for k, v in ns.items() if not k.startswith('__') and isinstance(v, list) and v and all(isinstance(x, str) for x in v)]
+    assert lists, 'Keep the shopping items in a list'
+    assert any(len(l) >= 2 and l == sorted(l) for l in lists), 'After sort(), the remaining list should be in alphabetical order'
+
+
+@case('Prints the list')
+def test_prints_the_list():
+    assert out.count('[') >= 2, 'Print the list before and after your changes'

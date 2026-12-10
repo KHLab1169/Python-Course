@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Why push with --force-with-lease after the rebase, not plain --force?",
+    "options": [
+      "It refuses to overwrite the branch if someone else pushed to it since you last fetched.",
+      "It is faster.",
+      "It also merges the pull request.",
+      "Plain --force does not work after a rebase."
+    ],
+    "answer": 0,
+    "explain": "A rebase rewrites your commits, so the push must replace the remote branch. --force-with-lease does that only if the remote is what you expect, protecting a colleague's commits."
+  },
+  "example-2": {
+    "kind": "pick",
+    "q": "Which comment scores lowest?",
+    "options": [
+      "`0 | This is wrong.`",
+      "`1 | nit: extra blank line.`",
+      "`2 | Nice: pure function, easy to test.`"
+    ],
+    "answer": 0,
+    "explain": "It does not say what is wrong, why it matters, how serious it is or what to do. The author cannot act on it."
+  }
+}

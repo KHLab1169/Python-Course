@@ -1,0 +1,16 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "What does `re.findall(r\"\\d+\", \"3 cats, 12 dogs\")` give?",
+    "options": ["`'312'`", "`['3', '12']`", "`['3', '1', '2']`", "`[3, 12]`"],
+    "answer": 1,
+    "explain": "`\\d+` matches one or more digits as a single match. `findall` returns the matched text, always as strings."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What does `re.sub(r\"\\s+\", \" \", \"a   b \\t c\")` give?",
+    "options": ["`'a b \\t c'`", "`'a   b \\t c'`", "`'a b c'`", "`'abc'`"],
+    "answer": 2,
+    "explain": "`\\s+` matches any run of whitespace, spaces and tabs together, and each run is replaced by a single space."
+  }
+}

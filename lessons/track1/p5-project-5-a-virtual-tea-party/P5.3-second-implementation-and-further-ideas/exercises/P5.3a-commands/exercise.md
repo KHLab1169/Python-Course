@@ -1,0 +1,20 @@
+# Commands
+
+Support /who to list users, /nick to change name and /quit to leave.
+
+## Hints
+
+- A line that starts with / is a command, not a message. Strip the slash and split it with partition(' ') into the command name and its argument.
+- Write one method per command, do_who, do_nick and do_quit, and find the right one with getattr(self, 'do_' + command, None). Reply with a help line when it does not exist.
+- Have each command method return True to keep the user connected and False to end their loop, so /quit just returns False. /nick should refuse names already in use.
+
+## Explanation
+
+A small User class holds the writer and the name together, so /nick only changes one attribute and every later message uses the new name. Adding a command is just adding a do_ method. Returning False from do_quit and breaking out of the loop lets the finally block do the usual clean-up, so /quit and closing the window behave the same.
+
+## Checklist
+
+- Support /who to list users, /nick to change name and /quit to leave
+- It runs from a fresh start without errors
+- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
+- The code is split into functions with clear names, and has no leftover debug prints

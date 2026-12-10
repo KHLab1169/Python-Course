@@ -1,0 +1,7 @@
+PORT = 9090
+DEBUG = True
+<<<<<<< ours
+WORKERS = 4
+=======
+WORKERS = 8
+>>>>>>> theirs

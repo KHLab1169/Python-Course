@@ -1,0 +1,9 @@
+{
+  "bug": "def chunks(items, size):\n    \"\"\"Yield lists of size consecutive items; the last may be shorter.\"\"\"\n    if size < 1:\n        raise ValueError(\"size must be at least 1\")\n    chunk = []\n    for item in items:\n        chunk.append(item)\n        if len(chunk) != size:\n            yield chunk\n            chunk = []\n    if chunk:\n        yield chunk\n",
+  "bugLine": 8,
+  "mutants": [
+    "def chunks(items, size):\n    items = list(items)\n    return [items[i:i + size] for i in range(0, len(items), size)]\n",
+    "def chunks(items, size):\n    chunk = []\n    for item in items:\n        chunk.append(item)\n        if len(chunk) == size:\n            yield chunk\n            chunk = []\n",
+    "def chunks(items, size):\n    \"\"\"Yield lists of size consecutive items; the last may be shorter.\"\"\"\n    if size < 1:\n        raise ValueError(\"size must be at least 1\")\n    chunk = []\n    for item in items:\n        chunk.append(item)\n        if len(chunk) != size:\n            yield chunk\n            chunk = []\n    if chunk:\n        yield chunk\n"
+  ]
+}

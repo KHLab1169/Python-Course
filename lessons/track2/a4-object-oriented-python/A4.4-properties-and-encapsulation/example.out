@@ -1,0 +1,4 @@
+kev@example.com kev
+ValueError: not an email address: 'nope'
+AttributeError: property 'handle' of 'User' object has no setter
+{'name': 'Kev', '_email': 'kev@example.com'}

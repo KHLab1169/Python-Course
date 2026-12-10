@@ -1,0 +1,3 @@
+Settings(database_url='postgres://db/app', port=9090, debug=True)
+Settings(database_url='sqlite:///dev.db', port=8000, debug=False)
+refused to start: missing settings: DATABASE_URL

@@ -1,0 +1,4 @@
+{
+  "bug": "def ask_int(prompt, lo, hi):\n    while True:\n        text = input(prompt)\n        try:\n            value = int(text)\n        except ValueError:\n            print(f\"'{text}' is not a whole number.\")\n            continue\n        if lo <= value <= hi:\n            return value\n        print(f\"Enter a number from {lo} to {hi}.\")\n\n\nif __name__ != \"__main__\":\n    age = ask_int(\"Age (0-130): \", 0, 130)\n    print(\"You entered\", age)\n",
+  "bugLine": 14
+}

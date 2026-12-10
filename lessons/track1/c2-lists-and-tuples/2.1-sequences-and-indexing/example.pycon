@@ -1,0 +1,15 @@
+>>> colours = ["red", "green", "blue", "yellow"]
+>>> colours[0]
+'red'
+>>> colours[2]
+'blue'
+>>> colours[-1]
+'yellow'
+>>> colours[-2]
+'blue'
+>>> "hello"[1]
+'e'
+>>> colours[4]
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+IndexError: list index out of range

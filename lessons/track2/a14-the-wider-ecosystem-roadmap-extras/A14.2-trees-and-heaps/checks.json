@@ -1,0 +1,20 @@
+{
+  "example-1": {
+    "kind": "predict",
+    "q": "What height does the tree built from the sorted values 1 to 500 have?",
+    "options": ["`sorted order: height 250`", "`sorted order: height 500`", "`sorted order: height 9`"],
+    "answer": 1,
+    "explain": "Every new value is larger than everything already in the tree, so it always goes right and the tree becomes a chain of 500 nodes. Random order gives a height near 2 log2(n) instead."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "\"send report\" and \"rotate logs\" both have priority 2. Which comes out first, and why?",
+    "options": [
+      "rotate logs, because r comes before s in the alphabet",
+      "send report, because the counter breaks the tie in insertion order",
+      "They come out in a random order"
+    ],
+    "answer": 1,
+    "explain": "The tuple is (priority, counter, task); with equal priorities the counter decides, and \"send report\" was added first. Without the counter, Python would try to compare the dictionaries and raise TypeError."
+  }
+}

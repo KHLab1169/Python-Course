@@ -1,0 +1,46 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 13,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(with_tax)",
+      "options": [
+        "(14.37, 3.45, 46.0, 8.34)",
+        "[8.34, 46.0, 3.45, 14.37]",
+        "[14.37, 3.45, 46.0, 8.34]",
+        "[3.0, 7.25]"
+      ],
+      "answer": 2,
+      "explain": "It prints [14.37, 3.45, 46.0, 8.34]. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 20,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(sorted(words, key=str.lower))",
+      "options": [
+        "('apple', 'Banana', 'kiwi')",
+        "['kiwi', 'Banana', 'apple']",
+        "[14.37, 3.45, 46.0, 8.34]",
+        "['apple', 'Banana', 'kiwi']"
+      ],
+      "answer": 3,
+      "explain": "It prints ['apple', 'Banana', 'kiwi']. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "What does `list(filter(None, [0, 1, \"\", \"x\", [], None]))` give?",
+    "options": ["`[]`", "`[0, '', [], None]`", "`[1, 'x']`", "`[0, 1, '', 'x', [], None]`"],
+    "answer": 2,
+    "explain": "With `None` as the function, `filter` keeps only truthy items."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "With `from functools import partial`, what is `partial(int, base=2)(\"101\")`?",
+    "options": ["`ERROR: TypeError`", "`101`", "`'101'`", "`5`"],
+    "answer": 3,
+    "explain": "`partial` creates a new function with some arguments filled in, here `int` that always parses binary."
+  }
+}

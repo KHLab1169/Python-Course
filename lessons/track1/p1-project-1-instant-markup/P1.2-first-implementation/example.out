@@ -1,0 +1,8 @@
+<html>
+<head><title>My &lt;first&gt; page</title></head>
+<body>
+<h1>My &lt;first&gt; page</h1>
+<p>Hello &amp; welcome.</p>
+<p>This page was written by Python.</p>
+</body>
+</html>

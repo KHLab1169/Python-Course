@@ -1,0 +1,26 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Why doesn't the module's test block run when it is imported?",
+    "options": [
+      "The module is imported in read-only mode.",
+      "Imports skip all `if` statements.",
+      "Test blocks never run.",
+      "On import, `__name__` is the module's name, not `\"__main__\"`, so `if __name__ == \"__main__\":` is false."
+    ],
+    "answer": 3,
+    "explain": "`__name__` is `\"__main__\"` only when the file is run directly. That lets a file be both a script and an importable module."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What makes `circle_area` available directly as `shapes.circle_area`?",
+    "options": [
+      "Every function in a package is available at the top level automatically.",
+      "The package's `__init__.py` imports it, so it becomes a name in the package.",
+      "`circle_area` is a built-in.",
+      "Python searches every module in the folder."
+    ],
+    "answer": 1,
+    "explain": "`__init__.py` runs when the package is imported and can re-export handy names from its modules."
+  }
+}

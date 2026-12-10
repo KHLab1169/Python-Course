@@ -1,0 +1,21 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Why is `<a name=\"top\">` skipped when collecting links?",
+    "options": [
+      "It has no `href` attribute, so there's no address to collect.",
+      "The parser ignores the first link on a page.",
+      "Its text is empty.",
+      "`name` attributes make the parser stop."
+    ],
+    "answer": 0,
+    "explain": "The parser records a link only when the `<a>` tag has an `href`, using `dict(attrs).get(\"href\")`."
+  },
+  "example-2": {
+    "kind": "predict",
+    "q": "The prices are Sencha 12.5, Assam 9.0 and Rooibos 7.25. What is the cheapest?",
+    "options": ["`cheapest: Rooibos`", "`cheapest: Assam`", "`cheapest: Sencha`"],
+    "answer": 0,
+    "explain": "`min(prices, key=prices.get)` compares the values and returns the key with the smallest one."
+  }
+}

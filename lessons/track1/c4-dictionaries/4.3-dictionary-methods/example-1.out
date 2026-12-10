@@ -1,0 +1,4 @@
+{'Ada': ['tea', 'scone'], 'Ben': ['coffee']}
+[('Ada', ['tea', 'scone']), ('Ben', ['coffee'])]
+Ada: tea, scone
+scones left: 0

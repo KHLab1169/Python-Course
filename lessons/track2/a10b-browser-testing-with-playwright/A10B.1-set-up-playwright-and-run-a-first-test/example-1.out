@@ -1,0 +1,3 @@
+test_page_loads[chromium] PASSED
+test_can_order[chromium] PASSED
+exit code: 0

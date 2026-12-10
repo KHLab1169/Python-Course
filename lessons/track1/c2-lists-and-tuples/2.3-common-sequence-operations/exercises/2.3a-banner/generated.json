@@ -1,0 +1,4 @@
+{
+  "bug": "word = input(\"Word for the banner: \")\n\n# The box is the word plus a star and a space on each side\nwidth = len(word) - 4\n\nprint(\"*\" * width)              # top border\nprint(\"* \" + word + \" *\")       # the word with a star and space on each side\nprint(\"*\" * width)              # bottom border\n\n# Sample run:\n# Word for the banner: Python\n# **********\n# * Python *\n# **********\n",
+  "bugLine": 4
+}

@@ -1,0 +1,4 @@
+Email -> ada@example.com: [Hi] lunch at noon
+UrgentEmail -> ops@example.com: [Alert] DISK FULL!
+['UrgentEmail', 'Email', 'Notifier', 'ABC', 'object']
+TypeError: Can't instantiate abstract class Sms without an implementation for abstract method 'format'

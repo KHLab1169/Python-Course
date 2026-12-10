@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "pick",
+    "q": "Which input exposes the bug?",
+    "options": [
+      "`ok   [250, 250, 250, 250]`",
+      "`BUG  split_bill(1000, 3) loses 1 cent(s): [333, 333, 333]`",
+      "`ok   [300, 300, 300]`"
+    ],
+    "answer": 1,
+    "explain": "The bug only appears when the total does not divide evenly, which is why the first two cases passed. Good test cases include the awkward inputs."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why does the DEBUG line appear only for the second call to load?",
+    "options": [
+      "The first list had no rows worth logging.",
+      "The logger's level was INFO for the first call and was set to DEBUG before the second.",
+      "The warning hid it.",
+      "DEBUG messages are printed once per program."
+    ],
+    "answer": 1,
+    "explain": "A logger drops messages below its level. Changing the level turns detail on or off without editing the function, which print cannot do."
+  }
+}

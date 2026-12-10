@@ -1,0 +1,20 @@
+{
+  "example-1": {
+    "kind": "pick",
+    "q": "A request tries to edit a file outside the editor's folder. What happens?",
+    "options": [
+      "`302 redirect to /edit?file=notes.txt`",
+      "`'buy tea\\nbuy scones\\n'`",
+      "`403 for a path outside the folder`"
+    ],
+    "answer": 2,
+    "explain": "`safe_path` resolves the path and refuses anything outside the base folder before reading or writing."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "With `from pathlib import Path`, what is `(Path(\"/srv/files\") / \"../secret.txt\").resolve().is_relative_to(Path(\"/srv/files\"))`?",
+    "options": ["`PosixPath('/srv/secret.txt')`", "`True`", "`ERROR: ValueError`", "`False`"],
+    "answer": 3,
+    "explain": "`..` climbs out of the folder. Only the resolved path shows where it really leads, which is why the check resolves first."
+  }
+}

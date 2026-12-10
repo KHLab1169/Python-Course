@@ -1,0 +1,19 @@
+..F.                                                                     [100%]
+title = 'Café au lait!', expected = 'cafe-au-lait'
+    @pytest.mark.parametrize("title, expected", [
+        ("Hello World", "hello-world"),
+        ("  many   spaces ", "many-spaces"),
+        ("Café au lait!", "cafe-au-lait"),
+    ])
+    def test_slugify(title, expected):
+>       assert slugify(title) == expected
+E       AssertionError: assert 'café-au-lait!' == 'cafe-au-lait'
+E         
+E         - cafe-au-lait
+E         ?    ^
+E         + café-au-lait!
+E         ?    ^        +
+test_slug.py:15: AssertionError
+FAILED test_slug.py::test_slugify[Caf\xe9 au lait!-cafe-au-lait] - AssertionE...
+1 failed, 3 passed
+exit code: 1

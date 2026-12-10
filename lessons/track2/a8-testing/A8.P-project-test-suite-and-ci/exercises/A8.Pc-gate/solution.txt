@@ -1,0 +1,31 @@
+1. pyproject.toml: make the threshold part of the project, so local runs and CI agree.
+
+[tool.pytest.ini_options]
+addopts = "--cov=library --cov-branch --cov-report=term-missing"
+
+[tool.coverage.report]
+fail_under = 90        # pytest exits non-zero below 90%, which fails the CI job
+show_missing = true
+skip_covered = true
+
+2. Check the gate locally before pushing:
+
+$ pytest
+...
+Required test coverage of 90% reached. Total coverage: 100.00%
+
+Then lower a test temporarily (or comment one out) and confirm that the run fails with
+"FAIL Required test coverage of 90% not reached". Restore it.
+
+3. README.md: add the badge at the top. Replace OWNER/REPO with your repository.
+
+# library
+
+[![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml)
+
+The badge shows the latest run of ci.yml on the default branch: green when lint,
+types, tests and the coverage threshold all pass.
+
+4. Make it a real gate: on GitHub go to Settings > Branches > Add branch protection
+rule for main, tick "Require status checks to pass before merging" and select the
+three test jobs. Now a pull request that drops coverage below 90% cannot be merged.

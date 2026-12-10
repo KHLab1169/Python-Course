@@ -1,0 +1,9 @@
+{
+  "bug": "from urllib.parse import urlencode\n\n\ndef api_url(base, path, params):\n    url = base + \"/\" + path\n    if params:\n        url += \"?\" + urlencode(params)\n    return url\n\n\ndef retry_delays(attempts, first=1.0, limit=30.0):\n    return [min(first * 2**i, limit) for i in range(attempts)]\n",
+  "bugLine": 5,
+  "mutants": [
+    "from urllib.parse import urlencode\n\n\ndef api_url(base, path, params):\n    url = base + \"/\" + path\n    if params:\n        url += \"?\" + urlencode(params)\n    return url\n\n\ndef retry_delays(attempts, first=1.0, limit=30.0):\n    return [min(first * 2**i, limit) for i in range(attempts)]\n",
+    "def api_url(base, path, params):\n    url = base.rstrip(\"/\") + \"/\" + path.lstrip(\"/\")\n    if params:\n        url += \"?\" + \"&\".join(f\"{k}={v}\" for k, v in params.items())\n    return url\n\n\ndef retry_delays(attempts, first=1.0, limit=30.0):\n    return [min(first * 2**i, limit) for i in range(attempts)]\n",
+    "from urllib.parse import urlencode\n\n\ndef api_url(base, path, params):\n    url = base.rstrip(\"/\") + \"/\" + path.lstrip(\"/\")\n    if params:\n        url += \"?\" + urlencode(params)\n    return url\n\n\ndef retry_delays(attempts, first=1.0, limit=30.0):\n    return [first * 2**i for i in range(attempts)]\n"
+  ]
+}

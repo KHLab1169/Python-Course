@@ -1,0 +1,162 @@
+[
+  {
+    "id": "a7-01",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What do type hints change when your program runs?",
+    "code": "",
+    "options": [
+      "Nothing; Python ignores them at runtime and tools like mypy check them",
+      "Python converts arguments to the annotated types",
+      "Python raises TypeError for wrong types",
+      "The program runs faster because types are known"
+    ],
+    "answer": [0],
+    "explain": "Annotations are stored as metadata. Checking happens in your editor, mypy or CI, not at runtime."
+  },
+  {
+    "id": "a7-02",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this code print?",
+    "code": "def double(x: int) -> int:\n    return x * 2\n\nprint(double(\"ab\"))",
+    "options": ["abab", "TypeError", "4", "ab2"],
+    "answer": [0],
+    "explain": "The int annotation is not enforced at runtime, so \"ab\" * 2 runs. mypy would flag the call."
+  },
+  {
+    "id": "a7-03",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does Optional[str] mean?",
+    "code": "",
+    "options": [
+      "str | None",
+      "A str argument that can be left out",
+      "A str that may be empty",
+      "Any type, including str"
+    ],
+    "answer": [0],
+    "explain": "Optional is about None being allowed, not about the parameter having a default."
+  },
+  {
+    "id": "a7-04",
+    "type": "multi",
+    "pool": "quiz",
+    "prompt": "Which annotations mean \"a list of ints, or None\"? Select two.",
+    "code": "",
+    "options": ["list[int] | None", "Optional[list[int]]", "list(int) | None", "[int] | None"],
+    "answer": [0, 1],
+    "explain": "Generic types use square brackets; list(int) and [int] are not valid type expressions."
+  },
+  {
+    "id": "a7-05",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What is the difference between ruff format and ruff check?",
+    "code": "",
+    "options": [
+      "format rewrites code layout; check reports (and can fix) lint rule violations",
+      "format checks types; check checks spelling",
+      "They do the same thing with different defaults",
+      "format runs the tests; check runs the linter"
+    ],
+    "answer": [0],
+    "explain": "Formatting is about style and layout. Linting finds likely bugs and bad patterns such as unused imports."
+  },
+  {
+    "id": "a7-06",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What do pre-commit hooks do?",
+    "code": "",
+    "options": [
+      "Run checks such as linters on staged files before each commit, and block the commit if they fail",
+      "Upload your code to GitHub automatically",
+      "Write commit messages for you",
+      "Run your tests on a server after you push"
+    ],
+    "answer": [0],
+    "explain": "They catch problems on your machine before they reach the repository; CI catches them again after pushing."
+  },
+  {
+    "id": "a7-07",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "Given this code, what type does mypy infer for first([\"a\", \"b\"])?",
+    "code": "from typing import TypeVar\n\nT = TypeVar(\"T\")\n\ndef first(items: list[T]) -> T:\n    return items[0]",
+    "options": ["str", "list[str]", "T", "object"],
+    "answer": [0],
+    "explain": "The TypeVar ties the return type to the element type of the list passed in."
+  },
+  {
+    "id": "a7-08",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What is TypedDict for?",
+    "code": "",
+    "options": [
+      "Describing the keys and value types of a plain dict, such as a JSON payload",
+      "Creating a dict that refuses wrong types at runtime",
+      "Making a dict immutable",
+      "Converting a class into a dict"
+    ],
+    "answer": [0],
+    "explain": "A TypedDict is still an ordinary dict at runtime; the checking happens statically."
+  },
+  {
+    "id": "a7-09",
+    "type": "multi",
+    "pool": "exam",
+    "prompt": "Given the function below, which calls does mypy reject? Select two.",
+    "code": "from typing import Literal\n\ndef open_file(mode: Literal[\"r\", \"w\"]) -> None: ...",
+    "options": ["open_file(\"a\")", "open_file(\"rw\")", "open_file(\"r\")", "open_file(\"w\")"],
+    "answer": [0, 1],
+    "explain": "Literal restricts the argument to the exact listed values."
+  },
+  {
+    "id": "a7-10",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What happens when doctest checks this function?",
+    "code": "def add(a, b):\n    \"\"\"\n    >>> add(2, 3)\n    6\n    \"\"\"\n    return a + b",
+    "options": [
+      "The example fails, because the actual output 5 does not match the expected 6",
+      "The example passes, because doctest ignores numbers",
+      "doctest skips it because there is no print",
+      "It raises SyntaxError"
+    ],
+    "answer": [0],
+    "explain": "doctest runs each >>> line and compares what it shows with the text written underneath."
+  },
+  {
+    "id": "a7-11",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "Under mypy --strict, which of these is reported as an error?",
+    "code": "",
+    "options": [
+      "def total(items): return sum(items)",
+      "def total(items: list[int]) -> int: return sum(items)",
+      "x: int = 5",
+      "from typing import Any"
+    ],
+    "answer": [0],
+    "explain": "Strict mode includes disallow-untyped-defs, so every function needs annotated parameters and return type."
+  },
+  {
+    "id": "a7-12",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "Does mypy accept passing English() to welcome, and what does the program print?",
+    "code": "from typing import Protocol\n\nclass Greeter(Protocol):\n    def greet(self) -> str: ...\n\nclass English:\n    def greet(self) -> str:\n        return \"hi\"\n\ndef welcome(g: Greeter) -> str:\n    return g.greet()\n\nprint(welcome(English()))",
+    "options": [
+      "Yes; it prints hi",
+      "No, because English does not inherit from Greeter",
+      "Yes, but it raises TypeError when run",
+      "No, because protocol methods need a real body"
+    ],
+    "answer": [0],
+    "explain": "English has a matching greet method, so it satisfies the Greeter protocol structurally."
+  }
+]

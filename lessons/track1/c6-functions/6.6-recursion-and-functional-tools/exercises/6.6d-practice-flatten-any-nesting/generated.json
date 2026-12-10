@@ -1,0 +1,9 @@
+{
+  "bug": "def flatten(items):\n    flat = []\n    for item in items:\n        if isinstance(item, list):\n            flat.extend(item)\n        else:\n            flat.append(item)\n    return flat\n",
+  "bugLine": 2,
+  "mutants": [
+    "def flatten(items):\n    flat = []\n    for item in items:\n        if isinstance(item, list):\n            flat.extend(item)\n        else:\n            flat.append(item)\n    return flat\n",
+    "def flatten(items):\n    flat = []\n    for item in items:\n        if hasattr(item, \"__iter__\"):\n            flat.extend(flatten(list(item)))\n        else:\n            flat.append(item)\n    return flat\n",
+    "def flatten(items):\n    \"\"\"Return the non-list values of a nested list, in order.\"\"\"\n    flat = []\n    for item in items:\n        if type(item) == list:\n            flat.extend(flatten(item))\n        else:\n            flat.insert(0, item)\n    return flat\n"
+  ]
+}

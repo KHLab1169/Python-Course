@@ -1,0 +1,26 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "An editor's save produces several events in quick succession. How many checks does debouncing run for that file?",
+    "options": [
+      "One per event.",
+      "Two: first and last.",
+      "One, half a second after the last event, when the file has settled.",
+      "None."
+    ],
+    "answer": 2,
+    "explain": "Debouncing collapses bursts into a single check, avoiding duplicate alerts and half-written files."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "The file was saved twice without changing its content. Why was there no alert?",
+    "options": [
+      "Only deletions trigger alerts.",
+      "The watcher was paused.",
+      "Saves are ignored entirely.",
+      "Changes are compared by hash, and the hash didn't change."
+    ],
+    "answer": 3,
+    "explain": "Comparing content hashes avoids false alarms from touches and no-op saves."
+  }
+}

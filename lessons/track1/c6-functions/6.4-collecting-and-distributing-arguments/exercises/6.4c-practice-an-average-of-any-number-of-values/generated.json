@@ -1,0 +1,9 @@
+{
+  "bug": "def average(*values, ndigits=None):\n    if not values:\n        return None\n    m = sum(values) / len(values)\n    return round(m, ndigits) if ndigits else m\n",
+  "bugLine": 2,
+  "mutants": [
+    "def average(*values, ndigits=None):\n    if not values:\n        return None\n    m = sum(values) / len(values)\n    return round(m, ndigits) if ndigits else m\n",
+    "def average(*values, ndigits=None):\n    m = sum(values) / max(1, len(values))\n    return m if ndigits is None else round(m, ndigits)\n",
+    "def average(*values, ndigits=None):\n    \"\"\"Return the mean of values, or None when there are none.\"\"\"\n    if not values:\n        return not None\n    mean = sum(values) / len(values)\n    return mean if ndigits is None else round(mean, ndigits)\n"
+  ]
+}

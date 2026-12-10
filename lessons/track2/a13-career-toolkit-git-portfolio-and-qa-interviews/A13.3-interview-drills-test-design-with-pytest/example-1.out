@@ -1,0 +1,9 @@
+PASS  one kg is the base   500
+PASS  just over one kg     700
+PASS  whole second kg      700
+PASS  third kg started     900
+PASS  maximum weight       6300
+PASS  express doubles      1800
+PASS  0 raises ValueError
+PASS  -1 raises ValueError
+PASS  30.01 raises ValueError

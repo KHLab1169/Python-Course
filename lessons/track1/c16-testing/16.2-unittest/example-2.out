@@ -1,0 +1,14 @@
+F.
+======================================================================
+FAIL: test_extra_spaces (__main__.WordCountTest.test_extra_spaces)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "example.py", line 11, in test_extra_spaces
+    self.assertEqual(word_count("tea  for   two"), 3)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 6 != 3
+
+----------------------------------------------------------------------
+Ran 2 tests
+
+FAILED (failures=1)

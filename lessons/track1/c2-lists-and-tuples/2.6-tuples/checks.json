@@ -1,0 +1,16 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "With `point = (6, 8)`, what does `(point[0] ** 2 + point[1] ** 2) ** 0.5` give?",
+    "options": ["`10`", "`10.0`", "`14.0`", "`100`"],
+    "answer": 1,
+    "explain": "36 + 64 = 100, and raising to the power 0.5 takes the square root. Powers with a float exponent give a float, 10.0."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What is `type((\"Ada\"))`?",
+    "options": ["`<class 'tuple'>`", "`<class 'NoneType'>`", "`<class 'list'>`", "`<class 'str'>`"],
+    "answer": 3,
+    "explain": "Brackets alone only group. It's the comma that makes a tuple: `(\"Ada\",)`."
+  }
+}

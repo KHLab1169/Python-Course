@@ -1,0 +1,7 @@
+start tea
+start coffee
+start soup
+coffee ready
+soup ready
+tea ready
+['tea', 'coffee', 'soup'] all together in under 0.5 s: True

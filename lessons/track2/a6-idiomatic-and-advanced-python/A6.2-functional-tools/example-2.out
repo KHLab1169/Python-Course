@@ -1,0 +1,5 @@
+9
+42 42
+3.14 45
+['YUL', 'YYZ', 'YUL', 'YUL', 'YYZ'] five calls in under 0.5 s: True
+CacheInfo(hits=3, misses=2, maxsize=None, currsize=2)

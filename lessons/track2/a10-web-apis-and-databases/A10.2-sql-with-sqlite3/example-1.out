@@ -1,0 +1,4 @@
+{'city': 'Toronto', 'orders': 1, 'revenue': 99.0}
+{'city': 'Montréal', 'orders': 4, 'revenue': 55.0}
+uses the index: True
+IntegrityError: FOREIGN KEY constraint failed

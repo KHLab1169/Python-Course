@@ -1,0 +1,4 @@
+{
+  "bug": "t = input()\nprint(\"-\".join(t.lower().split(\" \")))\n",
+  "bugLine": 1
+}

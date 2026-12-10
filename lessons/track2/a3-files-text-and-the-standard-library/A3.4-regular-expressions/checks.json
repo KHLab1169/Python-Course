@@ -1,0 +1,41 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 11,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(re.findall(r\"<.+?>\", \"<b>bold</b>\"))",
+      "options": ["('<b>', '</b>')", "['<b>', '</b>']", "('TOY', '0042') None", "['<b>']"],
+      "answer": 1,
+      "explain": "It prints ['<b>', '</b>']. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 17,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(SKU.match(\"TOY-0042\").groups(), SKU.match(\"toy-42\"))",
+      "options": [
+        "\"('TOY', '0042') None\"",
+        "('TOY', '43') None",
+        "['1042', '1043']",
+        "('TOY', '0042') None"
+      ],
+      "answer": 3,
+      "explain": "It prints ('TOY', '0042') None. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "With `import re`, what does `re.sub(r\"(\\d+)F\", lambda m: str(int(m[1]) * 2) + \"!\", \"8F\")` give?",
+    "options": ["`'16!'`", "`'8F'`", "`'(\\\\d+)F'`", "`'16F!'`"],
+    "answer": 0,
+    "explain": "`re.sub` can call a function for each match, so the replacement can be computed with real code."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What does `re.findall(r\"<b>(.*?)</b>\", \"<b>a</b> <b>b</b>\")` give?",
+    "options": ["`['<b>a</b>', '<b>b</b>']`", "`['a</b> <b>b']`", "`['a', 'b']`", "`[]`"],
+    "answer": 2,
+    "explain": "The lazy `.*?` stops at the first closing tag. A greedy `.*` would run to the last one and swallow the text in between."
+  }
+}

@@ -1,0 +1,2 @@
+doctest ran 3 examples, 0 failed
+Split tips by hours worked; leftover cents go to the longest shifts.

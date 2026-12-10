@@ -1,0 +1,5 @@
+exit 0: 45
+timeout: killed after 2s
+exit 0: no key visible
+exit 0: True
+exit 1: assertion failed

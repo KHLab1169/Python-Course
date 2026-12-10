@@ -1,0 +1,17 @@
+pytest.ini
+---------
+[pytest]
+addopts = --tracing=retain-on-failure --screenshot=only-on-failure --output=test-results
+
+Command
+-------
+pytest
+playwright show-trace test-results/test-broken-py-test-this-one-fails-on-purpose-chromium/trace.zip
+
+Notes from the trace
+--------------------
+Failed step: expect(get_by_role("listitem")).to_have_text("Ada says: Hi")
+The actions before it all passed: goto, fill Name, fill Message, click Sign,
+and the network tab shows POST / answered 200.
+The After snapshot shows one entry reading "Ada: Hi".
+So the app worked and the expectation was wrong. Fix the test, not the app.

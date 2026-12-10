@@ -1,0 +1,80 @@
+# --- make_hash.py ---
+# Run once: python make_hash.py
+# It prints a hash of your password. The password itself is never stored.
+from getpass import getpass
+from werkzeug.security import generate_password_hash
+
+password = getpass("Choose an editor password: ")
+print(generate_password_hash(password))
+
+# --- app.py ---
+import os
+from pathlib import Path
+from flask import Flask, abort, request, render_template_string
+from werkzeug.security import check_password_hash
+
+# The hash comes from the environment, so it never sits in your code.
+#   macOS/Linux:  export EDITOR_PASSWORD_HASH='scrypt:...'
+#   PowerShell:   $env:EDITOR_PASSWORD_HASH = 'scrypt:...'
+PASSWORD_HASH = os.environ.get("EDITOR_PASSWORD_HASH")
+if not PASSWORD_HASH:
+    raise SystemExit("Set EDITOR_PASSWORD_HASH first. Run make_hash.py to create one.")
+
+app = Flask(__name__)
+FOLDER = Path("files").resolve()
+FOLDER.mkdir(exist_ok=True)
+
+INDEX = """<!doctype html>
+<title>Remote editor</title>
+<h1>Remote editor</h1>
+<form action="{{ url_for('edit') }}" method="post">
+  <label>File name: <input name="filename"></label>
+  <button>Open</button>
+</form>
+"""
+
+EDIT = """<!doctype html>
+<title>Editing {{ filename }}</title>
+<h1>Editing {{ filename }}</h1>
+{% if message %}<p><strong>{{ message }}</strong></p>{% endif %}
+<form action="{{ url_for('save') }}" method="post">
+  <input type="hidden" name="filename" value="{{ filename }}">
+  <textarea name="text" rows="20" cols="80">{{ text }}</textarea>
+  <p><label>Password: <input type="password" name="password"></label>
+     <button>Save</button> <a href="{{ url_for('index') }}">Open another file</a></p>
+</form>
+"""
+
+def safe_path(filename):
+    path = (FOLDER / filename).resolve()
+    if not filename.strip() or not path.is_relative_to(FOLDER) or path == FOLDER or path.is_dir():
+        abort(400, "That file name is not allowed.")
+    return path
+
+@app.route("/")
+def index():
+    return render_template_string(INDEX)
+
+@app.route("/edit", methods=["POST"])
+def edit():
+    filename = request.form["filename"]
+    path = safe_path(filename)
+    text = path.read_text(encoding="utf-8") if path.exists() else ""
+    return render_template_string(EDIT, filename=filename, text=text, message="")
+
+@app.route("/save", methods=["POST"])
+def save():
+    filename = request.form["filename"]
+    path = safe_path(filename)
+    text = request.form["text"].replace("\r\n", "\n")
+    if not check_password_hash(PASSWORD_HASH, request.form.get("password", "")):
+        # Show the text again so nothing typed is lost, but do not save it.
+        page = render_template_string(EDIT, filename=filename, text=text,
+                                      message="Wrong password. Nothing was saved.")
+        return page, 403
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    return render_template_string(EDIT, filename=filename, text=text, message="Saved.")
+
+if __name__ == "__main__":
+    app.run(debug=True)

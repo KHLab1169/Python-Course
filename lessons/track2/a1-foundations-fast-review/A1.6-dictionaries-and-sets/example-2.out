@@ -1,0 +1,5 @@
+['cy', 'dee'] ['ada', 'ben', 'cy', 'dee', 'eve']
+['ada', 'ben'] ['ada', 'ben', 'eve']
+True False
+dict_items([('tea', 5), ('cake', 2)])
+['b', 'a', 'c']

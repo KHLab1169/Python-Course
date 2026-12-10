@@ -1,0 +1,157 @@
+[
+  {
+    "id": "c18-01",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "import tomllib\ntext = '''\n[project]\nname = \"greetings\"\nversion = \"0.1.0\"\n\n[project.scripts]\ngreet = \"greetings.cli:main\"\n'''\ndata = tomllib.loads(text)\nprint(data[\"project\"][\"scripts\"][\"greet\"])",
+    "options": ["greetings.cli:main", "greet", "{'greet': 'greetings.cli:main'}", "main"],
+    "answer": [0],
+    "explain": "tomllib reads TOML into nested dictionaries; [project.scripts] becomes data[\"project\"][\"scripts\"]."
+  },
+  {
+    "id": "c18-02",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does pip install -e . do?",
+    "code": "",
+    "options": [
+      "Exports the project as an executable",
+      "Installs the project in editable mode, so changes to your source files take effect without reinstalling",
+      "Deletes the current environment",
+      "Installs every package listed on PyPI"
+    ],
+    "answer": [1],
+    "explain": "An editable install points Python at your source folder instead of copying it."
+  },
+  {
+    "id": "c18-03",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What is a wheel (.whl file)?",
+    "code": "",
+    "options": [
+      "A source archive that must be compiled first",
+      "A configuration file for pip",
+      "A built package that pip can install without running a build step",
+      "A virtual environment"
+    ],
+    "answer": [2],
+    "explain": "Wheels are the standard built distribution format. Source distributions (sdists) need building first."
+  },
+  {
+    "id": "c18-04",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "When run with the system Python (no virtual environment active), what does this print?",
+    "code": "import sys\nprint(sys.prefix == sys.base_prefix)",
+    "options": ["It raises AttributeError", "False", "None", "True"],
+    "answer": [3],
+    "explain": "Inside a virtual environment sys.prefix points at the environment, so it differs from sys.base_prefix. Outside one they are equal."
+  },
+  {
+    "id": "c18-05",
+    "type": "multi",
+    "pool": "quiz",
+    "prompt": "Which of these belong in the [project] table of pyproject.toml? Select all that apply.",
+    "code": "",
+    "options": ["dependencies", "your API keys", "name", "version"],
+    "answer": [0, 2, 3],
+    "explain": "The [project] table describes the package. Secrets never go in files you publish."
+  },
+  {
+    "id": "c18-06",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Why create a virtual environment for each project?",
+    "code": "",
+    "options": [
+      "It is required to write any Python code",
+      "Each project gets its own set of installed packages, so their versions do not clash",
+      "It encrypts your source code",
+      "It makes Python run faster"
+    ],
+    "answer": [1],
+    "explain": "Different projects often need different versions of the same library; a virtual environment keeps them apart."
+  },
+  {
+    "id": "c18-07",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "import tomllib\ndata = tomllib.loads('[project]\\nname = \"x\"\\ndependencies = [\"flask>=3\", \"requests\"]\\noptional-dependencies = {dev = [\"pytest\"]}')\nprint(len(data[\"project\"][\"dependencies\"]), data[\"project\"][\"optional-dependencies\"][\"dev\"])",
+    "options": ["2 pytest", "1 ['flask>=3', 'requests']", "2 ['pytest']", "3 ['pytest']"],
+    "answer": [2],
+    "explain": "dependencies lists what the package always needs; optional dependency groups such as dev hold extras like test tools."
+  },
+  {
+    "id": "c18-08",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "In [project.scripts], what does greet = \"greetings.cli:main\" mean?",
+    "code": "",
+    "options": [
+      "greet is the package version",
+      "main() is called greet inside Python",
+      "The script is downloaded from greetings.cli",
+      "Typing greet in a terminal calls the main() function in greetings/cli.py"
+    ],
+    "answer": [3],
+    "explain": "Console scripts map a command name to module:function. pip creates the command when the package is installed."
+  },
+  {
+    "id": "c18-09",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What is TestPyPI for?",
+    "code": "",
+    "options": [
+      "Practising uploads without affecting the real Python Package Index",
+      "Running your unit tests in the cloud",
+      "Hosting private packages for companies",
+      "Checking your code for security problems"
+    ],
+    "answer": [0],
+    "explain": "TestPyPI is a separate index for trying out the upload process safely."
+  },
+  {
+    "id": "c18-10",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does pyinstaller --onefile myscript.py produce?",
+    "code": "",
+    "options": [
+      "A wheel ready for PyPI",
+      "A single executable that bundles Python and the libraries the script uses",
+      "A Docker image",
+      "A zip of the source code"
+    ],
+    "answer": [1],
+    "explain": "PyInstaller freezes a program so people can run it without installing Python themselves."
+  },
+  {
+    "id": "c18-11",
+    "type": "multi",
+    "pool": "exam",
+    "prompt": "Which of these are usually at the top level of a src-layout project? Select all that apply.",
+    "code": "",
+    "options": [
+      "README.md",
+      "pyproject.toml",
+      "a site-packages/ folder",
+      "a src/ folder containing the package"
+    ],
+    "answer": [0, 1, 3],
+    "explain": "site-packages is where installed packages live inside an environment; it never belongs in your project."
+  },
+  {
+    "id": "c18-12",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "A console script entry like greet = pkg.module:func is resolved roughly like this. What does it print?",
+    "code": "import importlib\nspec = \"json:dumps\"\nmodule_name, func_name = spec.split(\":\")\nfunc = getattr(importlib.import_module(module_name), func_name)\nprint(func([1, 2]))",
+    "options": ["<function dumps>", "json:dumps", "It raises ImportError", "[1, 2]"],
+    "answer": [3],
+    "explain": "The part before the colon is imported as a module, the part after is looked up on it, and the result is called."
+  }
+]

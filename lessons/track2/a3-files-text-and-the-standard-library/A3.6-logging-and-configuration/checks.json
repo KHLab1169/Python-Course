@@ -1,0 +1,20 @@
+{
+  "example-1": {
+    "kind": "pick",
+    "q": "The console handler's level is WARNING, the file handler's is DEBUG. Which line is printed by the console?",
+    "options": [
+      "`FILE    INFO    shop.cart: 3 items`",
+      "`CONSOLE WARNING shop.db: slow query: 2.4 s`",
+      "`FILE    DEBUG   shop.db: connected in 12 ms`"
+    ],
+    "answer": 1,
+    "explain": "Records travel up to the \"shop\" logger's handlers, and each handler applies its own level. Only the warning passes the console's threshold."
+  },
+  "example-2": {
+    "kind": "pick",
+    "q": "`LOG_LEVEL=loud` isn't a valid level. What does the setup print?",
+    "options": ["`unknown LOG_LEVEL 'LOUD', using INFO`", "`-- LOG_LEVEL=(unset)`", "`DEBUG app: details`"],
+    "answer": 0,
+    "explain": "Invalid configuration falls back to a sensible default with a message, instead of crashing the program at start-up."
+  }
+}

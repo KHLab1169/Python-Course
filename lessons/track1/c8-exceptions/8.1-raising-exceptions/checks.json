@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "pick",
+    "q": "`set_volume(150)` is called after `set_volume(40)`. What is the last line of the output?",
+    "options": [
+      "`ValueError: level must be between 0 and 100, got 150`",
+      "`this line never runs`",
+      "`volume set to 150`"
+    ],
+    "answer": 0,
+    "explain": "The ValueError stops the program, so the last line is the error message and the final print never runs."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why give your own exception class, like `OutOfStock`, instead of raising a plain `Exception`?",
+    "options": [
+      "Custom exceptions run faster.",
+      "Python requires a new class for every error.",
+      "Plain `Exception` can't carry a message.",
+      "Callers can catch exactly that problem without also catching unrelated errors."
+    ],
+    "answer": 3,
+    "explain": "`except OutOfStock:` handles only that case. Inheriting from Exception keeps it working like any built-in exception."
+  }
+}

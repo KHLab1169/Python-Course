@@ -1,0 +1,15 @@
+{
+  "id": 42,
+  "items": [
+    "tea",
+    "scone"
+  ],
+  "paid": true,
+  "total": 7.5
+}
+True float
+name,qty
+tea,2
+scone,1
+tea 2 str
+scone 1 str

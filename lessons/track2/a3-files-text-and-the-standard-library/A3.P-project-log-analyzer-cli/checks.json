@@ -1,0 +1,46 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 19,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(levels.most_common())",
+      "options": [
+        "(('INFO', 2), ('ERROR', 2))",
+        "[('09:00', 2)] malformed: 1",
+        "[('INFO', 2), ('ERROR', 2)]",
+        "[('ERROR', 2), ('INFO', 2)]"
+      ],
+      "answer": 2,
+      "explain": "It prints [('INFO', 2), ('ERROR', 2)]. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 20,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(minutes.most_common(1), \"malformed:\", bad)",
+      "options": [
+        "[('INFO', 2), ('ERROR', 2)]",
+        "[('09:1', 2)] malformed: 1",
+        "[('09:00', 2)] malformed: 1",
+        "[('10:00', 2)] malformed: 1"
+      ],
+      "answer": 2,
+      "explain": "It prints [('09:00', 2)] malformed: 1. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "pick",
+    "q": "One log line is garbled and doesn't match the regex. What does `parse_line` return for it?",
+    "options": ["`None`", "`09:14:05 POST /login -> 401 (0 bytes)`", "`ValueError`"],
+    "answer": 0,
+    "explain": "Returning None for a broken line lets the caller count and skip it, instead of the whole report failing on one bad line."
+  },
+  "example-2": {
+    "kind": "predict",
+    "q": "One line out of six was malformed. What does the last line say?",
+    "options": ["`skipped lines: 0`", "`skipped lines: 1`", "`skipped lines: 6`"],
+    "answer": 1,
+    "explain": "The pipeline counts unparseable lines instead of crashing, and the report still covers the five good ones."
+  }
+}

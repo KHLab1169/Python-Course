@@ -1,0 +1,20 @@
+{
+  "example-1": {
+    "kind": "predict",
+    "q": "Each answer goes through `strip().lower()` and is checked with `in (\"yes\", \"y\")`. What is the first line?",
+    "options": [
+      "`'  YES\\n' -> 'yes' agreed: True`",
+      "`'  YES\\n' -> 'YES' agreed: False`",
+      "`'  YES\\n' -> '  yes\\n' agreed: False`"
+    ],
+    "answer": 0,
+    "explain": "After `strip()` the spaces and newline are gone, and `lower()` turns \"YES\" into \"yes\", which is one of the accepted answers."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What does `\"--note--\".strip(\"-\")` give?",
+    "options": ["`'note--'`", "`'note'`", "`'--note'`", "`'-note-'`"],
+    "answer": 1,
+    "explain": "`strip` with an argument removes any of those characters from both ends, as many as there are."
+  }
+}

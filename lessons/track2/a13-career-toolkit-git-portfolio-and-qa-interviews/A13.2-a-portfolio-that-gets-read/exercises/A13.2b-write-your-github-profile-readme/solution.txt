@@ -1,0 +1,14 @@
+# Hi, I'm Alex
+
+QA lead and test automation engineer. I build test suites, CI quality gates and tools that make releases safer.
+
+**Featured projects**
+- **testpilot**: an AI agent that writes pytest tests until coverage and mutation targets are met (92% mutation score on pure modules)
+- **intrusion-watch**: detects brute-force logins from server logs; 3 scenarios tested end to end
+- **shiftboard**: shift planning API with Playwright and API tests running in GitHub Actions
+
+**Daily tools**: Python, pytest, Playwright, GitHub Actions, Docker, SQL, Jira
+
+**Contact**: LinkedIn (link) · email (link)
+
+Pinned, in order: testpilot, shiftboard, intrusion-watch, integrity-guard, secret-auditor, Python-Course.

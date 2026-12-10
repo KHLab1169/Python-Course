@@ -1,0 +1,152 @@
+[
+  {
+    "id": "a12-01",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What is a walking skeleton?",
+    "code": "",
+    "options": [
+      "The thinnest version that works end to end, tested and deployed, before adding features",
+      "A list of every feature you plan to build",
+      "A project with all files created but empty",
+      "A prototype that is thrown away after the demo"
+    ],
+    "answer": [0],
+    "explain": "Getting the full path working early exposes integration and deployment problems while they are cheap to fix."
+  },
+  {
+    "id": "a12-02",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Which section of a one-page project spec does most to protect your schedule?",
+    "code": "",
+    "options": ["Out of scope", "Project name", "Technology logos", "Acknowledgements"],
+    "answer": [0],
+    "explain": "Writing down what you will not build stops the project from growing without limit."
+  },
+  {
+    "id": "a12-03",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this code print?",
+    "code": "def two_sum(nums, target):\n    seen = {}\n    for i, n in enumerate(nums):\n        if target - n in seen:\n            return seen[target - n], i\n        seen[n] = i\n\nprint(two_sum([3, 2, 4], 6))",
+    "options": ["(1, 2)", "(0, 1)", "(0, 2)", "None"],
+    "answer": [0],
+    "explain": "At index 2 (value 4) it finds 6 - 4 = 2 stored at index 1. One pass with a dict is O(n)."
+  },
+  {
+    "id": "a12-04",
+    "type": "multi",
+    "pool": "quiz",
+    "prompt": "Which operations are O(1) on average? Select two.",
+    "code": "",
+    "options": [
+      "Looking up a key in a dict",
+      "Testing membership in a set",
+      "Testing membership in a list",
+      "Sorting a list"
+    ],
+    "answer": [0, 1],
+    "explain": "Dicts and sets use hashing. A list membership test scans items (O(n)) and sorting is O(n log n)."
+  },
+  {
+    "id": "a12-05",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this code print?",
+    "code": "import bisect\n\na = [1, 3, 3, 3, 7]\nprint(bisect.bisect_left(a, 3), bisect.bisect_right(a, 3))",
+    "options": ["1 4", "1 3", "2 4", "0 5"],
+    "answer": [0],
+    "explain": "bisect_left returns the first position of 3; bisect_right returns the position just after the last 3."
+  },
+  {
+    "id": "a12-06",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Which is a good release step for a portfolio project?",
+    "code": "",
+    "options": [
+      "Tag the commit (for example v1.0.0) and write a changelog of user-visible changes",
+      "Push directly to main without tests",
+      "Delete old commits so the history looks clean",
+      "Change the version number on every commit"
+    ],
+    "answer": [0],
+    "explain": "Tags and changelogs let others see what changed and install a specific version."
+  },
+  {
+    "id": "a12-07",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this code print?",
+    "code": "def balanced(s):\n    pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    stack = []\n    for ch in s:\n        if ch in \"([{\":\n            stack.append(ch)\n        elif ch in pairs:\n            if not stack or stack.pop() != pairs[ch]:\n                return False\n    return not stack\n\nprint(balanced(\"([]{})\"), balanced(\"([)]\"), balanced(\"((\"))",
+    "options": ["True False False", "True True False", "True False True", "False False False"],
+    "answer": [0],
+    "explain": "Each closing bracket must match the most recent unmatched opening bracket, and the stack must end empty."
+  },
+  {
+    "id": "a12-08",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "Each node is a (left, right) tuple and None is an empty tree. What does this code print?",
+    "code": "def depth(node):\n    if node is None:\n        return 0\n    left, right = node\n    return 1 + max(depth(left), depth(right))\n\ntree = ((None, None), ((None, None), None))\nprint(depth(tree))",
+    "options": ["3", "2", "4", "5"],
+    "answer": [0],
+    "explain": "The right branch has a child with its own node, giving a depth of 3 counting the root."
+  },
+  {
+    "id": "a12-09",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What is a strong structure for a three-minute walkthrough of your project in an interview?",
+    "code": "",
+    "options": [
+      "The problem, your key design choices and trade-offs, the result with a number, and what you would do next",
+      "A line-by-line reading of the code",
+      "A list of every library you used",
+      "The history of every bug you hit, in order"
+    ],
+    "answer": [0],
+    "explain": "Interviewers want to see judgement and impact, not a code recital."
+  },
+  {
+    "id": "a12-10",
+    "type": "multi",
+    "pool": "exam",
+    "prompt": "Which problems on a sorted array fit the two-pointer technique? Select two.",
+    "code": "",
+    "options": [
+      "Finding a pair that sums to a target",
+      "Removing duplicates in place",
+      "Finding the shortest path in a graph",
+      "Counting how often each word appears in a text"
+    ],
+    "answer": [0, 1],
+    "explain": "Two pointers move inward or forward through a sorted sequence; graphs need BFS and counting needs a dict."
+  },
+  {
+    "id": "a12-11",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this code print?",
+    "code": "from collections import Counter\n\nprint(Counter(\"mississippi\").most_common(2))",
+    "options": [
+      "[('i', 4), ('s', 4)]",
+      "[('s', 4), ('i', 4)]",
+      "[('i', 4), ('p', 2)]",
+      "[('m', 1), ('i', 4)]"
+    ],
+    "answer": [0],
+    "explain": "i and s both appear four times; ties keep the order in which elements were first seen, and i comes before s."
+  },
+  {
+    "id": "a12-12",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "A loop runs over n items and does a binary search on a sorted list of n items each time. What is the time complexity?",
+    "code": "",
+    "options": ["O(n log n)", "O(n)", "O(n²)", "O(log n)"],
+    "answer": [0],
+    "explain": "n iterations, each costing O(log n), multiply to O(n log n)."
+  }
+]

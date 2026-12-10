@@ -1,0 +1,17 @@
+>>> colours = ["red", "green"]
+>>> it = iter(colours)
+>>> next(it)
+'red'
+>>> next(it)
+'green'
+>>> next(it, "no more")
+'no more'
+>>> next(it)
+Traceback (most recent call last):
+  ...
+StopIteration
+>>> squares = (n * n for n in range(4))
+>>> list(squares)
+[0, 1, 4, 9]
+>>> list(squares)
+[]

@@ -1,0 +1,5 @@
+4.0 2.25 None
+tea 10
+Ada Lovelace
+haha - a str where an int was promised, yet it runs: Python does not check hints
+{'values': collections.abc.Iterable[float], 'return': float | None}

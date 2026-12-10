@@ -17,26 +17,15 @@ package = false
 [tool.ruff]
 line-length = 110
 target-version = "py312"
-# Data the page shows verbatim (exercise specs full of model answers and test strings) stays as written.
-extend-exclude = ["pyodide", "vendor", "page/vendor", "node_modules"]
-
-[tool.ruff.format]
-# Lesson files appear in the page exactly as written (model answers line up their teaching comments),
-# so the formatter leaves them alone. `ruff check` still lints them.
-exclude = ["lessons/**"]
+# Third-party and downloaded code is not ours to lint. Lesson code is course content, shown and graded
+# exactly as written: multi-file answers, fragments, planted mistakes, syntax newer than the tools' Python
+# (t-strings), and C or INI starters. tools.check_all runs it instead.
+extend-exclude = ["pyodide", "vendor", "page/vendor", "node_modules", "lessons"]
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I", "UP", "B"]
 ignore = ["E731", "B008"]
 
 [tool.ruff.lint.per-file-ignores]
-# Spec files are exercise data: long strings, deliberate wrong answers, names reused per exercise.
-"tools/specs/*" = ["F841", "E501", "B", "UP", "F811"]
 # The page's Python runs inside the learner's browser and keeps its own style.
 "page/py/*" = ["UP", "B"]
-# Lesson folders (see lessons/README.md). Import layout is the formatter's job, which skips lessons/.
-"lessons/**" = ["I001"]
-# Test bodies run inside the grader, which provides code, out, rerun and the learner's own names.
-"lessons/**/tests.py" = ["F821", "E741"]
-# A starter imports what the learner will need before they use it.
-"lessons/**/starter.py" = ["F401"]

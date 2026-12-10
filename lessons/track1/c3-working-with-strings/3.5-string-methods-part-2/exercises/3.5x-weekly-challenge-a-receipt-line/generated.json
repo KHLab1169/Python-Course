@@ -1,0 +1,4 @@
+{
+  "bug": "name = input().title()\nprice = float(input())\nprint(f\"{name:<12}{price:>8.2f}\")\n",
+  "bugLine": 1
+}

@@ -1,0 +1,46 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 19,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(round(shapes.area(2), 2))",
+      "options": ["6.285", "13.57", "12.57", "12"],
+      "answer": 2,
+      "explain": "It prints 12.57. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 20,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(\"shapes.circle\" in sys.modules)",
+      "options": ["None", "True", "'True'", "False"],
+      "answer": 1,
+      "explain": "It prints True. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "Why did the package's `__init__.py` run only once even though it was imported twice?",
+    "options": [
+      "The second import was a syntax error.",
+      "Python skips files that print messages.",
+      "The second import came from the `sys.modules` cache.",
+      "`__init__.py` only runs on the first line of a program."
+    ],
+    "answer": 2,
+    "explain": "A module is executed once per process; later imports reuse the cached module object."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What fixed the circular import between `orders` and `customers`?",
+    "options": [
+      "Moving the shared classes into a third module that both import.",
+      "Renaming the modules.",
+      "Adding `global` statements.",
+      "Importing both modules twice."
+    ],
+    "answer": 0,
+    "explain": "A cycle means one module asks for a name from another that hasn't finished running. Breaking the cycle removes the half-initialised state."
+  }
+}

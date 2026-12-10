@@ -1,0 +1,3 @@
+['tea', 'cake'] ['tea', 'cake']
+['tea'] ['cake']
+(['tea', 'cake'],) - the default list was created once and kept

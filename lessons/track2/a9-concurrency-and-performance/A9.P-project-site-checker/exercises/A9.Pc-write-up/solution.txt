@@ -1,0 +1,41 @@
+Site checker: sequential vs threads vs asyncio
+
+Setup
+- 100 URLs on a local test server: 95 answer in 20-80 ms, plus a 404, a 500, a 503,
+  one that hangs past the 1 s timeout, and one with no server listening.
+- 20 concurrent requests for both threads and asyncio. Python 3.13, 2-core machine.
+- All three versions reported identical outcomes for every URL.
+
+Results (best of two runs)
+
+  version           total s  speedup  median ms/URL
+  check_sequential     5.79     1.0x             49
+  check_threads        1.22     4.7x             53
+  check_async          1.32     4.4x             63
+
+Tradeoffs
+- Sequential: simplest code and easiest to debug, but total time is the sum of every
+  response. Fine for a handful of URLs.
+- Threads: the biggest speedup with the smallest change. The checking function stayed
+  the same blocking requests code, wrapped in pool.map. Cost: one OS thread per worker,
+  and shared state would need locks (this design shares none).
+- asyncio: about the same speed at 20-way concurrency. It needs a different library
+  (httpx) and async functions all the way down. Its advantage appears at much higher
+  concurrency (hundreds or thousands of open connections), where threads cost memory
+  and scheduling overhead.
+
+What surprised me
+- The hanging URL set the floor. With 20-way concurrency, threads and asyncio finished
+  in about 1.2-1.3 s, and 1.0 s of that was the one request waiting for its timeout.
+  Lowering the timeout would speed up the whole run more than adding workers.
+- The first asyncio run reported a dozen false timeouts. The cause was the test server,
+  not asyncio: Python's http.server accepts only 5 queued connections by default, and
+  asyncio opened 20 at once. Raising request_queue_size fixed it. Concurrency bugs often
+  live on the other side of the connection.
+- Median time per URL went up slightly under concurrency (49 ms to 53-63 ms) while total
+  time fell by 4-5x: each request waits a little longer, but they overlap.
+
+Recommendation
+Use the threaded version for this tool: nearly the best time and the least new code.
+Switch to asyncio if the list grows to thousands of URLs or the checker becomes part of
+an async web service.

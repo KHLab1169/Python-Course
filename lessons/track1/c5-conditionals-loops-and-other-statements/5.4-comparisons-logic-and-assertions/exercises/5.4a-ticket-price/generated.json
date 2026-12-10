@@ -1,0 +1,4 @@
+{
+  "bug": "age = int(input('Age: '))\nprice = 14\n\n# One combined condition: under 12 OR 65 and over\nif age < 12 or age > 65:\n    price = price / 2\n\nprint(f'Your ticket costs ${price:.2f}')\n\n# Sample run:\n# Age: 70\n# Your ticket costs $7.00\n",
+  "bugLine": 5
+}

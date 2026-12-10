@@ -1,0 +1,16 @@
+{
+  "id": "a14",
+  "n": "A14",
+  "title": "The wider ecosystem: roadmap extras",
+  "goal": "Fill the gaps a Python roadmap expects: classic algorithms and their cost, trees and heaps, processes versus threads, the packaging tools you will meet in other teams, documentation and type-checking tools, the web frameworks beyond Flask and FastAPI, and what Python 3.12 to 3.14 added.",
+  "resources": [
+    ["roadmap.sh: Python developer roadmap", "https://roadmap.sh/python"],
+    ["Python docs: concurrent.futures", "https://docs.python.org/3/library/concurrent.futures.html"],
+    ["Python Packaging User Guide", "https://packaging.python.org/en/latest/"],
+    ["Sphinx documentation", "https://www.sphinx-doc.org/en/master/"],
+    ["Django documentation: URL dispatcher", "https://docs.djangoproject.com/en/stable/topics/http/urls/"],
+    ["What's new in Python 3.14", "https://docs.python.org/3/whatsnew/3.14.html"],
+    ["PEP 750: template strings", "https://peps.python.org/pep-0750/"]
+  ],
+  "lessons": ["A14.1", "A14.2", "A14.3", "A14.4", "A14.5", "A14.6", "A14.7"]
+}

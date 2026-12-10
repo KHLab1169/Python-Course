@@ -1,0 +1,5 @@
+201
+[{'name': 'Assam', 'price': 4.0, 'id': 2}]
+404 {'detail': 'tea 9 not found'}
+422 [('name', 'String should have at least 1 character'), ('price', 'Input should be greater than 0')]
+422 - 'abc' is not an int

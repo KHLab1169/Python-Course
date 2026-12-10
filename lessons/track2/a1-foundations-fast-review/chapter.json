@@ -1,0 +1,12 @@
+{
+  "id": "a1",
+  "n": "A01",
+  "title": "Foundations, fast review",
+  "goal": "Write small, correct programs with core syntax, built-in types and error handling. If you finished Track 1, treat this module as a quick self-test.",
+  "resources": [
+    ["Official tutorial", "https://docs.python.org/3/tutorial/index.html"],
+    ["Control flow", "https://docs.python.org/3/tutorial/controlflow.html"],
+    ["Errors and exceptions", "https://docs.python.org/3/tutorial/errors.html"]
+  ],
+  "lessons": ["A1.1", "A1.2", "A1.3", "A1.4", "A1.5", "A1.6", "A1.7", "A1.8", "A1.P"]
+}

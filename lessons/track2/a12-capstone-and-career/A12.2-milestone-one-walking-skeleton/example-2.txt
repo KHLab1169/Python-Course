@@ -1,0 +1,12 @@
+Walking skeleton: done when every box is ticked
+[x] Repository: README (what + how to run), LICENSE, .gitignore
+[x] src/ layout, pyproject.toml, locked dependencies
+[x] Settings from environment variables (.env.example committed)
+[x] Database schema created by a migration (alembic upgrade head)
+[x] GET /api/shifts returns rows from the database
+[x] GET / shows them on a page
+[x] Tests: 1 unit, 1 API (TestClient), 1 browser (Playwright)
+[x] CI: ruff, mypy, pytest on every push; badge in README
+[x] Dockerfile; image builds in CI
+[x] Deployed: https://shiftboard.example.app shows the page
+[ ] Features beyond the slice: NOT in this milestone

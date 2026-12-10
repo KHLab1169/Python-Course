@@ -1,0 +1,31 @@
+Self-review checklist, applied to the 1.Pb solution
+
+1. One job per function
+   - normalize_phone: clean and validate a phone number
+   - find_name: case-insensitive lookup
+   - add_contact / delete_contact / search: change or query the data
+   - show: printing only
+   - do_add: gathering input for one action
+   - menu: dispatching choices
+   The first draft (1.Pa) had input prompts inside menu(); moving the
+   "add" prompts into do_add() kept menu() under 20 lines.
+
+2. Length
+   Count the lines of each function body. Everything in 1.Pb is under 20.
+   If one grows past that, look for a block you can name, such as
+   "validate email", and extract it.
+
+3. Docstrings
+   Every function has a one-line docstring saying what it returns or does.
+   Try help(add_contact) in the REPL after importing the file:
+       >>> import contacts
+       >>> help(contacts.add_contact)
+
+4. Testability
+   Logic functions take the dict as an argument and return values instead
+   of printing, so the asserts under if __name__ == "__main__" can check
+   them. Only show(), do_add() and menu() touch the screen or keyboard.
+
+5. Errors
+   Try: empty name, duplicate name in different case, phone "abc",
+   email without "@", Ctrl+D at the prompt. None should crash.

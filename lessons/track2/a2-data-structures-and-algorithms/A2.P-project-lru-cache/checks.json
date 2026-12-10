@@ -1,0 +1,16 @@
+{
+  "example-1": {
+    "kind": "predict",
+    "q": "The cache holds 2 items. \"a\" and \"b\" are added, \"a\" is read, then \"c\" is added. Which key is evicted?",
+    "options": ["`  evicted c`", "`  evicted b`", "`  evicted a`"],
+    "answer": 1,
+    "explain": "Reading \"a\" made it the most recently used, so \"b\" was the least recently used when space was needed."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "How many real calls does a cached recursive `fib(80)` make?",
+    "options": ["80 × 80", "1", "About 2⁸⁰", "81, one for each value from 0 to 80"],
+    "answer": 3,
+    "explain": "`functools.cache` stores each result, so every value is computed once and later calls are hits."
+  }
+}

@@ -1,0 +1,10 @@
+added [work] buy tea
+0
+showing the last 5 notes
+0
+usage: notes show [-h] [-n N]
+notes show: error: argument -n: invalid int value: 'lots'
+exit code 2
+usage: notes add [-h] [--tag {work,home}] text [text ...]
+notes add: error: argument --tag: invalid choice: 'garden' (choose from 'work', 'home')
+exit code 2

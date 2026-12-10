@@ -1,0 +1,6 @@
+{
+  "id": "I1.3",
+  "minutes": 120,
+  "kind": "project",
+  "exercises": ["I1.3a", "I1.3b", "I1.3c"]
+}

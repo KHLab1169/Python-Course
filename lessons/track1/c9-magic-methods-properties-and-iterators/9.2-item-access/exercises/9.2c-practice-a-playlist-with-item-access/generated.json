@@ -1,0 +1,9 @@
+{
+  "bug": "class Playlist:\n    \"\"\"A list of song titles with list-like access.\"\"\"\n\n    def __init__(self, titles):\n        self._titles = list(titles)\n\n    def __len__(self):\n        return len(self._titles)\n\n    def __getitem__(self, index):\n        return self._titles[index]\n\n    def __setitem__(self, index, title):\n        if isinstance(title, str):\n            raise TypeError(\"titles must be strings\")\n        self._titles[index] = title\n\n    def __delitem__(self, index):\n        del self._titles[index]\n",
+  "bugLine": 14,
+  "mutants": [
+    "class Playlist:\n    def __init__(self, titles):\n        self._titles = titles\n    def __len__(self):\n        return len(self._titles)\n    def __getitem__(self, i):\n        return self._titles[i]\n    def __setitem__(self, i, t):\n        if not isinstance(t, str):\n            raise TypeError\n        self._titles[i] = t\n    def __delitem__(self, i):\n        del self._titles[i]\n",
+    "class Playlist:\n    def __init__(self, titles):\n        self._titles = list(titles)\n    def __len__(self):\n        return len(self._titles)\n    def __getitem__(self, i):\n        return self._titles[i]\n    def __setitem__(self, i, t):\n        self._titles[i] = t\n    def __delitem__(self, i):\n        del self._titles[i]\n",
+    "class Playlist:\n    \"\"\"A list of song titles with list-like access.\"\"\"\n\n    def __init__(self, titles):\n        self._titles = list(titles)\n\n    def __len__(self):\n        return len(self._titles)\n\n    def __getitem__(self, index):\n        return self._titles[index]\n\n    def __setitem__(self, index, title):\n        if isinstance(title, str):\n            raise TypeError(\"titles must be strings\")\n        self._titles[index] = title\n\n    def __delitem__(self, index):\n        del self._titles[index]\n"
+  ]
+}

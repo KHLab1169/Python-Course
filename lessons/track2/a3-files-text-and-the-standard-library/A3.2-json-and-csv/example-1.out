@@ -1,0 +1,4 @@
+TypeError: Object of type date is not JSON serializable
+{"id": 7, "placed": "2026-11-20", "tags": ["gift", "rush"], "total": "12.50"}
+str ['gift', 'rush']
+bad JSON at line 1, column 24: Illegal trailing comma before end of object

@@ -1,0 +1,55 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 14,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(\"whole:  \", hashlib.sha256(path.read_bytes()).hexdigest()[:16])",
+      "options": [
+        "whole:   10c531449fd22e3c",
+        "whole:   10c531450fd22e3c",
+        "'whole:   10c531449fd22e3c'",
+        "signature still valid: False"
+      ],
+      "answer": 0,
+      "explain": "It prints whole:   10c531449fd22e3c. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 20,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(\"signature still valid:\", hmac.compare_digest(signature, forged))",
+      "options": [
+        "'signature still valid: False'",
+        "signature still valid: True",
+        "signature still valid: False",
+        "chunked: 10c531449fd22e3c"
+      ],
+      "answer": 2,
+      "explain": "It prints signature still valid: False. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "pick",
+    "q": "The sudoers file's permissions were loosened. What does the comparison report?",
+    "options": [
+      "`CHANGED  sudoers: mode -rw-r--r-- -> -rw-rw-rw-`",
+      "`DELETED  motd`",
+      "`ADDED    backdoor.sh`"
+    ],
+    "answer": 0,
+    "explain": "Comparing stored mode bits with the current ones catches permission changes even when content is unchanged."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why sign the baseline with an HMAC whose key is kept off the host?",
+    "options": [
+      "To compress the baseline.",
+      "To encrypt file names.",
+      "HMAC makes hashing faster.",
+      "An attacker who edits the baseline to hide changes can't produce a valid signature."
+    ],
+    "answer": 3,
+    "explain": "Without a signature, the baseline itself is a target. `compare_digest` checks the signature in constant time."
+  }
+}

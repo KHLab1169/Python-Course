@@ -1,0 +1,26 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Why doesn't the DEBUG message appear while the threshold is INFO?",
+    "options": [
+      "The message has a typo.",
+      "Messages below the logger's level are skipped.",
+      "DEBUG messages only appear in files.",
+      "`log.debug` is disabled in Python 3."
+    ],
+    "answer": 1,
+    "explain": "Levels let you leave detailed messages in the code and switch them on by lowering the threshold, without editing `brew`."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What does `log.exception(\"...\")` add compared with `log.error(\"...\")`?",
+    "options": [
+      "It re-raises the exception.",
+      "A louder log level.",
+      "The full traceback of the exception being handled.",
+      "An email to the administrator."
+    ],
+    "answer": 2,
+    "explain": "Called inside an `except` block, `exception` logs at ERROR level and appends the traceback, which is what you need to investigate later."
+  }
+}

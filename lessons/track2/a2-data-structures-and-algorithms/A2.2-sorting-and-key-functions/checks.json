@@ -1,0 +1,51 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 13,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(sorted(words))",
+      "options": [
+        "['pear', 'date', 'apple', 'Fig']",
+        "('Fig', 'apple', 'date', 'pear')",
+        "['Fig', 'pear', 'date', 'apple']",
+        "['Fig', 'apple', 'date', 'pear']"
+      ],
+      "answer": 3,
+      "explain": "It prints ['Fig', 'apple', 'date', 'pear']. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 15,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(sorted(words, key=len))",
+      "options": [
+        "['Fig', 'pear', 'date']",
+        "['apple', 'date', 'Fig', 'pear']",
+        "('Fig', 'pear', 'date', 'apple')",
+        "['Fig', 'pear', 'date', 'apple']"
+      ],
+      "answer": 3,
+      "explain": "It prints ['Fig', 'pear', 'date', 'apple']. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "What does `sorted([\"b\", \"A\", \"c\"], key=str.casefold)` give?",
+    "options": ["`['a', 'b', 'c']`", "`['b', 'A', 'c']`", "`['A', 'c', 'b']`", "`['A', 'b', 'c']`"],
+    "answer": 3,
+    "explain": "The key is used only for comparing; the original strings are returned. `casefold` ignores case for the comparison."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why can you sort by salary descending and then by name ascending with two `sort` calls?",
+    "options": [
+      "Names and salaries are combined automatically.",
+      "The second sort undoes the first.",
+      "`sort` remembers all previous keys.",
+      "Python's sort is stable: items that compare equal keep their order from the previous pass."
+    ],
+    "answer": 3,
+    "explain": "Sort by the secondary key first, then the primary. Equal salaries keep the name order from the first pass."
+  }
+}

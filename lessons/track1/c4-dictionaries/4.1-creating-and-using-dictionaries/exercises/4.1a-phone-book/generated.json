@@ -1,0 +1,4 @@
+{
+  "bug": "# A dictionary maps each name (the key) to a phone number (the value)\nphone_book = {\n    'Alice': '514-555-0101',\n    'Bob': '514-555-0177',\n    'Chloe': '438-555-0142',\n}\n\n# Ask for a name and remove any spaces typed around it\nname = input('Whose number do you want? ').strip()\n\n# get gives the number, or the message when the name is not a key\nprint(phone_book.get(name, 'Sorry, I have no number for ' - name))\n\n# Sample run:\n# Whose number do you want? Bob\n# 514-555-0177\n",
+  "bugLine": 12
+}

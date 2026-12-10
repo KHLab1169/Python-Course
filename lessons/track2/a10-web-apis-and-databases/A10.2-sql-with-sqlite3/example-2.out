@@ -1,0 +1,4 @@
+ok {'ada': 70, 'ben': 50}
+rolled back (CHECK constraint failed: balance >= 0) {'ada': 70, 'ben': 50}
+f-string query matched 2 rows
+parameter query matched 0 rows

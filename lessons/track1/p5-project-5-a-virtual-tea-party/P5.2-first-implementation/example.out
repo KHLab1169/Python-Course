@@ -1,0 +1,3 @@
+got: hello
+got: how are you?
+readline returned b'' so the client has left

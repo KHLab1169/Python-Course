@@ -1,0 +1,46 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 21,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(apply_all([abs, lambda n: n * 2], -3))",
+      "options": ["(3, -6)", "[-6, 3]", "[3, -6]", "[3]"],
+      "answer": 2,
+      "explain": "It prints [3, -6]. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 22,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(first([\"x\", \"y\"]).upper())",
+      "options": ["X", "87.5 None", "'X'"],
+      "answer": 0,
+      "explain": "It prints X. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "What happens when `double(\"ha\")` is called on `def double(n: int) -> int: return n * 2`?",
+    "options": [
+      "It returns `'haha'`: Python doesn't check type hints at run time.",
+      "It converts \"ha\" to an int first.",
+      "It returns 0.",
+      "It raises a TypeError."
+    ],
+    "answer": 0,
+    "explain": "Hints are documentation and input for tools like mypy. The interpreter stores them but never enforces them."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why does `Circle` count as a `HasArea` without inheriting from it?",
+    "options": [
+      "Protocols only check names, not methods.",
+      "All classes inherit from every Protocol automatically.",
+      "`HasArea` is a Protocol, which checks structure: any class with a matching `area` method qualifies.",
+      "Circle was registered with `HasArea.register`."
+    ],
+    "answer": 2,
+    "explain": "Protocols bring duck typing to static checking: the shape matters, not the family tree."
+  }
+}

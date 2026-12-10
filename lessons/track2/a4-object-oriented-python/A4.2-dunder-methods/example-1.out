@@ -1,0 +1,3 @@
+[Money(1250, 'CAD'), Money(399, 'CAD'), Money(1250, 'CAD')] | $12.50 CAD | $28.99 CAD
+True True $12.50 CAD 2
+TypeError: unsupported operand type(s) for +: 'Money' and 'int'

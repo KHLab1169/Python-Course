@@ -1,0 +1,4 @@
+{
+  "bug": "r = input()\nd = r.replace(\" \", \"\").replace(\"-\", \"\")\nprint(len(d) == 10)\n",
+  "bugLine": 1
+}

@@ -1,0 +1,2 @@
+200 True application/json {'id': 1, 'name': 'Ada'}
+404 False application/json {'error': 'not found'}

@@ -1,0 +1,15 @@
+{
+  "id": "c11",
+  "n": "11",
+  "book": 11,
+  "title": "Files",
+  "goal": "Read and write files safely and loop over their contents.",
+  "resources": [
+    [
+      "Reading and writing files",
+      "https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files"
+    ],
+    ["pathlib", "https://docs.python.org/3/library/pathlib.html"]
+  ],
+  "lessons": ["11.1", "11.2", "11.3"]
+}

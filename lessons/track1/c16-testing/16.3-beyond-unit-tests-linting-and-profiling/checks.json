@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "What does a linter like ruff do that running the tests doesn't?",
+    "options": [
+      "It fixes logic bugs automatically.",
+      "It executes every line to find errors.",
+      "It measures how fast the code runs.",
+      "It finds problems by reading the code, including in branches the tests never run."
+    ],
+    "answer": 3,
+    "explain": "Static analysis catches typos, unused imports and risky patterns without running anything, which complements testing."
+  },
+  "example-2": {
+    "kind": "predict",
+    "q": "The profiler compares `slow_unique` (list lookups) with a set version. What does it identify?",
+    "options": [
+      "`function using the most time: fast_unique`",
+      "`function using the most time: slow_unique`",
+      "`function using the most time: main`"
+    ],
+    "answer": 1,
+    "explain": "`x not in seen` scans a growing list each time, which dominates the run. Measuring first shows where to optimise."
+  }
+}

@@ -1,0 +1,3 @@
+JOIN:      [('Ada', 2), ('Grace', 1)]
+LEFT JOIN: [('Ada', 2), ('Grace', 1), ('Linus', 0)]
+authors with no posts: ['Linus']

@@ -1,0 +1,4 @@
+{
+  "bug": "import sys\n\nnames = sys.argv[2:]\nif not names:\n    print(\"usage: greet.py NAME...\")\n    sys.exit(1)\nfor name in names:\n    print(f\"Hello, {name}!\")\nprint(f\"{len(names)} people greeted\")\n",
+  "bugLine": 3
+}

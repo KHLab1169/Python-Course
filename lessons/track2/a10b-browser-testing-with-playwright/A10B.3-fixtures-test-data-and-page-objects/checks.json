@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Why does the test \"starts empty\" pass even though an earlier test added tasks?",
+    "options": [
+      "Tests run in reverse order.",
+      "The browser cache is cleared between tests.",
+      "Tasks expire after one second.",
+      "An autouse fixture resets the app's data before every test."
+    ],
+    "answer": 3,
+    "explain": "Independent tests start from a known state, so their order doesn't matter."
+  },
+  "example-2": {
+    "kind": "predict",
+    "q": "After a redesign moves the checkout button into a footer with new classes, how many buttons does each locator find?",
+    "options": [
+      "`new layout: structural finds 0, role-based finds 1`",
+      "`new layout: structural finds 1, role-based finds 0`",
+      "`new layout: structural finds 1, role-based finds 1`"
+    ],
+    "answer": 0,
+    "explain": "Structural locators depend on layout and classes, which redesigns change. The button's role and name stayed the same."
+  }
+}

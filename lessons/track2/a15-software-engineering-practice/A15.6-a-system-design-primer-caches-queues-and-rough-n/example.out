@@ -1,0 +1,5 @@
+average 93 requests/s, peak about 463 requests/s
+app servers needed: 5
+average read: 40 ms without a cache, 5.0 ms with a 90% hit rate
+database load falls to 10% of the reads
+storage: about 66 GB a year

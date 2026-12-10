@@ -1,0 +1,5 @@
+Task(title='Write tests', priority=<Priority.HIGH: 2>, tags=['qa'])
+True
+Priority.HIGH LOW ['LOW', 'HIGH']
+Point(x=1, y=5) {Point(x=1, y=2): 'origin-ish'}
+frozen: cannot assign to field 'x'

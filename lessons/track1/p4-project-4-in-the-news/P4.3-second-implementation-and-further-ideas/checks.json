@@ -1,0 +1,54 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 3,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(\"SCREEN:\", message)",
+      "options": [
+        "Logbook has: ['Train is delayed']",
+        "'SCREEN: Train is delayed'",
+        "SCREEN: Train is delayed"
+      ],
+      "answer": 2,
+      "explain": "It prints SCREEN: Train is delayed. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 21,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(\"Logbook has:\", book.lines)",
+      "options": [
+        "SCREEN: Train is delayed",
+        "Logbook has: ['Train is delayed']",
+        "\"Logbook has: ['Train is delayed']\""
+      ],
+      "answer": 1,
+      "explain": "It prints Logbook has: ['Train is delayed']. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "What does adding an email destination require in the agent design?",
+    "options": [
+      "A new source class.",
+      "Changing every existing destination.",
+      "One more small destination class with the same method; the agent and sources don't change.",
+      "Rewriting the agent."
+    ],
+    "answer": 2,
+    "explain": "Sources and destinations are interchangeable parts behind small interfaces."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "How are duplicate stories from two feeds detected?",
+    "options": [
+      "By counting words in the title.",
+      "Links are normalised (lower case, no trailing slash) before comparing.",
+      "By comparing the publication time.",
+      "Duplicates can't be detected."
+    ],
+    "answer": 1,
+    "explain": "The same story often appears with slightly different addresses; normalising makes them equal."
+  }
+}

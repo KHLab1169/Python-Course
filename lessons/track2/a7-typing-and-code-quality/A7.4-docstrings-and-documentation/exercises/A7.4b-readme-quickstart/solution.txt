@@ -1,0 +1,33 @@
+# logtool
+
+Summarise web server logs from the command line: top errors, error rate
+per hour and the busiest minute.
+
+## Quickstart
+
+Requires Python 3.12 or newer.
+
+    git clone https://github.com/YOUR-USER/logtool.git
+    cd logtool
+    python -m venv .venv
+    source .venv/bin/activate        # Windows: .venv\Scripts\activate
+    pip install -e .
+    logtool examples/sample.log
+
+You should see:
+
+    Lines: 1,204  malformed: 3
+    Top errors:
+      41  db: timeout
+      12  auth: token expired
+
+## Common options
+
+    logtool app.log --level ERROR     only count ERROR lines
+    logtool app.log --since 2026-10-01
+    logtool app.log --json            machine-readable output
+
+## Development
+
+    pip install -e ".[dev]"
+    pytest

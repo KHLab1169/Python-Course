@@ -1,0 +1,36 @@
+{
+  "example": [
+    {
+      "kind": "transfer",
+      "q": "The example showed what describe([10, 20]) gives. What would this give?",
+      "code": "describe([6, 10])",
+      "options": [
+        "'[6, 10] has 2 items'",
+        "'smeti 2 sah ]01 ,6['",
+        "\"'abc' has 3 items\"",
+        "'[6, 10] HAS 2 ITEMS'"
+      ],
+      "answer": 0,
+      "explain": "Python shows '[6, 10] has 2 items'. It is the same rule as describe([10, 20]) → '[10, 20] has 2 items', with different numbers."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "What does `len({\"a\": 1, \"b\": 2, \"c\": 3})` give?",
+    "options": ["`3`", "`6`", "`2`", "`ERROR: TypeError`"],
+    "answer": 0,
+    "explain": "Each type decides what its length means. For a dictionary, it's the number of keys."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What does polymorphism mean for a line like `print(len(x))`?",
+    "options": [
+      "It only works when `x` is a list.",
+      "It works for any object that has a length, whatever its type.",
+      "You must check the type with `type(x)` first.",
+      "It converts `x` to a string first."
+    ],
+    "answer": 1,
+    "explain": "`len` asks the object itself how long it is, so strings, lists, tuples, dictionaries and later your own classes all work."
+  }
+}

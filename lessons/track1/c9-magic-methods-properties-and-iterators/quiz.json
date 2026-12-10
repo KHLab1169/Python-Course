@@ -1,0 +1,132 @@
+[
+  {
+    "id": "c9-01",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "class Bird:\n    def __init__(self):\n        self.hungry = True\n\nclass SongBird(Bird):\n    def __init__(self):\n        super().__init__()\n        self.sound = \"tweet\"\n\ns = SongBird()\nprint(s.hungry, s.sound)",
+    "options": ["None tweet", "AttributeError", "False tweet", "True tweet"],
+    "answer": [3],
+    "explain": "super().__init__() runs Bird's constructor, so the SongBird also gets hungry = True."
+  },
+  {
+    "id": "c9-02",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "class Seq:\n    def __len__(self):\n        return 3\n\n    def __getitem__(self, i):\n        if i >= 3:\n            raise IndexError\n        return i * 10\n\nprint(len(Seq()), list(Seq()))",
+    "options": ["3 [0, 10, 20]", "An error", "3 []", "3 [0, 1, 2]"],
+    "answer": [0],
+    "explain": "list() can iterate with __getitem__, asking for 0, 1, 2 until IndexError is raised."
+  },
+  {
+    "id": "c9-03",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What happens when this runs?",
+    "code": "class R:\n    def __init__(self):\n        self._w = 2\n\n    @property\n    def w(self):\n        return self._w\n\nr = R()\nr.w = 5",
+    "options": ["It sets w to 5", "It raises AttributeError", "It raises TypeError", "It prints 5"],
+    "answer": [1],
+    "explain": "A property with only a getter is read-only, so assigning to it raises AttributeError."
+  },
+  {
+    "id": "c9-04",
+    "type": "multi",
+    "pool": "quiz",
+    "prompt": "Which of these can be passed straight to next()? Select all that apply.",
+    "code": "",
+    "options": ["[x for x in range(3)]", "iter([1, 2])", "range(3)", "(x for x in range(3))"],
+    "answer": [1, 3],
+    "explain": "next() needs an iterator. iter() and generator expressions give iterators; lists and ranges are iterable but you must call iter() on them first."
+  },
+  {
+    "id": "c9-05",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "g = (x * x for x in range(3))\nprint(sum(g), sum(g))",
+    "options": ["5 5", "An error", "0 5", "5 0"],
+    "answer": [3],
+    "explain": "A generator expression can be used up only once. The second sum() finds nothing left."
+  },
+  {
+    "id": "c9-06",
+    "type": "multi",
+    "pool": "quiz",
+    "prompt": "Which of these make an object usable in a for loop? Select all that apply.",
+    "code": "",
+    "options": [
+      "Returning it from a generator function (a function that uses yield)",
+      "Defining __getitem__ that accepts 0, 1, 2 ... and raises IndexError at the end",
+      "Defining __len__ only",
+      "Defining __iter__ that returns an iterator"
+    ],
+    "answer": [0, 1, 3],
+    "explain": "for needs an iterator, from __iter__, the __getitem__ fallback, or a generator. __len__ alone is not enough."
+  },
+  {
+    "id": "c9-07",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "class C:\n    @staticmethod\n    def s():\n        return \"static\"\n\n    @classmethod\n    def c(cls):\n        return cls.__name__\n\nprint(C.s(), C.c())",
+    "options": ["static cls", "static C", "C C", "An error"],
+    "answer": [1],
+    "explain": "A static method gets no automatic argument; a class method receives the class as cls."
+  },
+  {
+    "id": "c9-08",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "def flatten(x):\n    for item in x:\n        if isinstance(item, list):\n            yield from flatten(item)\n        else:\n            yield item\n\nprint(list(flatten([1, [2, [3]], 4])))",
+    "options": ["An error", "[1, 2, [3], 4]", "[1, 2, 3, 4]", "[1, [2, [3]], 4]"],
+    "answer": [2],
+    "explain": "yield from hands every value of the nested generator back to the caller, at any depth."
+  },
+  {
+    "id": "c9-09",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What happens when this runs?",
+    "code": "it = iter([1, 2])\nnext(it)\nnext(it)\nnext(it)",
+    "options": ["It returns 1 again", "It prints None", "It raises IndexError", "It raises StopIteration"],
+    "answer": [3],
+    "explain": "The iterator has no items left on the third next(), so it raises StopIteration."
+  },
+  {
+    "id": "c9-10",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "class L(list):\n    def __getitem__(self, i):\n        print(\"get\", i)\n        return super().__getitem__(i)\n\nx = L([5, 6])\nprint(x[1])",
+    "options": ["get 1\n6", "get 1", "6", "5"],
+    "answer": [0],
+    "explain": "The overridden __getitem__ prints first, then returns the item from the real list."
+  },
+  {
+    "id": "c9-11",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "class Countdown:\n    def __init__(self, n):\n        self.n = n\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.n <= 0:\n            raise StopIteration\n        self.n -= 1\n        return self.n + 1\n\nprint(list(Countdown(3)))",
+    "options": ["[2, 1, 0]", "[3, 2, 1]", "[1, 2, 3]", "An error"],
+    "answer": [1],
+    "explain": "__next__ lowers n and returns the value before lowering, until n reaches 0."
+  },
+  {
+    "id": "c9-12",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "In the usual eight queens solution, the state is a tuple. What does the value at position i hold?",
+    "code": "",
+    "options": [
+      "Whether row i is empty",
+      "The number of queens attacking square i",
+      "The column of the queen placed in row i",
+      "The row of the queen in column 0"
+    ],
+    "answer": [2],
+    "explain": "Each row holds exactly one queen, so a tuple of columns, one per row, describes the whole board."
+  }
+]

@@ -1,0 +1,6 @@
+. Q . . 
+. . . Q 
+Q . . . 
+. . Q . 
+row 0 col 1 vs row 2 col 3: True
+row 0 col 1 vs row 1 col 3: False

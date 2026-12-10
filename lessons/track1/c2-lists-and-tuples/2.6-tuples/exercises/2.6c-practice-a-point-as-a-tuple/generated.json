@@ -1,0 +1,4 @@
+{
+  "bug": "p = [int(input()), int(input())]\nprint(p)\nprint(round((p[0] ** 2 + p[1] ** 2) ** 0.5, 2))\n",
+  "bugLine": 1
+}

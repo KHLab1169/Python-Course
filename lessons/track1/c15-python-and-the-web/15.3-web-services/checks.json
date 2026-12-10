@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "predict",
+    "q": "The weather service returns 404 for an unknown city, and the code calls `raise_for_status()`. What is printed for Atlantis?",
+    "options": [
+      "`Atlantis: HTTP 404, unknown city 'Atlantis'`",
+      "`Atlantis: None`",
+      "`Atlantis: -3 °C, snow`"
+    ],
+    "answer": 0,
+    "explain": "`raise_for_status` turns the 404 into an exception, and the error body is still readable JSON with the service's message."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why should a requests call always pass `timeout=`?",
+    "options": [
+      "Without it, requests uses HTTP instead of HTTPS.",
+      "requests refuses to run without one.",
+      "Without it, a server that never answers can make the program wait forever.",
+      "It makes responses smaller."
+    ],
+    "answer": 2,
+    "explain": "requests has no default timeout. A few seconds is a sensible value for most APIs."
+  }
+}

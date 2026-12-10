@@ -1,0 +1,6 @@
+rows: 3
+Assam row: Assam 4.00 Remove
+after removing: ['Sencha 6.50 Remove', 'Rooibos 5.25 Remove']
+by test id: Total: 15.75
+by label = by placeholder: True
+strict mode: True

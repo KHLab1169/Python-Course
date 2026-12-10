@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "pick",
+    "q": "Shifts 09:00–12:00 and 12:00–15:00 for the same person are checked. What does the overlap rule say?",
+    "options": [
+      "`ends as it starts    overlaps: False`",
+      "`one minute overlap   overlaps: True`",
+      "`back-to-back         overlaps: False`"
+    ],
+    "answer": 2,
+    "explain": "Strict comparisons (`start < other_end and other_start < end`) allow a shift to begin exactly when the previous one ends."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What does the property test check over 300 generated nights?",
+    "options": [
+      "That the code runs in under a second.",
+      "That the split is the same for everyone.",
+      "That every tip split sums exactly to the total, for any amount and any staff hours.",
+      "That no one gets zero."
+    ],
+    "answer": 2,
+    "explain": "An invariant tested over many generated inputs is stronger than a handful of hand-picked amounts."
+  }
+}

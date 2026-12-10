@@ -1,0 +1,20 @@
+{
+  "example-1": {
+    "kind": "predict",
+    "q": "The tests exercise grades A and B, but never the validation error or grade C. What does the coverage line say?",
+    "options": ["`coverage: 2/7 lines`", "`coverage: 5/7 lines`", "`coverage: 7/7 lines`"],
+    "answer": 1,
+    "explain": "Two lines (the error and the C branch) never ran, which is exactly where the next tests should go."
+  },
+  "example-2": {
+    "kind": "predict",
+    "q": "Hypothesis tests \"the shares always add up to the total\" and finds a failure. What minimal example does it report?",
+    "options": [
+      "`property failed; minimal example: (0, 1)`",
+      "`property failed; minimal example: (1, 2)`",
+      "`property failed; minimal example: (100, 3)`"
+    ],
+    "answer": 1,
+    "explain": "Hypothesis shrinks failures to the simplest case: 1 cent split between 2 people, which loses a cent with naive division."
+  }
+}

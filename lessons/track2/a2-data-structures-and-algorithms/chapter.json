@@ -1,0 +1,13 @@
+{
+  "id": "a2",
+  "n": "A02",
+  "title": "Data structures and algorithms",
+  "goal": "Choose the right structure, reason about cost, and implement the classics from scratch.",
+  "resources": [
+    ["Data structures tutorial", "https://docs.python.org/3/tutorial/datastructures.html"],
+    ["collections", "https://docs.python.org/3/library/collections.html"],
+    ["heapq", "https://docs.python.org/3/library/heapq.html"],
+    ["bisect", "https://docs.python.org/3/library/bisect.html"]
+  ],
+  "lessons": ["A2.1", "A2.2", "A2.3", "A2.4", "A2.5", "A2.P"]
+}

@@ -1,0 +1,21 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "What does `list(zip(\"ab\", [1, 2, 3]))` give?",
+    "options": [
+      "`ERROR: ValueError`",
+      "`[('a', 1), ('b', 2)]`",
+      "`[('a', 'b'), (1, 2)]`",
+      "`[('a', 1), ('b', 2), (None, 3)]`"
+    ],
+    "answer": 1,
+    "explain": "`zip` stops at the shortest input, so the 3 has no partner and is dropped."
+  },
+  "example-2": {
+    "kind": "pick",
+    "q": "The second loop searches `[1, 3, 5]` for an even number and never hits `break`. What does it print?",
+    "options": ["`Alarm at reading 999`", "`no even numbers`", "`ok 12`"],
+    "answer": 1,
+    "explain": "A loop's `else` runs only when the loop finishes without `break`. No even number was found, so the `else` reports it."
+  }
+}

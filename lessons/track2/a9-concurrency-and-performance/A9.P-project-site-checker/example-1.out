@@ -1,0 +1,4 @@
+all three agree: True
+[('fast', 200), ('slow', 200), ('missing', 404), ('a', 200), ('b', 200), ('c', 200)]
+sequential is roughly the sum of the delays: True
+threads and asyncio are roughly the slowest delay: True

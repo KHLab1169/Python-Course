@@ -1,0 +1,4 @@
+{
+  "bug": "# The same operations work on different kinds of sequences.\nword = \"spam\"\nnumbers = [1, 2, 3]\npair = (4, 5)\n\nprint(len(word), len(numbers), len(pair))      # 4 3 2\nprint(word - \"!\", numbers + [4], pair + (6,))   # + joins two of the same kind\n\n\ndef double(seq):\n    \"\"\"Return the sequence joined to itself, whatever kind it is.\"\"\"\n    return seq + seq\n\n\nprint(double(word))       # spamspam\nprint(double(numbers))    # [1, 2, 3, 1, 2, 3]\nprint(double(pair))       # (4, 5, 4, 5)\n",
+  "bugLine": 7
+}

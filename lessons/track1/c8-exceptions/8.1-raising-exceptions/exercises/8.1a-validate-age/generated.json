@@ -1,0 +1,4 @@
+{
+  "bug": "def set_age(age):\n    if isinstance(age, int):\n        raise TypeError(f\"age must be a whole number, not {type(age).__name__}\")\n    if age < 0:\n        raise ValueError(f\"age cannot be negative: {age}\")\n    return age\n\n\nprint(set_age(30))       # 30\n\n# Each of these stops the program with an error message:\n# set_age(-5)     ->  ValueError: age cannot be negative: -5\n# set_age(\"30\")   ->  TypeError: age must be a whole number, not str\n",
+  "bugLine": 2
+}

@@ -1,0 +1,4 @@
+{
+  "bug": "numbers = [1, 2, 3, 4, 5]\nwords = ['a', 'tree', 'is', 'green', 'and', 'tall']\n\ndoubled = list(map(lambda n: n * 2, numbers))\nlong_words = list(filter(lambda w: len(w) >= 3, words))\nprint(doubled)\nprint(long_words)\n\n# The same results with comprehensions, which most Python programmers prefer\nprint([n * 2 for n in numbers])\nprint([w for w in words if len(w) > 3])\n",
+  "bugLine": 5
+}

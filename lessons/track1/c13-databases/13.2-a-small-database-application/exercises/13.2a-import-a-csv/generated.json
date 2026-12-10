@@ -1,0 +1,4 @@
+{
+  "bug": "import csv\nimport sqlite3\n\n# A sample CSV so the program runs anywhere\nwith open(\"foods.csv\", \"w\", newline=\"\") as f:\n    f.write(\"name,calories\\napple,95\\nbanana,105\\nbagel,245\\nyogurt,150\\nalmonds,165\\n\")\n\nwith open(\"foods.csv\", newline=\"\") as f:\n    reader = csv.reader(f)\n    next(reader)                                  # skip the header row\n    foods = [(name, int(calories)) for name, calories in reader]\n\nconn = sqlite3.connect(\"foods.db\")\nconn.execute(\"DROP TABLE IF EXISTS foods\")\nconn.execute(\"CREATE TABLE foods (name TEXT, calories INTEGER)\")\nconn.executemany(\"INSERT INTO foods VALUES (?, ?)\", foods)\nconn.commit()\n\ncount = conn.execute(\"SELECT COUNT(*) FROM foods\").fetchone()[1]\nprint(f\"Imported {count} foods\")\nconn.close()\n",
+  "bugLine": 19
+}

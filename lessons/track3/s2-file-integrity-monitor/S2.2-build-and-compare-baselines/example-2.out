@@ -1,0 +1,3 @@
+chunked digest matches file_digest: True
+original baseline signature valid: True
+tampered baseline signature valid: False

@@ -1,0 +1,6 @@
+Brew black tea for 4 minutes.
+$ teatime Black -> exit 0
+unknown tea 'rooibos'
+$ teatime rooibos -> exit 1
+usage: teatime KIND   (one of: black, green, herbal, oolong)
+$ teatime -> exit 1

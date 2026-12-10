@@ -1,0 +1,4 @@
+django-rest-framework    locked at 3.15.2
+pyyaml                   locked at 6.0.2
+typing-extensions        locked at 4.12.2
+only in the lock file (indirect): ['sqlparse']

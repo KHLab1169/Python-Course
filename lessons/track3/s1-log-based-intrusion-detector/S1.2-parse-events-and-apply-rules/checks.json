@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "The attacker fails a sixth and seventh time right after the alert. Why are no new alerts raised?",
+    "options": [
+      "A cooldown suppresses repeat alerts for the same IP for a while.",
+      "The detector stops after one alert.",
+      "The sixth failure was outside the window.",
+      "The IP was blocked."
+    ],
+    "answer": 0,
+    "explain": "Cooldowns keep one burst from flooding the alert channel. After it expires, a new burst raises a fresh alert."
+  },
+  "example-2": {
+    "kind": "pick",
+    "q": "The TOML config sets the user-enumeration threshold to \"four\". What is reported at start-up?",
+    "options": [
+      "`config error: [user_enum] threshold must be a positive integer, got 'four'`",
+      "`2026-11-20 09:14:01`",
+      "`2026-12-31 23:59:58`"
+    ],
+    "answer": 0,
+    "explain": "Validating configuration at start-up names the section and key, instead of the detector silently never firing."
+  }
+}

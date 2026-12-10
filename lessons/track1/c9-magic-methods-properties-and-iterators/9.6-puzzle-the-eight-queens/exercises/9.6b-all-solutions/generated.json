@@ -1,0 +1,4 @@
+{
+  "bug": "def conflict(state, next_x):\n    next_y = len(state)\n    for y, x in enumerate(state):\n        if x != next_x or abs(x - next_x) == next_y - y:\n            return True\n    return False\n\n\ndef queens(n, state=()):\n    \"\"\"Yield every way to place n queens on an n x n board.\"\"\"\n    if len(state) == n:            # every row has a queen: a full solution\n        yield state\n        return\n    for x in range(n):\n        if not conflict(state, x):\n            yield from queens(n, state + (x,))\n\n\ndef show(state):\n    for column in state:\n        print(\". \" * column + \"Q \" + \". \" * (len(state) - column - 1))\n\n\nprint(\"4 queens:\", list(queens(4)))\nprint(\"8 queens:\", sum(1 for _ in queens(8)), \"solutions\")\nfirst = next(queens(8))\nprint(first)\nshow(first)\n",
+  "bugLine": 4
+}

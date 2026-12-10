@@ -1,0 +1,7 @@
+Pay for a week, with overtime above a threshold.
+signature: (hours, rate, *, threshold=40, multiplier=1.5)
+  hours      documented: True
+  rate       documented: True
+  threshold  documented: True
+  multiplier documented: True
+95000

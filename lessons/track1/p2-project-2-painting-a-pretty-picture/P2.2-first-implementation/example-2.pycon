@@ -1,0 +1,9 @@
+>>> from datetime import datetime
+>>> raw = ["2026-11-01", "2026-11-03", "2026-11-10"]
+>>> dates = [datetime.strptime(t, "%Y-%m-%d").date() for t in raw]
+>>> dates[1] - dates[0]
+datetime.timedelta(days=2)
+>>> [d.strftime("%a %d") for d in dates]
+['Sun 01', 'Tue 03', 'Tue 10']
+>>> (dates[-1] - dates[0]).days
+9

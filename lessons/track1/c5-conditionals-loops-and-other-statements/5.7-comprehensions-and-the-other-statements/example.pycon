@@ -1,0 +1,19 @@
+>>> [x * 2 for x in range(5)]
+[0, 2, 4, 6, 8]
+>>> [x for x in range(10) if x % 3 == 0]
+[0, 3, 6, 9]
+>>> {len(w) for w in ['hi', 'yo', 'hey']}
+{2, 3}
+>>> {w: w.upper() for w in ['a', 'b']}
+{'a': 'A', 'b': 'B'}
+>>> for n in range(3):
+...     pass
+...
+>>> eval('2 + 3 * 4')
+14
+>>> x = 5
+>>> del x
+>>> x
+Traceback (most recent call last):
+  ...
+NameError: name 'x' is not defined

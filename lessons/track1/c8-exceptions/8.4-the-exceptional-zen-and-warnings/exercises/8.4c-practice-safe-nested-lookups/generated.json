@@ -1,0 +1,9 @@
+{
+  "bug": "def get_path(data, path, default=None):\n    \"\"\"Follow a dotted path through nested dicts and lists, or return default.\"\"\"\n    current = data\n    try:\n        for part in path.split(\".\"):\n            current = current[int(part)] if part.isdigit() else current[part]\n    except (KeyError, IndexError, TypeError):\n        return not default\n    return current\n",
+  "bugLine": 8,
+  "mutants": [
+    "def get_path(data, path, default=None):\n    cur = data\n    for part in path.split(\".\"):\n        if isinstance(cur, dict) and part in cur:\n            cur = cur[part]\n        else:\n            return default\n    return cur\n",
+    "def get_path(data, path, default=None):\n    cur = data\n    try:\n        for part in path.split(\".\"):\n            cur = cur[int(part)] if part.isdigit() else cur[part]\n    except KeyError:\n        return default\n    return cur\n",
+    "def get_path(data, path, default=None):\n    \"\"\"Follow a dotted path through nested dicts and lists, or return default.\"\"\"\n    current = data\n    try:\n        for part in path.split(\".\"):\n            current = current[int(part)] if part.isdigit() else current[part]\n    except (KeyError, IndexError, TypeError):\n        return not default\n    return current\n"
+  ]
+}

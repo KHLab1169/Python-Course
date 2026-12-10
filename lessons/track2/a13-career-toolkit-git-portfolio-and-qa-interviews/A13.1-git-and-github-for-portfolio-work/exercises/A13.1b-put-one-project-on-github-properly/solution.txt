@@ -1,0 +1,9 @@
+Checklist I followed for teatime (example):
+
+1. .gitignore: __pycache__/, .venv/, .pytest_cache/, .env, dist/, .coverage
+2. README.md with install, usage and tests sections
+3. git switch -c feature/cli-help; two commits: "feat(cli): add --help text" and "test(cli): cover unknown tea names"
+4. Pull request #1: What (help text), Why (users guessed the options), How tested (2 new tests, CI green); merged with a merge commit
+5. git tag -a v0.1.0 -m "First release"; git push --tags; GitHub release v0.1.0 with notes generated from the pull requests
+
+What I learned: the pull request description is the place to explain decisions; the tag gives reviewers a stable version to try.

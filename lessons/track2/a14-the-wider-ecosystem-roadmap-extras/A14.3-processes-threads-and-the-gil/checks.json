@@ -1,0 +1,21 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Why does the script split the million numbers into four ranges instead of sending one number per task?",
+    "options": [
+      "A process pool can only run four tasks in total.",
+      "Each task's arguments and result are pickled and sent between processes, so few large tasks keep that overhead small.",
+      "Smaller tasks would need the GIL.",
+      "Python forbids more than four calls to map."
+    ],
+    "answer": 1,
+    "explain": "Inter-process communication has a fixed cost per task. A million tiny tasks would spend more time sending data than computing; four big ones spend almost all their time on the work."
+  },
+  "example-2": {
+    "kind": "predict",
+    "q": "What does the program print?",
+    "options": ["`9 words in 3 jobs`", "`9 words in 1 jobs`", "`3 words in 9 jobs`"],
+    "answer": 0,
+    "explain": "The stand-in pool runs the counting function once per text, so there are 3 jobs, and the texts have 4, 2 and 3 words."
+  }
+}

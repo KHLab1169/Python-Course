@@ -1,0 +1,26 @@
+LRUCache specification
+
+Construction
+  LRUCache(capacity)   capacity is an int >= 1, otherwise ValueError.
+
+get(key, default=None)
+  - Returns the stored value, or default if the key is absent.
+  - A successful get marks the key as most recently used.
+  - A miss changes nothing.
+  - O(1).
+
+put(key, value)
+  - New key: insert it as most recently used. If the cache now holds more
+    than capacity items, remove the least recently used one.
+  - Existing key: replace the value and mark it most recently used.
+    Size does not change and nothing is evicted.
+  - O(1).
+
+keys()
+  - Returns keys from least to most recently used. Used for testing.
+
+Scenarios (capacity 2)
+  put a=1, put b=2, get a -> 1, put c=3      keys: [a, c]   (b evicted)
+  put a=1, put b=2, put a=10                 keys: [b, a],  get a -> 10
+  put a=1, get x -> None                     keys: [a]
+  capacity 1: put a=1, put b=2               keys: [b]

@@ -1,0 +1,36 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 18,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(data[\"baseline\"])",
+      "options": ["'baseline.json'", "baseline.json", "/etc/nginx high ['sha256', 'mode']"],
+      "answer": 1,
+      "explain": "It prints baseline.json. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "pick",
+    "q": "The policy excludes `*.pyc` and `logs/*`. How is `/srv/app/config/settings.toml` treated?",
+    "options": [
+      "`/srv/app/logs/today.log                       excluded`",
+      "`/srv/app/__pycache__/main.cpython-312.pyc     excluded`",
+      "`/srv/app/config/settings.toml                 watched`"
+    ],
+    "answer": 2,
+    "explain": "It matches neither exclusion pattern, so it stays monitored."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "An attacker edits a file without changing its size and resets its timestamp. What still detects the change?",
+    "options": [
+      "A hash of the content, such as SHA-256.",
+      "The file name.",
+      "The modification time.",
+      "The file size."
+    ],
+    "answer": 0,
+    "explain": "Metadata can be faked; a content hash can't be matched without the original content."
+  }
+}

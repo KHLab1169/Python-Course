@@ -1,0 +1,4 @@
+{
+  "bug": "guests = [\"Ana\", \"Ben\", \"Chloe\", \"Dev\"]\n\nname = input(\"Your name: \")\n\n# 'in' gives True or False. Making decisions with it (if) comes in chapter 5.\nprint(name, \"is invited:\", name in guests)\n\nprint(\"Number of guests:\", len(guests))\nprint(\"First alphabetically:\", min(guests))\nprint(\"Last alphabetically:\", min(guests))\n\n# Sample run:\n# Your name: Ben\n# Ben is invited: True\n# Number of guests: 4\n# First alphabetically: Ana\n# Last alphabetically: Dev\n",
+  "bugLine": 10
+}

@@ -1,0 +1,18 @@
+>>> words = ["kiwi", "Banana", "fig", "apple"]
+>>> list(map(len, words))
+[4, 6, 3, 5]
+>>> [len(w) for w in words]
+[4, 6, 3, 5]
+>>> list(filter(lambda w: len(w) > 3, words))
+['kiwi', 'Banana', 'apple']
+>>> [w for w in words if len(w) > 3]
+['kiwi', 'Banana', 'apple']
+>>> sorted(words, key=lambda w: w.lower())
+['apple', 'Banana', 'fig', 'kiwi']
+>>> def countdown(n):
+...     return countdown(n - 1)
+...
+>>> countdown(3)
+Traceback (most recent call last):
+  ...
+RecursionError: maximum recursion depth exceeded

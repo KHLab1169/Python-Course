@@ -1,0 +1,21 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "What does `readline()` return once the end of the file has been reached?",
+    "options": ["It raises an EOFError.", "An empty string `''`", "`None`", "`'\\n'`"],
+    "answer": 1,
+    "explain": "A blank line in the file is `'\\n'`, so an empty string can only mean the end. That's how a `while` loop knows when to stop."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "An error happens inside a `with open(...) as f:` block. What happens to the file?",
+    "options": [
+      "It is deleted.",
+      "It is closed on the way out, before the error continues upward.",
+      "It stays open until the program ends.",
+      "Its contents are rolled back."
+    ],
+    "answer": 1,
+    "explain": "`with` guarantees cleanup however the block is left, including by an exception."
+  }
+}

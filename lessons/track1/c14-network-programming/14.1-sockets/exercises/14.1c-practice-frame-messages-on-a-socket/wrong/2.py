@@ -1,0 +1,12 @@
+def encode(message):
+    data = message.encode("utf-8")
+    return len(data).to_bytes(4, "big") + data
+
+
+def decode(buffer):
+    messages = []
+    while len(buffer) >= 4:
+        size = int.from_bytes(buffer[:4], "big")
+        messages.append(buffer[4 : 4 + size].decode("utf-8", "replace"))
+        buffer = buffer[4 + size :]
+    return messages, buffer

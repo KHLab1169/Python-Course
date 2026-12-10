@@ -1,0 +1,35 @@
+# .github/workflows/tests.yml: run the browser tests on every push and pull request.
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  playwright:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15                 # a hung browser should not burn an hour
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip                    # reuse downloaded packages between runs
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt   # flask, pytest, pytest-playwright
+
+      - name: Install Chromium and the libraries it needs
+        run: python -m playwright install --with-deps chromium
+
+      - name: Run the tests
+        run: pytest                     # pytest.ini adds --tracing and --screenshot
+
+      - name: Keep traces and screenshots of failures
+        if: failure()                   # only when a step above failed
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-results
+          path: test-results/
+          retention-days: 7

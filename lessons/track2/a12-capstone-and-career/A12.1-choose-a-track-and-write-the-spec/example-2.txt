@@ -1,0 +1,29 @@
+# Shift board: specification v1
+
+## Problem
+Small restaurants schedule shifts on paper and split tips by hand,
+which causes double-booked staff and arguments about money.
+
+## Users and stories
+- Manager: add, edit and remove shifts for the week.
+- Manager: split the night's tips by hours worked, to the cent.
+- Staff: see this week's schedule on a phone.
+
+## Must-haves (v1)
+1. Shifts: employee, day, start, end; listed by day.
+2. Overlapping shifts for one employee are refused with a clear message.
+3. Tip split by hours; shares always sum exactly to the total.
+4. Tests: unit + API + browser journeys; CI on every push.
+
+## Non-goals (v1)
+Accounts and login, payroll, PDF export, a native mobile app.
+
+## Approach
+FastAPI + SQLite (SQLAlchemy), server-rendered pages, pytest + Playwright,
+Docker image, deployed to one small server.
+
+## Done means
+- Adding 09:00–17:00 then 16:00–20:00 for Ana shows "Ana already works
+  then" and saves nothing; 17:00–20:00 is accepted.
+- Splitting $0.01 among three people gives 0.01, 0.00, 0.00.
+- A stranger can run it with `docker run` using only the README.

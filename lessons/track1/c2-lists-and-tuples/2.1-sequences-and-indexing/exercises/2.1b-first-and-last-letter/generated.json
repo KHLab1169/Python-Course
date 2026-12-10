@@ -1,0 +1,4 @@
+{
+  "bug": "word = input(\"Type a word: \")\n\n# Position 0 is the first character\nprint(\"First letter:\", word[1])\n\n# Position -1 counts from the end, so it is always the last character\nprint(\"Last letter:\", word[-1])\n\n# Sample run:\n# Type a word: python\n# First letter: p\n# Last letter: n\n",
+  "bugLine": 4
+}

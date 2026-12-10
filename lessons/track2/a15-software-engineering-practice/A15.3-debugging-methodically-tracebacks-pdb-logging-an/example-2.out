@@ -1,0 +1,6 @@
+WARNING importer: row 2 skipped: 'x7' is not a number
+INFO    importer: loaded 2 of 3 rows
+[4, 12]
+DEBUG   importer: row 1 raw value '9'
+INFO    importer: loaded 1 of 1 rows
+[9]

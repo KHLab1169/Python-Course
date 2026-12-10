@@ -1,0 +1,4 @@
+n=   1000: set lookup faster than list search: True
+n=  10000: set lookup faster than list search: True
+n= 100000: set lookup faster than list search: True
+binary search found 300000 at index 100000 in about 19 steps

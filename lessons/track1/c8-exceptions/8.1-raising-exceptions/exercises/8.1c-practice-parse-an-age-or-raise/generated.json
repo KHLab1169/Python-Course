@@ -1,0 +1,9 @@
+{
+  "bug": "def parse_age(text):\n    \"\"\"Return text as an age from 0 to 150, or raise ValueError.\"\"\"\n    text = text.strip()\n    if not text.lstrip(\"-\").isdigit():\n        raise ValueError(f\"age must be a whole number, got {text!r}\")\n    age = int(text)\n    if not 0 < age <= 150:\n        raise ValueError(f\"age must be between 0 and 150, got {age}\")\n    return age\n",
+  "bugLine": 7,
+  "mutants": [
+    "def parse_age(text):\n    return int(text)\n",
+    "def parse_age(text):\n    text = text.strip()\n    if not text.isdigit():\n        raise ValueError(\"age must be a whole number\")\n    age = int(text)\n    if age > 150:\n        raise ValueError(\"age must be between 0 and 150\")\n    return age\n",
+    "def parse_age(text):\n    \"\"\"Return text as an age from 0 to 150, or raise ValueError.\"\"\"\n    text = text.strip()\n    if not text.lstrip(\"-\").isdigit():\n        raise ValueError(f\"age must be a whole number, got {text!r}\")\n    age = int(text)\n    if not 0 < age <= 150:\n        raise ValueError(f\"age must be between 0 and 150, got {age}\")\n    return age\n"
+  ]
+}

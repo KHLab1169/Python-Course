@@ -1,0 +1,12 @@
+>>> from urllib.request import urlopen
+>>> with urlopen("http://localhost:8000/index.html") as response:
+...     print(response.status)
+...     print(response.headers["Content-Type"])
+...     html = response.read().decode("utf-8")
+...
+200
+text/html
+>>> html.find("<title>")
+12
+>>> html[19:31]
+'My test page'

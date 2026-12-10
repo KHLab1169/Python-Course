@@ -1,0 +1,7 @@
+email-1 -> sent
+email-2 -> failed, mail server busy (retry later)
+email-3 -> sent
+email-1 -> already sent
+email-2 -> failed, mail server busy (retry later)
+email-2 -> sent
+emails actually sent: 3

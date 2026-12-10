@@ -1,0 +1,6 @@
+test_create_returns_201_and_the_task PASSED
+test_validation_errors[body0-400-title is required] PASSED
+test_validation_errors[body1-400-title is required] PASSED
+test_duplicate_is_a_conflict PASSED
+test_unknown_id_is_404 PASSED
+test_seeded_tasks_appear_on_the_page[chromium] PASSED

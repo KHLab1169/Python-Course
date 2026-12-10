@@ -1,0 +1,9 @@
+{
+  "bug": "def to_number(text, default=None):\n    \"\"\"Return text as an int, else a float, else default.\"\"\"\n    try:\n        return int(text)\n    except ValueError:\n        pass\n    try:\n        return float(text)\n    except ValueError:\n        return not default\n",
+  "bugLine": 10,
+  "mutants": [
+    "def to_number(text, default=None):\n    try:\n        return float(text)\n    except ValueError:\n        return default\n",
+    "def to_number(text, default=None):\n    try:\n        return int(text)\n    except ValueError:\n        return default\n",
+    "def to_number(text, default=None):\n    \"\"\"Return text as an int, else a float, else default.\"\"\"\n    try:\n        return int(text)\n    except ValueError:\n        pass\n    try:\n        return float(text)\n    except ValueError:\n        return not default\n"
+  ]
+}

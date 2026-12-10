@@ -1,0 +1,26 @@
+{
+  "example": [
+    {
+      "kind": "transfer",
+      "q": "The example showed what \"hi\".center(10, \"*\") gives. What would this give?",
+      "code": "'hi'.center(7, '*')",
+      "options": ["'a-b-c'", "***hi**", "'***hi**'"],
+      "answer": 2,
+      "explain": "Python shows '***hi**'. It is the same rule as \"hi\".center(10, \"*\") → '****hi****', with different numbers."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "What does `\"a,b,,c\".split(\",\")` give?",
+    "options": ["`['a,b,,c']`", "`['a', 'b', '', 'c']`", "`['a', 'b', 'c']`", "`['a', 'b', ',', 'c']`"],
+    "answer": 1,
+    "explain": "With an explicit separator, two separators in a row produce an empty string between them. Only `split()` with no argument drops empty pieces."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What does `\"banana\".replace(\"an\", \"AN\", 1)` give?",
+    "options": ["`'banana'`", "`'bAN'`", "`'bANana'`", "`'bANANa'`"],
+    "answer": 2,
+    "explain": "The third argument limits the number of replacements, so only the first \"an\" changes."
+  }
+}

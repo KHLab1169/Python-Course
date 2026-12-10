@@ -1,0 +1,12 @@
+>>> 1000 * (1 + 0.05 / 12) ** (12 * 10)
+1647.00949769028
+>>> round(_, 2)
+1647.01
+>>> type(_)
+<class 'float'>
+>>> [name for name in dir("text") if name.startswith("st")]
+['startswith', 'strip']
+>>> int("12") + int("x")
+Traceback (most recent call last):
+  ...
+ValueError: invalid literal for int() with base 10: 'x'

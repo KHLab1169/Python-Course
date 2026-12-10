@@ -1,0 +1,21 @@
+{
+  "example-1": {
+    "kind": "pick",
+    "q": "The triage endpoint receives a report with a title that's too short. What does it return?",
+    "options": ["`200`", "`500`", "`422 - title too short`"],
+    "answer": 2,
+    "explain": "Pydantic rejects invalid input with a 422 before any index lookup or model call happens."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What turns \"I built an AI triage tool\" into a measured claim in the README?",
+    "options": [
+      "The number of commits.",
+      "A results table on a fixed, time-split test set, with a baseline, latency and cost.",
+      "A list of the libraries used.",
+      "A screenshot of the UI."
+    ],
+    "answer": 1,
+    "explain": "Numbers against a baseline show what the system actually adds, and stated limitations show good judgement."
+  }
+}

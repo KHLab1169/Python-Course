@@ -1,0 +1,162 @@
+[
+  {
+    "id": "c14-01",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "In what order does a simple TCP server call these socket methods?",
+    "code": "",
+    "options": [
+      "bind(), listen(), accept()",
+      "accept(), bind(), listen()",
+      "connect(), listen(), accept()",
+      "listen(), accept(), bind()"
+    ],
+    "answer": [0],
+    "explain": "The server binds to an address and port, starts listening, then accepts each client connection. connect() is what clients call."
+  },
+  {
+    "id": "c14-02",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "import socket\na, b = socket.socketpair()\na.sendall(\"héllo\".encode(\"utf-8\"))\ndata = b.recv(1024)\nprint(len(data), data.decode(\"utf-8\"))",
+    "options": ["5 hello", "6 héllo", "5 héllo", "6 hello"],
+    "answer": [1],
+    "explain": "Sockets send bytes. In UTF-8 the letter é takes two bytes, so the five-letter word is six bytes long."
+  },
+  {
+    "id": "c14-03",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "import socket\na, b = socket.socketpair()\na.sendall(b\"hi\")\nprint(type(b.recv(10)).__name__)",
+    "options": ["int", "str", "bytes", "list"],
+    "answer": [2],
+    "explain": "recv() always returns bytes. Decode them to get text."
+  },
+  {
+    "id": "c14-04",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "from urllib.parse import urlparse\nu = urlparse(\"https://example.com:8080/docs/index.html?lang=fr\")\nprint(u.hostname, u.port, u.path)",
+    "options": [
+      "https 8080 /docs",
+      "example.com 8080 lang=fr",
+      "example.com:8080 None /docs/index.html",
+      "example.com 8080 /docs/index.html"
+    ],
+    "answer": [3],
+    "explain": "urlparse splits a URL into parts: hostname, port (as an int), path, query and so on."
+  },
+  {
+    "id": "c14-05",
+    "type": "multi",
+    "pool": "quiz",
+    "prompt": "Which statements about ports are true? Select all that apply.",
+    "code": "",
+    "options": [
+      "Two servers can normally listen on the same address and TCP port at the same time",
+      "A port number tells the computer which program a connection is for",
+      "A port is part of the IP address itself",
+      "Ports below 1024 usually need administrator rights on Linux"
+    ],
+    "answer": [1, 3],
+    "explain": "The IP address finds the machine and the port finds the program. Only one listener can bind a given address and port."
+  },
+  {
+    "id": "c14-06",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does urllib.request.urlopen() do when the server answers 404 Not Found?",
+    "code": "",
+    "options": [
+      "It prints the error page and returns None",
+      "It raises urllib.error.HTTPError",
+      "It raises ValueError",
+      "It returns an empty response"
+    ],
+    "answer": [1],
+    "explain": "Error status codes raise HTTPError, which you can catch to read the status code and message."
+  },
+  {
+    "id": "c14-07",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "import socket\na, b = socket.socketpair()\na.sendall(b\"abc\")\na.close()\nprint(b.recv(10), b.recv(10))",
+    "options": ["b'abc' b'abc'", "It hangs forever", "b'abc' b''", "b'abc' None"],
+    "answer": [2],
+    "explain": "After the other side closes the connection, recv() returns an empty bytes object. That is how a reader knows the conversation is over."
+  },
+  {
+    "id": "c14-08",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "import asyncio\n\nasync def job(name, delay):\n    await asyncio.sleep(delay)\n    return name\n\nasync def main():\n    results = await asyncio.gather(job(\"slow\", 0.02), job(\"fast\", 0.01))\n    print(results)\n\nasyncio.run(main())",
+    "options": ["['fast', 'slow']", "['slow']", "It raises RuntimeError", "['slow', 'fast']"],
+    "answer": [3],
+    "explain": "gather() runs the coroutines at the same time but returns their results in the order you passed them, not the order they finished."
+  },
+  {
+    "id": "c14-09",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "from urllib.parse import urlencode\nprint(urlencode({\"q\": \"python course\", \"page\": 2}))",
+    "options": [
+      "q=python+course&page=2",
+      "q=python%20course,page=2",
+      "{'q': 'python course', 'page': 2}",
+      "q=python course&page=2"
+    ],
+    "answer": [0],
+    "explain": "urlencode builds a query string, joining pairs with & and encoding the space as +."
+  },
+  {
+    "id": "c14-10",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "Why use socketserver.ThreadingTCPServer instead of TCPServer?",
+    "code": "",
+    "options": [
+      "It reconnects clients automatically",
+      "Each client is handled in its own thread, so one slow client does not block the others",
+      "It switches to UDP",
+      "It encrypts the traffic"
+    ],
+    "answer": [1],
+    "explain": "A plain TCPServer handles one client at a time. The threading version starts a thread per connection."
+  },
+  {
+    "id": "c14-11",
+    "type": "multi",
+    "pool": "exam",
+    "prompt": "Which statements about sock.sendall(data) are true? Select all that apply.",
+    "code": "",
+    "options": [
+      "It closes the socket when it is done",
+      "data must be bytes, not str",
+      "It keeps sending until all the data has gone or an error happens",
+      "It waits for the other side to reply"
+    ],
+    "answer": [1, 2],
+    "explain": "sendall() loops over send() for you. It returns as soon as everything is sent, without waiting for a reply or closing anything."
+  },
+  {
+    "id": "c14-12",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "Why do servers often set the SO_REUSEADDR option before calling bind()?",
+    "code": "",
+    "options": [
+      "To accept connections from any country",
+      "So two different servers can share the port at once",
+      "To make connections faster",
+      "So a restarted server can bind its port straight away instead of failing with \"Address already in use\""
+    ],
+    "answer": [3],
+    "explain": "After a server stops, the operating system keeps the port reserved for a short time. SO_REUSEADDR lets a new server bind it anyway."
+  }
+]

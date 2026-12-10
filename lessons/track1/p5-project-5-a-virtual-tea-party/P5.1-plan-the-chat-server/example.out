@@ -1,0 +1,7 @@
+Start tea
+Start coffee
+Start cocoa
+coffee ready after 0.1s
+cocoa ready after 0.2s
+tea ready after 0.3s
+Served: ['tea', 'coffee', 'cocoa']

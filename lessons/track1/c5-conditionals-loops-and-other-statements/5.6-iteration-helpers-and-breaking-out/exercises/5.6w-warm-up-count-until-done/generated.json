@@ -1,0 +1,4 @@
+{
+  "bug": "count = 1\nwhile True:\n    line = input()\n    if line == \"done\":\n        break\n    count += 1\nprint(count)\n",
+  "bugLine": 1
+}

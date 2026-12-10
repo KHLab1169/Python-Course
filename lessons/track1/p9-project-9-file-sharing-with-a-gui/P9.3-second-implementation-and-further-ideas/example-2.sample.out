@@ -1,0 +1,2 @@
+(clicking Fetch greys out the button and shows "Fetching…"; the window can still be moved
+ and resized; two seconds later the status reads "Fetched recipe.txt" and the button returns)

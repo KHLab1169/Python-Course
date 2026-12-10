@@ -1,0 +1,5 @@
+100 / 10 = 10.0
+'0': cannot divide (division by zero)
+'ten' is not a number
+100 / 4 = 25.0
+All values handled; the program did not crash.

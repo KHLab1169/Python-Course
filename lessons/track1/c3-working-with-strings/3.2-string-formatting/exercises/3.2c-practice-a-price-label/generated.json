@@ -1,0 +1,4 @@
+{
+  "bug": "item = input()\nprice = float(input())\nprint(f\"{item}: ${price}\")\n",
+  "bugLine": 1
+}

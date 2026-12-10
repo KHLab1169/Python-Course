@@ -1,0 +1,15 @@
+Failed example:
+    average([2, 4, 6])
+Expected:
+    4.0
+Got:
+    4
+Failed example:
+    average([1, 2])
+Expected:
+    1.5
+Got:
+    1
+1 item had failures:
+   2 of   2 in __main__.average
+TestResults(failed=2, attempted=2)

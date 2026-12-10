@@ -1,0 +1,15 @@
+>>> prices = [4.0, 12.5, 7.25, 30.0]
+>>> with_tax = []
+>>> for p in prices:
+...     with_tax.append(round(p * 1.15, 2))
+...
+>>> with_tax
+[4.6, 14.37, 8.34, 34.5]
+>>> [round(p * 1.15, 2) for p in prices]
+[4.6, 14.37, 8.34, 34.5]
+>>> [p for p in prices if p < 10]
+[4.0, 7.25]
+>>> {p: p >= 10 for p in prices}
+{4.0: False, 12.5: True, 7.25: False, 30.0: True}
+>>> sorted({w[0] for w in ["apple", "avocado", "banana"]})
+['a', 'b']

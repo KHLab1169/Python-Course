@@ -1,0 +1,45 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 18,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(streak(log, d))",
+      "options": ["2", "3", "0", "-3"],
+      "answer": 1,
+      "explain": "It prints 3. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 19,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(streak(log | {d}, d))",
+      "options": ["0", "3", "8", "4"],
+      "answer": 3,
+      "explain": "It prints 4. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "pick",
+    "q": "Ana already works 09:00 to 17:00, and a new overlapping shift is submitted for her. What does the check report?",
+    "options": [
+      "`PASS  back-to-back is fine: (201, 'saved')`",
+      "`PASS  overlap is refused: (409, 'Ana already works then.')`",
+      "`PASS  other people may overlap: (201, 'saved')`"
+    ],
+    "answer": 1,
+    "explain": "The rule is per person, so an overlapping shift for Ana gets 409 Conflict while someone else may overlap freely."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What should a good pull request description include?",
+    "options": [
+      "The full source code.",
+      "Only the list of files changed.",
+      "Just \"fixes bugs\".",
+      "What changed, why, how it works, how it's tested, and what was deliberately left out."
+    ],
+    "answer": 3,
+    "explain": "Reviewers (and future you) understand the change quickly, and the history shows employers how you think."
+  }
+}

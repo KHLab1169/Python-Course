@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "predict",
+    "q": "The text \"Tea & cake are served at <4pm>.\" becomes a paragraph. What HTML is produced?",
+    "options": [
+      "`<p>Tea &amp; cake are served at <4pm>.</p>`",
+      "`<p>Tea &amp; cake are served at &lt;4pm&gt;.</p>`",
+      "`<p>Tea & cake are served at <4pm>.</p>`"
+    ],
+    "answer": 1,
+    "explain": "Escaping first turns `&`, `<` and `>` into entities, so the text can't be mistaken for HTML tags."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "How would you run the counting program on a file from a real terminal?",
+    "options": [
+      "`stdin count.py notes.txt`",
+      "`python count.py < notes.txt`",
+      "`python < count.py notes.txt`",
+      "`python count.py notes.txt > stdin`"
+    ],
+    "answer": 1,
+    "explain": "`<` redirects the file into the program's standard input, which `sys.stdin.read()` then reads."
+  }
+}

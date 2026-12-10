@@ -1,0 +1,9 @@
+{
+  "id": "p10",
+  "n": "P10",
+  "book": 29,
+  "title": "Project 10: Your own arcade game",
+  "goal": "Make a complete small game with pygame.",
+  "resources": [["pygame documentation", "https://www.pygame.org/docs/"]],
+  "lessons": ["P10.1", "P10.2", "P10.3"]
+}

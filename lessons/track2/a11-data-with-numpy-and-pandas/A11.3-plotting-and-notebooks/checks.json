@@ -1,0 +1,26 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "What should a chart's title state, according to the lesson?",
+    "options": [
+      "The name of the data file.",
+      "The chart type.",
+      "The finding, such as \"Sales doubled after the April price cut\".",
+      "The date it was made."
+    ],
+    "answer": 2,
+    "explain": "A title that states the conclusion tells readers what to see, and the chart shows the evidence."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What does `DataFrame.plot()` return?",
+    "options": [
+      "A PNG file.",
+      "A new DataFrame.",
+      "A matplotlib Axes, so you can add labels and save the figure as usual.",
+      "Nothing: it only shows the chart."
+    ],
+    "answer": 2,
+    "explain": "pandas plotting is a convenience layer over matplotlib, so everything you know about Axes still applies."
+  }
+}

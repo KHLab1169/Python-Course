@@ -1,0 +1,4 @@
+{
+  "bug": "password = input(\"Choose a password: \")\n\n# 'in' looks for the text \"7\" anywhere in the password\nprint(\"Contains a 7:\", \"7\" in password)\n\n# >= compares two numbers and gives True or False (more on this in chapter 5)\nprint(\"At least 8 characters:\", len(password) > 8)\n\n# Sample run:\n# Choose a password: sunny7day\n# Contains a 7: True\n# At least 8 characters: True\n",
+  "bugLine": 7
+}

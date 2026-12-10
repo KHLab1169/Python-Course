@@ -1,0 +1,4 @@
+{
+  "bug": "# todo_v1.py: the quickest version that works.\ntodos = []\nwhile False:\n    command = input(\"add, list or quit? \")\n    if command == \"add\":\n        todos.append(input(\"What needs doing? \"))\n    elif command == \"list\":\n        for item in todos:\n            print(\"-\", item)\n    elif command == \"quit\":\n        break\n\n# Three things to improve:\n# 1. The list disappears when the program ends: save it to a file.\n# 2. Nothing can be marked as done: add a \"done\" command that removes an item by number.\n# 3. The list has no numbers, and \"Add\" or \" add \" are not understood:\n#    number the items and tidy up what the user types.\n#\n# Sample run:\n# add, list or quit? add\n# What needs doing? Buy tea\n# add, list or quit? add\n# What needs doing? Call Grace\n# add, list or quit? list\n# - Buy tea\n# - Call Grace\n# add, list or quit? quit\n",
+  "bugLine": 3
+}

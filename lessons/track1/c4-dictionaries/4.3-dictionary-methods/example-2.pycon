@@ -1,0 +1,18 @@
+>>> base = {"theme": "light", "size": 12}
+>>> mine = {"size": 14, "lang": "fr"}
+>>> base | mine
+{'theme': 'light', 'size': 14, 'lang': 'fr'}
+>>> settings = base.copy()
+>>> settings.update(mine)
+>>> settings.pop("lang"), settings
+('fr', {'theme': 'light', 'size': 14})
+>>> team = {"name": "Blue", "members": ["Ada"]}
+>>> clone = team.copy()
+>>> clone["members"].append("Ben")
+>>> team["members"]
+['Ada', 'Ben']
+>>> import copy
+>>> safe = copy.deepcopy(team)
+>>> safe["members"].append("Cy")
+>>> team["members"], safe["members"]
+(['Ada', 'Ben'], ['Ada', 'Ben', 'Cy'])

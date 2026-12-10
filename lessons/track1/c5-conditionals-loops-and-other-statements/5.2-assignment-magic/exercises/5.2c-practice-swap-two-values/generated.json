@@ -1,0 +1,4 @@
+{
+  "bug": "a = input()\nb = input()\nprint(a, b)\n",
+  "bugLine": 1
+}

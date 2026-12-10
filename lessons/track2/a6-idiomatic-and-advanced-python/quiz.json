@@ -1,0 +1,142 @@
+[
+  {
+    "id": "a6-01",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this code print?",
+    "code": "def gen():\n    print(\"start\")\n    yield 1\n    print(\"middle\")\n    yield 2\n\ng = gen()\nprint(\"created\")\nprint(next(g))",
+    "options": ["created\nstart\n1", "start\ncreated\n1", "created\n1", "start\nmiddle\ncreated\n1"],
+    "answer": [0],
+    "explain": "Calling a generator function only creates the generator; its body starts running at the first next()."
+  },
+  {
+    "id": "a6-02",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this code print?",
+    "code": "funcs = [lambda: i for i in range(3)]\nprint([f() for f in funcs])",
+    "options": ["[2, 2, 2]", "[0, 1, 2]", "[0, 0, 0]", "It raises NameError"],
+    "answer": [0],
+    "explain": "Each lambda looks up i when it is called, after the loop has finished with i = 2. This is late binding."
+  },
+  {
+    "id": "a6-03",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does functools.wraps do in a decorator?",
+    "code": "",
+    "options": [
+      "Copies the wrapped function's name, docstring and other metadata onto the wrapper",
+      "Makes the decorator run only once",
+      "Caches the function's results",
+      "Converts the function into a generator"
+    ],
+    "answer": [0],
+    "explain": "Without wraps, the decorated function reports the wrapper's name and docstring, which confuses debugging and help()."
+  },
+  {
+    "id": "a6-04",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this code print?",
+    "code": "def add(item, bucket=[]):\n    bucket.append(item)\n    return bucket\n\nadd(1)\nprint(add(2))",
+    "options": ["[1, 2]", "[2]", "[1]", "[]"],
+    "answer": [0],
+    "explain": "The default list is created once when the function is defined and shared across calls."
+  },
+  {
+    "id": "a6-05",
+    "type": "multi",
+    "pool": "quiz",
+    "prompt": "Which statements about is and == are true? Select two.",
+    "code": "",
+    "options": [
+      "== compares values; is checks whether two names refer to the same object",
+      "Use is None to test whether a value is None",
+      "is is a faster way to compare two strings for equality",
+      "[1] is [1] evaluates to True"
+    ],
+    "answer": [0, 1],
+    "explain": "Two equal lists are still separate objects, and string identity depends on interning, so use == for values."
+  },
+  {
+    "id": "a6-06",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this code print?",
+    "code": "from contextlib import contextmanager\n\n@contextmanager\ndef tag(name):\n    print(f\"<{name}>\")\n    yield\n    print(f\"</{name}>\")\n\nwith tag(\"b\"):\n    print(\"hi\")",
+    "options": ["<b>\nhi\n</b>", "hi\n<b>\n</b>", "<b>\n</b>\nhi", "<b>\nhi"],
+    "answer": [0],
+    "explain": "Code before yield runs on entering the with block; code after yield runs on leaving it."
+  },
+  {
+    "id": "a6-07",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this code print?",
+    "code": "import functools\n\ndef repeat(n):\n    def deco(f):\n        @functools.wraps(f)\n        def wrapper(*args):\n            return [f(*args) for _ in range(n)]\n        return wrapper\n    return deco\n\n@repeat(3)\ndef shout(word):\n    return word.upper()\n\nprint(shout(\"hi\"), shout.__name__)",
+    "options": ["['HI', 'HI', 'HI'] shout", "['HI', 'HI', 'HI'] wrapper", "HI shout", "HIHIHI deco"],
+    "answer": [0],
+    "explain": "repeat(3) returns the real decorator; wraps keeps the name shout on the wrapper."
+  },
+  {
+    "id": "a6-08",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this code print?",
+    "code": "from itertools import groupby\n\ndata = [1, 1, 2, 1]\nprint([(k, len(list(g))) for k, g in groupby(data)])",
+    "options": ["[(1, 2), (2, 1), (1, 1)]", "[(1, 3), (2, 1)]", "[(1, 2), (2, 1)]", "[(2, 1), (1, 3)]"],
+    "answer": [0],
+    "explain": "groupby groups consecutive equal items only; sort first if you want one group per value."
+  },
+  {
+    "id": "a6-09",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this code print?",
+    "code": "first, *middle, last = \"python\"\nprint(first, middle, last)",
+    "options": ["p ['y', 't', 'h', 'o'] n", "p ytho n", "p ('y', 't', 'h', 'o') n", "It raises ValueError"],
+    "answer": [0],
+    "explain": "A starred name collects the remaining items into a list, even when unpacking a string."
+  },
+  {
+    "id": "a6-10",
+    "type": "multi",
+    "pool": "exam",
+    "prompt": "After this code runs, which statements are true? Select two.",
+    "code": "import copy\n\na = [[1, 2], [3]]\nb = copy.copy(a)\nc = copy.deepcopy(a)\na[0].append(99)",
+    "options": ["b[0] == [1, 2, 99]", "c[0] == [1, 2]", "b is a", "c[0] is a[0]"],
+    "answer": [0, 1],
+    "explain": "A shallow copy makes a new outer list holding the same inner lists; deepcopy copies the inner lists too."
+  },
+  {
+    "id": "a6-11",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "In the standard CPython build, what does the global interpreter lock (GIL) mean for threads?",
+    "code": "",
+    "options": [
+      "Only one thread runs Python bytecode at a time, so threads do not speed up CPU-bound pure Python code",
+      "Threads cannot share any data",
+      "Only the main thread can do input and output",
+      "Each thread gets its own copy of every global variable"
+    ],
+    "answer": [0],
+    "explain": "Threads still help with I/O-bound work because the lock is released while waiting. CPU-bound work needs processes."
+  },
+  {
+    "id": "a6-12",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this code print?",
+    "code": "def describe(p):\n    match p:\n        case (0, 0):\n            return \"origin\"\n        case (x, 0) if x > 0:\n            return \"positive x-axis\"\n        case (x, y):\n            return f\"point {x},{y}\"\n\nprint(describe((3, 0)), describe((-3, 0)))",
+    "options": [
+      "positive x-axis point -3,0",
+      "positive x-axis positive x-axis",
+      "point 3,0 point -3,0",
+      "origin point -3,0"
+    ],
+    "answer": [0],
+    "explain": "The guard x > 0 fails for -3, so matching falls through to the general (x, y) case."
+  }
+]

@@ -1,0 +1,3 @@
+list: 1.2359 seconds
+set:  0.000219 seconds
+The set was roughly 5,642 times faster

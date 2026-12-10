@@ -1,0 +1,16 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "What does `sorted({\"a\", \"b\", \"c\"} ^ {\"b\", \"d\"})` give?",
+    "options": ["`['a', 'b', 'c', 'd']`", "`['a', 'c', 'd']`", "`['b']`", "`['a', 'c']`"],
+    "answer": 1,
+    "explain": "`^` keeps the items that are in exactly one of the two sets, dropping the shared \"b\"."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "With `from collections import deque`, what is `list(d)` after `d = deque([1, 2, 3], maxlen=3); d.append(4)`?",
+    "options": ["`[1, 2, 3, 4]`", "`[1, 2, 3]`", "`[2, 3, 4]`", "`[4, 2, 3]`"],
+    "answer": 2,
+    "explain": "A full deque with `maxlen` drops an item from the opposite end when a new one is added."
+  }
+}

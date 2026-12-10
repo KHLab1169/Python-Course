@@ -1,0 +1,6 @@
+Switched to a new branch 'feature/tip-split'
+[feature/tip-split 4c1e9a2] feat(tips): split tips by hours worked
+ 2 files changed, 86 insertions(+)
+branch 'feature/tip-split' set up to track 'origin/feature/tip-split'.
+https://github.com/you/shiftboard/pull/7
+https://github.com/you/shiftboard/releases/tag/v0.2.0

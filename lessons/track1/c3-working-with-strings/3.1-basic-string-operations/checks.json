@@ -1,0 +1,16 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "With `email = \"kev@example.org\"`, what does `email[email.index(\"@\") + 1:]` give?",
+    "options": ["`'kev'`", "`'@example.org'`", "`'example'`", "`'example.org'`"],
+    "answer": 3,
+    "explain": "`index` finds the @ at position 3; starting one past it skips the @ and slices to the end."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "With `name = \"ada\"`, what is `name` after `name.upper()` on its own line?",
+    "options": ["`'ada'`", "`'Ada'`", "`'ADA'`", "`None`"],
+    "answer": 0,
+    "explain": "Strings never change. `upper()` returns a new string, which is lost unless you assign it: `name = name.upper()`."
+  }
+}

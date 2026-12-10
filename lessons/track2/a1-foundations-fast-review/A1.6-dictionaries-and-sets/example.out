@@ -1,0 +1,6 @@
+0
+{'apples': 3, 'pears': 0, 'plums': 5}
+{'a': ['apples'], 'p': ['pears', 'plums']}
+out of pears
+['grace'] ['ada', 'grace', 'guido', 'linus']
+['ada', 'guido'] ['ada', 'guido', 'linus']

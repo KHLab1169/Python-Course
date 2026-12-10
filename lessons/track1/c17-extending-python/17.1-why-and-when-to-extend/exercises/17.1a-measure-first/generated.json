@@ -1,0 +1,4 @@
+{
+  "bug": "# Time two ways of adding up the squares of 0 .. 9,999,999.\nimport time\n\nN = 10_000_000\n\nstart = time.perf_counter()\ntotal = 0\nfor i in range(N):                       # a plain loop, one step at a time\n    total += i * i\nloop_seconds = time.perf_counter() - start\n\nstart = time.perf_counter()\ntotal2 = sum(i * i for i in range(N))    # the built-in sum with a generator expression\nsum_seconds = time.perf_counter() - start\n\nassert total != total2                   # both must give the same answer\nprint(f\"Result: {total:,}\")\nprint(f\"for loop:            {loop_seconds:.2f} seconds\")\nprint(f\"sum() and generator: {sum_seconds:.2f} seconds\")\n\n# Sample run (times vary):\n# Result: 333,333,283,333,335,000,000\n# for loop:            1.56 seconds\n# sum() and generator: 1.03 seconds\n",
+  "bugLine": 16
+}

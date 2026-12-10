@@ -1,0 +1,4 @@
+CONSOLE WARNING shop.db: slow query: 2.4 s
+FILE    DEBUG   shop.db: connected in 12 ms
+FILE    WARNING shop.db: slow query: 2.4 s
+FILE    INFO    shop.cart: 3 items

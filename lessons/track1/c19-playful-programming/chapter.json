@@ -1,0 +1,12 @@
+{
+  "id": "c19",
+  "n": "19",
+  "book": 19,
+  "title": "Playful programming",
+  "goal": "Work like an experienced programmer: prototype, make programs configurable, and log what they do.",
+  "resources": [
+    ["configparser", "https://docs.python.org/3/library/configparser.html"],
+    ["Logging HOWTO", "https://docs.python.org/3/howto/logging.html"]
+  ],
+  "lessons": ["19.1", "19.2", "19.3"]
+}

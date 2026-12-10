@@ -1,0 +1,18 @@
+>>> "-".join(["a", "b", "c"])
+'a-b-c'
+>>> "one two  three".split()
+['one', 'two', 'three']
+>>> "2026-10-31".split("-")
+['2026', '10', '31']
+>>> "Hello".lower()
+'hello'
+>>> "hello world".title()
+'Hello World'
+>>> "python".find("th")
+2
+>>> "python".find("z")
+-1
+>>> "hi".center(10, "*")
+'****hi****'
+>>> "a cat sat".replace("cat", "dog")
+'a dog sat'

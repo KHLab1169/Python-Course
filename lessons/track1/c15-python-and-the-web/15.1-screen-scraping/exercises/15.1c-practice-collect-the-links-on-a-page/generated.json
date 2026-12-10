@@ -1,0 +1,9 @@
+{
+  "bug": "from html.parser import HTMLParser\n\n\nclass _LinkParser(HTMLParser):\n    def __init__(self):\n        super().__init__()\n        self.found = []\n\n    def handle_starttag(self, tag, attrs):\n        if tag != \"a\":\n            return\n        href = (dict(attrs).get(\"href\") or \"\").strip()\n        if href and not href.startswith(\"#\"):\n            self.found.append(href)\n\n\ndef links(html):\n    parser = _LinkParser()\n    parser.feed(html)\n    return parser.found\n",
+  "bugLine": 13,
+  "mutants": [
+    "import re\n\n\ndef links(html):\n    out = []\n    for href in re.findall(r'href=\"([^\"]*)\"', html):\n        href = href.strip()\n        if href and not href.startswith(\"#\") and href not in out:\n            out.append(href)\n    return out\n\n\n# HTMLParser not used\n",
+    "from html.parser import HTMLParser\n\n\nclass _LinkParser(HTMLParser):\n    def __init__(self):\n        super().__init__()\n        self.found = []\n\n    def handle_starttag(self, tag, attrs):\n        href = (dict(attrs).get(\"href\") or \"\").strip()\n        if href and not href.startswith(\"#\") and href not in self.found:\n            self.found.append(href)\n\n\ndef links(html):\n    parser = _LinkParser()\n    parser.feed(html)\n    return parser.found\n",
+    "from html.parser import HTMLParser\n\n\nclass _LinkParser(HTMLParser):\n    def __init__(self):\n        super().__init__()\n        self.found = []\n\n    def handle_starttag(self, tag, attrs):\n        if tag != \"a\":\n            return\n        href = (dict(attrs).get(\"href\") or \"\").strip()\n        if href and not href.startswith(\"#\"):\n            self.found.append(href)\n\n\ndef links(html):\n    parser = _LinkParser()\n    parser.feed(html)\n    return parser.found\n"
+  ]
+}

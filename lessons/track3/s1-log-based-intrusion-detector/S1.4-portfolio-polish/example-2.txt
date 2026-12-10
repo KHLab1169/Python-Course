@@ -1,0 +1,21 @@
+# intrusion-watch  ![CI](https://github.com/you/intrusion-watch/actions/workflows/ci.yml/badge.svg)
+
+Watches your server's auth and web logs and alerts you to brute-force
+logins, user enumeration and scanners, within seconds.
+
+    auth.log ──► follower ──► parser ──► rules (sliding windows) ──► alerts
+    (rotation-safe)           (typed events)  (config.toml)        console / webhook
+
+    $ intrusion-watch --config config.toml /var/log/auth.log
+    09:00:20 brute-force  203.0.113.9   5 failures in 60s
+    09:04:11 user-enum    198.51.100.7  6 usernames in 300s (admin, test, oracle, ...)
+
+Limitations: detects after the fact from logs; pair with a firewall rule
+or fail2ban action to block. IPv6 parsing is basic.
+
+---
+CV bullets
+- Built a rotation-safe, log-based intrusion detector in Python with
+  sliding-window rules, TOML configuration and webhook alerts.
+- Wrote 40 tests including end-to-end log scenarios; zero false positives
+  on two weeks of real auth logs; CI with ruff, mypy --strict and pytest.

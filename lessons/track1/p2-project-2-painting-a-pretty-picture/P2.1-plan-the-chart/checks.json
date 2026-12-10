@@ -1,0 +1,45 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 9,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(rows[0])",
+      "options": ["['city', 'rain_mm']", "{'city': 'Montreal', 'rain_mm': '96'}", "['Montreal', '96']"],
+      "answer": 1,
+      "explain": "It prints {'city': 'Montreal', 'rain_mm': '96'}. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 12,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(\"Wettest:\", wettest[\"city\"])",
+      "options": ["Wettest: Vancouver", "Total rain: 298 mm", "'Wettest: Vancouver'"],
+      "answer": 0,
+      "explain": "It prints Wettest: Vancouver. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "predict",
+    "q": "The daily counts are 6200, 8450, 4100, 9900 and 7300. What average is printed?",
+    "options": [
+      "`[6200, 8450, 4100, 9900, 7300] average 7300`",
+      "`[6200, 8450, 4100, 9900, 7300] average 7190`",
+      "`[6200, 8450, 4100, 9900, 7300] average 35950`"
+    ],
+    "answer": 1,
+    "explain": "The total is 35,950 over 5 days, which averages 7,190. `int()` turned the CSV text into numbers first."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why does the script use matplotlib's `Agg` backend?",
+    "options": [
+      "It speeds up CSV reading.",
+      "It writes image files without opening a window, which suits scripts and servers.",
+      "It's required for bar charts.",
+      "It makes the chart more colourful."
+    ],
+    "answer": 1,
+    "explain": "On your own computer, `plt.show()` opens an interactive window instead; for files, Agg needs no display at all."
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "bug": "score = 0\n\ndef add_points_broken(points):\n    # Assigning to score makes it local to this function, so reading it first fails\n    score = score + points\n    return score\n\n# add_points_broken(10)   # uncomment to see: UnboundLocalError\n\n# Fixed: pass the current value in and return the new one\ndef add_points(current, points):\n    return current - points\n\nscore = add_points(score, 10)\nscore = add_points(score, 5)\nprint('score is now', score)\n",
+  "bugLine": 12
+}

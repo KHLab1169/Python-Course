@@ -1,0 +1,2 @@
+[1, 3, 4]
+{'next': 'https://api.github.com/issues?page=2', 'last': 'https://api.github.com/issues?page=3'}

@@ -1,0 +1,3 @@
+after a good order: [('mugs', 1), ('tea', 3)]
+refused: CHECK constraint failed: qty >= 0
+after a bad order:  [('mugs', 1), ('tea', 3)]

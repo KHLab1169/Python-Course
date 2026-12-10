@@ -1,0 +1,21 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "What does `\"/who\"[1:].partition(\" \")` give?",
+    "options": ["`('who', '', '')`", "`('/who', '', '')`", "`ERROR: ValueError`", "`('who',)`"],
+    "answer": 0,
+    "explain": "`partition` always returns three parts, so `command, _, arg = ...` never fails even without an argument."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why is the command logic tested without any sockets?",
+    "options": [
+      "Sockets can't be used in tests.",
+      "asyncio forbids testing.",
+      "The commands don't work over a network.",
+      "It's plain Python that writes to an inbox list, so it can be checked quickly and deterministically."
+    ],
+    "answer": 3,
+    "explain": "In the real server `inbox.append` becomes `writer.write`; the logic itself doesn't care."
+  }
+}

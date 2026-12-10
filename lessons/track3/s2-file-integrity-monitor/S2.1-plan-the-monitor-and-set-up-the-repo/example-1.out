@@ -1,0 +1,5 @@
+3 watched paths; baseline at baseline.json
+/srv/app/main.py                              watched
+/srv/app/__pycache__/main.cpython-312.pyc     excluded
+/srv/app/logs/today.log                       excluded
+/srv/app/config/settings.toml                 watched

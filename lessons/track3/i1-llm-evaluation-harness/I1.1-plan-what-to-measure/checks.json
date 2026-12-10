@@ -1,0 +1,26 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Why validate each JSONL case with a Pydantic model when loading?",
+    "options": [
+      "It removes duplicate cases.",
+      "A malformed case is reported with its line number instead of silently producing a meaningless score.",
+      "JSONL can't be read without Pydantic.",
+      "It makes the evaluation run faster."
+    ],
+    "answer": 1,
+    "explain": "An evaluation is only as trustworthy as its dataset. Validating on load catches mistakes before they distort results."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "What does the fake provider let the tests do?",
+    "options": [
+      "Avoid writing any assertions.",
+      "Measure the real model's accuracy.",
+      "Get better answers than the real model.",
+      "Run the whole harness without network calls or cost, and check the prompts it builds."
+    ],
+    "answer": 3,
+    "explain": "Both providers share one `complete` interface, so the harness can't tell them apart."
+  }
+}

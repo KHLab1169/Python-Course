@@ -1,0 +1,167 @@
+[
+  {
+    "id": "a9-01",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "How do timeit and cProfile differ?",
+    "code": "",
+    "options": [
+      "timeit precisely times small snippets; cProfile shows where time goes across a whole program's function calls",
+      "timeit measures memory; cProfile measures speed",
+      "They are the same tool with different output formats",
+      "cProfile only works on multithreaded code"
+    ],
+    "answer": [0],
+    "explain": "Profile to find the slow part, then use timeit to compare alternatives for that part."
+  },
+  {
+    "id": "a9-02",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Which kind of work do threads speed up most in CPython?",
+    "code": "",
+    "options": [
+      "I/O-bound work such as waiting on the network or disk",
+      "CPU-bound number crunching in pure Python",
+      "Sorting a large list",
+      "Recursive functions"
+    ],
+    "answer": [0],
+    "explain": "While a thread waits on I/O it releases the GIL, so other threads can run."
+  },
+  {
+    "id": "a9-03",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this code print?",
+    "code": "import threading\n\ncount = 0\nlock = threading.Lock()\n\ndef work():\n    global count\n    for _ in range(10000):\n        with lock:\n            count += 1\n\nthreads = [threading.Thread(target=work) for _ in range(4)]\nfor t in threads:\n    t.start()\nfor t in threads:\n    t.join()\nprint(count)",
+    "options": ["40000", "10000", "A number below 40000 that changes each run", "0"],
+    "answer": [0],
+    "explain": "The lock makes each increment atomic, so no updates are lost."
+  },
+  {
+    "id": "a9-04",
+    "type": "multi",
+    "pool": "quiz",
+    "prompt": "Which tasks are CPU-bound and benefit from multiple processes? Select two.",
+    "code": "",
+    "options": [
+      "Counting primes below 10 million",
+      "Resizing thousands of images with pure Python code",
+      "Downloading 100 web pages",
+      "Waiting for database queries to return"
+    ],
+    "answer": [0, 1],
+    "explain": "CPU-bound work keeps the processor busy; I/O-bound work mostly waits, which threads or asyncio handle well."
+  },
+  {
+    "id": "a9-05",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this code print?",
+    "code": "import asyncio\n\nasync def job(name, delay):\n    await asyncio.sleep(delay)\n    print(\"done\", name)\n    return name\n\nasync def main():\n    results = await asyncio.gather(job(\"a\", 0.2), job(\"b\", 0.1))\n    print(results)\n\nasyncio.run(main())",
+    "options": [
+      "done b\ndone a\n['a', 'b']",
+      "done a\ndone b\n['a', 'b']",
+      "done b\ndone a\n['b', 'a']",
+      "['a', 'b']"
+    ],
+    "answer": [0],
+    "explain": "Tasks finish in order of their delays, but gather returns results in the order the awaitables were passed."
+  },
+  {
+    "id": "a9-06",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does await do inside a coroutine?",
+    "code": "",
+    "options": [
+      "Pauses this coroutine until the awaited operation finishes, letting the event loop run other tasks",
+      "Starts a new thread for the awaited operation",
+      "Blocks the whole program until the operation finishes",
+      "Runs the operation in a separate process"
+    ],
+    "answer": [0],
+    "explain": "Await is a cooperative pause point; nothing else runs in the loop unless coroutines reach such points."
+  },
+  {
+    "id": "a9-07",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What is wrong with calling time.sleep(1) inside an async function?",
+    "code": "",
+    "options": [
+      "It blocks the event loop, so no other task can run during that second",
+      "Nothing; it behaves exactly like await asyncio.sleep(1)",
+      "It raises RuntimeError",
+      "It makes the coroutine return immediately"
+    ],
+    "answer": [0],
+    "explain": "Blocking calls stop the single-threaded event loop. Use await asyncio.sleep() or run blocking work in a thread."
+  },
+  {
+    "id": "a9-08",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "Why can't you pass a lambda to ProcessPoolExecutor.submit?",
+    "code": "",
+    "options": [
+      "Work sent to another process must be picklable, and lambdas cannot be pickled",
+      "Lambdas cannot take arguments",
+      "Processes can only run async functions",
+      "ProcessPoolExecutor only accepts built-in functions"
+    ],
+    "answer": [0],
+    "explain": "Define worker functions at module top level so they can be pickled and imported by the child processes."
+  },
+  {
+    "id": "a9-09",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this code print?",
+    "code": "import asyncio\n\nrunning = 0\npeak = 0\n\nasync def task(sem):\n    global running, peak\n    async with sem:\n        running += 1\n        peak = max(peak, running)\n        await asyncio.sleep(0.01)\n        running -= 1\n\nasync def main():\n    sem = asyncio.Semaphore(3)\n    await asyncio.gather(*(task(sem) for _ in range(10)))\n    print(peak)\n\nasyncio.run(main())",
+    "options": ["3", "10", "1", "It changes every run"],
+    "answer": [0],
+    "explain": "The semaphore lets at most three tasks inside the async with block at once."
+  },
+  {
+    "id": "a9-10",
+    "type": "multi",
+    "pool": "exam",
+    "prompt": "Which statements about asyncio.TaskGroup are true? Select two.",
+    "code": "",
+    "options": [
+      "If one task raises, the remaining tasks are cancelled",
+      "Leaving the async with block waits for every task to finish",
+      "Each task runs in its own process",
+      "Exceptions from tasks are silently ignored"
+    ],
+    "answer": [0, 1],
+    "explain": "TaskGroup gives structured concurrency: tasks start inside the block and the block ends only when they are all done or cancelled."
+  },
+  {
+    "id": "a9-11",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this code print?",
+    "code": "import asyncio\n\nasync def slow():\n    await asyncio.sleep(1)\n    return \"done\"\n\nasync def main():\n    try:\n        print(await asyncio.wait_for(slow(), timeout=0.1))\n    except TimeoutError:\n        print(\"timed out\")\n\nasyncio.run(main())",
+    "options": ["timed out", "done", "None", "It raises CancelledError"],
+    "answer": [0],
+    "explain": "wait_for cancels the coroutine when the timeout expires and raises TimeoutError."
+  },
+  {
+    "id": "a9-12",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "You need to make 10,000 HTTP requests to the same API. Which approach fits best?",
+    "code": "",
+    "options": [
+      "asyncio (or a thread pool) with a limit on how many requests run at once",
+      "A process pool with one process per request",
+      "A single loop making requests one after another",
+      "One thread per request, all started at once with no limit"
+    ],
+    "answer": [0],
+    "explain": "The work is I/O-bound, so concurrency helps, but a limit protects both your machine and the server."
+  }
+]

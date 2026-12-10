@@ -1,0 +1,5 @@
+release 2.3: defect escape rate  6.8%, mean time to fix escapes  13.3 h
+release 2.4: defect escape rate 16.7%, mean time to fix escapes  25.0 h
+release 2.5: defect escape rate  3.7%, mean time to fix escapes   5.0 h
+flaky test runs: 3.0% of CI runs (target: under 1%)
+talking point: release 2.4 let the most defects escape; what changed in testing after it?

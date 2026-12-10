@@ -1,0 +1,7 @@
+print(f"{'Item':<15}{'Price':>8}")
+print("-" * 23)
+print(f"{'Coffee':<15}{3.5:>8.2f}")
+print(f"{'Croissant':<15}{2.25:>8.2f}")
+print(f"{'Orange juice':<15}{4.75:>8.2f}")
+print("-" * 23)
+print(f"{'Total':<15}{3.5 + 2.25 + 4.75:>8.2f}")

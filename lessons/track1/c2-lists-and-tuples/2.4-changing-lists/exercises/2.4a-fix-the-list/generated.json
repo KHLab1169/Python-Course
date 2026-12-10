@@ -1,0 +1,4 @@
+{
+  "bug": "fruits = [\"apple\", \"banana\", \"cherry\", \"date\"]\n\nfruits[1] = \"blueberry\"     # replace the item at position 1\nprint(fruits)\n\ndel fruits[0]              # remove the last item\nprint(fruits)\n\nfruits[0:0] = [\"apricot\"]   # insert at the front with an empty slice\nprint(fruits)\n",
+  "bugLine": 6
+}

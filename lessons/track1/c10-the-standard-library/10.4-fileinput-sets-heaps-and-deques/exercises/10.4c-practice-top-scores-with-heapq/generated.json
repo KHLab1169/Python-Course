@@ -1,0 +1,9 @@
+{
+  "bug": "import heapq\n\n\ndef top_n(scores, n):\n    \"\"\"Return the names with the n highest scores, ties alphabetical.\"\"\"\n    best = heapq.nsmallest(n, scores.items(), key=lambda kv: (-kv[1], kv[1]))\n    return [name for name, _ in best]\n",
+  "bugLine": 6,
+  "mutants": [
+    "import heapq\ndef top_n(scores, n):\n    return [k for k, v in heapq.nlargest(n, scores.items(), key=lambda kv: kv[1])]\n",
+    "import heapq\ndef top_n(scores, n):\n    return sorted(scores, key=lambda k: -scores[k])[:n - 1]\n",
+    "import heapq\n\n\ndef top_n(scores, n):\n    \"\"\"Return the names with the n highest scores, ties alphabetical.\"\"\"\n    best = heapq.nsmallest(n, scores.items(), key=lambda kv: (-kv[1], kv[1]))\n    return [name for name, _ in best]\n"
+  ]
+}

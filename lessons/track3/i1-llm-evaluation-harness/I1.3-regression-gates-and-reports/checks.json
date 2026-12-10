@@ -1,0 +1,41 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 15,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(\"same request, same key:\", a == b)",
+      "options": [
+        "same request, same key: False",
+        "'same request, same key: True'",
+        "same request, same key: True"
+      ],
+      "answer": 2,
+      "explain": "It prints same request, same key: True. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "The pass rate stayed at 71%, yet the report names a regression. How?",
+    "options": [
+      "One case broke while another was fixed, so the average hid the change.",
+      "Regressions are counted separately from failures.",
+      "The pass rate is rounded.",
+      "The report is wrong."
+    ],
+    "answer": 0,
+    "explain": "Comparing per case with the baseline reveals what averages hide, which is why must-pass cases get strict checks."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why build the cache key from canonical JSON with sorted keys?",
+    "options": [
+      "JSON is required by the API.",
+      "The same request always gets the same key, regardless of argument order.",
+      "It encrypts the request.",
+      "Sorted keys are shorter."
+    ],
+    "answer": 1,
+    "explain": "Any change that affects the output, like the system prompt, still produces a new key, while irrelevant ordering doesn't."
+  }
+}

@@ -1,0 +1,8 @@
+  (checked '3/4')
+'3/4' = 0.750
+  (checked '3/0')
+'3/0': the bottom number cannot be zero
+  (checked 'three/4')
+'three/4': not in the form A/B with whole numbers
+  (checked '1/2/3')
+'1/2/3': not in the form A/B with whole numbers

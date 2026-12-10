@@ -1,0 +1,4 @@
+{
+  "bug": "class OutOfStock(Exception):\n    \"\"\"Raised when someone tries to buy an item we have run out of.\"\"\"\n\n\nstock = {\"apple\": 3, \"pear\": 0}\n\n\ndef buy(item):\n    if stock[item] != 0:\n        raise OutOfStock(f\"Sorry, we are out of {item}s\")\n    stock[item] -= 1\n    return f\"You bought one {item}. {stock[item]} left.\"\n\n\nprint(buy(\"apple\"))      # You bought one apple. 2 left.\n# buy(\"pear\") stops the program with:\n# OutOfStock: Sorry, we are out of pears\n",
+  "bugLine": 9
+}

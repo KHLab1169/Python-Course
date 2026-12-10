@@ -1,0 +1,9 @@
+Test strategy: Shiftboard v1
+
+Scope: shift creation, overlap rules, tip split, schedule page. Out: accounts, PDF export, mobile.
+Risks first: money (tip split must sum exactly), overlapping shifts, time zones and daylight saving, concurrent edits.
+Levels: about 120 unit tests (rules, tip split with property tests), 30 API tests (every status code in the contract), 6 Playwright journeys (add, refuse overlap, split tips, schedule view, error messages, mobile width).
+Pipeline: on every pull request lint, types, unit and API tests (under 4 minutes); nightly browser tests on three browsers plus a 20-minute load smoke test.
+Environments and data: ephemeral database per run, seeded factories, UTC clock injected.
+Metrics: escaped defects per release, flaky-run rate (under 1%), pull request feedback time (under 10 minutes), mutation score on the rules module.
+Stop the release if: any money or overlap test fails, a P1 bug is open, or the flaky rate is above 3% (results cannot be trusted).

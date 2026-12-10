@@ -1,0 +1,13 @@
+{
+  "id": "c10",
+  "n": "10",
+  "book": 10,
+  "title": "The standard library",
+  "goal": "Organise your own code into modules and find your way around the most useful standard library modules.",
+  "resources": [
+    ["Library reference", "https://docs.python.org/3/library/index.html"],
+    ["Modules", "https://docs.python.org/3/tutorial/modules.html"],
+    ["Python Module of the Week", "https://pymotw.com/3/"]
+  ],
+  "lessons": ["10.1", "10.2", "10.3", "10.4", "10.5", "10.6", "10.7"]
+}

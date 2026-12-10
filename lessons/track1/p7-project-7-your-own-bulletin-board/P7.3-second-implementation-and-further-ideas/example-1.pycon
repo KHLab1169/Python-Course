@@ -1,0 +1,11 @@
+>>> from markupsafe import escape
+>>> escape("<script>alert('hi')</script>")
+Markup('&lt;script&gt;alert(&#39;hi&#39;)&lt;/script&gt;')
+>>> str(escape("Fish & chips"))
+'Fish &amp; chips'
+>>> import math
+>>> total, per_page = 47, 20
+>>> math.ceil(total / per_page)
+3
+>>> [(page, (page - 1) * per_page) for page in (1, 2, 3)]
+[(1, 0), (2, 20), (3, 40)]

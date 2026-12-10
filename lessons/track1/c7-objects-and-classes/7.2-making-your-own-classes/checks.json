@@ -1,0 +1,32 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 19,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(kitchen.on, office.on)",
+      "options": ["'False True'", "True False", "False True", "The office lamp is now on."],
+      "answer": 2,
+      "explain": "It prints False True. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "predict",
+    "q": "Ben has 20. Then `Account.deposit(ben, 5)` runs, and the program prints Ben's balance. What is the last line?",
+    "options": ["`25`", "`20`", "`150`", "`5`"],
+    "answer": 0,
+    "explain": "`Account.deposit(ben, 5)` is exactly what `ben.deposit(5)` does behind the scenes: the class's function is called with `ben` as `self`, so the balance becomes 25."
+  },
+  "example-2": {
+    "kind": "pick",
+    "q": "`Rectangle(3, 4).scaled(2).describe()` returns a new rectangle twice the size. What is the second line?",
+    "options": [
+      "`6x4 rectangle, area 24`",
+      "`6x8 rectangle, area 24`",
+      "`6x8 rectangle, area 48`",
+      "`3x4 rectangle, area 12`"
+    ],
+    "answer": 2,
+    "explain": "`scaled` returns a new Rectangle with both sides doubled, so its area is four times larger. The original keeps its size."
+  }
+}

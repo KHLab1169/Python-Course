@@ -1,0 +1,5 @@
+Exception
+ordered 2 tea
+Traceback (most recent call last):
+  ...
+OutOfStock: wanted 1 cake, only 0 left

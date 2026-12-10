@@ -1,0 +1,10 @@
+created, nothing has run yet: generator
+  (starting)
+3
+  (resumed after 3)
+2
+  (resumed after 2)
+  (resumed after 1)
+  (finished)
+[1]
+exhausted

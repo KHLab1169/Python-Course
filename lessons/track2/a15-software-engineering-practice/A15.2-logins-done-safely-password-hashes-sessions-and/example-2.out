@@ -1,0 +1,3 @@
+token has 2 parts, and the body is only encoded, not secret:
+  {"sub": "user-42", "role": "staff", "exp": 1767225600}
+forged body with the old signature accepted? False

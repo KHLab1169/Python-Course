@@ -1,0 +1,11 @@
+{
+  "id": "a12",
+  "n": "A12",
+  "title": "Capstone and career",
+  "goal": "Ship one substantial project end to end and prepare to talk about it.",
+  "resources": [
+    ["roadmap.sh Python projects", "https://roadmap.sh/python/projects"],
+    ["roadmap.sh Python roadmap", "https://roadmap.sh/python"]
+  ],
+  "lessons": ["A12.1", "A12.2", "A12.3", "A12.4", "A12.5"]
+}

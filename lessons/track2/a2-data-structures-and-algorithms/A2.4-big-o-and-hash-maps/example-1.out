@@ -1,0 +1,3 @@
+n=   10: nested loops      45 steps, one pass    10 steps
+n=  100: nested loops    4950 steps, one pass   100 steps
+n= 1000: nested loops  499500 steps, one pass  1000 steps

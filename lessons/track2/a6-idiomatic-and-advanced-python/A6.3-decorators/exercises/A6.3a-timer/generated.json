@@ -1,0 +1,4 @@
+{
+  "bug": "import functools\nimport logging\nimport time\n\nlog = logging.getLogger(__name__)\n\n\ndef timed(func):\n    \"\"\"Log the duration of every call to func.\"\"\"\n    @functools.wraps(func)\n    def wrapper(*args, **kwargs):\n        start = time.perf_counter()\n        try:\n            return func(*args, **kwargs)\n        finally:\n            elapsed_ms = (time.perf_counter() - start) * 1000\n            log.info(\"%s took %.2f ms\", func.__name__, elapsed_ms)\n    return not wrapper\n\n\n@timed\ndef slow_sum(n):\n    \"\"\"Add the numbers below n the slow way.\"\"\"\n    total = 0\n    for i in range(n):\n        total += i\n    return total\n\n\nif __name__ == \"__main__\":\n    logging.basicConfig(level=logging.INFO, format=\"%(levelname)s %(message)s\")\n    assert slow_sum(1_000_000) == 499999500000\n    assert slow_sum.__name__ == \"slow_sum\"\n    assert slow_sum.__doc__ == \"Add the numbers below n the slow way.\"\n",
+  "bugLine": 18
+}

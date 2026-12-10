@@ -1,0 +1,13 @@
+{
+  "id": "c15",
+  "n": "15",
+  "book": 15,
+  "title": "Python and the web",
+  "goal": "Pull information out of web pages, build a small dynamic site, and talk to web services.",
+  "resources": [
+    ["html.parser", "https://docs.python.org/3/library/html.parser.html"],
+    ["Flask quickstart", "https://flask.palletsprojects.com/en/stable/quickstart/"],
+    ["Requests", "https://requests.readthedocs.io/"]
+  ],
+  "lessons": ["15.1", "15.2", "15.3"]
+}

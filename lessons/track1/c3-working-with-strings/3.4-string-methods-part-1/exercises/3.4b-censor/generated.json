@@ -1,0 +1,4 @@
+{
+  "bug": "sentence = \"Darn it, the DARN printer jammed again. darn!\"\nbanned = \"darn\"\nstars = \"*\" * len(banned)        # same length as the banned word\n\n# replace only matches exact text, so handle the three common spellings\ncensored = (sentence.replace(banned, stars)\n                    .replace(banned.title(), stars)\n                    .replace(banned.lower(), stars))\nprint(censored)\n",
+  "bugLine": 8
+}

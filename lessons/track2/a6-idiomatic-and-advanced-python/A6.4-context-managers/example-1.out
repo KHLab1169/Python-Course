@@ -1,0 +1,7 @@
+  begin
+  commit
+{'balance': 70}
+  begin
+  rollback (ValueError: overdrawn)
+caller still sees the error
+{'balance': 70}

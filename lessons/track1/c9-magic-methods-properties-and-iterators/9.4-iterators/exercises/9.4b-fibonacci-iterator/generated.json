@@ -1,0 +1,7 @@
+{
+  "bug": "class Fibonacci:\n    \"\"\"An endless iterator over 0, 1, 1, 2, 3, 5, 8, ...\"\"\"\n\n    def __init__(self):\n        self.current, self.following = 0, 1\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        value = self.current\n        self.current, self.following = self.following, self.current - self.following\n        return value\n\n\nsmall = []\nfor number in Fibonacci():\n    if number > 1000:\n        break                     # the iterator would go on forever\n    small.append(number)\n\nprint(small)\nprint(\"First one over 1000:\", number)\n",
+  "bugLine": 12,
+  "mutants": [
+    "class Fibonacci:\n    \"\"\"An endless iterator over 0, 1, 1, 2, 3, 5, 8, ...\"\"\"\n\n    def __init__(self):\n        self.current, self.following = 0, 1\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        value = self.current\n        self.current, self.following = self.following, self.current - self.following\n        return value\n\n\nsmall = []\nfor number in Fibonacci():\n    if number > 1000:\n        break                     # the iterator would go on forever\n    small.append(number)\n\nprint(small)\nprint(\"First one over 1000:\", number)\n"
+  ]
+}

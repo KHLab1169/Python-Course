@@ -1,0 +1,11 @@
+## [1.0.0] - 2026-11-30
+
+### Added
+- rate finished books from 1 to 5
+- **stats**: books finished per month
+
+### Fixed
+- 409 instead of 500 when finishing an unread book
+
+### Documentation
+- architecture sketch in README

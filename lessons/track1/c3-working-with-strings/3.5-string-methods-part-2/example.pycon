@@ -1,0 +1,19 @@
+>>> "  hi there  ".strip()
+'hi there'
+>>> "xxhixx".strip("x")
+'hi'
+>>> "  left".lstrip()
+'left'
+>>> "report.txt".endswith(".txt")
+True
+>>> "https://x.org".startswith("https")
+True
+>>> "123".isdigit()
+True
+>>> "abc".isalpha()
+True
+>>> "abc1".isalpha()
+False
+>>> table = str.maketrans("ab", "AB")
+>>> "aabbc".translate(table)
+'AABBc'

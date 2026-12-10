@@ -1,0 +1,5 @@
+shiftboard 0.3.0 needs Python >=3.11
+runtime: ['requests>=2.31', 'pydantic>=2,<3']
+test extra: ['pytest>=8']
+command: ['shiftboard']
+built with: hatchling.build

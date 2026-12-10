@@ -1,0 +1,5 @@
+references: 1
+after two more: 3
+after deleting them: 1
+cycle objects collected: True
+two threads at least 1.5x faster for pure Python work: False

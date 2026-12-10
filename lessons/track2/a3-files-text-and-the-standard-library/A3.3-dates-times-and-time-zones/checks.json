@@ -1,0 +1,49 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "line": 5,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(launch + timedelta(days=45))",
+      "options": ["299 days until Christmas", "'2026-04-15'", "2026-04-15", "2026-3-15"],
+      "answer": 2,
+      "explain": "It prints 2026-04-15. Open the output above to see it with the rest of the program."
+    },
+    {
+      "kind": "predict",
+      "line": 18,
+      "q": "Before you open the output: what does this line print?",
+      "code": "print(stamp.strftime(\"%A %d %B, %H:%M\"))",
+      "options": [
+        "'Saturday 31 October, 19:00'",
+        "Saturday 31 October, 19:00",
+        "2026-03-08T13:00:00-04:00",
+        "Saturday 32 October, 19:00"
+      ],
+      "answer": 1,
+      "explain": "It prints Saturday 31 October, 19:00. Open the output above to see it with the rest of the program."
+    }
+  ],
+  "example-1": {
+    "kind": "pick",
+    "q": "A meeting at 14:30 in London is shown in three zones. What is the Tokyo line?",
+    "options": [
+      "`Europe/London          Fri 20 Nov 14:30 (UTC+0000)`",
+      "`Asia/Tokyo             Fri 20 Nov 23:30 (UTC+0900)`",
+      "`America/Port_of_Spain  Fri 20 Nov 10:30 (UTC-0400)`"
+    ],
+    "answer": 1,
+    "explain": "`astimezone(ZoneInfo(\"Asia/Tokyo\"))` converts the same moment to Tokyo's clock, 9 hours ahead of UTC."
+  },
+  "example-2": {
+    "kind": "predict",
+    "q": "On the night the clocks go back, a calendar day is measured. How long was it?",
+    "options": [
+      "`calendar day length: 1 day, 0:00:00`",
+      "`calendar day length: 1 day, 1:00:00`",
+      "`calendar day length: 23:00:00`"
+    ],
+    "answer": 1,
+    "explain": "When clocks go back an hour, that day lasts 25 hours, which is why \"add 24 hours\" and \"same time tomorrow\" differ."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "bug": "def with_tax(prices, rate):\n    return [round(p * rate / 100, 2) for p in prices]\n",
+  "bugLine": 2,
+  "mutants": [
+    "def with_tax(prices, rate):\n    for i, p in enumerate(prices):\n        prices[i] = round(p * (1 + rate / 100), 2)\n    return prices\n",
+    "def with_tax(prices, rate):\n    return [round(p * rate / 100, 2) for p in prices]\n",
+    "def with_tax(prices, rate):\n    \"\"\"Return a new list of prices increased by rate percent.\"\"\"\n    return [round(p * (1 - rate / 100), 2) for p in prices]\n"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "p2",
+  "n": "P2",
+  "book": 21,
+  "title": "Project 2: Painting a pretty picture",
+  "goal": "Read real data from a file and draw it as a chart saved to PNG and PDF.",
+  "resources": [
+    ["Matplotlib user guide", "https://matplotlib.org/stable/users/index.html"],
+    ["csv", "https://docs.python.org/3/library/csv.html"]
+  ],
+  "lessons": ["P2.1", "P2.2", "P2.3"]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "i1",
+  "n": "I1",
+  "title": "LLM evaluation harness",
+  "repo": "rag-evalbench",
+  "goal": "Test chatbots and RAG systems the way QA tests software: golden datasets, scored answers, regression gates in CI and readable reports.",
+  "resources": [
+    ["Develop tests for Claude", "https://docs.claude.com/en/docs/test-and-evaluate/develop-tests"],
+    ["Ragas", "https://docs.ragas.io/"],
+    ["pytest", "https://docs.pytest.org/"],
+    ["Pydantic", "https://docs.pydantic.dev/"]
+  ],
+  "lessons": ["I1.1", "I1.2", "I1.3", "I1.4"]
+}

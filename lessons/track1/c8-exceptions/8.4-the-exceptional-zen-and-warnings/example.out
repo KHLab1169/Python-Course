@@ -1,0 +1,5 @@
+no kiwi (checked first)
+no kiwi (asked forgiveness)
+example.py:17: UserWarning: these prices are from last week
+  warnings.warn("these prices are from last week")
+still running after the warning

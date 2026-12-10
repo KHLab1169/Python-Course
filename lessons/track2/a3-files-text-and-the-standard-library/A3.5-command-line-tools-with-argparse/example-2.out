@@ -1,0 +1,14 @@
+usage: resize [-h] -w WIDTH [--format {png,jpg,webp}] [-v] folder
+
+Resize images in a folder.
+
+positional arguments:
+  folder                folder containing the images
+
+options:
+  -h, --help            show this help message and exit
+  -w, --width WIDTH     new width in pixels
+  --format {png,jpg,webp}
+  -v, --verbose         print each file
+
+Namespace(folder='photos', width=800, format='png', verbose=True)

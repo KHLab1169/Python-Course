@@ -1,0 +1,137 @@
+[
+  {
+    "id": "c19-01",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "import configparser\ncfg = configparser.ConfigParser()\ncfg.read_string(\"[app]\\ngreeting = Bonjour\\nrepeat = 3\\n\")\nprint(cfg[\"app\"][\"greeting\"], cfg[\"app\"].getint(\"repeat\") + 1)",
+    "options": ["Bonjour 4", "Bonjour 31", "Bonjour 3", "greeting 4"],
+    "answer": [0],
+    "explain": "ConfigParser reads values as text; getint() converts one to an integer."
+  },
+  {
+    "id": "c19-02",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "import configparser\ncfg = configparser.ConfigParser()\ncfg.read_string(\"[app]\\nrepeat = 3\\n\")\nprint(cfg[\"app\"][\"repeat\"] * 2)",
+    "options": ["6", "33", "3", "It raises TypeError"],
+    "answer": [1],
+    "explain": "Configuration values are strings, so * 2 repeats the text. Use getint() for numbers."
+  },
+  {
+    "id": "c19-03",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "import configparser\ncfg = configparser.ConfigParser()\ncfg.read_string(\"[app]\\n\")\nprint(cfg.get(\"app\", \"color\", fallback=\"blue\"))",
+    "options": ["None", "It raises NoOptionError", "blue", "''"],
+    "answer": [2],
+    "explain": "fallback= gives a default when the setting is missing, which keeps the program working without a full config file."
+  },
+  {
+    "id": "c19-04",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "import logging\nrecords = []\n\nclass Keep(logging.Handler):\n    def emit(self, record):\n        records.append(record.getMessage())\n\nlog = logging.getLogger(\"demo\")\nlog.setLevel(logging.WARNING)\nlog.addHandler(Keep())\nlog.debug(\"a\")\nlog.info(\"b\")\nlog.warning(\"c\")\nlog.error(\"d\")\nprint(records)",
+    "options": ["['a', 'b', 'c', 'd']", "['d']", "[]", "['c', 'd']"],
+    "answer": [3],
+    "explain": "The logger's level is WARNING, so DEBUG and INFO messages are dropped before they reach any handler."
+  },
+  {
+    "id": "c19-05",
+    "type": "multi",
+    "pool": "quiz",
+    "prompt": "Why use the logging module instead of print() in a real program? Select all that apply.",
+    "code": "",
+    "options": [
+      "Messages can go to a file with a timestamp on each line",
+      "You can turn the amount of detail up or down with levels, without editing every call",
+      "Logged messages can never be seen by users",
+      "Logging makes the program run faster"
+    ],
+    "answer": [0, 1],
+    "explain": "Levels and handlers give you control over what is recorded and where. Speed and secrecy are not what it is for."
+  },
+  {
+    "id": "c19-06",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What is a prototype in programming?",
+    "code": "",
+    "options": [
+      "A list of functions a program must have",
+      "A quick, rough version that tests an idea before you invest in a polished one",
+      "A program written in another language",
+      "The final release of a program"
+    ],
+    "answer": [1],
+    "explain": "Prototypes are meant to be changed or thrown away; they answer \"does this idea work?\" cheaply."
+  },
+  {
+    "id": "c19-07",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "import logging, sys\nlog = logging.getLogger(\"app\")\nh = logging.StreamHandler(sys.stdout)\nh.setFormatter(logging.Formatter(\"[%(levelname)s] %(name)s: %(message)s\"))\nlog.addHandler(h)\nlog.setLevel(logging.INFO)\nlog.info(\"started\")",
+    "options": ["INFO:app:started", "Nothing", "[INFO] app: started", "started"],
+    "answer": [2],
+    "explain": "The handler's Formatter controls the layout of each message."
+  },
+  {
+    "id": "c19-08",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "import configparser\ncfg = configparser.ConfigParser()\ncfg.read_string(\"[app]\\ndebug = yes\\n\")\nprint(cfg.getboolean(\"app\", \"debug\"))",
+    "options": ["False", "1", "yes", "True"],
+    "answer": [3],
+    "explain": "getboolean() understands yes/no, on/off, true/false and 1/0."
+  },
+  {
+    "id": "c19-09",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What happens when this runs?",
+    "code": "import configparser\ncfg = configparser.ConfigParser()\ncfg.read_string(\"[app]\\n\")\nprint(cfg[\"server\"][\"port\"])",
+    "options": [
+      "It raises KeyError",
+      "It prints an empty line",
+      "It prints None",
+      "It creates the server section"
+    ],
+    "answer": [0],
+    "explain": "Reading a section that does not exist with square brackets raises KeyError. Check with has_section() or use get() with a fallback."
+  },
+  {
+    "id": "c19-10",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "import configparser\ncfg = configparser.ConfigParser()\ncfg.read_string(\"[DEFAULT]\\nlang = en\\n[user]\\nname = Kev\\n\")\nprint(cfg[\"user\"][\"lang\"])",
+    "options": ["None", "en", "It raises KeyError", "Kev"],
+    "answer": [1],
+    "explain": "Values in the [DEFAULT] section are available in every other section unless overridden there."
+  },
+  {
+    "id": "c19-11",
+    "type": "multi",
+    "pool": "exam",
+    "prompt": "Which logging levels are more severe than WARNING? Select all that apply.",
+    "code": "",
+    "options": ["DEBUG", "INFO", "ERROR", "CRITICAL"],
+    "answer": [2, 3],
+    "explain": "From least to most severe: DEBUG, INFO, WARNING, ERROR, CRITICAL."
+  },
+  {
+    "id": "c19-12",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "The file does not exist. What does this print?",
+    "code": "import configparser\ncfg = configparser.ConfigParser()\nprint(cfg.read(\"no_such_file.ini\"), cfg.sections())",
+    "options": ["None []", "['no_such_file.ini'] []", "It raises FileNotFoundError", "[] []"],
+    "answer": [3],
+    "explain": "ConfigParser.read() quietly skips missing files and returns the list of files it did read, which is why defaults matter."
+  }
+]

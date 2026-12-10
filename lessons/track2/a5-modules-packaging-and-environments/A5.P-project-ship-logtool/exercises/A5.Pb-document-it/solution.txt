@@ -1,0 +1,52 @@
+# --- README.md ---
+# logtool
+
+Summarise application logs from the command line: the most common errors,
+errors per hour and the busiest minute.
+
+## Install
+
+Requires Python 3.12+.
+
+    pip install git+https://github.com/YOUR-USER/logtool.git
+
+or, to install it as an isolated command-line tool:
+
+    uv tool install git+https://github.com/YOUR-USER/logtool.git
+
+## Usage
+
+    logtool app.log
+    logtool app.log --level ERROR --since 2026-10-31
+    logtool app.log --top 3 --json > report.json
+
+Example output:
+
+    Lines: 6  malformed: 1
+    Top errors:
+         2  db: timeout
+         1  auth: token expired
+    Busiest minute: 2026-10-31 12:00 (4 lines)
+
+Lines must look like `2026-10-31 12:00:05 ERROR db: timeout`.
+Anything else is counted as malformed and skipped.
+
+## Development
+
+    git clone https://github.com/YOUR-USER/logtool.git && cd logtool
+    python -m venv .venv && source .venv/bin/activate
+    pip install -e .
+
+# --- CHANGELOG.md ---
+# Changelog
+
+All notable changes to this project are documented here.
+The format follows Keep a Changelog, and versions follow Semantic Versioning.
+
+## [Unreleased]
+
+## [0.1.0] - 2026-10-31
+### Added
+- `logtool` command: top errors, errors per hour, busiest minute
+- `--since`, `--level`, `--top` and `--json` options
+- Malformed lines are counted and skipped instead of crashing

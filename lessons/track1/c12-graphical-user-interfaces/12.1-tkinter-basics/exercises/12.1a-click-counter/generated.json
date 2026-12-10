@@ -1,0 +1,4 @@
+{
+  "bug": "import tkinter as tk\n\nwindow = tk.Tk()\nwindow.title(\"Click counter\")\n\ncount = tk.IntVar(value=0)            # a number the label can watch\n\n\ndef add_one():\n    count.set(count.get() )        # the label updates automatically\n\n\ntk.Label(window, textvariable=count, font=(\"Helvetica\", 32)).pack(padx=40, pady=10)\ntk.Button(window, text=\"Click me\", command=add_one).pack(pady=(0, 10))\n\nwindow.mainloop()\n",
+  "bugLine": 10
+}

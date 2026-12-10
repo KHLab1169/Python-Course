@@ -1,0 +1,9 @@
+{
+  "bug": "import json\n\n\ndef scores_to_json(scores):\n    return json.dumps(scores, indent=2, sort_keys=True, ensure_ascii=False)\n\n\ndef scores_from_json(text):\n    if not text:\n        return {}\n    return json.loads(text)\n",
+  "bugLine": 9,
+  "mutants": [
+    "import json\ndef scores_to_json(scores):\n    return json.dumps(scores)\ndef scores_from_json(text):\n    return json.loads(text)\n",
+    "import json\ndef scores_to_json(scores):\n    return json.dumps(scores, indent=2, sort_keys=True)\ndef scores_from_json(text):\n    return json.loads(text)\n",
+    "import json\n\n\ndef scores_to_json(scores):\n    return json.dumps(scores, indent=2, sort_keys=True, ensure_ascii=False)\n\n\ndef scores_from_json(text):\n    if not text:\n        return {}\n    return json.loads(text)\n"
+  ]
+}

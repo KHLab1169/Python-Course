@@ -1,0 +1,20 @@
+E       AssertionError: assert {'items': 3, 'total': 12.5, 'currency': 'CAD', 'tags': ['tea', 'cake']} == {'items': 3, 'total': 12.5, 'currency': 'CAD', 'tags': ['tea', 'scone']}
+E         
+E         Common items:
+E         {'currency': 'CAD', 'items': 3, 'total': 12.5}
+E         Differing items:
+E         {'tags': ['tea', 'cake']} != {'tags': ['tea', 'scone']}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           {
+E               'items': 3,
+E               'total': 12.5,
+E               'currency': 'CAD',
+E               'tags': [
+E                   'tea',
+E         -         'scone',
+E         ?          - ^^
+E         +         'cake',
+E         ?           ^^
+E               ],
+E           }

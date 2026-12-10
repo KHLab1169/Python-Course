@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Where does a fixture defined in `conftest.py` become available?",
+    "options": [
+      "Only to tests that import `conftest`.",
+      "To every Python file on the computer.",
+      "To every test in that folder and its subfolders, without importing it.",
+      "Only in `conftest.py` itself."
+    ],
+    "answer": 2,
+    "explain": "pytest discovers `conftest.py` files and makes their fixtures available by name to nearby tests."
+  },
+  "example-2": {
+    "kind": "predict",
+    "q": "A session-scoped fixture and a function-scoped fixture are used by four tests. How many times did each run?",
+    "options": [
+      "`....session fixture ran 1x, function fixture ran 4x`",
+      "`....session fixture ran 1x, function fixture ran 1x`",
+      "`....session fixture ran 4x, function fixture ran 4x`"
+    ],
+    "answer": 0,
+    "explain": "A session fixture is created once for the whole run; a function fixture is created fresh for every test that uses it."
+  }
+}

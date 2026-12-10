@@ -1,0 +1,127 @@
+[
+  {
+    "id": "c4-01",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "d = {\"a\": 1, \"b\": 2}\nprint(d.get(\"c\"), d.get(\"c\", 0))",
+    "options": ["0 0", "KeyError", "None None", "None 0"],
+    "answer": [3],
+    "explain": "get() returns None for a missing key, or the default you pass as the second argument."
+  },
+  {
+    "id": "c4-02",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "d = {\"x\": 1}\nd[\"x\"] = 5\nd[\"y\"] = 2\nprint(d)",
+    "options": ["{'x': 5, 'y': 2}", "{'x': 1, 'y': 2}", "An error", "{'x': [1, 5], 'y': 2}"],
+    "answer": [0],
+    "explain": "Assigning to an existing key replaces its value; assigning to a new key adds it."
+  },
+  {
+    "id": "c4-03",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What happens when this runs?",
+    "code": "d = {\"a\": 1}\nprint(d[\"b\"])",
+    "options": ["It prints 0", "It raises KeyError", "It prints an empty line", "It prints None"],
+    "answer": [1],
+    "explain": "Square brackets raise KeyError for a missing key. Use get() or check with in first."
+  },
+  {
+    "id": "c4-04",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "counts = {}\ncounts[\"a\"] = counts.get(\"a\", 0) + 1\ncounts[\"b\"] = counts.get(\"b\", 0) + 1\ncounts[\"a\"] = counts.get(\"a\", 0) + 1\nprint(counts)",
+    "options": ["An error", "{'a': 1, 'b': 1}", "{'a': 2, 'b': 1}", "{'ab': 1}"],
+    "answer": [2],
+    "explain": "get(\"a\", 0) gives 0 the first time and 1 the second, so a ends at 2 and b at 1. No KeyError, because get has a default."
+  },
+  {
+    "id": "c4-05",
+    "type": "multi",
+    "pool": "quiz",
+    "prompt": "Which of these can be used as dictionary keys? Select all that apply.",
+    "code": "",
+    "options": ["42", "(1, 2)", "[1, 2]", "'name'", "{'a': 1}"],
+    "answer": [0, 1, 3],
+    "explain": "Keys must be hashable, which in practice means immutable. Lists and dictionaries can change, so they cannot be keys."
+  },
+  {
+    "id": "c4-06",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "d = {\"name\": \"Kev\", \"city\": \"Montreal\"}\nprint(\"{name} lives in {city}\".format_map(d))",
+    "options": ["Kev lives in Montreal", "An error", "{name} lives in {city}", "name lives in city"],
+    "answer": [0],
+    "explain": "format_map fills each {placeholder} with the matching key from the dictionary."
+  },
+  {
+    "id": "c4-07",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "a = {\"l\": [1]}\nb = a.copy()\nb[\"l\"].append(2)\nprint(a[\"l\"])",
+    "options": ["An error", "[1, 2]", "[2]", "[1]"],
+    "answer": [1],
+    "explain": "copy() is shallow: the new dictionary holds the same list object, so appending through b also changes a. Use copy.deepcopy to avoid this."
+  },
+  {
+    "id": "c4-08",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "d = dict.fromkeys([\"a\", \"b\"], 0)\nprint(d)",
+    "options": ["{'a': None, 'b': None}", "['a', 'b']", "{'a': 0, 'b': 0}", "{0: ['a', 'b']}"],
+    "answer": [2],
+    "explain": "dict.fromkeys builds a dictionary with each key set to the value you give."
+  },
+  {
+    "id": "c4-09",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "d = {\"a\": 1, \"b\": 2}\nprint(d.pop(\"a\"), d)",
+    "options": ["{'a': 1} {'b': 2}", "a {'b': 2}", "1 {'a': 1, 'b': 2}", "1 {'b': 2}"],
+    "answer": [3],
+    "explain": "pop(key) removes the key and returns its value."
+  },
+  {
+    "id": "c4-10",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "d = {}\nd.setdefault(\"k\", []).append(1)\nd.setdefault(\"k\", []).append(2)\nprint(d)",
+    "options": ["{'k': [1, 2]}", "{'k': [2]}", "{'k': [1]}", "{'k': [[1], [2]]}"],
+    "answer": [0],
+    "explain": "setdefault returns the existing list the second time, so both values end up in the same list."
+  },
+  {
+    "id": "c4-11",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this print?",
+    "code": "d = {\"a\": 1}\nd.update({\"a\": 9, \"b\": 2})\nprint(len(d), d[\"a\"])",
+    "options": ["2 1", "2 9", "3 9", "3 1"],
+    "answer": [1],
+    "explain": "update() overwrites existing keys and adds new ones, so a becomes 9 and b is added."
+  },
+  {
+    "id": "c4-12",
+    "type": "multi",
+    "pool": "exam",
+    "prompt": "Which statements about \"x\" in d, where d is a dictionary, are true? Select all that apply.",
+    "code": "",
+    "options": [
+      "It raises KeyError when x is missing",
+      "It searches the values",
+      "It checks the keys, not the values",
+      "It stays fast even for very large dictionaries"
+    ],
+    "answer": [2, 3],
+    "explain": "in tests keys using the hash table, so it is fast. It returns False rather than raising an error."
+  }
+]

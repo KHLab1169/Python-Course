@@ -1,0 +1,152 @@
+[
+  {
+    "id": "a10b-01",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Why can't the Playwright exercises run in this app's editor?",
+    "code": "",
+    "options": [
+      "The editor runs Python inside the web page, where Playwright cannot start a browser",
+      "Playwright only works with JavaScript",
+      "Playwright needs a paid licence",
+      "pytest is not available in Python 3.12"
+    ],
+    "answer": [0],
+    "explain": "The course editor uses Pyodide, which runs Python in the page itself. Playwright needs to launch and control a real browser process on your computer."
+  },
+  {
+    "id": "a10b-02",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Which locator is the most robust way to find the guestbook's Sign button?",
+    "code": "",
+    "options": [
+      "page.get_by_role(\"button\", name=\"Sign\")",
+      "page.locator(\"form > button:nth-child(3)\")",
+      "page.locator(\"//form/button[1]\")",
+      "page.locator(\".btn-primary\")"
+    ],
+    "answer": [0],
+    "explain": "A role and accessible name describe what the user sees. The others depend on layout or styling, which change for reasons that have nothing to do with the behaviour under test."
+  },
+  {
+    "id": "a10b-03",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does expect(locator).to_have_text(\"Ada: Hi\") do when the text is not there yet?",
+    "code": "",
+    "options": [
+      "Retries until the text appears or the timeout (5 seconds by default) runs out",
+      "Fails immediately",
+      "Waits exactly 5 seconds, then checks once",
+      "Reloads the page and checks again"
+    ],
+    "answer": [0],
+    "explain": "Web-first assertions retry, so they pass as soon as the page is ready and fail only after the timeout."
+  },
+  {
+    "id": "a10b-04",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "A locator matches three list items and you call .click() on it. What happens?",
+    "code": "",
+    "options": [
+      "Playwright raises an error because the locator is not unique (strict mode)",
+      "It clicks the first item",
+      "It clicks all three",
+      "It clicks a random one"
+    ],
+    "answer": [0],
+    "explain": "Actions refuse to guess. Narrow the locator, or say which one you mean with .first, .last or .nth(i)."
+  },
+  {
+    "id": "a10b-05",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What is the main job of a page object?",
+    "code": "",
+    "options": [
+      "Keep the locators and steps for a page in one place, so tests describe behaviour and a layout change means one edit",
+      "Run tests in parallel",
+      "Store the expected results of each test",
+      "Replace pytest fixtures"
+    ],
+    "answer": [0],
+    "explain": "Tests call methods like sign(); only the page object knows the HTML. Assertions stay in the tests."
+  },
+  {
+    "id": "a10b-06",
+    "type": "multi",
+    "pool": "quiz",
+    "prompt": "Which statements about seeding test data through the API are true? Select two.",
+    "code": "",
+    "options": [
+      "It is much faster than typing the data into the browser",
+      "It lets browser tests focus on what only a browser can show",
+      "It means the API no longer needs its own tests",
+      "It only works with FastAPI"
+    ],
+    "answer": [0, 1],
+    "explain": "Seeding is setup, not testing. The API still needs tests of its own rules."
+  },
+  {
+    "id": "a10b-07",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "What does this test check?",
+    "code": "entries = page.get_by_role(\"listitem\")\nexpect(entries).to_have_text([\"Ada: First\", \"Grace: Second\"])",
+    "options": [
+      "Every entry, in order, and that there are exactly two",
+      "Only that two entries exist",
+      "That one of the entries contains both texts",
+      "Only the first entry"
+    ],
+    "answer": [0],
+    "explain": "Passing a list to to_have_text() checks the count and each item's text in order."
+  },
+  {
+    "id": "a10b-08",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "With this pytest.ini, which runs leave a trace.zip behind?",
+    "code": "[pytest]\naddopts = --tracing=retain-on-failure",
+    "options": [
+      "Only the runs of tests that failed",
+      "Every test run",
+      "No runs, traces must be started in code",
+      "Only tests marked @pytest.mark.trace"
+    ],
+    "answer": [0],
+    "explain": "retain-on-failure records every test but keeps the trace only when the test fails."
+  },
+  {
+    "id": "a10b-09",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "An API test posts a bad entry and checks that the status is 400. What else should it check?",
+    "code": "",
+    "options": [
+      "That nothing was stored, by reading the list again",
+      "That the response took under a second",
+      "That the browser shows the error",
+      "Nothing, the 400 proves the entry was refused"
+    ],
+    "answer": [0],
+    "explain": "Answering 400 while saving the data anyway is a common bug. Check the state, not only the status code."
+  },
+  {
+    "id": "a10b-10",
+    "type": "single",
+    "pool": "exam",
+    "prompt": "A browser test sometimes fails in CI. What is the right first step?",
+    "code": "",
+    "options": [
+      "Open its trace, and treat it as a bug in the test or the app",
+      "Add time.sleep(2) before the failing line",
+      "Rerun the job until it passes",
+      "Delete the test"
+    ],
+    "answer": [0],
+    "explain": "A flaky test is a real bug. The trace shows whether the app or the test is wrong; a sleep only hides the race."
+  }
+]

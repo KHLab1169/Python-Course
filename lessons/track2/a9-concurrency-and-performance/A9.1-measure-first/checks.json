@@ -1,0 +1,25 @@
+{
+  "example-1": {
+    "kind": "predict",
+    "q": "The profiler sorts by cumulative time, but which function does most of the work, with 20,000 calls?",
+    "options": [
+      "`parse     calls=     1  share of total time: most`",
+      "`is_known  calls= 20000  share of total time: most`",
+      "`main      calls=     1  share of total time: most`"
+    ],
+    "answer": 1,
+    "explain": "`main` has the largest cumulative time only because it calls everything. `is_known` does a list search 20,000 times; a set would remove almost all of it."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why keep the minimum of several `timeit.repeat` runs?",
+    "options": [
+      "It's the most reliable estimate of the true cost; slower runs include interference from other programs.",
+      "The minimum is always the first run.",
+      "It removes the cost of the function call.",
+      "It rounds the result."
+    ],
+    "answer": 0,
+    "explain": "Noise only ever adds time, so the fastest repeat is closest to what the code itself costs."
+  }
+}

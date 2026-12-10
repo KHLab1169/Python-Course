@@ -1,0 +1,4 @@
+{
+  "bug": "first = input(\"First name: \")\nlast = input(\"Last name: \")\n\n# Take the first character of each name and make it a capital letter.\n# upper() is a string method; lesson 3.4 covers string methods.\ninitials = first[1].upper() + \".\" + last[0].upper() + \".\"\nprint(initials)\n\n# Sample run:\n# First name: ada\n# Last name: lovelace\n# A.L.\n",
+  "bugLine": 6
+}

@@ -1,0 +1,10 @@
+>>> from pathlib import Path
+>>> base = Path("/srv/files")
+>>> (base / "notes.txt").resolve()
+PosixPath('/srv/files/notes.txt')
+>>> (base / "../secret.txt").resolve()
+PosixPath('/srv/secret.txt')
+>>> (base / "../secret.txt").resolve().is_relative_to(base)
+False
+>>> (base / "/etc/passwd").resolve()
+PosixPath('/etc/passwd')

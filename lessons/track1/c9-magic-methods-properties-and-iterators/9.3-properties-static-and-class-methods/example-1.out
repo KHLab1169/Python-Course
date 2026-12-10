@@ -1,0 +1,4 @@
+12
+40
+ValueError: width must be positive, got -2
+AttributeError: property 'area' of 'Rectangle' object has no setter

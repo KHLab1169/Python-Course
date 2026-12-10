@@ -1,0 +1,23 @@
+# api-contract-checker
+
+Checks that a REST API still matches its OpenAPI contract, and fails CI when it does not.
+
+![Report screenshot](docs/report.png)
+
+## Install
+    pip install api-contract-checker
+
+## Usage
+    contract-check https://staging.example.com --spec openapi.yaml
+    23 endpoints checked, 2 failures:
+      POST /orders  201 expected, got 200
+      GET /orders/{id}  field "total" missing from response
+
+## Tests
+    pytest            # 140 tests, 96% line coverage, mutation score 0.88
+
+## Design notes
+Responses are validated with JSON Schema generated from the spec, so new endpoints need no code.
+
+## Limitations
+Does not test authentication flows; GraphQL is not supported.
