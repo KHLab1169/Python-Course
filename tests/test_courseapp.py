@@ -160,6 +160,37 @@ class ServerTest(unittest.TestCase):
         self.assertEqual(conn.getresponse().status, 413)
         conn.close()
 
+    def test_negative_length_is_refused(self):
+        # read(-1) would wait for the browser to close the connection; answer 400 at once instead.
+        conn = http.client.HTTPConnection("127.0.0.1", self.server.port, timeout=10)
+        conn.putrequest("POST", "/api/progress")
+        conn.putheader("Origin", f"http://127.0.0.1:{self.server.port}")
+        conn.putheader("Content-Type", "application/json")
+        conn.putheader("Content-Length", "-1")
+        conn.endheaders()
+        self.assertEqual(conn.getresponse().status, 400)
+        conn.close()
+
+    def test_half_a_surrogate_pair_is_saved(self):
+        # JavaScript strings can hold one (an emoji cut in two), and JSON.stringify escapes it.
+        body = b'{"state": {"code": "smile \\ud83d"}}'
+        self.assertEqual(self.request("POST", "/api/progress", body)[0], 200)
+        self.assertEqual(
+            self.request("GET", "/api/progress")[2], {"data": {"state": {"code": "smile \ud83d"}}}
+        )
+
+    def test_a_failed_save_is_answered(self):
+        # The page shows the failure in its header (#46), so the server must answer, not hang up.
+        full = OSError(28, "No space left on device")
+        with unittest.mock.patch.object(self.server.progress, "save", side_effect=full):
+            status, _, reply = self.request("POST", "/api/progress", {"state": {}})
+        self.assertEqual(status, 500)
+        self.assertIn("No space left on device", reply["error"])
+        with unittest.mock.patch.object(self.server.progress, "load", side_effect=RuntimeError("bug")):
+            status, _, reply = self.request("GET", "/api/progress")
+        self.assertEqual(status, 500)
+        self.assertIn("error", reply)
+
     def test_unknown_post_is_404(self):
         self.assertEqual(self.request("POST", "/api/nothing", {})[0], 404)
 
@@ -242,6 +273,23 @@ class VoicePackTest(unittest.TestCase):
         self.assertIn("fingerprint", pack.status()["error"])
         self.assertFalse(os.path.exists(os.path.join(pack.folder, "b.onnx")))
         self.assertFalse(os.path.exists(os.path.join(pack.folder, "b.onnx.part")))
+
+    def test_files_already_on_disk_are_checked(self):
+        folder = tempfile.mkdtemp()
+        pack = voice_pack(folder)
+        pack.start_download()
+        wait_for(lambda: not pack.status()["downloading"])
+        self.assertTrue(pack.installed())
+        damaged = os.path.join(pack.folder, "b.onnx")
+        with open(damaged, "wb") as f:
+            f.write(b"\0half")  # a different size, so the file is read again
+        self.assertFalse(pack.installed())
+        with self.assertRaises(courseapp.BadRequest):
+            pack.file("b.onnx")
+        pack.start_download()  # downloads the damaged file again, and only that one
+        wait_for(lambda: not pack.status()["downloading"])
+        self.assertTrue(pack.installed())
+        self.assertEqual(pack.file("b.onnx")[0], b"\0model")
 
     def test_default_folder_is_outside_the_course(self):
         with unittest.mock.patch.dict(os.environ, {"XDG_DATA_HOME": "/data"}):

@@ -87,10 +87,17 @@ class ProgressStore:
         # a half-written progress file. The old copy is copied (not moved) to the backup first, so
         # my-progress.json exists at every moment.
         with self.lock:
+            text = json.dumps(data, ensure_ascii=False)
+            try:
+                body = text.encode("utf-8")
+            except UnicodeEncodeError:
+                # A lone half of a surrogate pair (JavaScript strings can hold one, for example an emoji
+                # cut in two) has no UTF-8 form. Escaped as \uXXXX it is still valid JSON that loads back.
+                body = json.dumps(data).encode("ascii")
             fd, tmp = tempfile.mkstemp(prefix="my-progress.", suffix=".tmp", dir=self.folder)
             try:
-                with os.fdopen(fd, "w", encoding="utf-8") as f:
-                    json.dump(data, f, ensure_ascii=False)
+                with os.fdopen(fd, "wb") as f:
+                    f.write(body)
                 if os.path.exists(self.path):
                     try:
                         shutil.copyfile(self.path, self.backup_path)
@@ -401,9 +408,34 @@ class VoicePack:
         self.lock = threading.Lock()
         self.progress = None  # while downloading: {"done": bytes, "file": name}
         self.error = ""
+        self.checked = {}  # path: (size, modification time) when its fingerprint last matched
+
+    def matches(self, name: str, sha256: str) -> bool:
+        """True if the file is on disk and matches its fingerprint. Files already there are checked too: a
+        download cut short by an old version, a damaged disk or another program could have changed them.
+        Each file is read once, and again only when its size or modification time changes."""
+        path = os.path.join(self.folder, name)
+        try:
+            info = os.stat(path)
+        except OSError:
+            return False
+        stamp = (info.st_size, info.st_mtime_ns)
+        if self.checked.get(path) == stamp:
+            return True
+        digest = hashlib.sha256()
+        try:
+            with open(path, "rb") as f:
+                while chunk := f.read(1024 * 1024):
+                    digest.update(chunk)
+        except OSError:
+            return False
+        if digest.hexdigest() != sha256:
+            return False
+        self.checked[path] = stamp
+        return True
 
     def installed(self) -> bool:
-        return all(os.path.isfile(os.path.join(self.folder, name)) for name, *_ in self.files)
+        return all(self.matches(name, sha256) for name, _url, sha256, _size in self.files)
 
     def status(self) -> dict:
         reply = {"installed": self.installed(), "voice": self.VOICE, "downloading": self.progress is not None}
@@ -426,7 +458,7 @@ class VoicePack:
             os.makedirs(self.folder, exist_ok=True)
             for name, url, sha256, _size in self.files:
                 path = os.path.join(self.folder, name)
-                if not os.path.isfile(path):
+                if not self.matches(name, sha256):
                     self.progress["file"] = name
                     self._download(url, path, sha256)
         except Exception as e:  # report any failure to the page instead of dying silently
@@ -462,8 +494,11 @@ class VoicePack:
 
     def file(self, name: str):
         """(bytes, content type) of one downloaded file, or BadRequest. Only listed names are served."""
-        if name not in {n for n, *_ in self.files}:
+        fingerprints = {n: sha256 for n, _url, sha256, _size in self.files}
+        if name not in fingerprints:
             raise BadRequest(404, "not found")
+        if not self.matches(name, fingerprints[name]):
+            raise BadRequest(404, "not downloaded")
         try:
             with open(os.path.join(self.folder, name), "rb") as f:
                 data = f.read()
@@ -576,6 +611,9 @@ class CourseHandler(http.server.SimpleHTTPRequestHandler):
             status, reply = getattr(self, name)()
         except BadRequest as e:
             status, reply = e.status, {"error": str(e)}
+        except Exception:
+            # Answer instead of dropping the connection, so the page can tell the learner (#46).
+            status, reply = 500, {"error": "the course server could not do that"}
         if isinstance(reply, tuple):
             self.send_bytes(status, *reply)  # (bytes, content type): a voice file
         else:
@@ -612,6 +650,8 @@ class CourseHandler(http.server.SimpleHTTPRequestHandler):
             length = int(self.headers.get("Content-Length") or 0)
         except ValueError:
             raise BadRequest(400, "bad request") from None
+        if length < 0:  # read(-1) would wait for the browser to close the connection
+            raise BadRequest(400, "bad request")
         if length > limit:
             raise BadRequest(413, "too large")
         try:
@@ -631,7 +671,10 @@ class CourseHandler(http.server.SimpleHTTPRequestHandler):
         data = self.read_json(MAX_PROGRESS_BYTES)
         if not isinstance(data, dict) or not isinstance(data.get("state"), dict):
             raise BadRequest(400, "bad request")
-        self.server.progress.save(data)
+        try:
+            self.server.progress.save(data)
+        except OSError as e:
+            raise BadRequest(500, f"my-progress.json could not be written: {e.strerror or e}") from None
         return 200, {"ok": True}
 
     def get_ta(self):
