@@ -47,7 +47,30 @@ def test_the_text_cannot_change_the_query():
     assert len(books_by(conn, "")) == 4, "the table must still be there"
 
 
-@case('Uses a placeholder')
-def test_uses_a_placeholder():
-    assert "?" in code, "pass the text with a ? placeholder"
-    assert "f\"" not in code and "f'" not in code and "%s" not in code and ".format(" not in code, "do not build the SQL from the text"
+@case('The text is passed as a parameter')
+def test_the_text_is_passed_as_a_parameter():
+    import sqlite3
+
+    class Watched:
+        """A connection or cursor that records the SQL it is given."""
+
+        def __init__(self, real, seen):
+            self.real, self.seen = real, seen
+
+        def execute(self, sql, *params):
+            self.seen.append(sql)
+            return self.real.execute(sql, *params)
+
+        def cursor(self):
+            return Watched(self.real.cursor(), self.seen)
+
+        def __getattr__(self, name):
+            return getattr(self.real, name)
+
+    conn = sqlite3.connect(':memory:')
+    conn.execute('CREATE TABLE books (title TEXT, author TEXT, year INTEGER)')
+    conn.execute("INSERT INTO books VALUES ('Emma', 'Jane Austen', 1815)")
+    seen = []
+    assert books_by(Watched(conn, seen), "Austen") == [("Emma", 1815)]
+    assert seen, "run the query with execute"
+    assert all("austen" not in sql.lower() for sql in seen), "pass the text to execute as a parameter (a ? placeholder), not inside the SQL string"
