@@ -1,0 +1,43 @@
+# Changelog
+
+What changed for learners and for the people working on the course. Each release lists its changes
+under the version and date; the [release checklist](docs/TESTING.md#release-checklist) says when to
+move "Unreleased" items under a new version. Numbers are pull requests in this repository.
+
+## Unreleased
+
+No version has been tagged yet; this is everything up to the first release.
+
+### Added
+
+- Listen reads lessons aloud, with a natural voice that the offline app downloads on request and
+  checks against pinned fingerprints (#26, #27, #29, #31, #67).
+- Reset progress, with a backup offer and a confirmation step (#28).
+- More depth in Track 1 (#33).
+- The offline TA through a local model (Ollama), with settings for the model and host (#32).
+- Offline packages built from `HEAD`, checked by unpacking and starting them, and attached to tagged
+  GitHub releases (#36).
+- The header shows the number of exercises, filled in by the build (#39).
+
+### Changed
+
+- Every chapter, lesson and exercise is a folder of real files in `lessons/` (#40, #61, #64).
+- Importing a progress file checks every field and asks before it replaces your progress (#41).
+- "Stop the course" also stops servers started by an older version (#34).
+- The tools live in a package, run as modules, and follow the rules in CLAUDE.md (#1, #2, #68).
+
+### Fixed
+
+- Two open tabs no longer overwrite each other's progress (#58).
+- A failed save to disk shows in the header, and the server answers bad requests instead of hanging up
+  (#66).
+- Saves that arrive together are safe; requests naming another host are refused (#32).
+- The local server reaches itself even when a proxy is set, and keeps `.server.pid` until it is stale
+  (#60).
+- Submit answer says when code was stopped for taking too long, and the busy label stays accurate
+  (#55).
+- A variable or function named like a built-in (`max`, `float`) no longer breaks the tests (#59).
+- What one answer changes in a module (`math.sqrt = ...`) no longer affects the next answer (#72).
+- 13.1b: an empty answer no longer passes (#56). Every starter and empty answer is now checked to fail
+  (#57).
+- The practice data (Find the bug, Write the tests) is the same on every run (#63).

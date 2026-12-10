@@ -15,7 +15,7 @@ let py = null;
     try {
       const r = await fetch(base + "tzdata.whl.wasm");
       if (r.ok) py.unpackArchive(await r.arrayBuffer(), "zip", { extractDir: py.runPython("import site; site.getsitepackages()[0]") });
-    } catch (e) { /* zoneinfo then reports the missing zone itself */ }
+    } catch { /* zoneinfo then reports the missing zone itself */ }
     py.FS.writeFile(py.runPython("import site; site.getsitepackages()[0]") + "/pro_notes.py", PRO_NOTES);
     py.runPython(GRADER);
     postMessage({ type: "ready" });

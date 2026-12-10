@@ -198,7 +198,7 @@ var MORE_TRACER = document.getElementById("py-tracer").textContent;
       )
         .then(function (res) {
           var ok = false,
-            msg = "";
+            msg;
           if (res.timeout) {
             ok = false;
             msg = "stopped after 20 seconds";

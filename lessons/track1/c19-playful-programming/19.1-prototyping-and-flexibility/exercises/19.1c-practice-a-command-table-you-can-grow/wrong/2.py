@@ -1,16 +1,16 @@
-def _add(n, arg):
-    return n + int(arg)
+def add(counter, arg):
+    return counter + int(arg)
 
 
-def _sub(n, arg):
-    return n - int(arg)
+def sub(counter, arg):
+    return counter - int(arg)
 
 
-def _reset(n, arg):
+def reset(counter, arg):
     return 0
 
 
-COMMANDS = {"add": (_add, True), "sub": (_sub, True), "reset": (_reset, False)}
+COMMANDS = {"add": add, "sub": sub, "reset": reset}
 
 
 def run(lines):
@@ -25,9 +25,8 @@ def run(lines):
         elif name not in COMMANDS:
             printed.append(f"unknown: {words[0]}")
         else:
-            func, needs_number = COMMANDS[name]
-            if needs_number and not arg.lstrip("-").isdigit():
+            try:
+                counter = COMMANDS[name](counter, arg)
+            except ValueError:
                 printed.append(f"bad number: {line.strip()}")
-            else:
-                counter = func(counter, arg)
     return printed
