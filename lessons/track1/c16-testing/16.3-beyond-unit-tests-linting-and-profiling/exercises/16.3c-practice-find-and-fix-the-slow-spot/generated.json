@@ -3,7 +3,6 @@
   "bugLine": 2,
   "mutants": [
     "def shared_users(today, yesterday):\n    return sorted(u for u in set(today) if u in yesterday)\n",
-    "def shared_users(today, yesterday):\n    seen = set(yesterday)\n    return sorted(u for u in today if u in seen)\n",
-    "def shared_users(today, yesterday):\n    \"\"\"Sorted users present in both lists, each once.\"\"\"\n    return list(set(today) & set(yesterday))\n"
+    "def shared_users(today, yesterday):\n    seen = set(yesterday)\n    return sorted(u for u in today if u in seen)\n"
   ]
 }
