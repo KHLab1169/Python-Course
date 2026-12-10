@@ -23,7 +23,7 @@ PORT = 8765
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
-def parse_args(argv=None):
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=f"Start the {NAME} at http://127.0.0.1:{PORT}/")
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--stop", action="store_true", help="stop a course started from the app menu")
@@ -35,7 +35,7 @@ def parse_args(argv=None):
     return parser.parse_args(argv)
 
 
-def main(argv=None):
+def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     if args.stop:
         if courseapp.PidFile(HERE).stop_server(PORT):
@@ -64,7 +64,7 @@ def main(argv=None):
     return 0
 
 
-def port_busy(open_browser=True):
+def port_busy(open_browser: bool = True) -> int:
     """Explain why the course can't start: its port is taken. Usually that's another copy of the
     course, often an older version still running after a new one was installed."""
     url = f"http://127.0.0.1:{PORT}/"

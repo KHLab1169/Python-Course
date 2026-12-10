@@ -9,7 +9,10 @@ requires-python = ">=3.12"
 dependencies = ["jinja2>=3.1"]
 
 [dependency-groups]
-dev = ["ruff>=0.12"]
+dev = [
+    "mypy>=2.4.1",
+    "ruff>=0.12",
+]
 
 [tool.uv]
 package = false
@@ -29,3 +32,17 @@ ignore = ["E731", "B008"]
 [tool.ruff.lint.per-file-ignores]
 # The page's Python runs inside the learner's browser and keeps its own style.
 "page/py/*" = ["UP", "B"]
+
+[tool.mypy]
+# The local server, start.py and the tools. The page's Python (page/py/) runs in Pyodide and lessons/
+# is course content, so neither is checked here. CI also checks courseapp.py and start.py as Python
+# 3.10, the oldest a learner may run them with.
+files = ["courseapp.py", "start.py", "tools"]
+python_version = "3.12"
+check_untyped_defs = true
+warn_unused_ignores = true
+
+# Fully annotated: every function must say its types.
+[[tool.mypy.overrides]]
+module = ["courseapp", "start"]
+disallow_untyped_defs = true
