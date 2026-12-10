@@ -1,7 +1,7 @@
 def bump(version, part):
     """The next MAJOR.MINOR.PATCH version."""
     pieces = version.split(".")
-    if len(pieces) != 3 or not all(p.isdigit() for p in pieces):
+    if len(pieces) != 3 or not all(p.isdecimal() for p in pieces):
         raise ValueError(f"not a MAJOR.MINOR.PATCH version: {version!r}")
     major, minor, patch = (int(p) for p in pieces)
     if part == "major":
