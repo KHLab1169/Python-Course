@@ -23,7 +23,7 @@ from . import coursepage, lessons
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HERE = os.path.join(ROOT, "tools")
-problems = []
+problems: list[str] = []
 
 
 def content():
