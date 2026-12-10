@@ -1467,7 +1467,6 @@
         s: {
           code: { hi: 3 },
           a1: { o: 0 },
-          a2: { o: 0 },
           p1: { html: "<small>tea</small>'black'" },
           a2: { o: 0, x: 310, y: 316 },
           p2: { html: "<small>cups</small>2" },
