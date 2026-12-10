@@ -137,6 +137,26 @@ def _exec_program(code, stdin, argv, main):
     return ns, printed
 
 
+def _module_state():
+    """{module: copy of its attributes} for every loaded module, builtins included."""
+    return {mod: dict(vars(mod)) for mod in list(sys.modules.values()) if isinstance(mod, types.ModuleType)}
+
+
+def _restore_modules(saved):
+    """Put back module attributes that a run changed or deleted, such as math.sqrt = ... or
+    builtins.len = ...: the page keeps one Python for the whole visit, so such a change would otherwise
+    break later answers, and the grader itself, until the page reloads. Attributes a run added are left
+    alone (importing a submodule adds one to its package, and that must stay)."""
+    for mod, attributes in saved.items():
+        current = vars(mod)
+        for key, value in attributes.items():
+            if current.get(key, _MISSING) is not value:
+                current[key] = value
+
+
+_MISSING = object()
+
+
 def _tidy(work):
     """Forget modules loaded from the case folder, and logging set up by the program."""
     for key, mod in list(sys.modules.items()):
@@ -348,6 +368,7 @@ def _detail(trace, case, printed):
 
 
 def _run_case(code, case, main):
+    modules = _module_state()
     start = os.getcwd()
     work = tempfile.mkdtemp(prefix="case_")
     os.chdir(work)
@@ -423,6 +444,7 @@ def _run_case(code, case, main):
         while work in sys.path:
             sys.path.remove(work)
         _tidy(work)
+        _restore_modules(modules)
         os.chdir(start)
 
 
@@ -439,6 +461,7 @@ def grade(code, spec_json):
 
 def run(code, stdin=""):
     """Plain run for the Run button: returns printed output and any error."""
+    modules = _module_state()
     start = os.getcwd()
     os.makedirs("/tmp/playground", exist_ok=True)
     os.chdir("/tmp/playground")
@@ -454,6 +477,7 @@ def run(code, stdin=""):
     finally:
         _ECHO[0] = False
         _tidy("/tmp/playground")
+        _restore_modules(modules)
         os.chdir(start)
 
 
