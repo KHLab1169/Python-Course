@@ -16,10 +16,18 @@ jobs:
           cache: npm
       - name: Install tools
         run: uv sync --locked && npm ci
-      - name: Formatting (Ruff for Python, Prettier for JS and CSS)
-        run: uv run ruff format --check . && uv run ruff check . && npx prettier --check .
+      - name: Formatting and lint (Ruff for Python, Prettier and ESLint for JS)
+        run: uv run ruff format --check . && uv run ruff check . && npx prettier --check . && npx eslint .
       - name: index.html and py-worker.js are built from page/
         run: uv run python -m tools.build && git diff --exit-code -- index.html py-worker.js
+      - name: Generated data is current (practice bugs and mutants, derived.json)
+        run: |
+          uv run python -m tools.content.practice bugs
+          uv run python -m tools.content.practice mutants
+          uv run python -m tools.derive
+          uv run python -m tools.build
+          git status --porcelain -- lessons page/data index.html py-worker.js
+          test -z "$(git status --porcelain -- lessons page/data index.html py-worker.js)"
       - name: Local server and start.py
         run: uv run python -m unittest discover -s tests
       - name: Model answers, wrong answers and page structure
@@ -32,8 +40,15 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Submit answer reports code that never finishes
         run: node tools/submit_check.js 8765
+      - name: Run and Submit work end to end in the page
+        run: node tools/grade_check.js 8765 1.3a
       - name: Browser smoke test
         run: node tools/smoke.js 8765 1.2,1.3,2.2,2.4,5.5,6.1,6.5,6.6,7.2
+      - name: Browser smoke test in Firefox and WebKit (Safari's engine)
+        run: |
+          npx playwright install --with-deps firefox webkit
+          BROWSER=firefox node tools/smoke.js 8765 1.2,1.3,2.2,2.4,5.5,6.1,6.5,6.6,7.2
+          BROWSER=webkit node tools/smoke.js 8765 1.2,1.3,2.2,2.4,5.5,6.1,6.5,6.6,7.2
       - name: Accessibility (axe finds no serious or critical problems in the main views)
         run: node tools/a11y_check.js 8765 1.3
       - name: Damaged, hostile or foreign progress files can't break the page or run code

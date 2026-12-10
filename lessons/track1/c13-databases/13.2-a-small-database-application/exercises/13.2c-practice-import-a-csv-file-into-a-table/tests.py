@@ -25,6 +25,14 @@ def test_skips_bad_names_and_scores():
     assert sorted(conn.execute('SELECT name, score FROM scores').fetchall()) == [('gus', 100), ('hal', 0)]
 
 
+@case('A score int() cannot read')
+def test_a_score_int_cannot_read():
+    import sqlite3
+    conn = sqlite3.connect(':memory:')
+    open('s.csv', 'w', encoding='utf-8').write('name,score\nada,\u00b2\nbo,40\n')
+    assert import_scores(conn, 's.csv') == 1, 'skip a score such as \u00b2: isdigit() accepts it, but int() refuses it'
+
+
 @case('The best score, ties by name')
 def test_the_best_score_ties_by_name():
     import sqlite3
