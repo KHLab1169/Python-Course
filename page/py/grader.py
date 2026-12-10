@@ -375,7 +375,10 @@ def _run_case(code, case, main):
         def rerun(stdin="", argv=None, source=None):
             return _exec_program(code if source is None else source, stdin, argv, main)[1]
 
-        scope = dict(ns)
+        # The learner's names are in scope, except any named like a built-in: a correct program may well
+        # say `float = 3` or `def max(...)`, and the test's own float(), len() or max() must still be the
+        # real ones. A test that wants the learner's version can use ns["max"].
+        scope = {k: v for k, v in ns.items() if k.startswith("__") or not hasattr(builtins, k)}
         probe = _Probe()
         scope.update(
             {
@@ -390,7 +393,7 @@ def _run_case(code, case, main):
         )
         sys.path.insert(0, work)
         importlib.invalidate_caches()
-        learner = {k for k in ns if not k.startswith("__")}
+        learner = {k for k in ns if not k.startswith("__") and not hasattr(builtins, k)}
         compiled = _instrument(case["check"], learner)
         try:
             # The test, written in the course's spec file, run with the learner's names in scope.

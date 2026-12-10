@@ -2,7 +2,8 @@
 
   uv run python -m tools.check_all
 
-1. Every autograded exercise in index.html: the model answer passes all of its tests.
+1. Every autograded exercise in index.html: the model answer passes all of its tests, and the starter
+   and an empty answer each fail at least one.
 2. Every spec file and lesson folder: each planted wrong answer fails at least one test.
 3. The page hangs together: lessons, exercises, grader specs, animations and pictures point at
    things that exist, and the content block parses.
@@ -81,6 +82,15 @@ def main():
     for eid, msgs in map(run, sorted(c["grade"].items())):  # one at a time: the grader swaps sys.stdout
         problems.extend(f"{eid}: {m}" for m in msgs)
     print(f"model answers: {len(c['grade'])} graded exercises checked")
+    # 1b. the starter and an empty answer each fail at least one test, so neither ticks an exercise off
+    for eid, spec in sorted(c["grade"].items()):
+        for what, code in (("the starter", spec.get("starter") or ""), ("an empty answer", "")):
+            if what == "the starter" and not code.strip():
+                continue  # an empty starter is the empty answer, checked next
+            res = json.loads(grade(code, json.dumps(spec)))
+            if res and all(r["ok"] for r in res):
+                problems.append(f"{eid}: {what} passes every test")
+    print(f"starters and empty answers: {len(c['grade'])} graded exercises checked")
     # 2. wrong answers fail
     n_bad = 0
     for path in sorted(glob.glob(os.path.join(HERE, "specs", "*.py"))):

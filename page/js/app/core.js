@@ -2973,6 +2973,12 @@ function editorBlock(i, e) {
       "</ul>" +
       styleBlock(r) +
       "</div>";
+  } else if (r.err && !(r.con && r.con.err === r.err)) {
+    // A submission that couldn't be graded: stopped after the time limit, or the grader failed.
+    out +=
+      '<div class="tests"><p class="sublbl">Submission result</p><pre class="tdet">' +
+      esc(r.err) +
+      "</pre></div>";
   }
   if (r.ta) {
     var t = r.ta,
@@ -3213,13 +3219,28 @@ async function doRun(eid, mode) {
     code = ta ? ta.value : CODE[eid] || "";
   var r = (RUNOUT[eid] = RUNOUT[eid] || {});
   codeSave(eid, code);
+  var working = mode === "check" ? "Checking..." : "Running...";
+  // PY.status is set once Python has loaded in this page, so a restart after a time-out isn't a download.
   r.busy = PY.w
-    ? mode === "check"
-      ? "Checking..."
-      : "Running..."
-    : "Loading Python (first time only, about 14 MB)...";
-  r.tests = mode === "check" ? null : r.tests;
+    ? working
+    : PY.status
+      ? "Starting Python again..."
+      : "Loading Python (first time only, about 14 MB)...";
+  if (mode === "check") {
+    r.tests = null;
+    r.err = "";
+  }
   refreshItem(info.it.id);
+  if (!PY.w)
+    pyStart().then(
+      function () {
+        if (r.busy && r.busy !== working) {
+          r.busy = working;
+          refreshItem(info.it.id);
+        }
+      },
+      function () {},
+    );
   try {
     if (mode === "check") {
       var spec = GRADE[eid];
@@ -5773,6 +5794,39 @@ function saveReview() {
     localStorage.setItem("pycc.review", JSON.stringify(REVIEW));
   } catch (e) {}
 }
+
+/* Another open tab of this course saved. Each tab writes its whole progress, so without this an older
+   tab's next save would wipe out what the newer one did. Every change is written to localStorage as it
+   happens, so the copy there is always the complete, newest one: take it. The page itself is redrawn
+   when that won't get in the way: not while this tab is hidden or you're typing in it. */
+var otherTabChanged = false;
+function showOtherTabChanges() {
+  var el = document.activeElement;
+  if (document.hidden || (el && /^(TEXTAREA|INPUT|SELECT)$/.test(el.tagName))) {
+    otherTabChanged = true;
+    return;
+  }
+  otherTabChanged = false;
+  render();
+}
+window.addEventListener("storage", function (e) {
+  if (e.storageArea !== localStorage || e.newValue == null) return;
+  try {
+    if (e.key === KEY) S = cleanState(JSON.parse(e.newValue));
+    else if (e.key === CODEKEY) CODE = cleanCode(JSON.parse(e.newValue));
+    else if (e.key === "pycc.review") REVIEW = JSON.parse(e.newValue) || {};
+    else return;
+  } catch (err) {
+    return;
+  }
+  showOtherTabChanges();
+});
+document.addEventListener("visibilitychange", function () {
+  if (otherTabChanged) showOtherTabChanges();
+});
+document.addEventListener("focusout", function () {
+  if (otherTabChanged) setTimeout(showOtherTabChanges, 0);
+});
 
 /* ---------- never lose typing when the page redraws ---------- */
 function flushCode() {
