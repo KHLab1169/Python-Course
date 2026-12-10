@@ -1,4 +1,5 @@
-"""Check autograder specs: the official solution must pass every case, each bad answer must fail one.
+"""Check autograder specs: the official solution must pass every case; each bad answer, the starter and
+an empty answer must fail one. Exit code 1 on problems.
 usage: uv run python -m tools.harness tools/specs/b8_challenges.py [more spec files ...]"""
 
 import importlib
@@ -42,5 +43,11 @@ for path in SPEC_FILES:
                 line += f"  bad#{i} ok"
         if not m.BAD.get(eid):
             line += "  (no bad answers!)"
+        for what, code in (("starter", spec.get("starter") or ""), ("empty answer", "")):
+            r3 = json.loads(grader.grade(code, json.dumps(spec)))
+            if r3 and all(r["ok"] for r in r3):
+                ok = False
+                line += f"  {what.upper()} PASSES (should fail)"
         print(line)
 print("ALL GOOD" if ok else "PROBLEMS")
+sys.exit(0 if ok else 1)
