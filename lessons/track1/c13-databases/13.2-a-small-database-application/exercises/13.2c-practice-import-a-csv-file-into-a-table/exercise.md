@@ -14,7 +14,7 @@ Example: a file with the rows ada,90 / bob,abc / cy,75 inserts 2 rows, and best(
 ## Hints
 
 - csv.DictReader(f) gives each row as a dict keyed by the header: row['name'], row['score'].
-- raw.isdigit() is True only for whole numbers without a sign or a point; then check int(raw) <= 100.
+- raw.isdecimal() is True only for whole numbers without a sign or a point; then check int(raw) <= 100. (raw.isdigit() is not enough: it also accepts characters such as ², which int() refuses.)
 - Collect good rows in a list, then conn.executemany('INSERT INTO scores VALUES (?, ?)', good) and conn.commit(). For best: ORDER BY score DESC, name LIMIT 1 and fetchone().
 
 ## Explanation
