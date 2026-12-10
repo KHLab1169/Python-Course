@@ -304,7 +304,7 @@ ERRHELP.add([
     lt: "Strings: a first look",
   },
   {
-    re: /SyntaxError: '([(\[{])' was never closed/,
+    re: /SyntaxError: '([([{])' was never closed/,
     t: "A {1} is never closed",
     m: "Every opening bracket needs a matching closing one. The error often points at the next line, after the real mistake.",
     f: [
