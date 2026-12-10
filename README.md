@@ -147,6 +147,8 @@ come from espeak-ng and sound robotic, or may be missing altogether. For a bette
 
 ## How the course is built
 
+[ARCHITECTURE.md](ARCHITECTURE.md) has a one-page map of how the parts fit together.
+
 The page is built from the files in `page/` by one script, `tools/build.py`, using a
 [Jinja2](https://jinja.palletsprojects.com/) template:
 
@@ -176,6 +178,7 @@ and npm (Prettier and Playwright from `package.json`):
     node tools/smoke.js 8765 1.2,6.6                  # open the app in a browser and play animations
     uv run python -m unittest discover -s tests       # the local server (courseapp.py) and start.py
     uv run ruff format . && npx prettier --write .    # formatting (CI checks it)
+    npx eslint .                                      # JavaScript lint (CI checks it)
     uv run mypy                                       # type check (CI checks it)
 
 Every chapter, lesson and exercise is a folder of real files in `lessons/` (see `lessons/README.md`):
