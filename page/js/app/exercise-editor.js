@@ -462,7 +462,7 @@ async function doRun(eid, mode) {
           if (pass === r.tests.length) {
             if (!PROGRESS.ex[eid]) {
               PROGRESS.ex[eid] = today();
-              bump(1);
+              countActivity(1);
             }
             toast("All tests passed. Exercise ticked off.");
             if (REVIEW[eid])
