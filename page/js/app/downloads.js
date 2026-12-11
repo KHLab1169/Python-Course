@@ -2,18 +2,18 @@
    and an exercise's tests to run on the learner's own computer. Part of the app's shared scope:
    course.json sets the order. */
 /* ---------- download all answers ---------- */
-var CRC = null;
+var CRC_TABLE = null;
 function crc32(b) {
-  if (!CRC) {
-    CRC = new Uint32Array(256);
+  if (!CRC_TABLE) {
+    CRC_TABLE = new Uint32Array(256);
     for (var n = 0; n < 256; n++) {
       var c = n;
       for (var k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
-      CRC[n] = c >>> 0;
+      CRC_TABLE[n] = c >>> 0;
     }
   }
   var x = 0xffffffff;
-  for (var i = 0; i < b.length; i++) x = CRC[(x ^ b[i]) & 255] ^ (x >>> 8);
+  for (var i = 0; i < b.length; i++) x = CRC_TABLE[(x ^ b[i]) & 255] ^ (x >>> 8);
   return (x ^ 0xffffffff) >>> 0;
 }
 function zip(files) {
@@ -87,7 +87,7 @@ function slug(t) {
       .slice(0, 40) || "answer"
   );
 }
-var EXT = {
+var FILE_EXTENSIONS = {
   python: ".py",
   pycon: ".py",
   bash: ".sh",
@@ -111,7 +111,7 @@ function answerFiles() {
       if (v == null || !v.trim()) return;
       var g = GRADE[x.id];
       if (g && g.starter && v.trim() === g.starter.trim()) return;
-      var c = exC(it.id, x.id) || {},
+      var c = exerciseContent(it.id, x.id) || {},
         lang = c.lang || "python";
       var dir =
         "python-course-answers/" +
@@ -137,7 +137,7 @@ function answerFiles() {
           });
         });
       } else {
-        var ext = lang === "dockerfile" ? "" : EXT[lang] || ".txt";
+        var ext = lang === "dockerfile" ? "" : FILE_EXTENSIONS[lang] || ".txt";
         files.push({
           name: dir + base + (lang === "dockerfile" ? "/Dockerfile" : ext),
           text: "# " + x.id + " " + x.t + "\n" + v.replace(/\s*$/, "\n"),
@@ -166,12 +166,12 @@ async function downloadAnswers() {
     toast("No answers written yet.");
     return;
   }
-  if (!DL) {
+  if (!FILE_SAVER) {
     toast("Downloads are not available in this view.");
     return;
   }
   try {
-    await DL.save({ filename: "python-course-answers-" + today() + ".zip", data: zip(files) });
+    await FILE_SAVER.save({ filename: "python-course-answers-" + today() + ".zip", data: zip(files) });
     toast("Saved " + (files.length - 1) + " files");
   } catch (e) {
     if (e && e.code === "declined") return;
@@ -249,7 +249,7 @@ function testBundle(eid, code) {
   });
 }
 async function downloadTests(eid) {
-  if (!DL) {
+  if (!FILE_SAVER) {
     toast("Downloads are not available in this view.");
     return;
   }
@@ -263,7 +263,7 @@ async function downloadTests(eid) {
     return;
   }
   try {
-    await DL.save({ filename: b.name, data: zip(b.files) });
+    await FILE_SAVER.save({ filename: b.name, data: zip(b.files) });
     toast("Saved " + b.name + ". Unzip it and follow the note at the top of the test file.");
   } catch (e) {
     if (e && e.code === "declined") return;
