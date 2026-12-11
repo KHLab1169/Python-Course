@@ -26,10 +26,12 @@ function editorBlock(i, e) {
         ? '<span class="tag peek" style="margin:0">basic checks</span>'
         : '<span class="tag ok" style="margin:0">autograded</span>'
       : "") +
-    (S.auto && S.auto[e.id]
-      ? '<span class="note">Tests: ' + S.auto[e.id].p + "/" + S.auto[e.id].t + "</span>"
+    (PROGRESS.auto && PROGRESS.auto[e.id]
+      ? '<span class="note">Tests: ' + PROGRESS.auto[e.id].p + "/" + PROGRESS.auto[e.id].t + "</span>"
       : "") +
-    (S.ta && S.ta[e.id] ? '<span class="note">TA score: ' + S.ta[e.id].score + "</span>" : "") +
+    (PROGRESS.ta && PROGRESS.ta[e.id]
+      ? '<span class="note">TA score: ' + PROGRESS.ta[e.id].score + "</span>"
+      : "") +
     "</div>" +
     (lang === "pycon"
       ? '<p class="note" style="margin:0;padding:8px 12px;border-radius:6px;background:var(--warn-soft);color:var(--ink)"><b>Use print() here.</b> The hints and solution show the &gt;&gt;&gt; prompt, where Python displays every result for you. This box runs your code as a saved program, which only shows what you print, so write <code>print(1234 % 2)</code> instead of <code>1234 % 2</code>.</p>'
@@ -454,12 +456,12 @@ async function doRun(eid, mode) {
           );
           save();
         } else {
-          S.auto = S.auto || {};
-          var prev = S.auto[eid];
-          S.auto[eid] = { p: Math.max(pass, prev ? prev.p : 0), t: r.tests.length, at: today() };
+          PROGRESS.auto = PROGRESS.auto || {};
+          var prev = PROGRESS.auto[eid];
+          PROGRESS.auto[eid] = { p: Math.max(pass, prev ? prev.p : 0), t: r.tests.length, at: today() };
           if (pass === r.tests.length) {
-            if (!S.ex[eid]) {
-              S.ex[eid] = today();
+            if (!PROGRESS.ex[eid]) {
+              PROGRESS.ex[eid] = today();
               bump(1);
             }
             toast("All tests passed. Exercise ticked off.");
@@ -537,9 +539,9 @@ async function doReview(eid) {
     var sc = Math.max(0, Math.min(100, Math.round(Number(j && j.score) || 0)));
     j.score = sc;
     r.ta = j;
-    S.ta = S.ta || {};
-    var prev = S.ta[eid];
-    S.ta[eid] = { score: Math.max(sc, prev ? prev.score : 0), last: sc, at: today() };
+    PROGRESS.ta = PROGRESS.ta || {};
+    var prev = PROGRESS.ta[eid];
+    PROGRESS.ta[eid] = { score: Math.max(sc, prev ? prev.score : 0), last: sc, at: today() };
     save();
   } catch (e) {
     r.taErr = taErr(e);
