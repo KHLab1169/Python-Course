@@ -27,7 +27,7 @@ var MORE_TRACER = document.getElementById("py-tracer").textContent;
     if (!POS) {
       POS = {};
       var k = 0;
-      M.forEach(function (m) {
+      TRACK1_MODULES.forEach(function (m) {
         m.items.forEach(function (it) {
           if (!(it.id in POS)) POS[it.id] = k++;
         });
@@ -1047,7 +1047,7 @@ var MORE_TRACER = document.getElementById("py-tracer").textContent;
   }
   function ivPool() {
     var out = [];
-    M.forEach(function (m) {
+    TRACK1_MODULES.forEach(function (m) {
       if (m.track === "P") return;
       if (
         !m.items.every(function (i) {

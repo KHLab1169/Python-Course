@@ -4,11 +4,11 @@
 /* ================= editor + feedback in each exercise ================= */
 var RUNOUT = {}; // eid -> {out, err, tests, ta, busy}
 function editorBlock(i, e) {
-  var c = exC(i.id, e.id) || {},
+  var c = exerciseContent(i.id, e.id) || {},
     spec = GRADE[e.id],
     lang = c.lang || "python",
     isPy = lang === "python" || lang === "pycon";
-  var canRun = isPy && !PY.failed;
+  var canRun = isPy && !PY_RUNNER.failed;
   if (!canRun && !taAvailable()) return "";
   var r = RUNOUT[e.id] || {},
     val = CODE[e.id] != null ? CODE[e.id] : (spec && spec.starter) || "";
@@ -218,14 +218,14 @@ function promptHtml(p) {
             "<ul>" +
             ls
               .map(function (l) {
-                return "<li>" + md(l.slice(2)) + "</li>";
+                return "<li>" + inlineMarkdown(l.slice(2)) + "</li>";
               })
               .join("") +
             "</ul>"
           );
         var m = /^([A-Z][A-Za-z ]{2,40}): (.*)$/.exec(ls.join(" "));
-        if (m && !head) return "<p><b>" + esc(m[1]) + ":</b> " + md(m[2]) + "</p>";
-        return head + (ls.length ? "<p>" + md(ls.join(" ")) + "</p>" : "");
+        if (m && !head) return "<p><b>" + esc(m[1]) + ":</b> " + inlineMarkdown(m[2]) + "</p>";
+        return head + (ls.length ? "<p>" + inlineMarkdown(ls.join(" ")) + "</p>" : "");
       })
       .join("") +
     "</div>"
@@ -303,7 +303,7 @@ function refreshItem(lid) {
       var f = document.getElementById(focusId);
       if (f) f.focus();
     }
-    var m = M.find(function (x) {
+    var m = TRACK1_MODULES.find(function (x) {
       return x.items.indexOf(it) >= 0;
     });
     var ps = m && document.querySelector('details.mod[data-mod="' + m.id + '"] .mpts');
@@ -395,9 +395,9 @@ async function doRun(eid, mode) {
   codeSave(eid, code);
   var working = mode === "check" ? "Checking..." : "Running...";
   // PY.status is set once Python has loaded in this page, so a restart after a time-out isn't a download.
-  r.busy = PY.w
+  r.busy = PY_RUNNER.w
     ? working
-    : PY.status
+    : PY_RUNNER.status
       ? "Starting Python again..."
       : "Loading Python (first time only, about 14 MB)...";
   if (mode === "check") {
@@ -405,7 +405,7 @@ async function doRun(eid, mode) {
     r.err = "";
   }
   refreshItem(info.it.id);
-  if (!PY.w)
+  if (!PY_RUNNER.w)
     pyStart().then(
       function () {
         if (r.busy && r.busy !== working) {
@@ -484,7 +484,7 @@ async function doRun(eid, mode) {
       r.con.waiting = false;
       r.con.done = true;
     }
-    PY.failed = true;
+    PY_RUNNER.failed = true;
   }
   refreshItem(info.it.id);
   if (r.con && r.con.waiting) focusConsole(eid);
