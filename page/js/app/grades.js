@@ -117,7 +117,7 @@ function viewGrades() {
           if (!c.studio) {
             ["mid", "final"].forEach(function (w) {
               var d = examDef(c, w),
-                rec = S.exam && S.exam[d.key];
+                rec = PROGRESS.exam && PROGRESS.exam[d.key];
               exams +=
                 '<button class="btn small" data-act="exam" data-id="' +
                 c.code +
@@ -170,7 +170,7 @@ function viewGrades() {
       var sets = [1, 2]
         .map(function (s) {
           var d = certDef(k, s),
-            rec = S.exam && S.exam[d.key];
+            rec = PROGRESS.exam && PROGRESS.exam[d.key];
           return (
             '<div class="cset"><button class="btn' +
             (s === 1 ? " primary" : "") +
