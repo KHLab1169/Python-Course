@@ -1,0 +1,12 @@
+.F
+  saved artifacts/test_wrong_heading.png and artifacts/test_wrong_heading.html
+
+=================================== FAILURES ===================================
+E   assert 'Guestbook' == "Visitors' book"
+      
+      - Visitors' book
+      + Guestbook
+test_screens.py:11: assert 'Guestbook' == "Visitors' book"
+=========================== short test summary info ============================
+FAILED test_screens.py::test_wrong_heading - assert 'Guestbook' == "Visitors'...
+1 failed, 1 passed
