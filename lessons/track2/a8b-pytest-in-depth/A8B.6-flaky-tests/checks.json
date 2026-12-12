@@ -3,6 +3,7 @@
     {
       "kind": "concept",
       "q": "test_price_in_euros passes in the full run and fails alone. What is the cause?",
+      "code": "_cache = {}\n\ndef test_load_rates():\n    load_rates()          # fills _cache\n\ndef test_price_in_euros():\n    assert price_in(\"EUR\", 10) == 9.2",
       "options": [
         "The rounding in price_in is wrong.",
         "It depends on the cache that test_load_rates fills, so it only passes when that test ran first.",
