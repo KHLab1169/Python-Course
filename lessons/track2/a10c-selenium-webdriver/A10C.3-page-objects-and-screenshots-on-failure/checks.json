@@ -1,0 +1,14 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Why does the fixture save the screenshot before calling quit()?",
+    "options": [
+      "Screenshots are only allowed in fixtures.",
+      "After quit() the browser is gone, so there is nothing left to capture.",
+      "quit() deletes the artifacts folder.",
+      "pytest needs the screenshot to decide whether the test failed."
+    ],
+    "answer": 1,
+    "explain": "Teardown runs after the test; the browser still holds the failing page until quit()."
+  }
+}

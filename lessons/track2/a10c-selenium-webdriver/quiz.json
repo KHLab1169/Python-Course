@@ -1,0 +1,147 @@
+[
+  {
+    "id": "a10c-01",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does Selenium Manager do?",
+    "code": "",
+    "options": [
+      "Finds or downloads the browser driver that matches the installed browser.",
+      "Manages page objects.",
+      "Runs tests in parallel.",
+      "Records tests as you click."
+    ],
+    "answer": [0],
+    "explain": "Since Selenium 4.6 you no longer download chromedriver or geckodriver by hand."
+  },
+  {
+    "id": "a10c-02",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Why should the driver fixture call quit() after yield?",
+    "code": "",
+    "options": [
+      "So the browser is closed even when the test fails.",
+      "quit() makes the next test faster.",
+      "Selenium refuses to start a second browser otherwise.",
+      "It saves a screenshot."
+    ],
+    "answer": [0],
+    "explain": "Code after yield always runs; a quit() at the end of the test body would be skipped by a failing assert."
+  },
+  {
+    "id": "a10c-03",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "After clicking a button that submits a form, what does Selenium wait for before the next find_element?",
+    "code": "",
+    "options": [
+      "Nothing: you add an explicit wait for the change you expect.",
+      "The new page's load event.",
+      "Every element on the new page to be visible.",
+      "Two seconds."
+    ],
+    "answer": [0],
+    "explain": "Selenium only waits for loads it starts with get(). Wait for the page change yourself."
+  },
+  {
+    "id": "a10c-04",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Which is the most robust way to wait for the entry count to read 1?",
+    "code": "",
+    "options": [
+      "WebDriverWait(driver, 5).until(EC.text_to_be_present_in_element(COUNT, \"1 entries\"))",
+      "time.sleep(2), then read the count",
+      "driver.implicitly_wait(5), then read the count once",
+      "Reload the page until the count changes"
+    ],
+    "answer": [0],
+    "explain": "An explicit wait checks again and again and continues as soon as the condition is true."
+  },
+  {
+    "id": "a10c-05",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does find_elements return when nothing matches?",
+    "code": "",
+    "options": ["An empty list", "None", "It raises NoSuchElementException", "It waits forever"],
+    "answer": [0],
+    "explain": "That makes it the right call for counting, and for checking that something is absent."
+  },
+  {
+    "id": "a10c-06",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "You found the page heading, then the page reloaded. Reading heading.text now raises…",
+    "code": "",
+    "options": [
+      "StaleElementReferenceException",
+      "NoSuchElementException",
+      "TimeoutException",
+      "Nothing: elements update themselves"
+    ],
+    "answer": [0],
+    "explain": "An element belongs to one version of the page. Find it again after the page changes."
+  },
+  {
+    "id": "a10c-07",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Which locator survives a redesign best?",
+    "code": "",
+    "options": [
+      "By.NAME, \"message\"",
+      "By.XPATH, \"/html/body/form/label[2]/textarea\"",
+      "By.CSS_SELECTOR, \"form > label:nth-child(2) > textarea\"",
+      "By.CLASS_NAME, \"col-md-6\""
+    ],
+    "answer": [0],
+    "explain": "Form field names are part of how the page works; layout paths and styling classes change with the design."
+  },
+  {
+    "id": "a10c-08",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Why should a fixture save the failure screenshot before driver.quit()?",
+    "code": "",
+    "options": [
+      "After quit() the browser and its page are gone.",
+      "quit() deletes every file in the folder.",
+      "pytest needs the screenshot to decide whether the test failed.",
+      "Screenshots only work in headless mode."
+    ],
+    "answer": [0],
+    "explain": "Teardown runs after the test, while the browser still holds the failing page."
+  },
+  {
+    "id": "a10c-09",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "How do you choose \"Tue\" in a <select name=\"day\">?",
+    "code": "",
+    "options": [
+      "Select(driver.find_element(By.NAME, \"day\")).select_by_visible_text(\"Tue\")",
+      "driver.find_element(By.NAME, \"day\").send_keys(\"Tue\") always",
+      "driver.select(\"day\", \"Tue\")",
+      "ActionChains(driver).select(\"Tue\")"
+    ],
+    "answer": [0],
+    "explain": "The Select helper wraps a select element and chooses options by text, value or index."
+  },
+  {
+    "id": "a10c-10",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Compared with Playwright, what is the main extra work when writing Selenium tests?",
+    "code": "",
+    "options": [
+      "Adding explicit waits wherever the page changes.",
+      "Installing a browser for every test.",
+      "Writing tests in JavaScript.",
+      "Selenium can't run headless."
+    ],
+    "answer": [0],
+    "explain": "Playwright's actions and expect() wait automatically; Selenium leaves the waiting to you."
+  }
+]
