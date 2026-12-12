@@ -1,0 +1,29 @@
+Reply: why I'd rather not add --reruns 3
+
+1. test_session_count (order dependence)
+   A retry runs the test again in the same process, usually after the test that caused the
+   problem, so it would often pass on the second try. The shared module-level store would
+   still be there: tests would keep leaking sessions into each other, and the next test
+   that depends on that store would flake too. In the app, the same global store meant
+   every part of the program shared one set of sessions, which is how it would bite users.
+
+2. test_session_expires (real clock and sleep)
+   It fails when the machine is slow, and a retry on a less busy moment passes. The test
+   would still take a second on every run and still race the clock; the actual rule (expiry
+   at exactly 30 minutes) was never checked at its boundary. A bug at 29:59 or 30:00 would
+   reach users unnoticed.
+
+3. test_token_has_a_digit (unseeded randomness)
+   This was a real bug. About one token in three had no digit (52 of the 62 characters are
+   letters, and (52/62)**6 is about 0.35), and a retry just draws a new token that has one. Users would have received tokens that break the rule (and
+   any system that checks it). Fixed in make_token, not just in the test.
+
+Instead, for a flaky test I can't fix today:
+- Quarantine it: @pytest.mark.quarantine(reason="bug #123"), excluded from the main build with
+  -m "not quarantine", run in a separate job so we still see whether it fails.
+- Open a bug with an owner and a date; the quarantine list is reviewed every week.
+
+Retries I'd accept:
+- Only around things we don't control, such as a nightly smoke test against a third-party
+  sandbox, and only if every retry is logged and counted, so a rising retry rate is noticed.
+  Never in unit tests.

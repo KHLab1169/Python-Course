@@ -1,0 +1,7 @@
+open shop
+.  deleted orders [2, 1]
+.  deleted orders [5, 4, 3]
+  close shop
+
+2 passed
+exit code: 0

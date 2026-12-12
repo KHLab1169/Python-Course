@@ -1,0 +1,16 @@
+{
+  "example": [
+    {
+      "kind": "concept",
+      "q": "test_price_in_euros passes in the full run and fails alone. What is the cause?",
+      "options": [
+        "The rounding in price_in is wrong.",
+        "It depends on the cache that test_load_rates fills, so it only passes when that test ran first.",
+        "pytest runs tests alone in a different Python version.",
+        "Node ids skip the module's top-level code."
+      ],
+      "answer": 1,
+      "explain": "An order dependence: give the test what it needs through a fixture, so it passes alone and in any order."
+    }
+  ]
+}

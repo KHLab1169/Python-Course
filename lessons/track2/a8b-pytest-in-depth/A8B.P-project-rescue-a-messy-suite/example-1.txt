@@ -1,0 +1,14 @@
+booking-project/
+  pyproject.toml           markers (integration, quarantine), testpaths, pythonpath, addopts
+  src/
+    booking.py
+  tests/
+    conftest.py            today (a fixed date), notifier (records instead of sleeping), make_calendar
+    unit/
+      test_booking.py      the rules: tables of valid and refused bookings, cancel, free rooms
+    integration/
+      conftest.py          a bookings file under tmp_path
+      test_storage.py      save and load round trips (marked integration)
+  .github/
+    workflows/
+      tests.yml            fast job on every push; full job with coverage on main
