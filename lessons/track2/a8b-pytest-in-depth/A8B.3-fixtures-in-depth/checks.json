@@ -1,0 +1,14 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Why did pytest refuse the session-scoped cache_dir fixture?",
+    "options": [
+      "Session fixtures can't return paths.",
+      "It asked for tmp_path, which is function-scoped and would be gone before the session ends.",
+      "cache_dir must be defined in conftest.py.",
+      "Only one session fixture is allowed per run."
+    ],
+    "answer": 1,
+    "explain": "A fixture can only use fixtures that live at least as long as it does. tmp_path_factory gives a session-scoped folder."
+  }
+}

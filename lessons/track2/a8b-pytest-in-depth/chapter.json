@@ -1,0 +1,15 @@
+{
+  "id": "a8b",
+  "n": "A08B",
+  "title": "pytest in depth",
+  "goal": "Keep a growing test suite fast, readable and trustworthy: tables of cases, markers, fixtures with the right scope, plugins, and tests that never flake. These lessons run on your own computer, because pytest and its plugins don't run in the in-app editor.",
+  "resources": [
+    ["How to parametrize", "https://docs.pytest.org/en/stable/how-to/parametrize.html"],
+    ["How to use fixtures", "https://docs.pytest.org/en/stable/how-to/fixtures.html"],
+    ["Marks", "https://docs.pytest.org/en/stable/how-to/mark.html"],
+    ["Flaky tests", "https://docs.pytest.org/en/stable/explanation/flaky.html"],
+    ["pytest-xdist", "https://pytest-xdist.readthedocs.io/"],
+    ["pytest-cov", "https://pytest-cov.readthedocs.io/"]
+  ],
+  "lessons": ["A8B.1", "A8B.2", "A8B.3", "A8B.4", "A8B.5", "A8B.6", "A8B.P"]
+}

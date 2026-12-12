@@ -1,0 +1,8 @@
+xF                                                                       [100%]
+=================================== FAILURES ===================================
+___________________________ test_median_even_length ____________________________
+[XPASS(strict)] bug 7: wrong median for even lengths
+=========================== short test summary info ============================
+XFAIL test_average.py::test_average_of_nothing - bug 3: empty list crashes
+1 failed, 1 xfailed
+exit code: 1

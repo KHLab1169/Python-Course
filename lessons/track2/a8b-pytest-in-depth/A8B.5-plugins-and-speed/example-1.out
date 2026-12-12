@@ -1,0 +1,10 @@
+--- pytest -q -rs --strict-markers
+.s                                                                       [100%]
+=========================== short test summary info ============================
+SKIPPED [1] test_primes.py:10: slow: add --runslow to run it
+1 passed, 1 skipped
+exit code: 0
+--- pytest -q --runslow
+..                                                                       [100%]
+2 passed
+exit code: 0

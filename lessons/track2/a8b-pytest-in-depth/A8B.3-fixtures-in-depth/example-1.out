@@ -1,0 +1,21 @@
+--- a session fixture that asks for tmp_path
+E                                                                        [100%]
+==================================== ERRORS ====================================
+______________________ ERROR at setup of test_uses_cache _______________________
+ScopeMismatch: You tried to access the function scoped fixture tmp_path with a session scoped request object. Requesting fixture stack:
+scope/test_cache.py:4:  def cache_dir(tmp_path)
+Requested fixture:
+.../site-packages/_pytest/tmpdir.py:328:  def tmp_path(request: 'FixtureRequest', tmp_path_factory: 'TempPathFactory') -> 'Generator[Path]'
+=========================== short test summary info ============================
+ERROR scope/test_cache.py::test_uses_cache - Failed: ScopeMismatch: You tried...
+1 error
+exit code: 1
+--- an override in tests/api/conftest.py
+============================= test session starts ==============================
+collecting ... collected 2 items
+
+tests/api/test_tokens.py::test_api_user PASSED                           [ 50%]
+tests/test_pages.py::test_reader PASSED                                  [100%]
+
+============================== 2 passed ===============================
+exit code: 0

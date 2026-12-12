@@ -1,0 +1,19 @@
+--- pytest -q test_rates.py
+..                                                                       [100%]
+2 passed
+exit code: 0
+--- pytest -q --tb=short test_rates.py::test_price_in_euros
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________________________ test_price_in_euros ______________________________
+test_rates.py:15: in test_price_in_euros
+    assert price_in("EUR", 10) == 9.2
+           ^^^^^^^^^^^^^^^^^^^
+test_rates.py:8: in price_in
+    return round(dollars * _cache[currency], 2)
+                           ^^^^^^^^^^^^^^^^
+E   KeyError: 'EUR'
+=========================== short test summary info ============================
+FAILED test_rates.py::test_price_in_euros - KeyError: 'EUR'
+1 failed
+exit code: 1

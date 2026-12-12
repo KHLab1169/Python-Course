@@ -7,6 +7,7 @@
  "lessons/track2/a6-idiomatic-and-advanced-python",
  "lessons/track2/a7-typing-and-code-quality",
  "lessons/track2/a8-testing",
+  "lessons/track2/a8b-pytest-in-depth",
  "lessons/track2/a9-concurrency-and-performance",
  "lessons/track2/a10-web-apis-and-databases",
  "lessons/track2/a10b-browser-testing-with-playwright",
