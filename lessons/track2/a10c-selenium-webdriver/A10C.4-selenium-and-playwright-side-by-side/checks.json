@@ -1,0 +1,17 @@
+{
+  "example": [
+    {
+      "kind": "concept",
+      "q": "The suite has two tests. How many test runs does pytest report, and why?",
+      "code": "@pytest.fixture(params=[\"chrome\", \"firefox\"])\ndef driver(request): ...",
+      "options": [
+        "4: the driver fixture has two params, so each test runs once per browser.",
+        "2: params only change the browser's name.",
+        "1: tests that share a fixture are merged.",
+        "4: pytest always runs browser tests twice to catch flakiness."
+      ],
+      "answer": 0,
+      "explain": "Every test that uses a parametrized fixture runs once per param, with the param in its id."
+    }
+  ]
+}

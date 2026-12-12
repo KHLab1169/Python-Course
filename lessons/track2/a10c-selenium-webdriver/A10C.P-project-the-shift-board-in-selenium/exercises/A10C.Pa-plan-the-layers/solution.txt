@@ -1,0 +1,29 @@
+Test plan: shift board, Selenium edition
+
+Unit (plain pytest, no server): problem() and split_tips() directly.
+  - Every overlap boundary: same start, back-to-back (allowed), one minute of overlap, one shift
+    inside another, different person or day (allowed).
+  - Times: end before start, end equal to start, malformed times.
+  - Tips: shares sum exactly to the total, 0.01 among three, zero total, no shifts.
+  Why: hundreds of cases in milliseconds; failures point straight at the rule.
+
+API (urllib.request against the running app):
+  - POST /api/shifts: 201 with the stored shift; 400 and 409 with the right messages.
+  - GET /api/tips: 400 for "abc", "-1", "1.234"; shares for a seeded board.
+  - DELETE /api/shifts empties the board (it's the tests' reset; check it works).
+  Why: checks the HTTP contract and status codes without a browser; fast enough for tables.
+
+Browser (Selenium, one test per behaviour a person sees):
+  1. test_added_shift_appears_in_the_schedule
+  2. test_overlap_error_is_shown_and_nothing_is_added
+  3. test_end_before_start_error_is_shown
+  4. test_back_to_back_shifts_are_both_listed
+  5. test_tips_are_split_by_hours        (shifts seeded through the API)
+  6. test_bad_tip_amount_shows_an_error
+  7. test_employee_name_is_shown_as_text  (<script> in the name stays text)
+
+Compared with the Playwright plan:
+  - Same layers and the same browser behaviours: what's worth testing depends on the app.
+  - Each Selenium browser test costs more (explicit waits, Select, time inputs through
+    JavaScript), so the browser list stays at seven and nothing that the API can check moves up.
+  - Failure evidence is built by hand (screenshots and HTML from a hook) instead of traces.

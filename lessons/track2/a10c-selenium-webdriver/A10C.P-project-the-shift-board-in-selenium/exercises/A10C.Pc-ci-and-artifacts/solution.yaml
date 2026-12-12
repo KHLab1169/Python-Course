@@ -1,0 +1,40 @@
+# .github/workflows/browser-tests.yml
+name: browser tests
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"   # every Monday, 06:00 UTC
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: ${{ github.event_name == 'schedule' && fromJSON('["chrome", "firefox"]') || fromJSON('["chrome"]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install flask pytest selenium
+      - name: Tests (headless)
+        env:
+          BROWSER: ${{ matrix.browser }}   # read by the driver fixture
+        run: pytest -q
+      - name: Upload screenshots and HTML from failed tests
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artifacts-${{ matrix.browser }}
+          path: artifacts/
+          retention-days: 7
+
+# In conftest.py, the driver fixture picks the browser:
+#     if os.environ.get("BROWSER") == "firefox":
+#         options = webdriver.FirefoxOptions(); options.add_argument("-headless")
+#         browser = webdriver.Firefox(options=options)
+#     else: ... Chrome as before

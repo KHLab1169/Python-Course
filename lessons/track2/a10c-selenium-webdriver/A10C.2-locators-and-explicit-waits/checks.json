@@ -1,0 +1,13 @@
+{
+  "example-1": {
+    "kind": "predict",
+    "q": "The list item is added by JavaScript 0.5 s after load. What does the script print first?",
+    "options": [
+      "`straight away: no <li> yet`",
+      "`after waiting: Tea x 2`",
+      "`after refresh: the old heading is stale`"
+    ],
+    "answer": 0,
+    "explain": "find_element doesn't wait, so it raised NoSuchElementException; the explicit wait then found the item when it appeared."
+  }
+}
