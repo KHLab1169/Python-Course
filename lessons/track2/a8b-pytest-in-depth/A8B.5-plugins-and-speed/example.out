@@ -1,0 +1,14 @@
+--- pytest -q
+..                                                                       [100%]
+2 passed
+exit code: 0
+--- pytest -q -n 2
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+E   AssertionError: only true if test_remember ran first, in this process
+    assert None == 'tea'
+test_memory.py:10: AssertionError: only true if test_remember ran first, in this process
+=========================== short test summary info ============================
+FAILED test_memory.py::test_recall - AssertionError: only true if test_rememb...
+1 failed, 1 passed
+exit code: 1

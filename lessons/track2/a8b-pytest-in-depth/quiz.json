@@ -1,0 +1,142 @@
+[
+  {
+    "id": "a8b-01",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "How many tests does pytest report for this test?",
+    "code": "@pytest.mark.parametrize(\"size\", [\"S\", \"M\", \"L\"])\n@pytest.mark.parametrize(\"colour\", [\"red\", \"blue\"])\ndef test_shirt(size, colour):\n    ...",
+    "options": ["6", "5", "3", "2"],
+    "answer": [0],
+    "explain": "Stacked parametrize decorators give every combination: 3 sizes × 2 colours."
+  },
+  {
+    "id": "a8b-02",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Which row is marked as an expected failure without splitting it into its own test?",
+    "code": "",
+    "options": [
+      "pytest.param(0, 1, marks=pytest.mark.xfail(reason=\"bug 4\"))",
+      "pytest.xfail((0, 1))",
+      "(0, 1, \"xfail\")",
+      "pytest.param(0, 1, xfail=True)"
+    ],
+    "answer": [0],
+    "explain": "pytest.param carries marks (and an id) for one row of a table."
+  },
+  {
+    "id": "a8b-03",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "A test is marked @pytest.mark.slwo (a typo for slow). What does --strict-markers change?",
+    "code": "",
+    "options": [
+      "The run stops with an error, because slwo isn't a registered marker.",
+      "pytest corrects it to slow.",
+      "The test is skipped.",
+      "Nothing: strict markers only affect xfail."
+    ],
+    "answer": [0],
+    "explain": "Without --strict-markers the typo silently becomes a new marker, and the test runs in the wrong tier."
+  },
+  {
+    "id": "a8b-04",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "A test marked xfail(strict=True) starts passing because the bug was fixed. What happens?",
+    "code": "",
+    "options": [
+      "The run fails with XPASS(strict), telling you to remove the stale mark.",
+      "It shows XPASS and the run stays green.",
+      "pytest removes the mark automatically.",
+      "The test is skipped from then on."
+    ],
+    "answer": [0],
+    "explain": "Strict xfails must fail. An unexpected pass fails the run, so a fixed bug doesn't leave a mark behind."
+  },
+  {
+    "id": "a8b-05",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "A session-scoped fixture asks for tmp_path. What happens?",
+    "code": "",
+    "options": [
+      "pytest refuses with ScopeMismatch: tmp_path is function-scoped.",
+      "Every test gets the same tmp_path.",
+      "tmp_path becomes session-scoped.",
+      "It works, but only with -n auto."
+    ],
+    "answer": [0],
+    "explain": "A fixture can only use fixtures that live at least as long. tmp_path_factory is the session-scoped way to get a folder."
+  },
+  {
+    "id": "a8b-06",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "A fixture opens a connection, then a second fixture that uses it creates a table. After the test, in which order does the cleanup after each yield run?",
+    "code": "",
+    "options": [
+      "The table's cleanup first, then the connection's.",
+      "The connection's first, then the table's.",
+      "Both at once, in parallel.",
+      "Only the connection's: the table is dropped automatically."
+    ],
+    "answer": [0],
+    "explain": "Teardown runs in reverse order of setup, so a fixture's dependencies are still there while it cleans up."
+  },
+  {
+    "id": "a8b-07",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "report.py contains `from clock import now`. Which line makes report.greeting() see a fake time?",
+    "code": "",
+    "options": [
+      "monkeypatch.setattr(report, \"now\", fake)",
+      "monkeypatch.setattr(clock, \"now\", fake)",
+      "monkeypatch.setenv(\"now\", fake)",
+      "monkeypatch.setattr(\"datetime.now\", fake)"
+    ],
+    "answer": [0],
+    "explain": "The import gave report its own name now. Patch the name where it is used."
+  },
+  {
+    "id": "a8b-08",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "A suite passes with plain pytest and fails at random under pytest -n auto. What does that usually mean?",
+    "code": "",
+    "options": [
+      "Tests share something: a file, a global, a port, or state left by another test.",
+      "pytest-xdist is broken.",
+      "The computer has too few cores.",
+      "The tests are too fast to run in parallel."
+    ],
+    "answer": [0],
+    "explain": "Parallel workers run tests in separate processes, in no fixed order. Make each test independent."
+  },
+  {
+    "id": "a8b-09",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Which command reproduces the exact test order of a failed run that used pytest-randomly with seed 1234?",
+    "code": "",
+    "options": ["pytest --randomly-seed=1234", "pytest --count 1234", "pytest -n 1234", "pytest --lf 1234"],
+    "answer": [0],
+    "explain": "pytest-randomly prints the seed it used; passing it back repeats that order."
+  },
+  {
+    "id": "a8b-10",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "A test fails one run in ten. What is the best first step?",
+    "code": "",
+    "options": [
+      "Reproduce it: run it alone, many times with pytest-repeat, and in random order, to find the cause.",
+      "Add pytest-rerunfailures with --reruns 3.",
+      "Add a longer sleep before the assertion.",
+      "Delete the test."
+    ],
+    "answer": [0],
+    "explain": "Retries and sleeps hide the cause; reproducing it reliably is half of fixing it."
+  }
+]

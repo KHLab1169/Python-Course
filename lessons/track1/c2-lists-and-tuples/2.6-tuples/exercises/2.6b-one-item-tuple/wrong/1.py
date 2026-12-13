@@ -1,0 +1,5 @@
+print(type(42))
+print(type(42,))
+t = tuple([1, 2, 3])
+print(t)
+print(list(t))

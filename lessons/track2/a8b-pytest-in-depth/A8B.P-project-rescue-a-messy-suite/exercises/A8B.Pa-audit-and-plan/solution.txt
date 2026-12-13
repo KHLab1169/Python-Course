@@ -1,0 +1,56 @@
+Audit: the booking suite (12 tests, all passing, about 0.8 s)
+
+1. Shared calendar (module-level `cal`)
+   Where: test_book, test_free_rooms, test_book_taken, test_cancel.
+   Cause: four tests share one Calendar and rely on running in file order.
+   Cost: false alarms. test_free_rooms fails alone and in random order; test_cancel fails if
+   test_book hasn't run. Changing one test breaks others.
+   Fix: a fixture builds a fresh calendar per test; each test books what it needs.
+
+2. Real date
+   Where: `tomorrow = date.today() + ...` and date.today() in two tests.
+   Cause: the tests use the real clock. `tomorrow` is computed once at import, so a run that
+   crosses midnight compares against a stale day.
+   Cost: a false alarm around midnight; "today" boundary never checked against a known date.
+   Fix: book() already takes `today`; a `today` fixture with a fixed date, passed in.
+
+3. Slow notifier
+   Where: every successful book() call (0.2 s each in send_email).
+   Cause: the tests use the real notifier.
+   Cost: most of the run time, and no test checks that a notification is sent at all.
+   Fix: Calendar already takes `notify`; a fake notifier that records messages, and a test that
+   checks the message.
+
+4. File in the working folder
+   Where: test_save, test_load (bookings.json).
+   Cause: writes relative to wherever pytest runs; left behind afterwards.
+   Cost: clutter, clashes under -n auto, and a stale file can make test_load pass wrongly.
+   Fix: tmp_path; save and load in one round-trip test, marked integration.
+
+5. test_save asserts nothing; test_load depends on it
+   Cost: missed bugs. A broken save passes; test_load fails alone.
+   Fix: one round-trip test that saves, loads and compares, plus a test for an empty calendar.
+
+6. Copy-pasted setup and one test per case
+   Where: Calendar(["Ash", "Birch", "Cedar"]) in eight tests; test_book_unknown_room and _2.
+   Cost: noise, and new cases mean new copies.
+   Fix: a make_calendar factory fixture; one table of refused bookings with ids, and
+   pytest.raises(..., match=...) so each row checks the right refusal.
+
+7. No check of the error messages
+   Cause: pytest.raises(BookingError) without match.
+   Cost: any BookingError passes, even the wrong one (a past-date error where "taken" was meant).
+   Fix: match= on every pytest.raises.
+
+8. No structure or settings
+   Cause: one flat file, no markers, no pyproject settings.
+   Cost: no way to run a fast tier; typos in marks would pass silently.
+   Fix: tests/unit and tests/integration, registered markers, --strict-markers, testpaths.
+
+Order of work (green after each step, one commit each):
+1. Add conftest.py with today, notifier and make_calendar fixtures (nothing uses them yet).
+2. Move the tests to the fixtures one at a time: fixes 1, 2, 3, 6.
+3. Replace the refused-booking tests with one table using match=: fixes 6, 7.
+4. Merge test_save and test_load into a tmp_path round trip, add the empty case: fixes 4, 5.
+5. Split into tests/unit and tests/integration, add pyproject settings and markers: fix 8.
+6. Check: pytest -n auto, pytest-randomly with a few seeds, coverage not lower than before.
