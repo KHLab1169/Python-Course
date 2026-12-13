@@ -7,9 +7,9 @@ data.mkdir(exist_ok=True)
 (data / "brute_force.log").write_text("".join(
     f"Nov 20 09:00:{s:02d} web1 sshd[1]: Failed password for root from 203.0.113.9 port 5{s} ssh2\n" for s in range(0, 30, 5)))
 (data / "typo_then_login.log").write_text(
-    "Nov 20 09:00:00 web1 sshd[2]: Failed password for kev from 198.51.100.4 port 1 ssh2\n"
-    "Nov 20 09:00:04 web1 sshd[2]: Failed password for kev from 198.51.100.4 port 2 ssh2\n"
-    "Nov 20 09:00:09 web1 sshd[2]: Accepted password for kev from 198.51.100.4 port 3 ssh2\n")
+    "Nov 20 09:00:00 web1 sshd[2]: Failed password for noor from 198.51.100.4 port 1 ssh2\n"
+    "Nov 20 09:00:04 web1 sshd[2]: Failed password for noor from 198.51.100.4 port 2 ssh2\n"
+    "Nov 20 09:00:09 web1 sshd[2]: Accepted password for noor from 198.51.100.4 port 3 ssh2\n")
 (data / "noise.log").write_text("Nov 20 09:00:00 web1 CRON[9]: (root) CMD (backup)\n" * 50)
 
 Path("test_scenarios.py").write_text('''

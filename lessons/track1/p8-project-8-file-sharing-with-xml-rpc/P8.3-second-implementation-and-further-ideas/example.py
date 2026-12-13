@@ -12,7 +12,7 @@ class Shell(Cmd):
         return True              # returning True ends cmdloop()
 
 shell = Shell()
-shell.onecmd("greet Kev")        # onecmd runs one line, as if it were typed
+shell.onecmd("greet Noor")        # onecmd runs one line, as if it were typed
 shell.onecmd("greet")
 shell.onecmd("dance")
 print(shell.onecmd("exit"))

@@ -19,7 +19,7 @@ class User:
         return self._email.split("@")[0]
 
 
-u = User("Kev", "  Kev@Example.COM ")
+u = User("Noor", "  Noor@Example.COM ")
 print(u.email, u.handle)
 try:
     u.email = "nope"

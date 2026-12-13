@@ -28,7 +28,7 @@ class BankAccount:
 
 
 if __name__ == "__main__":
-    acct = BankAccount("Kev", 100)
+    acct = BankAccount("Noor", 100)
     acct.deposit(50)
     acct.withdraw(30)
     print(acct.owner, acct.balance())

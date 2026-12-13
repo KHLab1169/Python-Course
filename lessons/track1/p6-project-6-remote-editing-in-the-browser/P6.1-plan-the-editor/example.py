@@ -11,4 +11,4 @@ def home():
 # The test client lets you try the app without starting a server.
 client = app.test_client()
 print(client.get("/").text)
-print(client.get("/?name=Kev").text)
+print(client.get("/?name=Noor").text)

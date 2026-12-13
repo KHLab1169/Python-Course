@@ -67,11 +67,11 @@ Nov  3 21:14:07 web1 sshd[2104]: Failed password for root from 203.0.113.7 port 
 Nov  3 21:14:10 web1 sshd[2104]: Failed password for invalid user test from 203.0.113.7 port 51551 ssh2
 Nov  3 21:14:13 web1 sshd[2107]: Failed password for root from 203.0.113.7 port 51560 ssh2
 Nov  3 21:14:16 web1 sshd[2107]: Failed password for invalid user guest from 203.0.113.7 port 51571 ssh2
-Nov  3 21:15:30 web1 sshd[2150]: Failed password for kev from 192.0.2.10 port 50011 ssh2
-Nov  3 21:15:36 web1 sshd[2150]: Accepted password for kev from 192.0.2.10 port 50011 ssh2
+Nov  3 21:15:30 web1 sshd[2150]: Failed password for noor from 192.0.2.10 port 50011 ssh2
+Nov  3 21:15:36 web1 sshd[2150]: Accepted password for noor from 192.0.2.10 port 50011 ssh2
 Nov  3 21:16:02 web1 sshd[2171]: Invalid user ubuntu from 198.51.100.40 port 40022
 Nov  3 21:16:03 web1 CRON[2172]: pam_unix(cron:session): session opened for user root
-Nov  3 21:20:11 web1 sshd[2301]: Accepted publickey for kev from 192.0.2.10 port 50022 ssh2
+Nov  3 21:20:11 web1 sshd[2301]: Accepted publickey for noor from 192.0.2.10 port 50022 ssh2
 
 # --- sample_logs/access.log ---
 192.0.2.10 - - [03/Nov/2026:21:15:01 -0500] "GET / HTTP/1.1" 200 1024 "-" "Mozilla/5.0"

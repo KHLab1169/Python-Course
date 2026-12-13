@@ -1,8 +1,8 @@
 {
   "example-1": {
     "kind": "concept",
-    "q": "With `email = \"kev@example.org\"`, what does `email[email.index(\"@\") + 1:]` give?",
-    "options": ["`'kev'`", "`'@example.org'`", "`'example'`", "`'example.org'`"],
+    "q": "With `email = \"noor@example.org\"`, what does `email[email.index(\"@\") + 1:]` give?",
+    "options": ["`'noor'`", "`'@example.org'`", "`'example'`", "`'example.org'`"],
     "answer": 3,
     "explain": "`index` finds the @ at position 3; starting one past it skips the @ and slices to the end."
   },

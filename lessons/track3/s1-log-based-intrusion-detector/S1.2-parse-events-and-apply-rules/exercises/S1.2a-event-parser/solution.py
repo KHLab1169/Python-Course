@@ -95,10 +95,10 @@ def test_failed_password_for_invalid_user() -> None:
 def test_invalid_user_and_accepted() -> None:
     invalid = parse_line("Nov  3 21:16:02 web1 sshd[2171]: Invalid user ubuntu from 198.51.100.40 port 40022", 2026)
     accepted = parse_line(
-        "Nov  3 21:20:11 web1 sshd[2301]: Accepted publickey for kev from 192.0.2.10 port 50022 ssh2", 2026
+        "Nov  3 21:20:11 web1 sshd[2301]: Accepted publickey for noor from 192.0.2.10 port 50022 ssh2", 2026
     )
     assert invalid is not None and invalid.kind == "ssh_invalid_user" and invalid.user == "ubuntu"
-    assert accepted is not None and accepted.kind == "ssh_accepted" and accepted.user == "kev"
+    assert accepted is not None and accepted.kind == "ssh_accepted" and accepted.user == "noor"
 
 
 def test_nginx_line() -> None:

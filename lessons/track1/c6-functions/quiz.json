@@ -24,8 +24,8 @@
     "type": "single",
     "pool": "quiz",
     "prompt": "What does this print?",
-    "code": "def greet(name, greeting=\"Hello\"):\n    return f\"{greeting}, {name}\"\n\nprint(greet(greeting=\"Hi\", name=\"Kev\"))",
-    "options": ["An error", "Hi, Kev", "Kev, Hi", "Hello, Kev"],
+    "code": "def greet(name, greeting=\"Hello\"):\n    return f\"{greeting}, {name}\"\n\nprint(greet(greeting=\"Hi\", name=\"Noor\"))",
+    "options": ["An error", "Hi, Noor", "Noor, Hi", "Hello, Noor"],
     "answer": [1],
     "explain": "Keyword arguments are matched by name, so their order in the call does not matter."
   },

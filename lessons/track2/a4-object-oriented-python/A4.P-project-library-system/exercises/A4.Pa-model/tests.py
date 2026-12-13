@@ -12,7 +12,7 @@ def test_checkout_and_return():
     from datetime import date, timedelta
     lib = Library()
     lib.add_book(Book('b1', 'Dune', 'Herbert'))
-    lib.add_member(Member('m1', 'Kev'))
+    lib.add_member(Member('m1', 'Noor'))
     lib.checkout('b1', 'm1', date(2026, 10, 1))
     assert not lib.is_available('b1'), 'A checked-out book should not be available'
     lib.return_book('b1', date(2026, 10, 5))
@@ -24,7 +24,7 @@ def test_a_book_on_loan_can_t_be_lent_twice():
     from datetime import date, timedelta
     lib = Library()
     lib.add_book(Book('b1', 'Dune', 'Herbert'))
-    lib.add_member(Member('m1', 'Kev'))
+    lib.add_member(Member('m1', 'Noor'))
     lib.add_member(Member('m2', 'Ana'))
     lib.checkout('b1', 'm1', date(2026, 10, 1))
     try:
@@ -39,7 +39,7 @@ def test_a_book_on_loan_can_t_be_lent_twice():
 def test_unknown_book_or_member_is_refused():
     from datetime import date, timedelta
     lib = Library()
-    lib.add_member(Member('m1', 'Kev'))
+    lib.add_member(Member('m1', 'Noor'))
     try:
         lib.checkout('nope', 'm1', date(2026, 10, 1))
     except LibraryError:

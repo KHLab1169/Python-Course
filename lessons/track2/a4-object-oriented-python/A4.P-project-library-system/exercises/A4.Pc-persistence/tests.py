@@ -13,7 +13,7 @@ def test_save_then_load_gives_an_equal_library():
     lib = Library()
     lib.add_book(Book('b1', 'Dune', 'Herbert'))
     lib.add_book(Book('b2', 'Emma', 'Austen'))
-    lib.add_member(Member('m1', 'Kev'))
+    lib.add_member(Member('m1', 'Noor'))
     lib.checkout('b1', 'm1', date(2026, 10, 1))
     lib.save('library.json')
     back = Library.load('library.json')
@@ -26,7 +26,7 @@ def test_the_file_is_valid_json_with_dates_as_text():
     import json
     lib = Library()
     lib.add_book(Book('b1', 'Dune', 'Herbert'))
-    lib.add_member(Member('m1', 'Kev'))
+    lib.add_member(Member('m1', 'Noor'))
     lib.checkout('b1', 'm1', date(2026, 10, 1))
     lib.save('lib.json')
     data = json.loads(open('lib.json', encoding='utf-8').read())

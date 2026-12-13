@@ -23,6 +23,6 @@ class Flight:
 
 
 f = Flight("AC870", {n: Seat(n) for n in ["1A", "1B", "2A"]})
-f.book("1A", "Kev")
+f.book("1A", "Noor")
 print(f.free())
 print(f.seats["1A"])

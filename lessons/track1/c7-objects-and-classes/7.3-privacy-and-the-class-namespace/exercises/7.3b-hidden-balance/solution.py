@@ -11,7 +11,7 @@ class Account:
         self._balance += amount
 
 
-acct = Account("Kev", 100)
+acct = Account("Noor", 100)
 acct.deposit(25)
 print(acct.get_balance())           # 125
 print(acct._balance)                # 125: it still works, it is only a convention

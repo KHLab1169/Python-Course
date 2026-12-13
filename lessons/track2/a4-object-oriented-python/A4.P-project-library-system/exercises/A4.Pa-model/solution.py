@@ -67,7 +67,7 @@ class Library:
 if __name__ == "__main__":
     lib = Library()
     lib.add_book(Book("9780441013593", "Dune", "Frank Herbert"))
-    lib.add_member(Member("m1", "Kev"))
+    lib.add_member(Member("m1", "Noor"))
     loan = lib.checkout("9780441013593", "m1", date(2026, 10, 1))
     print(loan)
     try:

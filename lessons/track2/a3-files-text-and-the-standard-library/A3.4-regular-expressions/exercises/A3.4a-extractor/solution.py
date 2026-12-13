@@ -19,12 +19,12 @@ def extract(text):
 
 if __name__ == "__main__":
     text = (
-        "Contact kev.r+py@example.co.uk or sales@shop.ca. "
+        "Contact noor.r+py@example.co.uk or sales@shop.ca. "
         "Call (514) 555-0199, 438.555.0123 or +1 450-555-0100. "
         "Order 2026-10-31 and ID 12345678901234 are not phones."
     )
     emails, phones = extract(text)
     print(emails)
     print(phones)
-    assert emails == ["kev.r+py@example.co.uk", "sales@shop.ca"]
+    assert emails == ["noor.r+py@example.co.uk", "sales@shop.ca"]
     assert phones == ["(514) 555-0199", "(438) 555-0123", "(450) 555-0100"]

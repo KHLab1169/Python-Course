@@ -109,8 +109,8 @@
     "type": "single",
     "pool": "exam",
     "prompt": "What does this print?",
-    "code": "import configparser\ncfg = configparser.ConfigParser()\ncfg.read_string(\"[DEFAULT]\\nlang = en\\n[user]\\nname = Kev\\n\")\nprint(cfg[\"user\"][\"lang\"])",
-    "options": ["None", "en", "It raises KeyError", "Kev"],
+    "code": "import configparser\ncfg = configparser.ConfigParser()\ncfg.read_string(\"[DEFAULT]\\nlang = en\\n[user]\\nname = Noor\\n\")\nprint(cfg[\"user\"][\"lang\"])",
+    "options": ["None", "en", "It raises KeyError", "Noor"],
     "answer": [1],
     "explain": "Values in the [DEFAULT] section are available in every other section unless overridden there."
   },

@@ -9,9 +9,9 @@ from tools.lessons import case
 
 @case('Finds emails')
 def test_finds_emails():
-    text = 'Contact kev.r+py@example.co.uk or sales@shop.ca. Call (514) 555-0199.'
+    text = 'Contact noor.r+py@example.co.uk or sales@shop.ca. Call (514) 555-0199.'
     emails, phones = extract(text)
-    assert list(emails) == ['kev.r+py@example.co.uk', 'sales@shop.ca'], 'Expected the two addresses without trailing punctuation'
+    assert list(emails) == ['noor.r+py@example.co.uk', 'sales@shop.ca'], 'Expected the two addresses without trailing punctuation'
 
 
 @case('Finds phones in several formats')

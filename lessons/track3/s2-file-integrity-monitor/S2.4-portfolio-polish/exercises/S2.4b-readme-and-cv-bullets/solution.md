@@ -18,7 +18,7 @@ integrity-guard watch                # react to changes as they happen
 ```
 
 ```text
-modified (sha256, size): /home/kev/integrity-guard/sample_protected/etc/app.conf
+modified (sha256, size): /home/noor/integrity-guard/sample_protected/etc/app.conf
 1 change(s) in 3 baseline files
 ```
 

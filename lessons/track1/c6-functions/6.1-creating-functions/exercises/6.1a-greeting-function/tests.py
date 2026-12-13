@@ -9,9 +9,9 @@ from tools.lessons import case
 
 @case('Returns a greeting with the name')
 def test_returns_a_greeting_with_the_name():
-    r = greet('Kev')
+    r = greet('Noor')
     assert isinstance(r, str), 'greet should return a string (use return, not print)'
-    assert 'Kev' in r, 'The greeting should include the name it was given'
+    assert 'Noor' in r, 'The greeting should include the name it was given'
 
 
 @case('Does not print inside the function')

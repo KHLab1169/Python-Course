@@ -14,7 +14,7 @@ class Account:
         return True
 
 
-acct = Account("Kev", 100)
+acct = Account("Noor", 100)
 acct.deposit(50)        # balance 150
 acct.withdraw(30)       # balance 120
 acct.withdraw(500)      # refused, balance stays 120
