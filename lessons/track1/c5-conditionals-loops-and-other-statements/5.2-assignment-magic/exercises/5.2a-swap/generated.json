@@ -1,0 +1,4 @@
+{
+  "bug": "a = 'left'\nb = 'right'\nprint('before:', a, b)\na = b\nb = a\nprint('after: ', a, b)\n",
+  "bugLine": 4
+}

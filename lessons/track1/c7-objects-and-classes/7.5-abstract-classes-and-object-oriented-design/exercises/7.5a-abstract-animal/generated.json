@@ -1,0 +1,6 @@
+{
+  "mutants": [
+    "from abc import ABC\n\n\nclass Animal(ABC):\n    def __init__(self, name):\n        self.name = name\n\n    def sound(self):\n        return \"...\"\n\n    def speak(self):\n        return f\"{self.name} says {self.sound()}\"\n\n\nclass Cat(Animal):\n    def sound(self):\n        return \"meow\"\n\n\nprint(Cat(\"Tom\").speak())\n",
+    "from abc import ABC, abstractmethod\n\n\nclass Animal(ABC):\n    def __init__(self, name):\n        self.name = name\n\n    @abstractmethod\n    def sound(self):\n        \"\"\"Each kind of animal must say what sound it makes.\"\"\"\n\n\nclass Cat(Animal):\n    def speak(self):\n        return f\"{self.name} says meow\"\n\n\nprint(\"Cat defined\")\n"
+  ]
+}

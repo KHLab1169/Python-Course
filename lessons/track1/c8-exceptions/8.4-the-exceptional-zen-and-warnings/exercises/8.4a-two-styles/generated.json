@@ -1,0 +1,6 @@
+{
+  "mutants": [
+    "ages = {\"Ana\": 31, \"Ben\": 27}\n\n\ndef age_check_first(name):\n    if name in ages:\n        return ages[name]\n    return None\n\n\ndef age_ask_forgiveness(name):\n    return ages[name]\n\n\nprint(age_check_first(\"Ana\"), age_ask_forgiveness(\"Ana\"))\n",
+    "ages = {\"Ana\": 31, \"Ben\": 27}\n\n\ndef age_check_first(name):\n    if name in ages.values():\n        return ages[name]\n    return None\n\n\ndef age_ask_forgiveness(name):\n    try:\n        return ages[name]\n    except KeyError:\n        return None\n\n\nprint(age_check_first(\"Ana\"), age_ask_forgiveness(\"Ana\"))\n"
+  ]
+}

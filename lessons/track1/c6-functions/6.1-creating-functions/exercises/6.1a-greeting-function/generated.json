@@ -1,0 +1,8 @@
+{
+  "bug": "def greet(name):\n    return 'Hello there! Nice to see you.'\n\n\nprint(greet('Ana'))\nprint(greet('Ben'))\nprint(greet('Cleo'))\n",
+  "bugLine": 2,
+  "mutants": [
+    "def greet(name):\n    print(f'Hello, {name}! Nice to see you.')\n\n\ngreet('Ana')\ngreet('Ben')\ngreet('Cleo')\n",
+    "def greet(name):\n    return 'Hello there! Nice to see you.'\n\n\nprint(greet('Ana'))\nprint(greet('Ben'))\nprint(greet('Cleo'))\n"
+  ]
+}

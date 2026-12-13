@@ -1,0 +1,4 @@
+{
+  "bug": "# Download a file and report its size.\nimport os\nfrom urllib.error import HTTPError, URLError\nfrom urllib.request import urlretrieve\n\nURL = \"https://www.python.org/static/img/python-logo.png\"\nFILENAME = \"python-logo.png\"\n\ntry:\n    urlretrieve(URL, FILENAME)                 # download straight into a file\nexcept HTTPError as error:                     # the server answered, but with an error code\n    print(f\"The server refused: {error.code} {error.reason}\")\nelse:                                          # runs only when the download worked\n    size = os.path.getsize(FILENAME)\n    print(f\"Saved {FILENAME} ({size:,} bytes)\")\n\n# Sample runs:\n# Saved python-logo.png (15,770 bytes)\n# The server refused: 404 Not Found          <- with a wrong address\n",
+  "bugLine": 13
+}

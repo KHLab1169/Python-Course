@@ -1,0 +1,6 @@
+{
+  "mutants": [
+    "def flatten(nested):\n    result = []\n    for item in nested:\n        if isinstance(item, list):\n            result.extend(flatten(item))\n        else:\n            result.append(item)\n    return result\n\n\nprint(flatten([1, [2, [3, 4]], 5]))\n",
+    "def flatten(nested):\n    for item in nested:\n        if isinstance(item, list):\n            for sub in item:\n                yield sub\n        else:\n            yield item\n\n\nprint(list(flatten([1, [2, [3, 4]], 5])))\n"
+  ]
+}
