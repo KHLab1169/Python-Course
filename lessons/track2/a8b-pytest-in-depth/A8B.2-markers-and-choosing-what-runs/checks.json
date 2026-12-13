@@ -1,0 +1,14 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "Why did the run fail, even though both tests did what their code says?",
+    "options": [
+      "pytest can't run two xfail tests in one file.",
+      "The median bug is fixed, so its strict xfail passed unexpectedly, and a strict XPASS fails the run.",
+      "raises=ZeroDivisionError doesn't match the error.",
+      "The -rxX option turns every xfail into a failure."
+    ],
+    "answer": 1,
+    "explain": "A strict xfail must fail. When it passes, the mark is stale: remove it so the test guards the fix."
+  }
+}

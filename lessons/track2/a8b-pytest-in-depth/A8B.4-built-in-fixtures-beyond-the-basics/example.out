@@ -1,0 +1,9 @@
+============================= test session starts ==============================
+collecting ... collected 3 items
+
+test_totals.py::test_no_arguments PASSED                                 [ 33%]
+test_totals.py::test_missing_file PASSED                                 [ 66%]
+test_totals.py::test_sum_and_a_blank_line PASSED                         [100%]
+
+============================== 3 passed ===============================
+exit code: 0
