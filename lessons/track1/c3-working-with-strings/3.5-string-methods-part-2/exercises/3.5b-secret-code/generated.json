@@ -1,0 +1,4 @@
+{
+  "bug": "encode = str.maketrans(\"aeio\", \"4310\")\ndecode = str.maketrans(\"aeio\", \"4310\")\nmessage = \"hello python learner\"\nsecret = message.translate(encode)\nprint(\"Encoded:\", secret)\nprint(\"Decoded:\", secret.translate(decode))\n",
+  "bugLine": 1
+}
