@@ -1,0 +1,5 @@
+print(f"{'Item':<12}{'Price':>8}")
+print("-" * 20)
+print(f"{'Bread':<12}{2.5:>8}")
+print(f"{'Cheese':<12}{11.99:>8}")
+print(f"{'Tea':<12}{4:>8}")
