@@ -1,0 +1,6 @@
+{
+  "mutants": [
+    "class Book:\n    def __init__(self, title, author, year=None):\n        self.title = title\n        self.author = author\n        self.year = year\n\n\nbooks = [Book(\"Dune\", \"Frank Herbert\", 1965), Book(\"Untitled notes\", \"Me\")]\nprint(books)\n",
+    "class Book:\n    def __init__(self, title, author, year=None):\n        self.title = title\n        self.author = author\n        self.year = year\n\n    def __repr__(self):\n        return f\"Book({self.title!r}, {self.author!r})\"\n\n\nbooks = [Book(\"Dune\", \"Frank Herbert\", 1965), Book(\"Untitled notes\", \"Me\")]\nprint(books)\n"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "mutants": [
+    "def add_one(number):\n    number = number + 1\n    print('inside add_one:', number)\n\n\ndef add_to_list(items):\n    items = items + ['surprise']\n    print('inside add_to_list:', items)\n\n\nx = 10\nadd_one(x)\nprint('outside, x is still', x)\nstuff = ['a', 'b']\nadd_to_list(stuff)\nprint('outside, stuff is now', stuff)\n",
+    "x = 10\nstuff = ['a', 'b']\n\n\ndef add_one():\n    global x\n    x = x + 1\n\n\ndef add_to_list():\n    stuff.append('surprise')\n\n\nadd_one()\nadd_to_list()\nprint('outside:', x, stuff)\n"
+  ]
+}

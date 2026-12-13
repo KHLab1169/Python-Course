@@ -1,4 +1,8 @@
 {
   "bug": "class Member:\n    count = 0                     # class attribute: shared by every Member\n\n    def __init__(self, name):\n        self.name = name          # instance attribute: one per member\n        Member.count += 2         # change the class's value, not this member's\n\n\nfor name in [\"Ana\", \"Ben\", \"Cy\"]:\n    Member(name)\n\nprint(Member.count)               # 3\n",
-  "bugLine": 6
+  "bugLine": 6,
+  "mutants": [
+    "class Member:\n    count = 0\n\n    def __init__(self, name):\n        self.name = name\n        self.count += 1\n\n\nfor name in [\"Ana\", \"Ben\", \"Cy\"]:\n    Member(name)\nprint(Member.count)\n",
+    "class Member:\n    count = 0\n\n    def __init__(self, name):\n        self.name = name\n        count = Member.count + 1\n\n\nfor name in [\"Ana\", \"Ben\", \"Cy\"]:\n    Member(name)\nprint(Member.count)\n"
+  ]
 }

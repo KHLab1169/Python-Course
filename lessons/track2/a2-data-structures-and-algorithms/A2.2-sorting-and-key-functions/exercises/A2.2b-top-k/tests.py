@@ -15,7 +15,7 @@ def test_three_longest_words():
 
 @case('Punctuation is not part of a word')
 def test_punctuation_is_not_part_of_a_word():
-    r = longest_heap('Hi there, wonderful world!', 1)
+    r = longest_heap('Hi there, world. How wonderful!', 1)
     assert list(r) == ['wonderful'], 'Strip punctuation: the longest word is wonderful'
 
 

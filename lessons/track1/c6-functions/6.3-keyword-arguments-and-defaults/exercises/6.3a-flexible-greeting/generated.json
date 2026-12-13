@@ -1,0 +1,6 @@
+{
+  "mutants": [
+    "def hello(name, greeting, punctuation):\n    return f'{greeting}, {name}{punctuation}'\n\n\nprint(hello('Ana', 'Hello', '!'))\nprint(hello('Ben', 'Good morning', '!'))\nprint(hello('Cleo', 'Hello', '?'))\nprint(hello(punctuation='!!!', greeting='Hey', name='Dev'))\n",
+    "def hello(name, greeting='Hello', punctuation='!'):\n    return f'{greeting}, {name}!'\n\n\nprint(hello('Ana'))\nprint(hello('Ben', 'Good morning'))\nprint(hello('Cleo', punctuation='?'))\nprint(hello(punctuation='!!!', greeting='Hey', name='Dev'))\n"
+  ]
+}

@@ -1,4 +1,4 @@
 {
-  "bug": "squares = [n * n for n in range(1, 11)]\nprint(squares)\n\n# The if at the end keeps only the values that pass the test\neven_squares = [n * n for n in range(1, 11) if n * n % 2 != 0]\nprint(even_squares)\n",
-  "bugLine": 5
+  "bug": "squares = [n * n for n in range(1, 11)]\nprint(squares)\neven_squares = [n for n in range(1, 11) if n % 2 == 0]\nprint(even_squares)\n",
+  "bugLine": 3
 }

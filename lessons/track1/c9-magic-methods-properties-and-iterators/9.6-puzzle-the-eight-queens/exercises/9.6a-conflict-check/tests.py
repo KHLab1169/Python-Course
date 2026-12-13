@@ -16,6 +16,7 @@ def test_same_column():
 def test_diagonal():
     assert conflict((0,), 1) is True, 'conflict((0,), 1) should be True: diagonal to the queen above'
     assert conflict((1, 3, 0), 3) is True, 'conflict((1, 3, 0), 3) should be True'
+    assert conflict((1,), 0) is True, 'conflict((1,), 0) should be True: a queen down and to the left is on a diagonal too (use abs())'
 
 
 @case('Safe squares')

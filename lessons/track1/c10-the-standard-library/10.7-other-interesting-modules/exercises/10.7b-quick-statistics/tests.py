@@ -21,10 +21,16 @@ def test_median_and_mode():
     import statistics
     s = ns.get('scores', [72, 85, 90, 85, 64, 85, 90, 78])
     import re
-    nums = [float(x) for x in re.findall(r'-?\d+(?:\.\d+)?', out.replace(',', ''))]
+    # Leave out the "most common score" line: with these scores it also prints 85, the median and
+    # the mode, so on its own it would look like both had been printed.
+    shown = '\n'.join(l for l in out.splitlines() if 'common' not in l.lower())
+    nums = [float(x) for x in re.findall(r'-?\d+(?:\.\d+)?', shown.replace(',', ''))]
     md = statistics.median(s)
     mo = statistics.mode(s)
-    assert sum(1 for n in nums if abs(n - md) < 0.01) + sum(1 for n in nums if abs(n - mo) < 0.01) >= 2, 'Print the median and the mode'
+    found_md = sum(1 for n in nums if abs(n - md) < 0.01)
+    found_mo = sum(1 for n in nums if abs(n - mo) < 0.01)
+    enough = found_md >= 2 if md == mo else (found_md >= 1 and found_mo >= 1)
+    assert enough, 'Print the median and the mode (statistics.median and statistics.mode), each on its own line'
 
 
 @case('Uses Counter')
