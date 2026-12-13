@@ -1,0 +1,6 @@
+{
+  "mutants": [
+    "class Rectangle:\n    def __init__(self, width=0, height=0):\n        self.width = width\n        self.height = height\n\n    def size(self):\n        return self.width, self.height\n\n\nr = Rectangle(2, 3)\nprint(r.size())\n",
+    "class Rectangle:\n    def __init__(self, width=0, height=0):\n        self.width = width\n        self.height = height\n\n    @property\n    def size(self):\n        return self.width, self.height\n\n\nr = Rectangle(2, 3)\nprint(r.size)\n"
+  ]
+}
