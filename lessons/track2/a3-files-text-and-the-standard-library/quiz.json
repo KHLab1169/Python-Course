@@ -134,8 +134,8 @@
     "type": "single",
     "pool": "exam",
     "prompt": "What does this code print?",
-    "code": "import re\nprint(re.sub(r\"(\\w+)@(\\w+)\", r\"\\2 at \\1\", \"kev@home\"))",
-    "options": ["home at kev", "kev at home", "\\2 at \\1", "kev@home"],
+    "code": "import re\nprint(re.sub(r\"(\\w+)@(\\w+)\", r\"\\2 at \\1\", \"noor@home\"))",
+    "options": ["home at noor", "noor at home", "\\2 at \\1", "noor@home"],
     "answer": [0],
     "explain": "\\1 and \\2 in the replacement refer to the captured groups."
   }

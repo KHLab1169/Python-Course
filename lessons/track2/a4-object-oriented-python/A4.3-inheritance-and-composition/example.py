@@ -23,7 +23,7 @@ class SMSNotifier(Notifier):
         return super().format(message[:20])
 
 
-for n in [EmailNotifier("kev@example.com", "Build"), SMSNotifier("+15145550199")]:
+for n in [EmailNotifier("noor@example.com", "Build"), SMSNotifier("+15145550199")]:
     print(n.send("The nightly build passed all 412 tests"))
 print([cls.__name__ for cls in EmailNotifier.__mro__])
 print(isinstance(SMSNotifier("x"), Notifier))

@@ -12,6 +12,6 @@ def test_greets_sam():
     assert 'Sam' in out and 'hello' in out.lower(), 'Typing Sam should print a greeting that includes Sam'
 
 
-@case('Greets Kev', stdin='Kev\n')
-def test_greets_kev():
-    assert 'Kev' in out, 'The greeting should use whatever name is typed'
+@case('Greets Noor', stdin='Noor\n')
+def test_greets_noor():
+    assert 'Noor' in out, 'The greeting should use whatever name is typed'

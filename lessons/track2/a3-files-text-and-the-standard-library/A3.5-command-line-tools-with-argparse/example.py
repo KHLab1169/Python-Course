@@ -6,7 +6,7 @@ parser.add_argument("-g", "--greeting", default="Hello", help="word to use")
 parser.add_argument("--shout", action="store_true", help="use capitals")
 parser.add_argument("--times", type=int, choices=[1, 2, 3], default=1)
 
-args = parser.parse_args(["Ana", "Kev", "--shout", "-g", "Bonjour"])
+args = parser.parse_args(["Ana", "Noor", "--shout", "-g", "Bonjour"])
 print(args)
 for name in args.names:
     line = f"{args.greeting}, {name}!"

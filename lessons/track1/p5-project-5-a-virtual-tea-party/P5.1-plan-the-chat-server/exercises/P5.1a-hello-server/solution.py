@@ -30,7 +30,7 @@ async def main():
 if __name__ == "__main__":
     if "--demo" in sys.argv:
         import chat_demo
-        asyncio.run(chat_demo.run(start, [("Kev", "Kev")]))
+        asyncio.run(chat_demo.run(start, [("Noor", "Noor")]))
     else:
         asyncio.run(main())
 

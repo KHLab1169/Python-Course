@@ -13,7 +13,7 @@ def test_loan_limit_of_3():
     lib = Library()
     for i in range(4):
         lib.add_book(Book(f'b{i}', f'T{i}', 'A'))
-    lib.add_member(Member('m1', 'Kev'))
+    lib.add_member(Member('m1', 'Noor'))
     d = date(2026, 10, 1)
     for i in range(3):
         lib.checkout(f'b{i}', 'm1', d)
@@ -30,7 +30,7 @@ def test_fine_of_25_cents_per_late_day():
     from datetime import date, timedelta
     lib = Library()
     lib.add_book(Book('b1', 'T', 'A'))
-    lib.add_member(Member('m1', 'Kev'))
+    lib.add_member(Member('m1', 'Noor'))
     d = date(2026, 10, 1)
     lib.checkout('b1', 'm1', d)
     fine = lib.return_book('b1', d + timedelta(days=18))
@@ -42,7 +42,7 @@ def test_returning_on_time_costs_nothing():
     from datetime import date, timedelta
     lib = Library()
     lib.add_book(Book('b1', 'T', 'A'))
-    lib.add_member(Member('m1', 'Kev'))
+    lib.add_member(Member('m1', 'Noor'))
     d = date(2026, 10, 1)
     lib.checkout('b1', 'm1', d)
     assert lib.return_book('b1', d + timedelta(days=3)) == 0, 'An early return should have no fine'
@@ -53,7 +53,7 @@ def test_overdue_books_block_new_loans():
     from datetime import date, timedelta
     lib = Library()
     lib.add_book(Book('b1', 'T', 'A')); lib.add_book(Book('b2', 'U', 'A'))
-    lib.add_member(Member('m1', 'Kev'))
+    lib.add_member(Member('m1', 'Noor'))
     d = date(2026, 10, 1)
     lib.checkout('b1', 'm1', d)
     try:

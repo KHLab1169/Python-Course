@@ -85,7 +85,7 @@ if __name__ == "__main__":
     lib = Library()
     for i, title in enumerate(["Dune", "Emma", "Ulysses", "Beloved"], start=1):
         lib.add_book(Book(f"isbn-{i}", title, "Various"))
-    lib.add_member(Member("m1", "Kev"))
+    lib.add_member(Member("m1", "Noor"))
     start = date(2026, 10, 1)
     for i in range(1, 4):
         lib.checkout(f"isbn-{i}", "m1", start)

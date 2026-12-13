@@ -15,12 +15,12 @@
       "q": "Before you open the output: what does this line print?",
       "code": "print(f.seats[\"1A\"])",
       "options": [
-        "Seat(number='1A', taken_by='Kev')",
-        "\"Seat(number='1A', taken_by='Kev')\"",
-        "Seat(number='2A', taken_by='Kev')"
+        "Seat(number='1A', taken_by='Noor')",
+        "\"Seat(number='1A', taken_by='Noor')\"",
+        "Seat(number='2A', taken_by='Noor')"
       ],
       "answer": 0,
-      "explain": "It prints Seat(number='1A', taken_by='Kev'). Open the output above to see it with the rest of the program."
+      "explain": "It prints Seat(number='1A', taken_by='Noor'). Open the output above to see it with the rest of the program."
     }
   ],
   "example-1": {

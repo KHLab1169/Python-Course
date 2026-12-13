@@ -5,9 +5,13 @@
       "line": 23,
       "q": "Before you open the output: what does this line print?",
       "code": "print(u.email, u.handle)",
-      "options": ["ValueError: not an email address: 'nope'", "'kev@example.com kev'", "kev@example.com kev"],
+      "options": [
+        "ValueError: not an email address: 'nope'",
+        "'noor@example.com noor'",
+        "noor@example.com noor"
+      ],
       "answer": 2,
-      "explain": "It prints kev@example.com kev. Open the output above to see it with the rest of the program."
+      "explain": "It prints noor@example.com noor. Open the output above to see it with the rest of the program."
     }
   ],
   "example-1": {

@@ -14,7 +14,7 @@
     "type": "single",
     "pool": "quiz",
     "prompt": "What does this print?",
-    "code": "import json\ndata = json.loads('{\"name\": \"Kev\", \"tags\": [\"qa\", \"python\"], \"active\": true}')\nprint(data[\"tags\"][1], data[\"active\"])",
+    "code": "import json\ndata = json.loads('{\"name\": \"Noor\", \"tags\": [\"qa\", \"python\"], \"active\": true}')\nprint(data[\"tags\"][1], data[\"active\"])",
     "options": ["python true", "python True", "qa True", "['qa', 'python'] True"],
     "answer": [1],
     "explain": "json.loads turns JSON text into Python objects: arrays become lists and true becomes True."

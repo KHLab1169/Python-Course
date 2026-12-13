@@ -119,6 +119,6 @@ def test_report_on_sample_logs(capsys) -> None:
 
 def test_clean_log_exits_zero(tmp_path: Path, capsys) -> None:
     log = tmp_path / "auth.log"
-    log.write_text("Nov  3 21:20:11 web1 sshd[2301]: Accepted publickey for kev from 192.0.2.10 port 50022 ssh2\n")
+    log.write_text("Nov  3 21:20:11 web1 sshd[2301]: Accepted publickey for noor from 192.0.2.10 port 50022 ssh2\n")
     assert main(["report", str(log)]) == 0
     assert "No suspicious activity found." in capsys.readouterr().out

@@ -16,7 +16,7 @@ def test_balance_is_stored_as_balance():
             except TypeError:
                 pass
         raise AssertionError('Could not create a ' + cls.__name__ + ' with any of these arguments: ' + ', '.join(map(repr, options)))
-    a = make(Account, ('Kev', 100), (100,), ('Kev',), ())
+    a = make(Account, ('Noor', 100), (100,), ('Noor',), ())
     assert hasattr(a, '_balance'), 'Store the balance in self._balance'
 
 
@@ -29,7 +29,7 @@ def test_get_balance_returns_it():
             except TypeError:
                 pass
         raise AssertionError('Could not create a ' + cls.__name__ + ' with any of these arguments: ' + ', '.join(map(repr, options)))
-    a = make(Account, ('Kev', 100), (100,), ('Kev',), ())
+    a = make(Account, ('Noor', 100), (100,), ('Noor',), ())
     assert a.get_balance() == a._balance, 'get_balance() should return self._balance'
     if hasattr(a, 'deposit'):
         capture(a.deposit, 25)

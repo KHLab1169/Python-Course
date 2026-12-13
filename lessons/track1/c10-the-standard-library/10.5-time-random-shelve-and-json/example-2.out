@@ -2,7 +2,7 @@ rolls: [6, 1, 1, 6, 3, 2, 2, 2, 6, 1]
 shuffled: ['J', 'K', 'Q', 'A', '10'] | pick: J
 True 27
 {
-  "name": "Kev",
+  "name": "Noor",
   "lessons_done": 27,
   "streak": [
     1,

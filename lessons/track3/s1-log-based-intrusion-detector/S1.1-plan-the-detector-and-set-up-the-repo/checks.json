@@ -5,7 +5,7 @@
     "options": [
       "`Nov 20 09:14:02  failed       user=admin  ip=203.0.113.9`",
       "`Nov 20 09:21:00  (ignored)`",
-      "`Nov 20 09:20:44  accepted     user=kev    ip=198.51.100.4`"
+      "`Nov 20 09:20:44  accepted     user=noor    ip=198.51.100.4`"
     ],
     "answer": 1,
     "explain": "Lines that match no pattern are explicitly ignored rather than causing errors."

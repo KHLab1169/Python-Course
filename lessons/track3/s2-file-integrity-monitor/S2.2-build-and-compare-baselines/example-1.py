@@ -5,7 +5,7 @@ import tempfile
 from pathlib import Path
 
 root = Path(tempfile.mkdtemp())
-for name, text in {"sshd_config": "PermitRootLogin no\n", "sudoers": "kev ALL=(ALL) ALL\n", "motd": "Welcome\n"}.items():
+for name, text in {"sshd_config": "PermitRootLogin no\n", "sudoers": "noor ALL=(ALL) ALL\n", "motd": "Welcome\n"}.items():
     (root / name).write_text(text)
 
 def scan(folder):

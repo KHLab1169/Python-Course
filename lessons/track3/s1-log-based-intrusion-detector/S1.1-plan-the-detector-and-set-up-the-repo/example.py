@@ -9,7 +9,7 @@ FAILED = re.compile(
 lines = [
     "Nov  3 21:14:01 web1 sshd[2101]: Failed password for invalid user admin from 203.0.113.7 port 51522 ssh2",
     "Nov  3 21:14:07 web1 sshd[2104]: Failed password for root from 203.0.113.7 port 51544 ssh2",
-    "Nov  3 21:20:11 web1 sshd[2301]: Accepted publickey for kev from 192.0.2.10 port 50022 ssh2",
+    "Nov  3 21:20:11 web1 sshd[2301]: Accepted publickey for noor from 192.0.2.10 port 50022 ssh2",
 ]
 
 for line in lines:

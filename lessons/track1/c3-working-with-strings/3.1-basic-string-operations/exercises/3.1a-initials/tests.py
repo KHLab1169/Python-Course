@@ -12,6 +12,6 @@ def test_ada_lovelace_gives_a_l():
     assert 'A.L.' in out, 'For ada lovelace, print A.L.'
 
 
-@case('Kevon Romain gives K.R.', stdin='Kevon\nRomain\n')
-def test_kevon_romain_gives_k_r():
-    assert 'K.R.' in out, 'For Kevon Romain, print K.R.'
+@case('Grace Hopper gives G.H.', stdin='Grace\nHopper\n')
+def test_grace_hopper_gives_g_h():
+    assert 'G.H.' in out, 'For Grace Hopper, print G.H.'

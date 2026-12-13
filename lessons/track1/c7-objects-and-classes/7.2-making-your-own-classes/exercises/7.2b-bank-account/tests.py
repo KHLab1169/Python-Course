@@ -16,7 +16,7 @@ def test_deposit_and_withdraw_change_the_balance():
             except TypeError:
                 pass
         raise AssertionError('Could not create a ' + cls.__name__ + ' with any of these arguments: ' + ', '.join(map(repr, options)))
-    a = make(Account, ('Kev', 100), (100,), ('Kev',), ())
+    a = make(Account, ('Noor', 100), (100,), ('Noor',), ())
     start = a.balance
     capture(a.deposit, 50)
     assert a.balance == start + 50, 'deposit(50) should add 50 to balance'
@@ -33,7 +33,7 @@ def test_refuses_a_withdrawal_that_is_too_big():
             except TypeError:
                 pass
         raise AssertionError('Could not create a ' + cls.__name__ + ' with any of these arguments: ' + ', '.join(map(repr, options)))
-    a = make(Account, ('Kev', 100), (100,), ('Kev',), ())
+    a = make(Account, ('Noor', 100), (100,), ('Noor',), ())
     capture(a.deposit, 10)
     before = a.balance
     try:

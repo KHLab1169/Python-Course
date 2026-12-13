@@ -7,7 +7,7 @@ minutes = 3
 sound = no
 
 [window]
-title = Kev's Tea Timer
+title = Noor's Tea Timer
 """)
 
 config = configparser.ConfigParser()

@@ -98,7 +98,7 @@ if __name__ == "__main__":
     lib = Library()
     lib.add_book(Book("isbn-1", "Dune", "Frank Herbert"))
     lib.add_book(Book("isbn-2", "Emma", "Jane Austen"))
-    lib.add_member(Member("m1", "Kev"))
+    lib.add_member(Member("m1", "Noor"))
     lib.checkout("isbn-1", "m1", date(2026, 10, 1))
     lib.loans[0].returned = date(2026, 10, 9)
     lib.checkout("isbn-2", "m1", date(2026, 10, 12))

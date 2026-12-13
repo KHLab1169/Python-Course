@@ -69,7 +69,7 @@ port = 8080
 debug = false
 
 # --- sample_protected/etc/users.conf ---
-kev = admin
+noor = admin
 guest = read-only
 
 # --- sample_protected/www/index.html ---

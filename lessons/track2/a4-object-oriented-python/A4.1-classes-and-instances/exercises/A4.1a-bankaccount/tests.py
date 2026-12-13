@@ -9,7 +9,7 @@ from tools.lessons import case
 
 @case('deposit and withdraw update the balance')
 def test_deposit_and_withdraw_update_the_balance():
-    a = BankAccount('Kev', 100)
+    a = BankAccount('Noor', 100)
     a.deposit(50)
     a.withdraw(30)
     assert a.balance() == 120, f'Expected 120 after +50 and -30, got {a.balance()}'
@@ -17,7 +17,7 @@ def test_deposit_and_withdraw_update_the_balance():
 
 @case('overdrawing raises InsufficientFunds')
 def test_overdrawing_raises_insufficientfunds():
-    a = BankAccount('Kev', 10)
+    a = BankAccount('Noor', 10)
     try:
         a.withdraw(50)
     except InsufficientFunds:

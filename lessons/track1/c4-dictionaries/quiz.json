@@ -54,8 +54,8 @@
     "type": "single",
     "pool": "quiz",
     "prompt": "What does this print?",
-    "code": "d = {\"name\": \"Kev\", \"city\": \"Montreal\"}\nprint(\"{name} lives in {city}\".format_map(d))",
-    "options": ["Kev lives in Montreal", "An error", "{name} lives in {city}", "name lives in city"],
+    "code": "d = {\"name\": \"Noor\", \"city\": \"Lisbon\"}\nprint(\"{name} lives in {city}\".format_map(d))",
+    "options": ["Noor lives in Lisbon", "An error", "{name} lives in {city}", "name lives in city"],
     "answer": [0],
     "explain": "format_map fills each {placeholder} with the matching key from the dictionary."
   },

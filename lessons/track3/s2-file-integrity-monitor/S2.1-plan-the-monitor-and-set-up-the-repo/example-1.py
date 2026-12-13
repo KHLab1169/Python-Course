@@ -11,7 +11,7 @@ recursive = true
 exclude = ["*.bak", "moduli"]
 
 [[watch]]
-path = "/home/kev/.ssh/authorized_keys"
+path = "/home/noor/.ssh/authorized_keys"
 
 [[watch]]
 path = "/srv/app"
