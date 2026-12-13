@@ -10,8 +10,11 @@ from tools.lessons import case
 @case('Shallow copy shares the list')
 def test_shallow_copy_shares_the_list():
     ds = [v for k, v in ns.items() if not k.startswith('__') and isinstance(v, dict) and any(isinstance(x, list) for x in v.values())]
-    ids = [id(x) for d in ds for x in d.values() if isinstance(x, list)]
-    assert len(ds) >= 2 and len(ids) != len(set(ids)), 'Make a shallow copy with .copy(): both dictionaries should share the same list'
+    # Two different dictionaries that hold the very same list. "shallow = original" doesn't count:
+    # that is one dictionary with two names, not a copy.
+    shared = [(x, y) for i, x in enumerate(ds) for y in ds[i + 1:]
+              if x is not y and any(a is b for a in x.values() if isinstance(a, list) for b in y.values())]
+    assert shared, 'Make a shallow copy with .copy(): a new dictionary that shares the same list (shallow = original only gives the same dictionary a second name)'
 
 
 @case('Deep copy is independent')

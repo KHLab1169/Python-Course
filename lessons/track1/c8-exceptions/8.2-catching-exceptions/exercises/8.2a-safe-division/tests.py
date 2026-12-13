@@ -19,7 +19,11 @@ def test_dividing_by_zero():
 
 @case('Text that is not a number', stdin='ten\n4\n')
 def test_text_that_is_not_a_number():
-    z = rerun('10\n0\n')
-    mine = [l for l in out.splitlines() if l.strip()][-1:]
+    # WRAP ends each input() prompt with a line break, so the last line is the message itself,
+    # not "Second number: <message>": otherwise the two prompts alone would make the lines differ.
+    WRAP = 'import builtins as _bi\n_real_input = _bi.input\ndef input(prompt=\'\'):\n    return _real_input(str(prompt) + \'\\n\' if prompt else \'\')\n'
+    z = rerun('10\n0\n', source=WRAP + code)
+    t = rerun('ten\n4\n', source=WRAP + code)
+    mine = [l for l in t.splitlines() if l.strip()][-1:]
     zero = [l for l in z.splitlines() if l.strip()][-1:]
     assert mine and mine != zero, 'Typing text should show a different message from dividing by zero'
