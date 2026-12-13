@@ -1,0 +1,4 @@
+{
+  "bug": "print(5, 4, 3, 2, 1, sep=' ... ')\nprint('Liftoff!')\n",
+  "bugLine": 1
+}

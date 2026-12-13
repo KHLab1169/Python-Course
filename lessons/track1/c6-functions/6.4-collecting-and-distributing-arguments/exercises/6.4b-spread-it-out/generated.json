@@ -1,0 +1,4 @@
+{
+  "bug": "words = ['red', 'green', 'blue']\nsettings = {'sep': ' | ', 'end': ' <-- done\\n'}\nprint(words, **settings)\n",
+  "bugLine": 3
+}

@@ -1,0 +1,4 @@
+{
+  "bug": "sentence = 'Python makes simple things simple'\nlengths = {len(word): word for word in sentence.split()}\nprint(lengths)\n",
+  "bugLine": 2
+}
