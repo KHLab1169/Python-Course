@@ -1,0 +1,12 @@
+F.                                                                       [100%]
+=================================== FAILURES ===================================
+E   AssertionError: report still calls the real clock
+    assert 'Good morning' == 'Good afternoon'
+      
+      - Good afternoon
+      + Good morning
+test_report.py:12: AssertionError: report still calls the real clock
+=========================== short test summary info ============================
+FAILED test_report.py::test_patch_where_defined - AssertionError: report stil...
+1 failed, 1 passed
+exit code: 1

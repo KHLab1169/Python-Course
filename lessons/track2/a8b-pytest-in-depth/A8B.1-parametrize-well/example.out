@@ -1,0 +1,10 @@
+============================= test session starts ==============================
+collecting ... collected 4 items
+
+test_price.py::test_total[empty basket] PASSED                           [ 25%]
+test_price.py::test_total[one item] PASSED                               [ 50%]
+test_price.py::test_total[ten percent off] PASSED                        [ 75%]
+test_price.py::test_total[discount over 100%] XFAIL (discounts are n...) [100%]
+
+========================= 3 passed, 1 xfailed =========================
+exit code: 0

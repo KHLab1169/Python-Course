@@ -1,0 +1,11 @@
+shopping = []
+shopping.append("milk")
+shopping.append("bread")
+shopping.append("eggs")
+shopping.insert(0, "coffee")
+print("List:", shopping)
+shopping.remove("bread")
+last = shopping.pop()
+print("Popped:", last)
+shopping = shopping.sort()
+print("Sorted:", shopping)
