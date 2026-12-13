@@ -1,0 +1,4 @@
+{
+  "bug": "def square(x):\n    \"\"\"Return x multiplied by itself.\n\n    >>> square(2)\n    4\n    >>> square(3)\n    9\n    >>> square(-4)\n    16\n    >>> square(1.5)\n    2.25\n    \"\"\"\n    return x * 2\n\n\nif __name__ == \"__main__\":\n    import doctest\n    result = doctest.testmod()          # prints a report only when something fails\n    if result.failed == 0:\n        print(f\"All {result.attempted} examples passed.\")\n\n\n# Step 1: the first version was wrong on purpose:  return x * 2\n# square(2) passed by luck (2 * 2 == 2 + 2), but running python square.py showed:\n# File \"square.py\", line 6, in __main__.square\n# Failed example:\n#     square(3)\n# Expected:\n#     9\n# Got:\n#     6\n# ...\n# ***Test Failed*** 3 failures.\n#\n# Step 2: fixing it to  return x * x  gives:\n# All 4 examples passed.\n",
+  "bugLine": 13
+}
