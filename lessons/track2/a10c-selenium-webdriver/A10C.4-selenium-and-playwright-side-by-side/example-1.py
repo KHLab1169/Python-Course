@@ -4,6 +4,7 @@ import logging
 import threading
 
 from flask import Flask, request
+from markupsafe import escape
 from selenium import webdriver
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.by import By
@@ -29,7 +30,7 @@ def home():
     rows = ""
     if request.method == "POST":
         f = request.form
-        rows = f"<tr><td>{f['day']}</td><td>{f['start']}</td><td>{f['end']}</td></tr>"
+        rows = f"<tr><td>{escape(f['day'])}</td><td>{escape(f['start'])}</td><td>{escape(f['end'])}</td></tr>"  # escape what the form sent
     return FORM.replace("{rows}", rows)
 
 
