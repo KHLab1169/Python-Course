@@ -1,0 +1,14 @@
+{
+  "example-1": {
+    "kind": "concept",
+    "q": "report.py says `from clock import now`. Which patch changes the time greeting() sees?",
+    "options": [
+      "`monkeypatch.setattr(clock, \"now\", fake)`",
+      "`monkeypatch.setattr(report, \"now\", fake)`",
+      "Either one: they are the same function.",
+      "Neither: imported functions can't be patched."
+    ],
+    "answer": 1,
+    "explain": "The import gave report its own name now. Patch the name in the module that uses it."
+  }
+}

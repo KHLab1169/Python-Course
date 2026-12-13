@@ -1,0 +1,13 @@
+--- pytest -q -m "not slow and not network"
+..                                                                       [100%]
+2 passed, 2 deselected
+exit code: 0
+--- pytest -q test_typo.py
+==================================== ERRORS ====================================
+________________________ ERROR collecting test_typo.py _________________________
+'slwo' not found in `markers` configuration option
+=========================== short test summary info ============================
+ERROR test_typo.py - Failed: 'slwo' not found in `markers` configuration option
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error
+exit code: 2
