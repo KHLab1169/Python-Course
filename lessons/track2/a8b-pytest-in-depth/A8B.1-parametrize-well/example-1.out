@@ -1,0 +1,14 @@
+============================= test session starts ==============================
+collecting ... collected 8 items
+
+test_stores.py::test_put_then_get[memory] PASSED                         [ 12%]
+test_stores.py::test_put_then_get[file] PASSED                           [ 25%]
+test_stores.py::test_missing_key_is_none[memory] PASSED                  [ 37%]
+test_stores.py::test_missing_key_is_none[file] PASSED                    [ 50%]
+test_stores.py::test_label[red-small] PASSED                             [ 62%]
+test_stores.py::test_label[red-large] PASSED                             [ 75%]
+test_stores.py::test_label[blue-small] PASSED                            [ 87%]
+test_stores.py::test_label[blue-large] PASSED                            [100%]
+
+============================== 8 passed ===============================
+exit code: 0

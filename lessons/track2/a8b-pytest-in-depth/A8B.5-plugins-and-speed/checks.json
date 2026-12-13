@@ -1,0 +1,17 @@
+{
+  "example": [
+    {
+      "kind": "concept",
+      "q": "Why did test_recall fail only when run with -n 2?",
+      "code": "remembered = None\n\ndef test_remember():\n    global remembered\n    remembered = \"tea\"\n\ndef test_recall():\n    assert remembered == \"tea\"",
+      "options": [
+        "pytest-xdist runs tests in reverse alphabetical order.",
+        "Each worker is a separate process, so the variable test_remember set didn't exist where test_recall ran.",
+        "Global variables are not allowed in test files.",
+        "-n 2 runs every test twice."
+      ],
+      "answer": 1,
+      "explain": "Parallel workers share no memory. A test must get what it needs itself, through fixtures, not from another test."
+    }
+  ]
+}
