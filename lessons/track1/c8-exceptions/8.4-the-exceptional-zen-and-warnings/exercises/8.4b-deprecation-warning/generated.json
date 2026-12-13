@@ -1,0 +1,6 @@
+{
+  "mutants": [
+    "import warnings\n\n\ndef new_function(x):\n    return x * 2\n\n\ndef old_function(x):\n    warnings.warn(\"old_function is deprecated; use new_function instead\")\n    return new_function(x)\n\n\nprint(old_function(21))\nwarnings.simplefilter(\"error\", DeprecationWarning)\n",
+    "import warnings\n\n\ndef new_function(x):\n    return x * 2\n\n\ndef old_function(x):\n    warnings.warn(\"old_function is deprecated; use new_function instead\", DeprecationWarning, stacklevel=2)\n    return new_function(x)\n\n\nprint(old_function(21))\n"
+  ]
+}

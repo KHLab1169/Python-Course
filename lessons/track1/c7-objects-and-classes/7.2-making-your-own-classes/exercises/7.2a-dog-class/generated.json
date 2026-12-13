@@ -1,0 +1,6 @@
+{
+  "mutants": [
+    "class Dog:\n    def __init__(self, name):\n        self.name = name\n\n    def speak(self):\n        return \"The dog says woof!\"\n\n\nrex = Dog(\"Rex\")\nfido = Dog(\"Fido\")\nprint(rex.speak())\nprint(fido.speak())\n",
+    "class Dog:\n    def __init__(self, name):\n        self.name = name\n\n    def speak():\n        return \"woof!\"\n\n\nrex = Dog(\"Rex\")\nfido = Dog(\"Fido\")\nprint(rex.name, fido.name)\n"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "bug": "def show_ratio(a, b):\n    try:\n        print(a / b)\n        print(\"done\")\n    except ZeroDivisionError:\n        print(\"Cannot divide by zero\")\n\n\nshow_ratio(6, 3)\nshow_ratio(1, 0)\n",
+  "bugLine": 4,
+  "mutants": [
+    "def show_ratio(a, b):\n    try:\n        print(a / b)\n        print(\"done\")\n    except ZeroDivisionError:\n        print(\"Cannot divide by zero\")\n\n\nshow_ratio(6, 3)\nshow_ratio(1, 0)\n",
+    "def show_ratio(a, b):\n    try:\n        print(a / b)\n    finally:\n        print(\"done\")\n\n\nshow_ratio(6, 3)\n"
+  ]
+}
