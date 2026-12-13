@@ -1,0 +1,7 @@
+source = open("poem.txt")
+text = source.read()
+source.close()
+target = open("poem_copy.txt", "w")
+target.write(text)
+target.close()
+print("Copied poem.txt")
