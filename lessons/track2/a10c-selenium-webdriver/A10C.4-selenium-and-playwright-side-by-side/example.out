@@ -1,0 +1,9 @@
+============================= test session starts ==============================
+collecting ... collected 4 items
+
+test_browsers.py::test_title[chrome] PASSED                              [ 25%]
+test_browsers.py::test_title[firefox] PASSED                             [ 50%]
+test_browsers.py::test_signing[chrome] PASSED                            [ 75%]
+test_browsers.py::test_signing[firefox] PASSED                           [100%]
+
+============================== 4 passed ===============================

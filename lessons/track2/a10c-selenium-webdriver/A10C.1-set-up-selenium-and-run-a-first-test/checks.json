@@ -1,0 +1,17 @@
+{
+  "example": [
+    {
+      "kind": "concept",
+      "q": "Why does the driver fixture call quit() after yield instead of at the end of each test?",
+      "code": "browser = webdriver.Chrome(options=options)\nyield browser\nbrowser.quit()",
+      "options": [
+        "quit() only works inside fixtures.",
+        "Code after yield runs even when the test fails, so the browser is always closed.",
+        "It makes the test run faster.",
+        "Selenium requires every browser to be closed in reverse order."
+      ],
+      "answer": 1,
+      "explain": "A failing assertion ends the test early; a quit() at the end of the test would never run and the browser would be left open."
+    }
+  ]
+}

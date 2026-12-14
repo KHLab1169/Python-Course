@@ -1,0 +1,18 @@
+{
+  "id": "a10c",
+  "n": "A10C",
+  "title": "Browser testing with Selenium",
+  "goal": "Read, write and extend Selenium WebDriver tests, the tool behind a great many existing browser test suites: locators, explicit waits, page objects, screenshots on failure, and how it compares with Playwright. These lessons run on your own computer, because the in-app editor cannot start a browser.",
+  "resources": [
+    ["Selenium documentation", "https://www.selenium.dev/documentation/"],
+    ["Selenium Manager", "https://www.selenium.dev/documentation/selenium_manager/"],
+    ["Locator strategies", "https://www.selenium.dev/documentation/webdriver/elements/locators/"],
+    ["Waiting strategies", "https://www.selenium.dev/documentation/webdriver/waits/"],
+    [
+      "Page object models",
+      "https://www.selenium.dev/documentation/test_practices/encouraged/page_object_models/"
+    ],
+    ["W3C WebDriver", "https://www.w3.org/TR/webdriver2/"]
+  ],
+  "lessons": ["A10C.1", "A10C.2", "A10C.3", "A10C.4", "A10C.P"]
+}
