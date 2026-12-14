@@ -1,0 +1,54 @@
+# .pre-commit-config.yaml
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff-check
+        args: [--select, "E,F,S"] # S: problems 2, 3, 5, 7 (S301, S608, S201, S105)
+  - repo: https://github.com/PyCQA/bandit
+    rev: 1.9.4
+    hooks:
+      - id: bandit
+        args: [-ll, -ii] # 2, 3, 5 at medium+; a full report (no -ll) also shows 6 (B311) and 7 (B105)
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.5.0
+    hooks:
+      - id: detect-secrets
+        args: [--baseline, .secrets.baseline] # problem 7, and any new key or token
+
+# .github/workflows/checks.yml
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  hooks-and-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pytest pre-commit
+      - run: pre-commit run --all-files
+      # Problems 1 (template injection), 4 (delete without owner check), 8 (open redirect)
+      # and 9 (cookie flags) have no scanner rule: only the attack tests catch them.
+      - run: pytest -q
+
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pip-audit
+      - run: pip-audit -r requirements.txt # problem 10, and every advisory published from now on

@@ -1,0 +1,16 @@
+$ bandit -q -ll -ii -f custom --msg-template "{relpath}:{line}: {test_id} [{severity}/{confidence}] {msg}" app.py
+app.py:13: B608 [MEDIUM/MEDIUM] Possible SQL injection vector through string-based query construction.
+app.py:17: B602 [HIGH/HIGH] subprocess call with shell=True identified, security issue.
+app.py:22: B506 [MEDIUM/HIGH] Use of unsafe yaml load. Allows instantiation of arbitrary objects. Consider yaml.safe_load().
+app.py:26: B301 [MEDIUM/HIGH] Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue.
+$ echo $?
+1
+$ ruff check --select S --output-format concise app.py
+app.py:9:12: S105 Possible hardcoded password assigned to: "password"
+app.py:13:23: S608 Possible SQL injection vector through string-based query construction
+app.py:17:12: S602 `subprocess` call with `shell=True` identified, security issue
+app.py:22:36: S506 Probable use of unsafe loader `Loader` with `yaml.load`. Allows instantiation of arbitrary objects. Consider `yaml.safe_load`.
+app.py:26:12: S301 `pickle` and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue
+Found 5 errors.
+$ echo $?
+1

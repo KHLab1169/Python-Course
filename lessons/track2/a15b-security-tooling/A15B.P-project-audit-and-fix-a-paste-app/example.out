@@ -1,0 +1,9 @@
+============================= test session starts ==============================
+collecting ... collected 4 items
+
+test_paste.py::test_a_paste_can_be_posted_and_read PASSED                [ 25%]
+test_paste.py::test_search_finds_titles PASSED                           [ 50%]
+test_paste.py::test_a_paste_can_be_deleted PASSED                        [ 75%]
+test_paste.py::test_settings_start_empty PASSED                          [100%]
+
+============================== 4 passed ===============================

@@ -1,0 +1,16 @@
+{
+  "id": "a15b",
+  "n": "A15B",
+  "title": "Security tooling",
+  "goal": "Use the standard security tools for Python projects: Bandit for dangerous code patterns, pip-audit for vulnerable dependencies, detect-secrets for keys and passwords, and pre-commit, CI and CodeQL to run them automatically. Then audit and fix a small app, with an attack test for every problem. These lessons run on your own computer: the tools need to install packages and, for pip-audit, the internet.",
+  "resources": [
+    ["Bandit documentation", "https://bandit.readthedocs.io/"],
+    ["pip-audit", "https://github.com/pypa/pip-audit"],
+    ["Python Packaging Advisory Database", "https://github.com/pypa/advisory-database"],
+    ["detect-secrets", "https://github.com/Yelp/detect-secrets"],
+    ["pre-commit", "https://pre-commit.com/"],
+    ["CodeQL code scanning", "https://docs.github.com/en/code-security/code-scanning"],
+    ["OWASP Top Ten", "https://owasp.org/www-project-top-ten/"]
+  ],
+  "lessons": ["A15B.1", "A15B.2", "A15B.3", "A15B.4", "A15B.P"]
+}

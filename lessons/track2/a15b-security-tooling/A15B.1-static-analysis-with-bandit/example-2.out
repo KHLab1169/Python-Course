@@ -1,0 +1,10 @@
+$ bandit -q -f custom --msg-template "{relpath}:{line}: {test_id} [{severity}/{confidence}] {msg}" backup.py
+backup.py:14: B323 [MEDIUM/HIGH] By default, Python will create a secure, verified ssl context for use in such classes as HTTPSConnection. However, it still allows using an insecure context via the _create_unverified_context that  reverts to the previous behavior that does not validate certificates or perform hostname checks.
+backup.py:15: B310 [MEDIUM/HIGH] Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected.
+backup.py:20: B324 [HIGH/HIGH] Use of weak MD5 hash for security. Consider usedforsecurity=False
+backup.py:24: B311 [LOW/HIGH] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+backup.py:29: B202 [HIGH/HIGH] tarfile.extractall used without any validation. Please check and discard dangerous members.
+backup.py:33: B306 [MEDIUM/HIGH] Use of insecure and deprecated function (mktemp).
+backup.py:40: B101 [LOW/HIGH] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+$ echo $?
+1
