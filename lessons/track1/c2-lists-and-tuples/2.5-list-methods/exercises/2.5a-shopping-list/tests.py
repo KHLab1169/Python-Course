@@ -12,6 +12,8 @@ def test_the_rest_is_sorted():
     lists = [v for k, v in ns.items() if not k.startswith('__') and isinstance(v, list) and v and all(isinstance(x, str) for x in v)]
     assert lists, 'Keep the shopping items in a list'
     assert any(len(l) >= 2 and l == sorted(l) for l in lists), 'After sort(), the remaining list should be in alphabetical order'
+    import re
+    assert re.search(r'\.sort\(|\bsorted\(', code), 'Sort the rest with .sort() (the items left may already look sorted, but the task asks you to sort them)'
 
 
 @case('Prints the list')
