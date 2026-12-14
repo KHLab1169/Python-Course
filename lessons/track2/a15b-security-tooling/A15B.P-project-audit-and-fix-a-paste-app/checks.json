@@ -1,0 +1,17 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "q": "Someone posts a paste titled {{ 7*7 }}. What does its page show as the heading?",
+      "code": "render_template_string(\"<h1>\" + row[\"title\"] + \"</h1><pre>{{ body }}</pre>\", body=row[\"body\"])",
+      "options": [
+        "49: the title became part of the template and Jinja ran it.",
+        "{{ 7*7 }}, escaped.",
+        "Nothing: Jinja removes braces from titles.",
+        "A 500 error."
+      ],
+      "answer": 0,
+      "explain": "The title is glued into the template's source, so Jinja evaluates it. That's server-side template injection, which can go much further than arithmetic, and no scanner in this chapter reports it."
+    }
+  ]
+}

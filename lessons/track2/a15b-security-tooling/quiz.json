@@ -1,0 +1,152 @@
+[
+  {
+    "id": "a15b-01",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "A Bandit finding reads B602 [HIGH/HIGH]. What do the two levels mean?",
+    "code": "",
+    "options": [
+      "Severity (how bad if real) and confidence (how sure Bandit is).",
+      "Severity and how many lines are affected.",
+      "Two separate findings on the same line.",
+      "The rule's version and its age."
+    ],
+    "answer": [0],
+    "explain": "High severity with high confidence, like shell=True, is almost always a real problem."
+  },
+  {
+    "id": "a15b-02",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "How do you silence one reviewed Bandit finding on a line?",
+    "code": "",
+    "options": [
+      "# nosec B311 on that line, with the reason in a comment above.",
+      "A bare # nosec.",
+      "# noqa: S311",
+      "Delete the line from the report."
+    ],
+    "answer": [0],
+    "explain": "Naming the id keeps other rules active; Bandit reads words after nosec as ids, so the reason goes above."
+  },
+  {
+    "id": "a15b-03",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Which safe pattern replaces SQL built with an f-string?",
+    "code": "",
+    "options": [
+      "? placeholders, with the values passed separately.",
+      "Escaping quotes in the value by hand.",
+      "Wrapping the f-string in str().",
+      "Using a longer f-string."
+    ],
+    "answer": [0],
+    "explain": "The database driver keeps values separate from the SQL, so a quote in a value is just a character."
+  },
+  {
+    "id": "a15b-04",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Why audit pinned or locked requirements rather than flask>=3?",
+    "code": "",
+    "options": [
+      "So the audit describes exactly what gets installed and runs.",
+      "pip-audit can't read >= ranges.",
+      "Unpinned packages have no advisories.",
+      "It makes the audit faster."
+    ],
+    "answer": [0],
+    "explain": "With a range, what's installed depends on the day; with pins or a lock file, the audit is about real versions."
+  },
+  {
+    "id": "a15b-05",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "PYSEC-2026-1377, GHSA-4grg-w6v8-c28g and CVE-2025-47278 appear for the same Flask version. What are they?",
+    "code": "",
+    "options": [
+      "Different databases' ids for the same problem (aliases).",
+      "Three separate vulnerabilities.",
+      "Three fix versions.",
+      "Three advisories for three packages."
+    ],
+    "answer": [0],
+    "explain": "An exception or a search should match any of the aliases."
+  },
+  {
+    "id": "a15b-06",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "A secret was pushed to the repository an hour ago. What comes first?",
+    "code": "",
+    "options": [
+      "Revoke it and issue a new one.",
+      "Delete it in a new commit.",
+      "Rewrite the git history.",
+      "Make the repository private."
+    ],
+    "answer": [0],
+    "explain": "Someone may already have a copy; only rotating makes the leaked value useless."
+  },
+  {
+    "id": "a15b-07",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does a detect-secrets baseline make possible?",
+    "code": "",
+    "options": [
+      "Failing only on new secrets, after reviewing the ones already there.",
+      "Ignoring every secret forever.",
+      "Encrypting the secrets in the repository.",
+      "Scanning faster by skipping files."
+    ],
+    "answer": [0],
+    "explain": "The reviewed baseline records known findings; the hook fails only on secrets that aren't in it."
+  },
+  {
+    "id": "a15b-08",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Why run the dependency audit on a weekly schedule, not only on pushes?",
+    "code": "",
+    "options": [
+      "New advisories are published for versions you already use.",
+      "pip-audit only works on Mondays.",
+      "Pushes don't install dependencies.",
+      "To keep the CI cache warm."
+    ],
+    "answer": [0],
+    "explain": "Code that passed last week can be vulnerable today without any change."
+  },
+  {
+    "id": "a15b-09",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "A line has # nosec B603. Why does Ruff's S603 still report it?",
+    "code": "",
+    "options": [
+      "Ruff reads only its own # noqa comments.",
+      "Ruff is stricter than Bandit.",
+      "nosec only works for HIGH findings.",
+      "Ruff doesn't support S rules."
+    ],
+    "answer": [0],
+    "explain": "Each tool has its own suppression syntax; a line reviewed for both needs both comments."
+  },
+  {
+    "id": "a15b-10",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Which problem in the paste app did no scanner in this chapter report?",
+    "code": "",
+    "options": [
+      "The template built from the visitor's title (server-side template injection).",
+      "SQL built with f-strings.",
+      "pickle.loads on a cookie.",
+      "app.run(debug=True)."
+    ],
+    "answer": [0],
+    "explain": "Pattern scanners missed it, along with the open redirect and the delete without an ownership check; review and attack tests found them."
+  }
+]

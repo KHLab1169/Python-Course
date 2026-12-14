@@ -1,0 +1,29 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "q": "A note is added to the first app. What does the second app's /api/notes return?",
+      "code": "first = create_app(TestingConfig)\nsecond = create_app(TestingConfig)",
+      "options": [
+        "{'notes': []}: each app built by the factory has its own list.",
+        "{'notes': ['Buy oolong']}: both apps share the notes.",
+        "An error: only one app can exist at a time.",
+        "A 404, because the blueprints were already registered on the first app."
+      ],
+      "answer": 0,
+      "explain": "create_app() makes a new Flask app with its own app.extensions every time it is called, so the two apps share nothing."
+    }
+  ],
+  "example-1": {
+    "kind": "predict",
+    "q": "What happens on the first current_app line, outside any request?",
+    "options": [
+      "RuntimeError: Working outside of application context.",
+      "It returns 20.",
+      "It returns None.",
+      "KeyError: 'NOTES_PER_PAGE'"
+    ],
+    "answer": 0,
+    "explain": "current_app points to the app of the current request or app context; outside both, there's no app to point to."
+  }
+}

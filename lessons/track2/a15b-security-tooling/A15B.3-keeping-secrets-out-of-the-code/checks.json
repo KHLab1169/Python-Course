@@ -1,0 +1,29 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "q": "Why is the token in tests/test_client.py not reported?",
+      "code": "TOKEN = \"ghp_...\"  # pragma: allowlist secret",
+      "options": [
+        "The allowlist comment tells detect-secrets it's a reviewed fake.",
+        "detect-secrets skips folders named tests.",
+        "GitHub tokens aren't a known format.",
+        "It's too short."
+      ],
+      "answer": 0,
+      "explain": "# pragma: allowlist secret marks a line as reviewed; without it the token would be reported by its format."
+    }
+  ],
+  "example-1": {
+    "kind": "predict",
+    "q": "The baseline was made before client.py existed. What does the second hook run report?",
+    "options": [
+      "Only the GitHub token in client.py, and it exits with 1.",
+      "Both secrets, because the API key is still there.",
+      "Nothing: the baseline covers the whole folder.",
+      "Only the API key in settings.py."
+    ],
+    "answer": 0,
+    "explain": "Secrets already in the baseline are known; the hook only fails on new ones."
+  }
+}

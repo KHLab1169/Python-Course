@@ -1,0 +1,2 @@
+RuntimeError: Working outside of application context.
+Inside the context: notes 20

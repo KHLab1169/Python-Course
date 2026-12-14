@@ -1,0 +1,37 @@
+Plan: the reading list app ("shelf")
+
+Models
+  User: id, username (3-20 letters/digits, unique ignoring capitals), password_hash (scrypt).
+  Book: id, owner_id -> user.id (required), title (1-200), author (1-100),
+        status in reading / to-read / done, rating 1-5 or NULL (only when done).
+        Unique per owner: (owner_id, lower(title), lower(author)), checked in the route before insert;
+        a database unique index on the lowered columns would be the next step.
+
+Routes (every POST form carries a CSRF token; changes end with a redirect to /)
+  GET  /register, POST /register   anyone. 400 + form + message on bad name/password/taken name.
+  GET  /login,    POST /login      anyone. Username ignoring capitals. 401 + one message for every
+                                   failed login; only a safe ?next= is followed.
+  POST /logout                     logged in. Redirect to /login.
+  GET  /                           logged in. Three groups: Reading, To read, Done (by title).
+  POST /books                      logged in. 400 + the list page with the form refilled and messages
+                                   on bad values or a duplicate.
+  POST /books/<id>/status          logged in, owner only. 404 for missing or someone else's book.
+                                   400 on a bad status/rating. Leaving done clears the rating.
+  POST /books/<id>/delete          logged in, owner only. 404 as above.
+  GET  /health                     anyone. {"status": "ok"} if the database answers, else 503.
+  Logged out on any private route: 302 to /login?next=...
+
+Rules (rules.py, no Flask)
+  title/author lengths after stripping; status one of three; rating only for done, whole 1-5;
+  same book = same title and author ignoring capitals. Two-field rules: rating needs done;
+  a status change away from done clears the rating (done in the route, tested there).
+
+Tests
+  Unit (rules.py): every boundary and combination; fast, exhaustive, no app.
+  Routes (test client): add, status change, delete, grouping and order on the page, escaping,
+    duplicate refused, form refilled on errors. Cheap and close to what people see.
+  Access: a table of every private route, logged out -> /login. One rule, one table.
+  Ownership: two logged-in clients; 404 and the database unchanged. Status alone can't show that.
+  Stored data: after each change, read the row in app.app_context().
+  CSRF: one test with it on. /health: ok with a database.
+  No browser tests: the pages have no JavaScript; the test client sees everything they do.

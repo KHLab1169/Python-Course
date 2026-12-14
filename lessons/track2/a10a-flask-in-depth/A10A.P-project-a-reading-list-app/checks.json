@@ -1,0 +1,17 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "q": "Which fields does check_book(\"\", \"\", \"nope\", \"9\") report problems for?",
+      "code": "if rating:\n    if status != \"done\":\n        problems[\"rating\"] = \"Only finished books can be rated.\"",
+      "options": [
+        "title, author, status and rating.",
+        "title, author and status only.",
+        "Only title: it stops at the first problem.",
+        "None: an unknown status skips the checks."
+      ],
+      "answer": 0,
+      "explain": "Every check runs, so all problems are reported at once. The status 'nope' isn't 'done', so the rating 9 gets 'Only finished books can be rated.'"
+    }
+  ]
+}

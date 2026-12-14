@@ -1,0 +1,29 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "q": "Why does Bandit with -ll -ii not report the hard-coded password on line 9?",
+      "code": "bandit -q -ll -ii ... app.py",
+      "options": [
+        "It's a LOW severity finding, and -ll reports only MEDIUM and above.",
+        "Bandit only reports passwords with -iii.",
+        "The password is too short.",
+        "Ruff already reported it."
+      ],
+      "answer": 0,
+      "explain": "B105 is LOW severity and MEDIUM confidence; -ll drops it. A full report without thresholds still shows it for review."
+    }
+  ],
+  "example-1": {
+    "kind": "predict",
+    "q": "Bandit passes but ruff check fails on the same subprocess line. Why?",
+    "options": [
+      "Ruff doesn't read # nosec; it needs its own # noqa: S603, S607.",
+      "Ruff's rules are stricter than Bandit's.",
+      "Bandit didn't scan the file.",
+      "pre-commit runs Ruff on Python 2."
+    ],
+    "answer": 0,
+    "explain": "Each tool reads only its own suppression comments, so a line reviewed for both needs both."
+  }
+}

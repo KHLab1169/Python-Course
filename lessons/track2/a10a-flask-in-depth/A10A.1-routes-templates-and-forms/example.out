@@ -1,0 +1,6 @@
+GET /order: 200
+Wrong order: 400 ['Please enter your name.', 'Cups must be a whole number from 1 to 10.']
+Cups kept in the form: True
+Good order: 302 to /thanks
+First visit: ['Thanks, &lt;b&gt;Ada&lt;/b&gt;: 2 cups of oolong on the way.']
+Second visit: []

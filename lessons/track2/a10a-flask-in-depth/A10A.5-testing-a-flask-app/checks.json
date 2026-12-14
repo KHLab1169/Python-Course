@@ -1,0 +1,29 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "q": "The edit is refused with 404. Why does the test also look in the database?",
+      "code": "assert bob.post(\"/notes/1/edit\", data={\"text\": \"hacked\"}).status_code == 404\nwith app.app_context():\n    assert db.session.get(Note, 1).text == \"Ada's plan\"",
+      "options": [
+        "A route could change the row and still answer 404; only the database shows that.",
+        "The status code isn't reliable in the test client.",
+        "To keep the database open for the next test.",
+        "pytest needs an app context to finish the test."
+      ],
+      "answer": 0,
+      "explain": "If the ownership check came after the change (and the commit), the response would still be 404 but the note would be gone. Checking what's stored catches that."
+    }
+  ],
+  "example-1": {
+    "kind": "predict",
+    "q": "Why does the test use app.test_request_context()?",
+    "options": [
+      "safe_next calls url_for, which needs a request context to build addresses.",
+      "To log a user in.",
+      "Because safe_next sends a request.",
+      "To switch CSRF protection off."
+    ],
+    "answer": 0,
+    "explain": "url_for builds addresses relative to the current request; the context provides one without sending anything."
+  }
+}
