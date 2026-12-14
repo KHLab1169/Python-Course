@@ -1,0 +1,7 @@
+POST 'Buy oolong' 201 {'id': 1, 'text': 'Buy oolong'}
+POST 'Call the plumber' 201 {'id': 2, 'text': 'Call the plumber'}
+POST '' 400 {'error': 'text must be 1 to 500 characters'}
+GET /api/notes/2: {'id': 2, 'text': 'Call the plumber'}
+GET /api/notes/9: 404
+DELETE /api/notes/1: 204 ''
+GET /api/notes: {'notes': [{'id': 2, 'text': 'Call the plumber'}]}

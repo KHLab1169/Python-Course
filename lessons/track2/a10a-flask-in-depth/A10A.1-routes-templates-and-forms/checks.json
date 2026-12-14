@@ -1,0 +1,29 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "q": "What does the second visit to /thanks show, and why?",
+      "code": "flash(f\"Thanks, {form['name']}: ...\")\nreturn redirect(url_for(\"thanks\"))",
+      "options": [
+        "Nothing: a flashed message is shown once, then removed.",
+        "The same message again: it stays in the session.",
+        "An error, because the session was cleared.",
+        "The message twice."
+      ],
+      "answer": 0,
+      "explain": "get_flashed_messages() takes the messages out of the session, so only the first page after the flash shows them."
+    }
+  ],
+  "example-1": {
+    "kind": "predict",
+    "q": "What does /notes/abc return?",
+    "options": [
+      "404 with {'error': 'not found'}: <int:note_id> doesn't match, and the 404 handler answers.",
+      "500: int('abc') fails inside note().",
+      "200 with note_id set to 'abc'.",
+      "400 Bad Request."
+    ],
+    "answer": 0,
+    "explain": "The int converter only matches digits, so no route matches and Flask raises 404 before note() runs; the error handler turns it into JSON."
+  }
+}
