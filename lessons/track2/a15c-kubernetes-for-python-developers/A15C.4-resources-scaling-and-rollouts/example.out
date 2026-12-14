@@ -1,0 +1,7 @@
+all manifests pass
+exit code: 0
+bad.yaml: worker: set securityContext.runAsNonRoot: true
+bad.yaml: worker/worker: pin the image to a version tag, not 'worker:latest'
+bad.yaml: worker/worker: set a memory request and limit
+bad.yaml: worker/worker: add a readinessProbe
+exit code: 1

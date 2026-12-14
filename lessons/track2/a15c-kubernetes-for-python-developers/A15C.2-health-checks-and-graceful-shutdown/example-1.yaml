@@ -1,0 +1,24 @@
+# The greeter's container, with probes and a graceful shutdown
+    spec:
+      terminationGracePeriodSeconds: 40 # preStop (5) + the slowest request, with room to spare
+      containers:
+        - name: greeter
+          image: greeter:1.1
+          ports:
+            - containerPort: 8000
+          startupProbe:
+            httpGet: { path: /healthz, port: 8000 }
+            periodSeconds: 2
+            failureThreshold: 30 # up to 60 s to start
+          livenessProbe:
+            httpGet: { path: /healthz, port: 8000 } # the process only
+            periodSeconds: 10
+            failureThreshold: 3
+          readinessProbe:
+            httpGet: { path: /readyz, port: 8000 } # dependencies, warm-up, draining
+            periodSeconds: 5
+            failureThreshold: 1
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sleep", "5"] # let the Service drop this Pod before SIGTERM
