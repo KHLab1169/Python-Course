@@ -6,4 +6,4 @@
 
 ## Example 1: A Deployment that follows the rules
 
-The greeter from A15C.1 with requests and limits, a rolling update that never drops below three ready Pods, a non-root security context, an autoscaler between 3 and 10 Pods at 70% CPU, and a disruption budget. `readOnlyRootFilesystem` needs somewhere writable for temporary files, so an `emptyDir` volume is mounted at `/tmp`.
+The greeter `1.1` from A15C.2 (the version with `/readyz`) with requests and limits, a rolling update that never drops below three ready Pods, a non-root security context, an autoscaler between 3 and 10 Pods at 70% CPU, and a disruption budget. `readOnlyRootFilesystem` needs somewhere writable for temporary files, so an `emptyDir` volume is mounted at `/tmp`.

@@ -6,7 +6,7 @@ Run your checker from A15C.4a on the files and fix everything it reports, then d
 
 ## Hints
 
-- create_app needs to read SECRET_KEY_FILE: one line with the A15C.3 loader, or read the file in create_app if the variable is set.
+- create_app needs to read SECRET_KEY_FILE: call the worked example's load_secret_key_file(app) right after app.config.from_prefixed_env(), before the check that refuses the development key.
 - The init container and the app container both mount the claim at /app/instance.
 - The python:3.12-slim user from A10.5's Dockerfile has a uid you can name in runAsUser; the volume needs fsGroup so that user can write to it.
 - kubectl -n shelf get events --sort-by=.lastTimestamp shows why a Pod doesn't start.

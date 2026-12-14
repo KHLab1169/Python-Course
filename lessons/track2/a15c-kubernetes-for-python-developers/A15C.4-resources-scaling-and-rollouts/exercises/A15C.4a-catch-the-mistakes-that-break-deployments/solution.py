@@ -37,8 +37,8 @@ def deployment_problems(doc):
     uses_claim = any("persistentVolumeClaim" in v for v in pod.get("volumes", []))
     replicas = doc["spec"].get("replicas", 1)
     strategy = doc["spec"].get("strategy", {}).get("type", "RollingUpdate")
-    if uses_claim and replicas > 1 and strategy != "Recreate":
-        found.append(f"{name}: {replicas} replicas share a volume claim; use one replica or strategy Recreate")
+    if uses_claim and (replicas != 1 or strategy != "Recreate"):
+        found.append(f"{name}: a volume claim needs replicas: 1 and strategy Recreate, so two Pods never share it")
     return found
 
 
@@ -168,7 +168,7 @@ CLAIM = [{"name": "data", "persistentVolumeClaim": {"claimName": "web-data"}}]
 
 @pytest.mark.parametrize(
     "replicas, strategy, ok",
-    [(1, None, True), (2, None, False), (2, "RollingUpdate", False), (2, "Recreate", True)],
+    [(1, None, False), (1, "RollingUpdate", False), (2, "Recreate", False), (1, "Recreate", True)],
 )
 def test_shared_volume_claims(replicas, strategy, ok):
     doc = deployment(spec__replicas=replicas, spec__template__spec__volumes=CLAIM)

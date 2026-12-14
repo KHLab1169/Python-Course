@@ -9,7 +9,7 @@ Write test_probes.py using the test client and fake check_database functions, an
 - Keep the draining flag on the app (app.extensions["draining"] = False) so each test's app starts fresh.
 - Wrap check_database() in try/except Exception and treat an exception as False.
 - Count calls in a fake check_database to prove /healthz never calls it.
-- In main code: signal.signal(signal.SIGTERM, lambda *a: start_draining(app)), and gunicorn's own SIGTERM handling finishes requests in flight.
+- Under gunicorn, don't replace the workers' own SIGTERM handler: it's what makes them finish requests in flight and exit. Leave the delay to the preStop hook, or, if you also want the flag, save the previous handler with signal.getsignal and call it from yours.
 
 ## Explanation
 

@@ -36,11 +36,21 @@ def start_draining(app):
 
 
 def install_sigterm_handler(app):
-    signal.signal(signal.SIGTERM, lambda signum, frame: start_draining(app))
+    """Drain on SIGTERM, then let the previous handler (gunicorn's, under gunicorn) stop the worker."""
+    previous = signal.getsignal(signal.SIGTERM)
+
+    def handler(signum, frame):
+        start_draining(app)
+        if callable(previous):
+            previous(signum, frame)
+
+    signal.signal(signal.SIGTERM, handler)
 # --- test_probes.py ---
 import pytest
 
-from app import create_app, start_draining
+import signal
+
+from app import create_app, install_sigterm_handler, start_draining
 
 
 class FakeDatabase:
@@ -98,6 +108,19 @@ def test_each_app_starts_not_draining():
     start_draining(app)
     _, other = client_for(FakeDatabase(True))
     assert other.get("/readyz").status_code == 200
+
+
+def test_sigterm_drains_and_still_calls_the_previous_handler():
+    calls = []
+    app = create_app(lambda: True)
+    original = signal.signal(signal.SIGTERM, lambda signum, frame: calls.append(signum))
+    try:
+        install_sigterm_handler(app)
+        signal.getsignal(signal.SIGTERM)(signal.SIGTERM, None)
+    finally:
+        signal.signal(signal.SIGTERM, original)
+    assert calls == [signal.SIGTERM]
+    assert app.test_client().get("/readyz").status_code == 503
 
 # The Deployment's probe section (gunicorn runs create_app with a real database check):
 #   livenessProbe:  { httpGet: { path: /healthz, port: 8000 }, periodSeconds: 10, failureThreshold: 3 }

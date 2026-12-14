@@ -5,7 +5,12 @@ kind load docker-image greeter:1.0 --name course
 kubectl apply -f greeter.yaml
 kubectl get pods -o wide              # three greeter-... Pods, Running
 kubectl get endpoints greeter         # the three Pod addresses behind the Service
-kubectl port-forward service/greeter 8080:80 &
-for i in 1 2 3 4 5; do curl -s localhost:8080/; echo; done
+kubectl port-forward service/greeter 8080:80 &   # picks one Pod and connects to it directly
+sleep 2
+curl -s localhost:8080/; echo                    # one reply, always from that same Pod
+# The Service spreads requests over its Pods, so ask it from inside the cluster:
+kubectl run try-it --rm -i --restart=Never --image=curlimages/curl --command -- \
+  sh -c 'for i in 1 2 3 4 5 6; do curl -s greeter/; echo; done'
+kill %1                                           # stop the port-forward
 kubectl logs deployment/greeter       # the logs of one of the Pods
 kind delete cluster --name course     # when you're done

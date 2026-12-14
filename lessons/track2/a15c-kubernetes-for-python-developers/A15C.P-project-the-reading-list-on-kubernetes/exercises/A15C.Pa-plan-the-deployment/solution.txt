@@ -24,8 +24,8 @@ Probes
   startup /healthz allowing 60 s.
 
 Settings
-  SECRET_KEY_FILE=/run/secrets/shelf/SECRET_KEY from the mounted Secret (the A15C.3 loader, or read in
-  create_app); FLASK_SESSION_COOKIE_SECURE from the ConfigMap; database file under /app/instance (the PVC).
+  SECRET_KEY_FILE=/run/secrets/shelf/SECRET_KEY from the mounted Secret (read by
+  load_secret_key_file in create_app); FLASK_SESSION_COOKIE_SECURE from the ConfigMap; database file under /app/instance (the PVC).
 
 Order of commands
   kind create cluster --name course

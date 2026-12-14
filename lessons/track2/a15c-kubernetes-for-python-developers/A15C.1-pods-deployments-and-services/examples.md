@@ -10,4 +10,4 @@ Three copies of `greeter:1.0` and a Service in front of them. The labels on the 
 
 ## Example 2: Trying it with kind
 
-The commands, in order, from an empty computer with Docker installed to three Pods answering through the Service. `kubectl get pods` should list three Pods named `greeter-` followed by random letters, all `Running`; the `curl` loop through the port-forward shows replies from the Pods.
+The commands, in order, from an empty computer with Docker installed to three Pods answering through the Service. `kubectl get pods` should list three Pods named `greeter-` followed by random letters, all `Running`; `curl` through the port-forward answers from one Pod, because a port-forward picks a single Pod and talks to it directly. To see the Service share the requests out, the last step runs `curl` six times from a short-lived Pod inside the cluster, where `greeter` is the Service's name: the replies come from different Pods.

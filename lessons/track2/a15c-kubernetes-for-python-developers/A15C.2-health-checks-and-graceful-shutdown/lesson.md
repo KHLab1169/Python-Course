@@ -20,7 +20,7 @@ Kubernetes can only keep an app healthy if the app says how it's doing. It asks 
 - `readinessProbe: httpGet: {path: /readyz, port: 8000}`: dependencies, warm-up, draining.
 - `startupProbe` with `failureThreshold` × `periodSeconds` long enough for the slowest start.
 - `periodSeconds`, `timeoutSeconds`, `failureThreshold` tune how quickly each probe reacts.
-- `signal.signal(signal.SIGTERM, handler)` in Python; the handler sets a flag, it doesn't exit straight away.
+- `signal.signal(signal.SIGTERM, handler)` in Python; the handler sets a flag, it doesn't exit straight away. Under gunicorn, keep the workers' own handler: call it from yours (`signal.getsignal` returns it), or leave the delay to `preStop`.
 - `lifecycle: preStop: exec: {command: ["sleep", "5"]}` and a `terminationGracePeriodSeconds` longer than the slowest request.
 
 ## Common mistakes

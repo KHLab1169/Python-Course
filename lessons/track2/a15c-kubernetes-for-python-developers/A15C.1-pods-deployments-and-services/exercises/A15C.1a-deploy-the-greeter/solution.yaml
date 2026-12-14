@@ -15,7 +15,9 @@
 #   kubectl get endpoints greeter -> two addresses, port 8000
 #   With selector app: greeter-web:
 #     kubectl get endpoints greeter -> <none>
-#     kubectl port-forward service/greeter 8080:80 -> error: no running Pods for the Service
+#     a port-forward started before the change -> still answers: it talks to one Pod directly
+#     a new kubectl port-forward service/greeter 8080:80 -> no Pod to connect to: waits, then fails
+#     curl -s greeter/ from a Pod in the cluster -> fails: nothing is behind the Service
 #   Fixed by putting the selector back to app: greeter. Scaled by replicas: 4 and kubectl apply.
 apiVersion: apps/v1
 kind: Deployment

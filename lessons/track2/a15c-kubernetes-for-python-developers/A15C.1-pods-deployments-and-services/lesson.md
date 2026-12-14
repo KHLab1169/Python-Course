@@ -21,7 +21,7 @@ A15.4 and A10.5 packaged an app as a Docker image and ran one container. In prod
 - A Deployment: `replicas`, `selector.matchLabels`, and a `template` with the same labels and the container.
 - A Service: `selector` with the Pods' labels; `port` (the Service's) and `targetPort` (the container's).
 - `kubectl apply -f k8s/`, `kubectl get pods -o wide`, `kubectl describe pod NAME`, `kubectl logs NAME`.
-- `kubectl port-forward service/greeter 8080:80`, then open `http://localhost:8080`.
+- `kubectl port-forward service/greeter 8080:80`, then open `http://localhost:8080`. It connects to one of the Service's Pods, which is enough to try the app.
 - `kubectl delete -f k8s/` removes what you applied; `kind delete cluster --name course` removes the cluster.
 
 ## Common mistakes
