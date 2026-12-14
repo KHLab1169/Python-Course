@@ -2,7 +2,7 @@
 
 ## Worked example: Reading values sent by the browser
 
-In a real program you call app.run() and visit http://127.0.0.1:5000 in your browser. A form with method="post" sends its fields in request.form instead of request.args.
+In a real program you call app.run() and visit http://127.0.0.1:5000 in your browser. A form with method="post" sends its fields in request.form instead of request.args. Flask sends the returned text as HTML, so `escape()` turns any `<`, `>` and `&` the visitor typed into harmless text; Example 2 lets a template do the same job.
 
 ## Example 1: GET values and POST values
 

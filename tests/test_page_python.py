@@ -224,5 +224,11 @@ class ProNotesTest(unittest.TestCase):
         self.assertEqual(set(note), {"line", "rule", "concept", "title", "msg", "ex"})
         self.assertEqual(note["line"], 2)
 
+    def test_maxloop_also_notices_a_keyed_comparison(self):
+        longest = "def f(words):\n    best = ''\n    for w in words:\n        if len(w) > len(best):\n            best = w\n    return best\n"
+        self.assertIn("maxloop", self.rules(longest))
+        other = longest.replace("len(best)", "len(words)")
+        self.assertNotIn("maxloop", self.rules(other))
+
     def test_code_that_does_not_parse_gets_no_notes(self):
         self.assertEqual(PRO.pro_notes("def f(:\n"), [])

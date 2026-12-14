@@ -3,6 +3,7 @@ pro_notes(code) -> list of {line, rule, title, msg, ex}. Each rule names the cou
 so the page only shows notes for things already taught."""
 
 import ast
+import copy
 
 
 def _src(n):
@@ -49,6 +50,25 @@ def _bodies(tree):
             b = getattr(node, field, None)
             if isinstance(b, list) and b and isinstance(b[0], ast.stmt):
                 yield b
+
+
+def _same_but_renamed(x, y, a, b):
+    """x and y are the same expression, one written with name a and the other with b:
+    n > best, len(w) > len(longest), w.size < smallest.size."""
+
+    for p, q in ((x, y), (y, x)):
+        if _uses(p, a) and not _uses(p, b) and _uses(q, b) and not _uses(q, a):
+            if _src(_rename(p, a, b)) == _src(q):
+                return True
+    return False
+
+
+def _rename(node, old, new):
+    node = copy.deepcopy(node)
+    for n in ast.walk(node):
+        if isinstance(n, ast.Name) and n.id == old:
+            n.id = new
+    return node
 
 
 R = []
@@ -517,7 +537,7 @@ def _maxloop(tree):
                 and len(t.ops) == 1
                 and isinstance(t.ops[0], (ast.Gt, ast.Lt))
                 and _is_name(b.target)
-                and {_src(t.left), _src(t.comparators[0])} == {b.target.id, name}
+                and _same_but_renamed(t.left, t.comparators[0], b.target.id, name)
             ):
                 n2, v2 = _assign1(iff.body[0])
                 if n2 == name and _is_name(v2, b.target.id):
