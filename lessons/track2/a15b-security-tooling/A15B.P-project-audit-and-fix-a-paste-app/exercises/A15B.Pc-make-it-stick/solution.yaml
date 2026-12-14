@@ -16,6 +16,13 @@ repos:
       - id: detect-secrets
         args: [--baseline, .secrets.baseline] # problem 7, and any new key or token
 
+# pyproject.toml: the hooks run on every file, tests included, so tell Ruff what tests may do
+#   [tool.ruff]
+#   line-length = 120
+#
+#   [tool.ruff.lint.per-file-ignores]
+#   "test_*.py" = ["S101", "S603"]  # assert is how pytest checks; the tests start Python on purpose
+
 # .github/workflows/checks.yml
 name: checks
 

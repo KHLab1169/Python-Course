@@ -207,7 +207,8 @@ def test_owner_cookie_flags(client):
 def test_the_secret_key_comes_from_the_environment():
     code = "import paste; print(paste.app.secret_key)"
     env = {**os.environ, "PASTE_SECRET_KEY": "from-the-environment"}
-    out = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True, cwd=os.path.dirname(paste.__file__))
+    folder = os.path.dirname(paste.__file__)
+    out = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True, cwd=folder)
     assert out.stdout.strip() == "from-the-environment"
     assert "paste-secret" not in open(paste.__file__).read()
 

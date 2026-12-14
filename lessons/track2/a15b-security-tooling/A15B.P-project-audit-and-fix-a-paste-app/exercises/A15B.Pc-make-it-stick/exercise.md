@@ -4,7 +4,7 @@ Add the checks that would have caught these problems before review: a .pre-commi
 
 ## Hints
 
-- pre-commit run --all-files in CI runs exactly what the hooks run locally.
+- pre-commit run --all-files in CI runs exactly what the hooks run locally. Run it once on the Pb app before pushing: Ruff's S rules also read the tests, where assert (S101) and starting a process (S603) are fine, so ignore those for test_*.py in pyproject.toml instead of loosening them everywhere.
 - A job can be limited to the schedule with if: github.event_name == 'schedule' (or run on both).
 - Problems 1, 4, 8 and 9 in the report have no tool that finds them: that's what the attack tests are for.
 
