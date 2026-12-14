@@ -1,0 +1,17 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "q": "The database is down. What does Kubernetes do with this Pod?",
+      "code": "livenessProbe:  /healthz\\nreadinessProbe: /health",
+      "options": [
+        "Stops sending it traffic, but doesn't restart it.",
+        "Restarts it until the database comes back.",
+        "Nothing: both probes pass.",
+        "Deletes the Deployment."
+      ],
+      "answer": 0,
+      "explain": "/health fails, so the Pod isn't ready; /healthz still answers, so it isn't restarted. Restarting couldn't fix the database anyway."
+    }
+  ]
+}

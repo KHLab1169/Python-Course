@@ -1,0 +1,36 @@
+# greeter.yaml: three copies of the app, and one stable address for them
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: greeter
+  labels:
+    app: greeter
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: greeter # must match the template's labels
+  template:
+    metadata:
+      labels:
+        app: greeter
+    spec:
+      containers:
+        - name: greeter
+          image: greeter:1.0 # a tag you control, never latest
+          ports:
+            - containerPort: 8000
+          env:
+            - name: APP_VERSION
+              value: "1.0"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: greeter
+spec:
+  selector:
+    app: greeter # finds the Pods by their label
+  ports:
+    - port: 80 # what other Pods connect to: http://greeter
+      targetPort: 8000 # the container's port

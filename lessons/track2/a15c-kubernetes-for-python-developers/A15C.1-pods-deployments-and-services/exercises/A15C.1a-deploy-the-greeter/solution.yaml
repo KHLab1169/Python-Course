@@ -1,0 +1,53 @@
+# Dockerfile (in the same folder as app.py and requirements.txt: flask, gunicorn)
+#   FROM python:3.12-slim
+#   ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+#   WORKDIR /app
+#   COPY requirements.txt .
+#   RUN pip install --no-cache-dir -r requirements.txt
+#   COPY app.py .
+#   RUN useradd --create-home appuser
+#   USER appuser
+#   EXPOSE 8000
+#   CMD ["gunicorn", "-w", "2", "-b", "0.0.0.0:8000", "app:app"]
+#
+# Notes:
+#   kubectl get pods            -> greeter-<hash>-<id> x2, Running
+#   kubectl get endpoints greeter -> two addresses, port 8000
+#   With selector app: greeter-web:
+#     kubectl get endpoints greeter -> <none>
+#     a port-forward started before the change -> still answers: it talks to one Pod directly
+#     a new kubectl port-forward service/greeter 8080:80 -> no Pod to connect to: waits, then fails
+#     curl -s greeter/ from a Pod in the cluster -> fails: nothing is behind the Service
+#   Fixed by putting the selector back to app: greeter. Scaled by replicas: 4 and kubectl apply.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: greeter
+  labels:
+    app: greeter
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: greeter
+  template:
+    metadata:
+      labels:
+        app: greeter
+    spec:
+      containers:
+        - name: greeter
+          image: greeter:1.0
+          ports:
+            - containerPort: 8000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: greeter
+spec:
+  selector:
+    app: greeter
+  ports:
+    - port: 80
+      targetPort: 8000

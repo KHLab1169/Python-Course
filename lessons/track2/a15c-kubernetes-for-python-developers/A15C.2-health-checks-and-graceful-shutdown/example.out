@@ -1,0 +1,8 @@
+healthz=no answer readyz=no answer
+healthz=200 readyz=503
+healthz=200 readyz=200
+-- SIGTERM --
+healthz=200 readyz=503
+server: drained and stopped
+healthz=no answer readyz=no answer
+exit code: 0
