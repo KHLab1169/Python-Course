@@ -1,0 +1,152 @@
+[
+  {
+    "id": "a15c-01",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does a Deployment do that a single Pod doesn't?",
+    "code": "",
+    "options": [
+      "Keeps N copies running, replaces ones that die, and rolls out new versions.",
+      "Gives the Pods a stable address.",
+      "Stores the app's data.",
+      "Builds the container image."
+    ],
+    "answer": [0],
+    "explain": "Pods are disposable; the Deployment's controller keeps the requested number running."
+  },
+  {
+    "id": "a15c-02",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "A Service exists, but every request through it fails, and kubectl get endpoints shows <none>. What's the likely cause?",
+    "code": "",
+    "options": [
+      "Its selector doesn't match the Pods' labels.",
+      "The Service's port is above 1024.",
+      "The image tag is missing.",
+      "The Deployment has too many replicas."
+    ],
+    "answer": [0],
+    "explain": "A Service finds Pods by label; with no match it has nowhere to send traffic."
+  },
+  {
+    "id": "a15c-03",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Why not use the latest tag for images on Kubernetes?",
+    "code": "",
+    "options": [
+      "Different Pods can run different code, and rollbacks mean nothing.",
+      "kind refuses it.",
+      "It's slower to download.",
+      "Kubernetes only accepts numbers as tags."
+    ],
+    "answer": [0],
+    "explain": "Pin a tag you control, such as a version or a commit hash."
+  },
+  {
+    "id": "a15c-04",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "The database is down. Which probe should fail?",
+    "code": "",
+    "options": [
+      "Readiness, so the Pod stops getting traffic.",
+      "Liveness, so the Pod is restarted.",
+      "Both.",
+      "Neither."
+    ],
+    "answer": [0],
+    "explain": "Restarting every Pod can't fix the database; not being ready routes traffic away until it's back."
+  },
+  {
+    "id": "a15c-05",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What should an app do when it receives SIGTERM?",
+    "code": "",
+    "options": [
+      "Stop being ready, keep answering briefly, finish requests in flight, then exit.",
+      "Exit immediately.",
+      "Ignore it until SIGKILL.",
+      "Restart itself."
+    ],
+    "answer": [0],
+    "explain": "Requests can still arrive just after SIGTERM, while the endpoints update."
+  },
+  {
+    "id": "a15c-06",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "A Secret's value in YAML is VHIwdWI0ZG9yMw==. How protected is it?",
+    "code": "",
+    "options": [
+      "Not at all: base64 is an encoding, and one command decodes it.",
+      "It's encrypted with the cluster's key.",
+      "Only the API server can read it.",
+      "It's hashed and can't be reversed."
+    ],
+    "answer": [0],
+    "explain": "Secret YAML with real values never goes in git."
+  },
+  {
+    "id": "a15c-07",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "After changing a ConfigMap used through envFrom, what makes running Pods use the new values?",
+    "code": "",
+    "options": [
+      "Restarting them, for example with kubectl rollout restart.",
+      "Nothing: they pick it up within a minute.",
+      "Deleting the ConfigMap.",
+      "Scaling to zero replicas forever."
+    ],
+    "answer": [0],
+    "explain": "Environment variables are read when the container starts; mounted files are updated in place."
+  },
+  {
+    "id": "a15c-08",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "A container uses more memory than its limit. What happens?",
+    "code": "",
+    "options": [
+      "It's killed (OOMKilled) and restarted.",
+      "It's slowed down.",
+      "The node gives it more.",
+      "Nothing; limits are advice."
+    ],
+    "answer": [0],
+    "explain": "CPU over the limit is throttled; memory over the limit is killed."
+  },
+  {
+    "id": "a15c-09",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Why does the reading list Deployment use one replica and strategy Recreate?",
+    "code": "",
+    "options": [
+      "Its SQLite file can't be shared safely by several Pods.",
+      "Kubernetes requires it for Flask apps.",
+      "Rolling updates need a paid cluster.",
+      "Recreate is always faster."
+    ],
+    "answer": [0],
+    "explain": "With a database server, several replicas and rolling updates become possible."
+  },
+  {
+    "id": "a15c-10",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does the smoke test check that kubectl rollout status doesn't?",
+    "code": "",
+    "options": [
+      "That the app does its main job: health, login, registering and adding a book.",
+      "That the Pods are Running.",
+      "That the image was pulled.",
+      "That the YAML is valid."
+    ],
+    "answer": [0],
+    "explain": "Running only means the process started; the smoke test goes through the same door as users."
+  }
+]

@@ -1,0 +1,42 @@
+# Created once per cluster, never committed:
+#   kubectl create secret generic shelf \
+#     --from-literal=SECRET_KEY=$(python -c "import secrets; print(secrets.token_hex(32))")
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: shelf-config
+data:
+  LOG_LEVEL: info
+  FLASK_SESSION_COOKIE_SECURE: "true"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shelf
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: shelf
+  template:
+    metadata:
+      labels:
+        app: shelf
+    spec:
+      containers:
+        - name: shelf
+          image: shelf:1.0
+          envFrom:
+            - configMapRef:
+                name: shelf-config # every key becomes a variable
+          env:
+            - name: SECRET_KEY_FILE
+              value: /run/secrets/shelf/SECRET_KEY
+          volumeMounts:
+            - name: secrets
+              mountPath: /run/secrets/shelf
+              readOnly: true
+      volumes:
+        - name: secrets
+          secret:
+            secretName: shelf # one file per key

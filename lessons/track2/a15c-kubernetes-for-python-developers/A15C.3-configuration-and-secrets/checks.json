@@ -1,0 +1,17 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "q": "Why does setting() strip the end of the file's text?",
+      "code": "return pathlib.Path(path).read_text().rstrip(\"\\n\")",
+      "options": [
+        "Mounted files usually end with a newline, which isn't part of the secret.",
+        "Kubernetes adds spaces to every file.",
+        "To decode the base64.",
+        "read_text() always adds a newline."
+      ],
+      "answer": 0,
+      "explain": "The raw file is 'from-the-mounted-file\\n'; with the newline the key would be wrong, and authentication would fail for no visible reason."
+    }
+  ]
+}

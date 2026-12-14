@@ -1,0 +1,5 @@
+Decoded: Tr0ub4dor3
+LOG_LEVEL: info
+SECRET_KEY: 'from-the-mounted-file'
+Raw file: 'from-the-mounted-file\n'
+Missing: 'set DATABASE_URL or DATABASE_URL_FILE'

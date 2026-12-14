@@ -1,0 +1,17 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "q": "Which rules does bad.yaml's worker break?",
+      "code": "image: worker:latest\\nresources: {requests: {cpu: 500m}}",
+      "options": [
+        "All four: latest tag, no memory request or limit, no readiness probe, no runAsNonRoot.",
+        "Only the latest tag.",
+        "Only the memory rule: a CPU request is enough.",
+        "None: it's a valid Deployment."
+      ],
+      "answer": 0,
+      "explain": "It is valid Kubernetes YAML, which is why a separate check is needed: the cluster would run it happily."
+    }
+  ]
+}
