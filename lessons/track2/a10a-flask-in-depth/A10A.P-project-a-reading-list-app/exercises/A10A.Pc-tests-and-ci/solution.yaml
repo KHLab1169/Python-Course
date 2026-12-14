@@ -1,0 +1,29 @@
+# .github/workflows/check.yml
+name: check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - name: Lint
+        run: ruff check . && ruff format --check .
+      - name: Tests with coverage
+        run: pytest --cov=shelf --cov-report=term-missing --cov-fail-under=95
+
+# requirements.txt (what the app needs; pin the versions you tested with)
+#   flask==3.1.*  flask-sqlalchemy==3.1.*  flask-migrate==4.*  flask-login==0.6.*  flask-wtf==1.2.*  gunicorn==23.*
+# requirements-dev.txt
+#   pytest  pytest-cov  ruff

@@ -1,0 +1,10 @@
+Stored hash starts: scrypt:32768:8:1
+Logged out, GET /: 302 /login?next=%2F
+No CSRF token: 400
+Log in as ada: 401 ['Wrong username or password.']
+Log in as nobody: 401 ['Wrong username or password.']
+Good login, next=//evil.example: 302 to /
+Bob edits Ada's note: 404
+Ada edits it: 302
+Bob's page: []
+Ada's page: ['Plan B']

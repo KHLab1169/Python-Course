@@ -1,0 +1,147 @@
+[
+  {
+    "id": "a10a-01",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What should a route do after a form is POSTed successfully?",
+    "code": "",
+    "options": [
+      "Redirect to another page (Post/Redirect/Get).",
+      "Render the same page with status 200.",
+      "Return the form data as JSON.",
+      "Return status 204."
+    ],
+    "answer": [0],
+    "explain": "Redirecting means a browser refresh repeats a harmless GET instead of sending the form again."
+  },
+  {
+    "id": "a10a-02",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Why is {{ comment }} in a Jinja .html template safe for text a visitor typed?",
+    "code": "",
+    "options": [
+      "Jinja escapes it, so < and > show as text instead of becoming HTML.",
+      "Jinja removes every tag from it.",
+      "Flask checks every form for scripts.",
+      "It isn't: you must escape it yourself."
+    ],
+    "answer": [0],
+    "explain": "Autoescaping is on for .html templates; |safe or Markup() switch it off and must never be used on visitor input."
+  },
+  {
+    "id": "a10a-03",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does an application factory (create_app) make possible?",
+    "code": "",
+    "options": [
+      "Each test gets its own app with its own settings and data.",
+      "The app starts faster.",
+      "Routes no longer need decorators.",
+      "Blueprints become unnecessary."
+    ],
+    "answer": [0],
+    "explain": "A fresh app per call means nothing is shared between tests, and settings can differ per app."
+  },
+  {
+    "id": "a10a-04",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Where should the production SECRET_KEY come from?",
+    "code": "",
+    "options": [
+      "An environment variable, such as FLASK_SECRET_KEY.",
+      "A constant in config.py.",
+      "The database.",
+      "It can be left at the development value."
+    ],
+    "answer": [0],
+    "explain": "Anyone who can read the key can sign session cookies, including the one that says who is logged in."
+  },
+  {
+    "id": "a10a-05",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Inside a blueprint, how do you read the running app's settings without importing a global app?",
+    "code": "",
+    "options": ["current_app.config", "app.config", "Blueprint.config", "request.config"],
+    "answer": [0],
+    "explain": "current_app points to the app handling the current request or app context."
+  },
+  {
+    "id": "a10a-06",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "A column is added to a model in a database that already has data. What applies the change?",
+    "code": "",
+    "options": [
+      "flask db migrate, read the script, then flask db upgrade.",
+      "db.create_all()",
+      "Restarting the app.",
+      "Deleting the database file."
+    ],
+    "answer": [0],
+    "explain": "create_all() skips existing tables; migrations change them while keeping the data."
+  },
+  {
+    "id": "a10a-07",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does CSRF protection stop?",
+    "code": "",
+    "options": [
+      "Another site making a logged-in visitor's browser submit a form to your app.",
+      "Passwords being stored in plain text.",
+      "Scripts in user input running on the page.",
+      "Too many login attempts."
+    ],
+    "answer": [0],
+    "explain": "The hidden token proves the form came from one of your own pages; a forged form can't know it."
+  },
+  {
+    "id": "a10a-08",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Bob, logged in, asks to edit note 7, which belongs to Ada. What should the app answer?",
+    "code": "",
+    "options": [
+      "404, as if the note didn't exist.",
+      "302 to the login page.",
+      "200, because Bob is logged in.",
+      "401 Unauthorized."
+    ],
+    "answer": [0],
+    "explain": "Being logged in isn't permission; 404 also avoids confirming that note 7 exists."
+  },
+  {
+    "id": "a10a-09",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Why does TestingConfig switch CSRF off, and what must the suite still contain?",
+    "code": "",
+    "options": [
+      "So tests can post forms directly; one test turns it back on and checks a form without a token is refused.",
+      "Because the test client can't send cookies; nothing else.",
+      "Because CSRF slows tests down; a benchmark.",
+      "It shouldn't: CSRF must always be on in tests."
+    ],
+    "answer": [0],
+    "explain": "Without the one test, a mistake that switches CSRF off in production would go unnoticed."
+  },
+  {
+    "id": "a10a-10",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Why serve the app with gunicorn rather than flask run in production?",
+    "code": "",
+    "options": [
+      "gunicorn runs several worker processes and is built for production; the development server isn't.",
+      "flask run can't read environment variables.",
+      "gunicorn makes templates render faster.",
+      "Docker can't run flask run."
+    ],
+    "answer": [0],
+    "explain": "The development server handles requests one at a time and is meant only for your own computer."
+  }
+]
