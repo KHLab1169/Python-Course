@@ -104,9 +104,11 @@ LOGIN = """<h1>Log in</h1>
 
 def safe_next(target):
     """Only paths on this site: /notes is fine; //evil.example and https://... are not."""
-    if target and target.startswith("/") and not target.startswith(("//", "/\\")):
-        return target
-    return url_for("pages.index")
+    if not target or not target.startswith("/") or target.startswith("//"):
+        return url_for("pages.index")
+    if "\\" in target or not target.isprintable():  # browsers read \\ as / and drop tabs and newlines
+        return url_for("pages.index")
+    return target
 
 
 @auth.route("/login", methods=["GET", "POST"])

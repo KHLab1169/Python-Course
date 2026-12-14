@@ -19,9 +19,11 @@ FORM = """<h1>{{ title }}</h1>
 
 
 def safe_next(target):
-    if target and target.startswith("/") and not target.startswith(("//", "/\\")):
-        return target
-    return url_for("pages.index")
+    if not target or not target.startswith("/") or target.startswith("//"):
+        return url_for("pages.index")
+    if "\\" in target or not target.isprintable():  # browsers read \\ as / and drop tabs and newlines
+        return url_for("pages.index")
+    return target
 
 
 def registration_error(username, password):

@@ -12,7 +12,7 @@ A15.2 explained how logins work in general. This lesson builds one in Flask, wit
 
 **CSRF protection.** A page on another site can make a visitor's browser submit a form to your app, and the browser adds your cookie, so the request looks like it came from the logged-in visitor. That's **cross-site request forgery**. `CSRFProtect` from Flask-WTF stops it: every form must carry a hidden `csrf_token` that only your own pages can know, and any POST without a valid one is refused with 400. Every POST form gets `<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">`. Logging out changes state too, so it's a POST with a token, not a link.
 
-**Redirect only to your own pages.** `?next=` comes from the address, so an attacker can send someone a login link with `next=https://evil.example`. Only follow `next` when it's a path on your own site: it starts with one `/`, and not `//` (which browsers read as another host) or `/\`, which browsers treat the same way.
+**Redirect only to your own pages.** `?next=` comes from the address, so an attacker can send someone a login link with `next=https://evil.example`. Only follow `next` when it's a path on your own site: it starts with one `/`, and not `//` (which browsers read as another host). Refuse a backslash anywhere too, because browsers read `\` as `/`, and any tab or newline, because browsers drop those: `/%09/evil.example` arrives as `/`, a tab, `/evil.example`, and the browser goes to `//evil.example`.
 
 **Authorization on every request.** Being logged in says who someone is, not what they may change. Every route that loads a note must check that it belongs to `current_user`. Answer 404 for someone else's note rather than 403, so ids can't be used to probe what exists.
 

@@ -8,6 +8,7 @@ At the end, Bandit with -ll -ii and Ruff's S rules should report nothing, and yo
 
 - render_template_string("<h1>{{ title }}</h1><pre>{{ body }}</pre>", title=..., body=...) keeps the template constant.
 - For the pickle test, build a payload with a class whose __reduce__ returns (os.system, ("touch pwned",)) and check the file never appears.
+- An off-site next isn't only //evil.example: browsers read a backslash as a slash and drop tabs and newlines, so /\\evil.example and /%09/evil.example (a tab) lead off the site too. Test them, and refuse anything unprintable.
 - Read the owner cookie in delete, compare with the row's owner, and answer 404 for a mismatch.
 - For the secret key, test that create_app-style code reads PASTE_SECRET_KEY; app.secret_key can be set from os.environ at import.
 

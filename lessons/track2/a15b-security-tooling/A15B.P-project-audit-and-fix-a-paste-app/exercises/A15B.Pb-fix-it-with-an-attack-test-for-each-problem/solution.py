@@ -25,9 +25,13 @@ def init_db():
 
 
 def safe_next(target, default):
-    if target and target.startswith("/") and not target.startswith(("//", "/\\")):
-        return target
-    return default
+    """A path on this site only. Browsers drop tabs and newlines and read \\ as /, so "/\\t/evil.example"
+    would become //evil.example: refuse backslashes and anything unprintable too."""
+    if not target or not target.startswith("/") or target.startswith("//"):
+        return default
+    if "\\" in target or not target.isprintable():
+        return default
+    return target
 
 
 @app.post("/pastes")
@@ -189,7 +193,9 @@ def test_json_prefs_still_work(client):
     assert client.get("/settings").get_json() == {"prefs": {"theme": "dark"}}
 
 
-@pytest.mark.parametrize("target", ["//evil.example", "https://evil.example", "/\\evil.example"])
+@pytest.mark.parametrize(
+    "target", ["//evil.example", "https://evil.example", "/\\evil.example", "/%09/evil.example", "/%0A/evil.example"]
+)
 def test_next_only_goes_to_this_site(client, target):
     location = post(client, query=f"?next={target}").headers["Location"]
     assert location.startswith("/pastes/")

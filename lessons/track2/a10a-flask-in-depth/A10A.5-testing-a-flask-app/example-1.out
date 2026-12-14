@@ -1,13 +1,14 @@
 ============================= test session starts ==============================
-collecting ... collected 8 items
+collecting ... collected 9 items
 
-test_safe_next.py::test_safe_next[/notes-/notes] PASSED                  [ 12%]
-test_safe_next.py::test_safe_next[/-/] PASSED                            [ 25%]
-test_safe_next.py::test_safe_next[None-/] PASSED                         [ 37%]
-test_safe_next.py::test_safe_next[-/] PASSED                             [ 50%]
-test_safe_next.py::test_safe_next[//evil.example-/] PASSED               [ 62%]
-test_safe_next.py::test_safe_next[/\\evil.example-/] PASSED              [ 75%]
-test_safe_next.py::test_safe_next[https://evil.example/-/] PASSED        [ 87%]
+test_safe_next.py::test_safe_next[/notes-/notes] PASSED                  [ 11%]
+test_safe_next.py::test_safe_next[/-/] PASSED                            [ 22%]
+test_safe_next.py::test_safe_next[None-/] PASSED                         [ 33%]
+test_safe_next.py::test_safe_next[-/] PASSED                             [ 44%]
+test_safe_next.py::test_safe_next[//evil.example-/] PASSED               [ 55%]
+test_safe_next.py::test_safe_next[/\\evil.example-/] PASSED              [ 66%]
+test_safe_next.py::test_safe_next[/\t/evil.example-/] PASSED             [ 77%]
+test_safe_next.py::test_safe_next[https://evil.example/-/] PASSED        [ 88%]
 test_safe_next.py::test_safe_next[javascript:alert(1)-/] PASSED          [100%]
 
-============================== 8 passed ===============================
+============================== 9 passed ===============================

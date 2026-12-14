@@ -64,7 +64,7 @@ def test_login_page_shows_an_empty_form(client):
 
 @pytest.mark.parametrize(
     "next_page, location",
-    [("", "/"), ("?next=/somewhere", "/somewhere"), ("?next=//evil.example", "/")],
+    [("", "/"), ("?next=/somewhere", "/somewhere"), ("?next=//evil.example", "/"), ("?next=/%09/evil.example", "/")],
 )
 def test_good_login_follows_only_safe_next(app, client, next_page, location):
     with app.app_context():

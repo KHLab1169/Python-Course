@@ -143,9 +143,11 @@ FORM = """<!doctype html><title>{{ title }}</title><h1>{{ title }}</h1>
 
 
 def safe_next(target):
-    if target and target.startswith("/") and not target.startswith(("//", "/\\")):
-        return target
-    return url_for("books.index")
+    if not target or not target.startswith("/") or target.startswith("//"):
+        return url_for("books.index")
+    if "\\" in target or not target.isprintable():  # browsers read \\ as / and drop tabs and newlines
+        return url_for("books.index")
+    return target
 
 
 def registration_error(username, password):
@@ -383,6 +385,9 @@ def test_register_log_out_and_back_in(client):
     assert client.get("/login").status_code == 200
     r = client.post("/login?next=//evil.example", data={"username": "ada", "password": PASSWORD})
     assert r.headers["Location"] == "/"
+    client.post("/logout")
+    r = client.post("/login?next=/%09/evil.example", data={"username": "ada", "password": PASSWORD})
+    assert r.headers["Location"] == "/"  # a tab: browsers would drop it and go to //evil.example
     client.post("/logout")
     r = client.post("/login?next=/books", data={"username": "ADA", "password": PASSWORD})
     assert r.headers["Location"] == "/books"  # names are unique ignoring capitals, so ADA is ada
