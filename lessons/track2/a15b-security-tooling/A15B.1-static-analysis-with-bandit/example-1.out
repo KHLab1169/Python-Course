@@ -1,0 +1,3 @@
+$ bandit -q -f custom --msg-template "{relpath}:{line}: {test_id} [{severity}/{confidence}] {msg}" app.py
+$ echo $?
+0

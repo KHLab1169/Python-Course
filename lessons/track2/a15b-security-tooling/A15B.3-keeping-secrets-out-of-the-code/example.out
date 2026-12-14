@@ -1,0 +1,6 @@
+.env.example:2: Basic Auth Credentials
+deploy/key.pem:1: Private Key
+settings.py:1: Base64 High Entropy String
+settings.py:1: Secret Keyword
+settings.py:2: Basic Auth Credentials
+Files with nothing found: ['tests/test_client.py']
