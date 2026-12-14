@@ -1,0 +1,17 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "q": "Bob is logged in and posts an edit to Ada's note 1. What does Bob get?",
+      "code": "note = db.get_or_404(Note, note_id)\nif note.owner_id != current_user.id:\n    abort(404)",
+      "options": [
+        "404: the route treats someone else's note as missing.",
+        "403 Forbidden.",
+        "302 to the login page.",
+        "200, and the note is changed."
+      ],
+      "answer": 0,
+      "explain": "Bob is logged in, so login_required lets him through; the ownership check then answers 404, which doesn't even confirm that note 1 exists."
+    }
+  ]
+}

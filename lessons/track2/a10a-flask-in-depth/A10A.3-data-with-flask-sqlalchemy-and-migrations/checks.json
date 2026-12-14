@@ -1,0 +1,29 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "q": "What does GET /api/notes/9 answer when there's no note 9?",
+      "code": "return db.get_or_404(Note, note_id).to_dict()",
+      "options": [
+        "404 Not Found.",
+        "200 with null.",
+        "500, because None has no to_dict().",
+        "400 Bad Request."
+      ],
+      "answer": 0,
+      "explain": "get_or_404 stops the request with 404 before to_dict() is ever called."
+    }
+  ],
+  "example-1": {
+    "kind": "predict",
+    "q": "Why does the pinned column get server_default=false()?",
+    "options": [
+      "Rows that already exist need a value for the new column when it's added.",
+      "SQLite has no boolean type.",
+      "So the Python default is ignored.",
+      "Alembic refuses any column without one."
+    ],
+    "answer": 0,
+    "explain": "default= is applied by SQLAlchemy to new rows; the existing rows get their value from the database's server default during the upgrade."
+  }
+}

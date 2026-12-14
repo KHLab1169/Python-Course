@@ -1,0 +1,41 @@
+$ flask --app notes db init
+Creating directory migrations ...  done
+Creating directory migrations/versions ...  done
+Generating migrations/script.py.mako ...  done
+Generating migrations/alembic.ini ...  done
+Generating migrations/env.py ...  done
+Generating migrations/README ...  done
+Please edit configuration/connection/logging settings in migrations/alembic.ini before proceeding.
+$ flask --app notes db migrate -m "create notes"
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.schemas
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.tables
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.types
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.constraints
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.defaults
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.comments
+INFO  [alembic.autogenerate.compare.tables] Detected added table 'note'
+Generating migrations/versions/fdf222cf6073_create_notes.py ...  done
+$ flask --app notes db upgrade
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> fdf222cf6073, create notes
+$ flask --app notes db migrate -m "add pinned"
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.schemas
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.tables
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.types
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.constraints
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.defaults
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.comments
+INFO  [alembic.autogenerate.compare.tables] Detected added column 'note.pinned'
+Generating migrations/versions/2772834f9169_add_pinned.py ...  done
+$ flask --app notes db upgrade
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade fdf222cf6073 -> 2772834f9169, add pinned
+$ flask --app notes db history
+fdf222cf6073 -> 2772834f9169 (head), add pinned
+<base> -> fdf222cf6073, create notes

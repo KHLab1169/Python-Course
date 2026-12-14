@@ -1,0 +1,6 @@
+Routes: ['/ -> pages.index', '/api/notes -> api.add_note', '/api/notes -> api.list_notes', '/static/<path:filename> -> static']
+201
+first: {'notes': ['Buy oolong']}
+second: {'notes': []}
+empty text: {'error': 'text is required'}
+NOTES_PER_PAGE: 50

@@ -1,0 +1,16 @@
+{
+  "id": "a10a",
+  "n": "A10A",
+  "title": "Flask in depth",
+  "goal": "Build complete web apps with Flask, the framework behind the apps tested in A10B and A10C: templates and forms, an application factory with blueprints, a database with migrations, accounts with CSRF protection, thorough tests, and gunicorn in Docker. These lessons run on your own computer, because the in-app editor cannot start a web server.",
+  "resources": [
+    ["Flask documentation", "https://flask.palletsprojects.com/"],
+    ["Application factories", "https://flask.palletsprojects.com/en/stable/patterns/appfactories/"],
+    ["Flask-SQLAlchemy", "https://flask-sqlalchemy.readthedocs.io/"],
+    ["Flask-Migrate", "https://flask-migrate.readthedocs.io/"],
+    ["Flask-Login", "https://flask-login.readthedocs.io/"],
+    ["Flask-WTF CSRF protection", "https://flask-wtf.readthedocs.io/en/stable/csrf/"],
+    ["Deploying Flask with gunicorn", "https://flask.palletsprojects.com/en/stable/deploying/gunicorn/"]
+  ],
+  "lessons": ["A10A.1", "A10A.2", "A10A.3", "A10A.4", "A10A.5", "A10A.P"]
+}
