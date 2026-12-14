@@ -1,0 +1,20 @@
+$ pip-audit -r requirements.txt
+Found 14 known vulnerabilities in 3 packages
+Name     Version ID              Fix Versions
+-------- ------- --------------- ------------
+flask    3.1.0   PYSEC-2026-1377 3.1.1
+flask    3.1.0   PYSEC-2026-2151 3.1.3
+flask    3.1.0   PYSEC-2026-1377 3.1.1
+flask    3.1.0   PYSEC-2026-2151 3.1.3
+requests 2.32.3  PYSEC-2026-1872 2.32.4
+requests 2.32.3  PYSEC-2026-2275 2.33.0
+requests 2.32.3  PYSEC-2026-1872 2.32.4
+requests 2.32.3  PYSEC-2026-2275 2.33.0
+jinja2   3.1.4   PYSEC-2026-1475 3.1.5
+jinja2   3.1.4   PYSEC-2026-1472 3.1.5
+jinja2   3.1.4   PYSEC-2026-1471 3.1.6
+jinja2   3.1.4   PYSEC-2026-1471 3.1.6
+jinja2   3.1.4   PYSEC-2026-1475 3.1.5
+jinja2   3.1.4   PYSEC-2026-1472 3.1.5
+$ echo $?
+1

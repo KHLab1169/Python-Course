@@ -1,0 +1,27 @@
+Triage: paste.py (and requirements.txt pinning flask==3.1.0)
+
+ #  Where                    Found by                  Real?  Impact                                              Fix                                          Priority
+ 1  show(): template from    review (no tool)          yes    Server-side template injection: {{ 7*7 }} renders    Constant template; pass title and body in    P1
+    the title                                                 49; Jinja payloads can read config (SECRET_KEY)
+                                                              and reach code execution. Anyone, one request.
+ 2  settings(): pickle of    Bandit B301 (and the B403 yes    Remote code execution: a crafted prefs cookie runs   JSON in the cookie (or server-side prefs)    P1
+    the prefs cookie         reminder), Ruff S301             any code on the server. Anyone, one request.
+ 3  create/show/search:      Bandit B608, Ruff S608    yes    SQL injection: read every paste and owner token      ? placeholders everywhere                    P1
+    f-string SQL                                              (search q=' OR '1'='1), change data, break inserts
+                                                              with a quote in the title.
+ 4  delete(): no owner       review                    yes    Anyone can delete anyone's paste by id.              Compare the owner cookie with the row; 404   P1
+    check
+ 5  app.run(debug=True)      Bandit B201, Ruff S201    yes    The debugger in error pages runs Python typed in a   No debug; FLASK_DEBUG only on your computer  P2
+                                                              browser, if this is ever run exposed.
+ 6  ids and owner tokens     Bandit B311 (Ruff's S311  yes    random is predictable; 32-bit ids can be guessed     secrets.token_urlsafe for ids and owners     P2
+    from random              doesn't flag getrandbits) or enumerated; owner tokens can be predicted.
+ 7  secret_key in the code   Bandit B105, Ruff S105,   yes    Anyone with the code can sign session cookies.       Read SECRET_KEY from the environment         P2
+                             detect-secrets                   (Unused today, so lower; it will be used.)
+ 8  create(): redirect to    review                    yes    Open redirect: phishing links through our domain.    Follow next only for a path on this site     P3
+    ?next= anything
+ 9  owner cookie flags       review                    yes    Readable by JavaScript, sent cross-site.             HttpOnly, SameSite=Lax (Secure in prod)       P3
+10  flask==3.1.0             pip-audit (2 advisories)  yes    Session Vary header and key rotation bugs.           Upgrade to 3.1.3 or later                    P3
+
+Fix order: 1-4 first (anonymous attacker, one request: code execution, all data, deleting
+others' pastes), then 5-7 (dangerous configuration and guessable identity), then 8-10
+(hardening and dependency upgrades). Each fix gets an attack test that fails before it.

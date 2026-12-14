@@ -1,0 +1,10 @@
+flask 3.1.0: 2 advisories, upgrade to 3.1.3
+    PYSEC-2026-1377 (CVE-2025-47278, GHSA-4grg-w6v8-c28g)
+    PYSEC-2026-2151 (CVE-2026-27205, GHSA-68rp-wp8r-4726)
+requests 2.32.3: 2 advisories, upgrade to 2.33.0
+    PYSEC-2026-1872 (CVE-2024-47081, GHSA-9hjg-9r4m-mvj7)
+    PYSEC-2026-2275 (CVE-2026-25645, GHSA-gc5v-m9x4-r6x2)
+jinja2 3.1.4: 3 advisories, upgrade to 3.1.6
+    PYSEC-2026-1471 (CVE-2025-27516, GHSA-cpwx-vrp4-4pq7)
+    PYSEC-2026-1472 (CVE-2024-56201, GHSA-gmj6-6f8f-6699)
+    PYSEC-2026-1475 (CVE-2024-56326, GHSA-q2x7-8rv6-6q7h)

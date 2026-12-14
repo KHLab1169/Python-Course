@@ -1,0 +1,27 @@
+$ pre-commit run --all-files
+ruff check...............................................................Failed
+- hook id: ruff-check
+- exit code: 1
+
+S603 `subprocess` call: check for execution of untrusted input
+  --> app.py:24:12
+   |
+22 |         raise ValueError(f"not a hostname: {host!r}")
+23 |     # Reviewed: a fixed program and a checked argument, and no shell.
+24 |     return subprocess.run(["ping", "-c", "1", host], capture_output=True)  # nosec B603 B607
+   |            ^^^^^^^^^^^^^^
+
+S607 Starting a process with a partial executable path
+  --> app.py:24:27
+   |
+22 |         raise ValueError(f"not a hostname: {host!r}")
+23 |     # Reviewed: a fixed program and a checked argument, and no shell.
+24 |     return subprocess.run(["ping", "-c", "1", host], capture_output=True)  # nosec B603 B607
+   |                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Found 2 errors.
+
+bandit...................................................................Passed
+Detect secrets...........................................................Passed
+$ echo $?
+1

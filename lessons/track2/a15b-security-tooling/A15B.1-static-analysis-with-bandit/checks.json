@@ -1,0 +1,29 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "q": "Why doesn't Bandit report the API key on line 8?",
+      "code": "API_KEY = \"demo_9fQ2vL8xR4mZ7pW1nB6cY3dH5sJ\"\npassword = \"hunter2\"",
+      "options": [
+        "Bandit only flags string constants assigned to names that look like passwords, such as password or secret.",
+        "The key is too short to be a secret.",
+        "Bandit skips upper-case names.",
+        "It did report it, as B105."
+      ],
+      "answer": 0,
+      "explain": "B105 looks at the variable's name. Finding secrets by what they look like (entropy, known key formats) is a secret scanner's job, in lesson A15B.3."
+    }
+  ],
+  "example-1": {
+    "kind": "predict",
+    "q": "Why does the subprocess import carry # nosec B404, with a reason above it, instead of a bare # nosec?",
+    "options": [
+      "So only that one rule is silenced, and a reviewer can see why it was judged safe.",
+      "A bare # nosec is a syntax error.",
+      "Bandit ignores a bare # nosec.",
+      "So the import runs faster."
+    ],
+    "answer": 0,
+    "explain": "A bare # nosec silences every rule on the line, now and in the future; naming the id keeps other problems visible."
+  }
+}

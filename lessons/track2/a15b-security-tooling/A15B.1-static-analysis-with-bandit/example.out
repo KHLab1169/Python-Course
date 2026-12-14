@@ -1,0 +1,10 @@
+$ bandit -q -f custom --msg-template "{relpath}:{line}: {test_id} [{severity}/{confidence}] {msg}" app.py
+app.py:2: B403 [LOW/HIGH] Consider possible security implications associated with pickle module.
+app.py:4: B404 [LOW/HIGH] Consider possible security implications associated with the subprocess module.
+app.py:9: B105 [LOW/MEDIUM] Possible hardcoded password: 'hunter2'
+app.py:13: B608 [MEDIUM/MEDIUM] Possible SQL injection vector through string-based query construction.
+app.py:17: B602 [HIGH/HIGH] subprocess call with shell=True identified, security issue.
+app.py:22: B506 [MEDIUM/HIGH] Use of unsafe yaml load. Allows instantiation of arbitrary objects. Consider yaml.safe_load().
+app.py:26: B301 [MEDIUM/HIGH] Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue.
+$ echo $?
+1
