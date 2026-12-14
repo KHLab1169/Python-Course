@@ -43,8 +43,9 @@ tests/
 
 # On your computer first:
 #   pip install gunicorn
+#   export FLASK_SECRET_KEY=$(python -c "import secrets; print(secrets.token_hex(32))")
 #   flask --app shelf db init && flask --app shelf db migrate -m "users and books" && flask --app shelf db upgrade
-#   FLASK_SECRET_KEY=$(python -c "import secrets; print(secrets.token_hex(32))") gunicorn -w 2 -b 127.0.0.1:8000 "shelf:create_app()"
+#   gunicorn -w 2 -b 127.0.0.1:8000 "shelf:create_app()"
 #   curl http://127.0.0.1:8000/health          -> {"status":"ok"}
 # Then:
 #   export SHELF_SECRET_KEY=$(python -c "import secrets; print(secrets.token_hex(32))")

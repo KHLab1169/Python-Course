@@ -10,6 +10,8 @@ def create_app(config_class=Config):
     app = Flask(__name__, instance_relative_config=True)
     app.config.from_object(config_class)
     app.config.from_prefixed_env()
+    if app.config["SECRET_KEY"] == Config.SECRET_KEY and not (app.debug or app.testing):
+        raise RuntimeError("Set FLASK_SECRET_KEY: the built-in key is public and only for development")
     db.init_app(app)
     migrate.init_app(app, db)
     login_manager.init_app(app)
@@ -33,7 +35,7 @@ def create_app(config_class=Config):
     return app
 # --- shelf/config.py ---
 class Config:
-    SECRET_KEY = "dev-only-change-me"  # production: FLASK_SECRET_KEY
+    SECRET_KEY = "dev-only-change-me"  # public: create_app refuses it outside debug and testing
     SQLALCHEMY_DATABASE_URI = "sqlite:///shelf.db"
     SESSION_COOKIE_SAMESITE = "Lax"
 
@@ -355,6 +357,7 @@ def add(client, title="Dune", author="Frank Herbert", status="to-read", rating="
 import pytest
 
 from conftest import PASSWORD
+from shelf import create_app
 
 PRIVATE = [
     ("GET", "/"),
@@ -410,6 +413,17 @@ def test_failed_login_gets_one_message(client, login):
 def test_csrf_is_on_outside_tests(app, client):
     app.config["WTF_CSRF_ENABLED"] = True
     assert client.post("/register", data={"username": "ada", "password": PASSWORD}).status_code == 400
+
+
+def test_the_public_key_is_refused_in_production(monkeypatch):
+    from shelf.config import Config
+
+    monkeypatch.delenv("FLASK_SECRET_KEY", raising=False)
+    monkeypatch.delenv("FLASK_DEBUG", raising=False)
+    with pytest.raises(RuntimeError, match="FLASK_SECRET_KEY"):
+        create_app(Config)
+    monkeypatch.setenv("FLASK_SECRET_KEY", "a-real-secret")
+    assert create_app(Config).config["SECRET_KEY"] == "a-real-secret"
 
 
 def test_health(client):

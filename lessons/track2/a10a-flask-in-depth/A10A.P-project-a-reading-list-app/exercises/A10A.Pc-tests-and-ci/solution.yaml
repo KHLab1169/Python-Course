@@ -21,7 +21,7 @@ jobs:
       - name: Lint
         run: ruff check . && ruff format --check .
       - name: Tests with coverage
-        run: pytest --cov=shelf --cov-report=term-missing --cov-fail-under=95
+        run: python -m pytest --cov=shelf --cov-report=term-missing --cov-fail-under=95
 
 # requirements.txt (what the app needs; pin the versions you tested with)
 #   flask==3.1.*  flask-sqlalchemy==3.1.*  flask-migrate==4.*  flask-login==0.6.*  flask-wtf==1.2.*  gunicorn==23.*

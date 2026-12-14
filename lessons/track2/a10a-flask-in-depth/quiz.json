@@ -142,6 +142,6 @@
       "Docker can't run flask run."
     ],
     "answer": [0],
-    "explain": "The development server handles requests one at a time and is meant only for your own computer."
+    "explain": "The development server is built for convenience while you work, not for security, speed or many users; it is meant only for your own computer."
   }
 ]

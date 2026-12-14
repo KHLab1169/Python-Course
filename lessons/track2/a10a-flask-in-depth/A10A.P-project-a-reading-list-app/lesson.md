@@ -28,7 +28,9 @@ Build a complete small Flask app from an empty folder: plan it, build it with a 
 
 **A rating on a book that isn't done.** Check the combination, not just each field: rules about two fields together are where bugs hide.
 
-**Running `flask run` in the container.** The development server handles one request at a time and isn't built for the open internet. Use gunicorn.
+**Running `flask run` in the container.** The development server is built for convenience while you work, not for security, speed or many users, and Flask's documentation says never to use it in production. Use gunicorn.
+
+**Deploying with the development secret key.** The key in `Config` is in your repository, so anyone can sign a session cookie with it and log in as any user. `create_app` refuses to start with it unless debugging or testing: production sets `FLASK_SECRET_KEY`.
 
 **Keeping the SQLite file inside the image.** A new image or container starts with an empty database. Mount a volume for the instance folder.
 

@@ -4,7 +4,7 @@ Add a GitHub Actions workflow that runs on every push and pull request: install 
 
 ## Hints
 
-- pytest --cov=shelf --cov-report=term-missing --cov-fail-under=95 fails the run below 95%.
+- python -m pytest --cov=shelf --cov-report=term-missing --cov-fail-under=95 fails the run below 95%. Run it with python -m: that puts the project folder on the import path, so tests/ can import shelf without any configuration.
 - actions/setup-python with cache: pip caches downloads between runs.
 - Run the tests on two Python versions with a matrix, so an upgrade surprises you in CI instead of in production.
 
