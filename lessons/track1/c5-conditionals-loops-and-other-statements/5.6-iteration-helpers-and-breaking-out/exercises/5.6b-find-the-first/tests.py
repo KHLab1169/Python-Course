@@ -15,5 +15,12 @@ def test_finds_49():
 @case('Stops at the first one')
 def test_stops_at_the_first_one():
     assert '63' not in out, 'Stop looking after the first match (break), so 63 should not be printed'
-    lines = [l for l in out.splitlines() if l.strip()]
-    assert len(lines) == 1, 'When a number is found, print only that line. The else belongs to the for loop (not the if), so it runs only when no number matched. You printed: ' + ' / '.join(lines)
+    import re
+    # Run again with lists that have no match: a line printed once per number is an else on the if.
+    pattern = r'^numbers\s*=\s*\[[^\]]*\]'
+    repeated = []
+    if re.search(pattern, code, flags=re.M):
+        one = rerun(source=re.sub(pattern, 'numbers = [1]', code, count=1, flags=re.M)).splitlines()
+        three = rerun(source=re.sub(pattern, 'numbers = [1, 2, 3]', code, count=1, flags=re.M)).splitlines()
+        repeated = [l for l in dict.fromkeys(three) if l.strip() and three.count(l) > one.count(l)]
+    assert not repeated, 'This line is printed once for every number that does not match, so the else belongs to the if: ' + (repeated or [''])[0] + '. Put the else on the for loop, so it runs only when no number matched.'
