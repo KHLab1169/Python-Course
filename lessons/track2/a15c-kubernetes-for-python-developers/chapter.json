@@ -1,0 +1,22 @@
+{
+  "id": "a15c",
+  "n": "A15C",
+  "title": "Kubernetes for Python developers",
+  "goal": "Run Python apps on Kubernetes: Pods, Deployments and Services, health checks and graceful shutdown, configuration and secrets, resources, scaling and safe rollouts, checking manifests before they ship, and a smoke test after every deployment. These lessons run on your own computer with Docker, kubectl and kind.",
+  "resources": [
+    ["Kubernetes documentation", "https://kubernetes.io/docs/home/"],
+    ["kind quick start", "https://kind.sigs.k8s.io/docs/user/quick-start/"],
+    ["Install kubectl", "https://kubernetes.io/docs/tasks/tools/"],
+    [
+      "Liveness, readiness and startup probes",
+      "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/"
+    ],
+    ["Secrets", "https://kubernetes.io/docs/concepts/configuration/secret/"],
+    ["Resource management", "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/"],
+    [
+      "Deployments and rolling updates",
+      "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+    ]
+  ],
+  "lessons": ["A15C.1", "A15C.2", "A15C.3", "A15C.4", "A15C.P"]
+}

@@ -1,0 +1,17 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "q": "Three Pods run this app behind one Service. What changes between replies to repeated requests?",
+      "code": "pod = os.environ.get(\"HOSTNAME\") or socket.gethostname()",
+      "options": [
+        "The pod name can change: the Service spreads requests over the Pods.",
+        "Nothing: a Service always sends a client to the same Pod.",
+        "The version changes with every request.",
+        "The message alternates between Pods."
+      ],
+      "answer": 0,
+      "explain": "Each Pod's HOSTNAME is its own name, and the Service balances connections across the ready Pods."
+    }
+  ]
+}

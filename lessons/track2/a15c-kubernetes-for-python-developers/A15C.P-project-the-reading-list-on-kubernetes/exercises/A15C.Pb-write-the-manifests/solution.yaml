@@ -1,0 +1,111 @@
+# k8s/namespace.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: shelf
+---
+# k8s/config.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: shelf-config
+  namespace: shelf
+data:
+  FLASK_SESSION_COOKIE_SECURE: "false" # kind over plain http; "true" behind HTTPS
+---
+# k8s/storage.yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: shelf-data
+  namespace: shelf
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi
+---
+# k8s/deployment.yaml
+# (The Secret: kubectl -n shelf create secret generic shelf --from-literal=SECRET_KEY=...)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shelf
+  namespace: shelf
+spec:
+  replicas: 1 # SQLite: one copy only
+  strategy:
+    type: Recreate # the old Pod stops before the new one starts
+  selector:
+    matchLabels:
+      app: shelf
+  template:
+    metadata:
+      labels:
+        app: shelf
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        fsGroup: 1000 # lets that user write to the volume
+      initContainers:
+        - name: migrate
+          image: shelf:1.0
+          command: ["flask", "--app", "shelf", "db", "upgrade"]
+          envFrom:
+            - configMapRef: { name: shelf-config }
+          env:
+            - { name: SECRET_KEY_FILE, value: /run/secrets/shelf/SECRET_KEY }
+          volumeMounts:
+            - { name: data, mountPath: /app/instance }
+            - { name: secrets, mountPath: /run/secrets/shelf, readOnly: true }
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { memory: 256Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+      containers:
+        - name: shelf
+          image: shelf:1.0
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef: { name: shelf-config }
+          env:
+            - { name: SECRET_KEY_FILE, value: /run/secrets/shelf/SECRET_KEY }
+          volumeMounts:
+            - { name: data, mountPath: /app/instance }
+            - { name: secrets, mountPath: /run/secrets/shelf, readOnly: true }
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { memory: 256Mi }
+          startupProbe:
+            httpGet: { path: /healthz, port: 8000 }
+            periodSeconds: 2
+            failureThreshold: 30
+          livenessProbe:
+            httpGet: { path: /healthz, port: 8000 }
+            periodSeconds: 10
+          readinessProbe:
+            httpGet: { path: /health, port: 8000 }
+            periodSeconds: 5
+          securityContext:
+            allowPrivilegeEscalation: false
+      volumes:
+        - name: data
+          persistentVolumeClaim: { claimName: shelf-data }
+        - name: secrets
+          secret: { secretName: shelf }
+---
+# k8s/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: shelf
+  namespace: shelf
+spec:
+  selector:
+    app: shelf
+  ports:
+    - port: 80
+      targetPort: 8000

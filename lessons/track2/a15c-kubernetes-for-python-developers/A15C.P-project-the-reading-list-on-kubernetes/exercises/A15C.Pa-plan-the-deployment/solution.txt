@@ -1,0 +1,45 @@
+Deployment plan: the reading list ("shelf") on kind
+
+Objects (all in namespace shelf)
+  Namespace shelf            keeps everything together; kubectl delete namespace shelf removes it all.
+  Secret shelf               SECRET_KEY. Created by command (below), never stored in git.
+  ConfigMap shelf-config     FLASK_SESSION_COOKIE_SECURE ("false" on kind over http; "true" behind HTTPS).
+  PersistentVolumeClaim      shelf-data, 1Gi, ReadWriteOnce: the instance folder with shelf.db.
+  Deployment shelf           1 replica, strategy Recreate; init container runs migrations; app runs gunicorn.
+  Service shelf              port 80 -> 8000, selects app: shelf.
+
+Replicas and strategy
+  SQLite is one file on a ReadWriteOnce volume: two Pods can't share it safely, and a rolling update would
+  briefly run two. So: replicas 1, Recreate (old Pod stops, then the new one starts). Cost: a few seconds
+  of downtime per update; acceptable for this app, and written down.
+
+Migrations
+  initContainer "migrate": same image, same settings and volume, runs flask --app shelf db upgrade.
+  It must succeed before gunicorn starts. With Recreate the old Pod is already gone by then, so a failed
+  migration means downtime until it's fixed or rolled back: test migrations before release, and back up
+  shelf.db first.
+
+Probes
+  readiness /health (checks the database), liveness /healthz (process only, from the worked example),
+  startup /healthz allowing 60 s.
+
+Settings
+  SECRET_KEY_FILE=/run/secrets/shelf/SECRET_KEY from the mounted Secret (the A15C.3 loader, or read in
+  create_app); FLASK_SESSION_COOKIE_SECURE from the ConfigMap; database file under /app/instance (the PVC).
+
+Order of commands
+  kind create cluster --name course
+  docker build -t shelf:1.0 . && kind load docker-image shelf:1.0 --name course
+  python check_manifests.py k8s/*.yaml
+  kubectl apply -f k8s/namespace.yaml
+  kubectl -n shelf create secret generic shelf --from-literal=SECRET_KEY=$(python -c "import secrets; print(secrets.token_hex(32))")
+  kubectl apply -f k8s/
+  kubectl -n shelf rollout status deployment/shelf
+  kubectl -n shelf port-forward service/shelf 8080:80 &
+  python smoke.py http://localhost:8080
+
+With PostgreSQL
+  The database runs elsewhere (a managed service, or a StatefulSet); DATABASE_URL comes from a Secret.
+  No PVC for the app; replicas 2+ with RollingUpdate (maxUnavailable 0), a PodDisruptionBudget and an
+  autoscaler become possible; migrations move to a Job run once per release instead of an init container
+  in every Pod.

@@ -1,0 +1,2 @@
+{'message': 'Hello from Kubernetes', 'pod': 'greeter-7d9c5b6f4-x2k8p', 'version': 'dev'}
+{'status': 'ok'}

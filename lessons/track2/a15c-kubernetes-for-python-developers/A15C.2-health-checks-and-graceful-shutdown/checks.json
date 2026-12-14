@@ -1,0 +1,17 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "q": "Right after SIGTERM, what do /healthz and /readyz answer?",
+      "code": "def on_sigterm(signum, frame):\n    draining.set()",
+      "options": [
+        "healthz 200, readyz 503: alive but not taking new traffic.",
+        "Both 503.",
+        "Both 200 until the server stops.",
+        "No answer: the server stops at once."
+      ],
+      "answer": 0,
+      "explain": "Draining only changes readiness; liveness stays ok so Kubernetes doesn't restart a Pod that's shutting down on purpose."
+    }
+  ]
+}
