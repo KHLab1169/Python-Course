@@ -185,6 +185,13 @@ def edit(note_id):
     note.text = text
     db.session.commit()
     return redirect(url_for(".index"))
+# --- wsgi.py ---
+# What a production server loads, for example: gunicorn "wsgi:app". The secure-cookie settings apply
+# only here; try_it.py below uses TestingConfig.
+from notes import create_app
+from notes.config import ProductionConfig
+
+app = create_app(ProductionConfig)
 # --- try_it.py ---
 import re
 
