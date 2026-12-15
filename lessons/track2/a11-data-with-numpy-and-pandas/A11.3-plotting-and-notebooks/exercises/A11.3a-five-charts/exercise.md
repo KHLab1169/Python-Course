@@ -15,6 +15,7 @@ Each chart answers one question, and the title is computed from the data, so it 
 ## Checklist
 
 - Make five clear charts, each with a title that states the finding
+- Each chart type fits its question: line, bars, histogram, scatter or box plot
+- Each title states the finding and is computed from the data
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

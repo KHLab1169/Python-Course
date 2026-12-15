@@ -15,7 +15,7 @@ Each refusal also checks that nothing was saved, because showing an error while 
 ## Checklist
 
 - Parametrize the refusals (no name, no message, only spaces, 201 characters) and check that nothing is saved
+- Each refusal also checks that nothing was saved
+- Each parametrized case has a readable id
 - Test the 200-character edge, and prove that HTML typed into a message is shown as text and never run
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

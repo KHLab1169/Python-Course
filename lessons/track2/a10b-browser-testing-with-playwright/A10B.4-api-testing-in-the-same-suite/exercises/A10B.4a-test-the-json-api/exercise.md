@@ -15,6 +15,6 @@ Most of an app's rules can be tested at this layer, about 100 times faster than 
 ## Checklist
 
 - Cover GET on an empty guestbook, a successful POST (201 and the stored entry), trimming of spaces, a missing message (400, and nothing stored) and a body that is not JSON
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
+- After each refused POST, a GET shows nothing was stored
+- A body that isn't JSON gets a 400, not a server error
 - The code is split into functions with clear names, and has no leftover debug prints

@@ -15,7 +15,8 @@ Field constraints and Literal are checked by Pydantic before your code runs and 
 ## Checklist
 
 - Add field constraints and a custom error response
+- Too long, too short, out-of-range and whitespace-only values are refused with 422
+- The custom error response has the same shape for every validation error
 - Check the generated /docs page
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

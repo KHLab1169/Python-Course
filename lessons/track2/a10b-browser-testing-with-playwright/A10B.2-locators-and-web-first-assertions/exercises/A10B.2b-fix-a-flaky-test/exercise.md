@@ -15,10 +15,10 @@ sleep(1) is a guess: too short on a slow CI machine, and wasted time on a fast o
 ## Checklist
 
 - A test fills "form > label:nth-child(1) > input", clicks "button", calls time.sleep(1)
+- Fields are found by label and the button by its name
+- One expect() replaces the sleep and the assert
 - Checks assert page.inner_text("ul li:first-child") == "Ada: Hi"
 - It fails now and
 - On a slow machine
 - Rewrite it so it checks the same thing and never needs to sleep
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

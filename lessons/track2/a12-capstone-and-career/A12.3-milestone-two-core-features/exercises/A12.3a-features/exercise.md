@@ -15,6 +15,8 @@ Each slice is complete and mergeable, so at any point you have a working product
 ## Checklist
 
 - Implement the core of the spec one slice at a time
+- Each feature is merged on its own, working all the way through, before the next starts
+- Business rules are data plus small pure functions, such as a table of allowed status changes
 - It runs from a fresh start without errors
 - It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

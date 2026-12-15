@@ -15,6 +15,6 @@ Because current_user also depends on get_db, overriding get_db swaps the databas
 ## Checklist
 
 - Tests against a test database, a Docker image and an OpenAPI description you have read
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
+- Each test gets a fresh in-memory database through dependency_overrides
+- The Docker image builds and serves the API, and the OpenAPI description matches what the tests expect
 - The code is split into functions with clear names, and has no leftover debug prints

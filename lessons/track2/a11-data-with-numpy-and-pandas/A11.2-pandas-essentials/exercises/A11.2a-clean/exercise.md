@@ -15,7 +15,8 @@ Each step fixes one kind of problem and writes a line to the log, so someone rea
 ## Checklist
 
 - Load a messy CSV
+- Every fix is one step with a log line saying what changed and how many rows
+- The cleaned frame has the right dtypes and no duplicate rows, checked at the end
 - Fix dtypes, parse dates, handle missing values and duplicates and document each decision
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

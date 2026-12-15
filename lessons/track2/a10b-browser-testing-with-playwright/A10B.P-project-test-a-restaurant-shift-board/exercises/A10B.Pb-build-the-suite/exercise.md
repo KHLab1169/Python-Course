@@ -15,7 +15,7 @@ Most tests run against the API, so 25 tests finish in a few seconds; the 3 brows
 ## Checklist
 
 - Write conftest.py fixtures (the server, a reset, an api context, an add_shift helper), a page object, and tests for adding shifts, validation, overlap edges and the tip split, rounding included
+- Tip shares add up exactly to the total, with Decimal, for totals that don't split evenly
+- Overlap tests cover shifts that touch end to start, which are allowed, and shifts that overlap by a minute
 - Then plant a bug in shiftboard.py and check that a test catches it
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

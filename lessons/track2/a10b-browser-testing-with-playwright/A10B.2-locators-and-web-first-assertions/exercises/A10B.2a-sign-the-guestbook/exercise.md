@@ -15,6 +15,6 @@ Passing a list to to_have_text() checks the exact entries in one assertion: an e
 ## Checklist
 
 - Test that signing adds an entry with the right text and updates the count, that two entries keep their order, and that the form is empty again after signing
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
+- A sign() helper does the filling and clicking, and each test starts from an empty guestbook
+- The order check passes a list to to_have_text(), so an extra or reordered entry fails
 - The code is split into functions with clear names, and has no leftover debug prints
