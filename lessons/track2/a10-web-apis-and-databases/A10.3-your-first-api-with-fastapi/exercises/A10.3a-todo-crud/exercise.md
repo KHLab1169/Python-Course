@@ -15,6 +15,7 @@ Separating TodoIn from Todo means clients cannot choose their own id, and respon
 ## Checklist
 
 - Create, read, update and delete endpoints with Pydantic models and correct status codes
+- Create answers 201, delete 204 with no body, and an unknown id 404
+- Clients can't choose the id: TodoIn has no id field
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

@@ -15,6 +15,7 @@ The API shape stays the same as the in-memory version; only storage changed, whi
 ## Checklist
 
 - Replace in-memory storage in your API with SQLAlchemy models on SQLite
+- The API answers the same as the in-memory version, and data survives a restart
+- Each request gets its own session from get_db, closed afterwards
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

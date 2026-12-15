@@ -15,6 +15,8 @@ Hashing with a unique salt means two users with the same password get different 
 ## Checklist
 
 - Users, hashed passwords and token authentication
+- Passwords are stored as a salted scrypt hash and compared with hmac.compare_digest
+- Tokens are random, expire, and a missing or wrong token gets 401
 - It runs from a fresh start without errors
 - It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

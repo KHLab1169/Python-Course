@@ -15,6 +15,6 @@ Each test checks one thing a visitor needs, so a failure names the problem. Chec
 ## Checklist
 
 - Using the guestbook from the worked example, write three tests: the h1 heading is visible; the Name and Message fields are editable and the Sign button is enabled; and no error alert shows on a first visit
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
+- Locators use roles and labels, not CSS paths
+- The no-alert check uses to_have_count(0)
 - The code is split into functions with clear names, and has no leftover debug prints

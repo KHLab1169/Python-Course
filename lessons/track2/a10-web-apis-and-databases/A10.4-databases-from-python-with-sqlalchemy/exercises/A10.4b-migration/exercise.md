@@ -15,6 +15,6 @@ Adding a NOT NULL column to a table that already has rows fails or leaves bad da
 ## Checklist
 
 - Add a column with Alembic and migrate existing data safely
+- The migration adds the column nullable, fills existing rows, then makes it NOT NULL
+- Existing rows keep their data after alembic upgrade head, and downgrade works too
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints

@@ -15,6 +15,7 @@ A walking skeleton proves the architecture works end to end before you invest in
 ## Checklist
 
 - The smallest slice that works from input to output, with a test
+- One request goes all the way through: HTTP in, a database write and read, a response out
+- The project already has the real layout, with pyproject.toml, src/ and tests/, and one passing API test
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints
