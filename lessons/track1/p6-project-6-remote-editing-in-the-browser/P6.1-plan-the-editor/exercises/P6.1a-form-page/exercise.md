@@ -15,6 +15,6 @@ Flask calls index() whenever a browser asks for the address /, and whatever the 
 ## Checklist
 
 - Make a Flask route that shows a form with a file name field and a submit button
+- The form posts to /edit, and its input has a name attribute
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

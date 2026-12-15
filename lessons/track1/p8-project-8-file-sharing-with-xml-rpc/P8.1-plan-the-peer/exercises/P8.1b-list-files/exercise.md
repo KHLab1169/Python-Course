@@ -15,6 +15,7 @@ XML-RPC can carry numbers, strings, lists, dictionaries and a few other types, s
 ## Checklist
 
 - Expose a function that returns the file names in a shared folder
+- Only files are listed, not folders, sorted by name
+- The folder is created if it doesn't exist
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

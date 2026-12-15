@@ -15,6 +15,8 @@ A hash is a one-way scramble: the server can check a password against it but can
 ## Checklist
 
 - Require a password before saving, checked against a stored hash rather than plain text
+- Only a hash is stored, read from an environment variable, never the password itself
+- A wrong or missing password refuses the save without saying which part was wrong
 - It runs from a fresh start without errors
 - It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

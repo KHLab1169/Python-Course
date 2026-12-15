@@ -15,6 +15,7 @@ reply_to is what turns a flat table into threads: a reply stores the id of its p
 ## Checklist
 
 - Create the messages table (id, subject, sender, text, reply_to, created) in SQLite and insert three sample messages
+- The table has all six columns, with AUTOINCREMENT ids and a default created time
+- Running the script twice doesn't duplicate the sample messages
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

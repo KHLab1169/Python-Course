@@ -15,6 +15,6 @@ A status line tells people what the program is doing without interrupting them w
 ## Checklist
 
 - Add a status line that shows what the program is doing
+- The status line says Fetching... before the fetch and the result afterwards
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

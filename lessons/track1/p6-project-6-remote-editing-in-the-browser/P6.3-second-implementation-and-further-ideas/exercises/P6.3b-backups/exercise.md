@@ -15,6 +15,8 @@ Copying the old version just before each save gives you a simple history you can
 ## Checklist
 
 - Keep a timestamped backup each time a file is saved, and list the backups on the edit page
+- Each save copies the old file into a backups folder outside the editable one, with a timestamp including microseconds
+- The edit page lists only this file's backups
 - It runs from a fresh start without errors
 - It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

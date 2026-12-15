@@ -15,6 +15,8 @@ Anything that arrives from a browser can be typed or changed by the person using
 ## Checklist
 
 - Refuse file names that try to leave the allowed folder, such as ../secret.txt
+- ../secret.txt and an absolute path are refused with 400, on both /edit and /save
+- The check resolves the path and uses is_relative_to in one helper, not a string test for '..'
 - It runs from a fresh start without errors
 - It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

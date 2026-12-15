@@ -15,6 +15,6 @@ Running both peers as threads in one script is a convenient way to test, and the
 ## Checklist
 
 - Run two peers on different ports with different folders and fetch a file from one to the other
+- The file ends up in the first peer's folder with the same content
+- Each peer has its own port and folder
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
