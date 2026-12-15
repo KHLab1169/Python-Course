@@ -15,6 +15,6 @@ Three lines are enough for a first chart: make the data, plot it, save it. Open 
 ## Checklist
 
 - Draw a line chart of a few hard-coded values and save it as chart.png
+- chart.png exists afterwards and shows the line
+- savefig is called before any show(), so the saved picture isn't empty
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints

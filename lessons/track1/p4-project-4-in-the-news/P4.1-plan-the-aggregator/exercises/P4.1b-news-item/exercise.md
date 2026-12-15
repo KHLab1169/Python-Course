@@ -15,6 +15,6 @@ A small class gives every headline the same shape, no matter which feed it came 
 ## Checklist
 
 - Write a NewsItem class with title, link and source attributes
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
+- print(item) shows something readable, such as '[source] title'
+- A list of items prints readably in the interpreter, through __repr__
 - The code is split into functions with clear names, and has no leftover debug prints

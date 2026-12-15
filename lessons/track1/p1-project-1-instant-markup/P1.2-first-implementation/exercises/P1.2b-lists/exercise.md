@@ -15,6 +15,7 @@ all() returns True only when every line passes the test, which is exactly the ru
 ## Checklist
 
 - Add support for list items, so consecutive lines starting with - become a ul list
+- A block whose lines all start with '- ' becomes one <ul> with an <li> per line, the '- ' removed
+- A block with only some lines starting with '- ' is still a paragraph
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

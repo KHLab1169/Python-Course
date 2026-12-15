@@ -15,6 +15,7 @@ Because the base Handler ignores kinds it has no method for, the Markdown handle
 ## Checklist
 
 - Write a second handler that outputs Markdown instead of HTML without changing the rules
+- No rule and no parser code changed: only the new MarkdownHandler
+- The output uses # for the title, ## for headings, - for list items and *word* for emphasis
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

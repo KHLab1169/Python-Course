@@ -15,6 +15,6 @@ re.sub finds every match and builds the replacement from it; \1 means 'whatever 
 ## Checklist
 
 - Use re.sub to turn *word* into <em>word</em>
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
+- The pattern is a raw string with a non-greedy middle, so '*a* and *b*' gives two <em> elements
+- Text without asterisks comes back unchanged
 - The code is split into functions with clear names, and has no leftover debug prints

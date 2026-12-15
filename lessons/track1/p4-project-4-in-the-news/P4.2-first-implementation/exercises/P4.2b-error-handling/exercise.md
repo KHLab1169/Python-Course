@@ -15,6 +15,7 @@ Catching only the errors you expect means a typo in your own code still shows a 
 ## Checklist
 
 - Handle a feed that is down or not valid XML without crashing
+- A feed that is down, an address with nothing listening, and invalid XML each print one line naming the feed
+- Only those errors are caught, so a bug in your own code still shows a traceback
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

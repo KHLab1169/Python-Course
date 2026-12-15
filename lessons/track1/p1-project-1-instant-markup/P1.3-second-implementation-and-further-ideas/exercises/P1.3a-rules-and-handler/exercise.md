@@ -15,6 +15,7 @@ Rules and handlers are independent: adding a new block type means adding a rule,
 ## Checklist
 
 - Rewrite the converter with a Handler class (start, end and sub methods) and Rule classes for heading, title, list item and paragraph
+- The parser loop knows nothing about HTML: only the handler prints tags
+- The output is the same as the P1.2 converter's for the same text
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints
