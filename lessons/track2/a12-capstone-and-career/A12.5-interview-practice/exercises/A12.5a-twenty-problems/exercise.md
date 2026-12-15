@@ -15,6 +15,6 @@ Every solution here is one of a handful of patterns: a hash map to remember what
 ## Checklist
 
 - Solve 20 timed problems across arrays, hashing, two pointers, stacks, binary search and trees
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
+- Each solution names its pattern and its time and space complexity
+- Problems you got stuck on are redone from scratch a few days later
 - The code is split into functions with clear names, and has no leftover debug prints

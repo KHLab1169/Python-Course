@@ -15,6 +15,6 @@ Property tests find inputs you would not think to write: empty lists, huge integ
 ## Checklist
 
 - Write properties: sorting is idempotent, reversing twice is identity, JSON round-trips
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
+- Each property is a statement true for every generated input
+- The JSON property excludes values that can't round-trip, such as NaN, with a comment saying why
 - The code is split into functions with clear names, and has no leftover debug prints

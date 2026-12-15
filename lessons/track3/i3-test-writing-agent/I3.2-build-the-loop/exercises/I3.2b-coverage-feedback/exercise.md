@@ -15,7 +15,7 @@ A bare list of line numbers forces the model to count lines in a file it read se
 ## Checklist
 
 - Parse coverage JSON and tell the model exactly which lines and branches are still missed
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
+- Missed lines are shown with their source, not only as numbers
+- Missed branches say which way was never taken
 - pytest passes on a fresh clone
+- The code is split into functions with clear names, and has no leftover debug prints

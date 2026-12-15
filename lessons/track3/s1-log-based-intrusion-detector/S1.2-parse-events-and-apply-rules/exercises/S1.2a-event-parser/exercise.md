@@ -15,8 +15,8 @@ A frozen dataclass with slots makes events cheap, hashable and impossible to cha
 ## Checklist
 
 - Parse sshd lines (failed password, invalid user, accepted) and nginx combined-format lines into an Event dataclass with time, source IP, kind, user and path
+- Both log formats give the same Event fields, with times that include the year
+- Single-digit days with two spaces parse correctly
 - Count lines that do not parse instead of crashing
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
 - pytest passes on a fresh clone
+- The code is split into functions with clear names, and has no leftover debug prints

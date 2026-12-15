@@ -14,6 +14,9 @@ def from_env_or_file(env, name, problems):
         problems.append(f"set {name} or {name}_FILE, not both")
         return None
     if value is not None:
+        if not value:
+            problems.append(f"{name} is set but empty")
+            return None
         return value
     if not path:
         return None
@@ -32,7 +35,7 @@ def from_env_or_file(env, name, problems):
 def load_config(env):
     problems = []
     secret_key = from_env_or_file(env, "SECRET_KEY", problems)
-    if secret_key is None and not any(p.startswith(("set SECRET_KEY", "SECRET_KEY_FILE")) for p in problems):
+    if secret_key is None and not any(p.startswith(("set SECRET_KEY", "SECRET_KEY")) for p in problems):
         problems.append("SECRET_KEY (or SECRET_KEY_FILE) is required")
     database_url = from_env_or_file(env, "DATABASE_URL", problems) or "sqlite:///shelf.db"
     level = env.get("LOG_LEVEL", "info").lower()
@@ -77,6 +80,7 @@ def test_database_url_from_a_file(tmp_path):
         ({"SECRET_KEY": "k", "SECRET_KEY_FILE": "/x"}, "not both"),
         ({"SECRET_KEY_FILE": "/does/not/exist"}, "can't be read"),
         ({"SECRET_KEY": "k", "LOG_LEVEL": "loud"}, "LOG_LEVEL must be"),
+        ({"SECRET_KEY": ""}, "SECRET_KEY is set but empty"),
     ],
 )
 def test_problems(env, message):

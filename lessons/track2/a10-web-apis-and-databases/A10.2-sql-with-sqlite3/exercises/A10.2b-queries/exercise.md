@@ -15,7 +15,8 @@ HAVING filters groups after aggregation, which is why it can use revenue_cents w
 ## Checklist
 
 - Write joins, GROUP BY with HAVING and a parametrized search
+- Revenue per author uses joins, GROUP BY and a HAVING filter on the total
+- The search uses a ? placeholder, and the injection string finds nothing and changes nothing
 - Show an injection attempt failing
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

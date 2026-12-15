@@ -15,6 +15,6 @@ Broadcasting compares shapes from the right: (4, 3) and (3,) line up, so the col
 ## Checklist
 
 - Normalise the columns of a matrix to zero mean and unit variance without loops
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
+- Each column of the result has mean 0 and standard deviation 1, checked with np.allclose
+- A constant column doesn't produce nan or a division-by-zero warning
 - The code is split into functions with clear names, and has no leftover debug prints

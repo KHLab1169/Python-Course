@@ -12,9 +12,9 @@
 #
 # Notes:
 #   kubectl get pods            -> greeter-<hash>-<id> x2, Running
-#   kubectl get endpoints greeter -> two addresses, port 8000
+#   kubectl get endpointslices -l kubernetes.io/service-name=greeter -> two addresses, port 8000
 #   With selector app: greeter-web:
-#     kubectl get endpoints greeter -> <none>
+#     kubectl get endpointslices -l kubernetes.io/service-name=greeter -> no addresses
 #     a port-forward started before the change -> still answers: it talks to one Pod directly
 #     a new kubectl port-forward service/greeter 8080:80 -> no Pod to connect to: waits, then fails
 #     curl -s greeter/ from a Pod in the cluster -> fails: nothing is behind the Service

@@ -15,6 +15,6 @@ Injecting the clock makes time an ordinary input: tests jump 30 minutes forward 
 ## Checklist
 
 - Test time-dependent code by injecting a clock instead of patching datetime
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
+- The class takes a clock that defaults to datetime.now, and tests pass a fake
+- The boundary is tested exactly, with no sleeping and no patching of datetime
 - The code is split into functions with clear names, and has no leftover debug prints

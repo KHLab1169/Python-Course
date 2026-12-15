@@ -15,6 +15,6 @@ monkeypatch undoes every change when the test ends, so a test that sets API_KEY 
 ## Checklist
 
 - Move shared setup to conftest.py and use monkeypatch for env vars and the working directory
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
+- Shared fixtures are in conftest.py and never imported
+- Environment variables and the working directory change only through monkeypatch
 - The code is split into functions with clear names, and has no leftover debug prints

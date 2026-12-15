@@ -15,6 +15,5 @@ Planning the layout first, before any networking, keeps the two problems separat
 ## Checklist
 
 - Build the window with an entry, a button and a listbox, with no networking yet
+- Resizing the window stretches the entry and the listbox
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints

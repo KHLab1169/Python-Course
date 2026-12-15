@@ -15,6 +15,8 @@ The client is a friendly front end for your own peer: it starts the peer, introd
 ## Checklist
 
 - Add an interactive client with fetch and exit commands that handles errors with clear messages
+- A file no peer has, and a peer that is down, each give a one-line message, and the prompt keeps running
+- The secret is random and never printed
 - It runs from a fresh start without errors
 - It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

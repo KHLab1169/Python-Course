@@ -15,7 +15,7 @@ Each regular expression removes one kind of noise, and the duplicate note is tak
 ## Checklist
 
 - Strip templates, code blocks and noise, keep title and body, and make a train and test split by date
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
+- clean_text removes HTML comments, code fences and URLs, each tested
+- The split is by date, so no test report is older than the newest training report
 - pytest passes on a fresh clone
+- The code is split into functions with clear names, and has no leftover debug prints

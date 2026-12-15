@@ -15,7 +15,7 @@ Scripting the model removes the only non-deterministic part, so this test checks
 ## Checklist
 
 - Use a scripted fake model to drive the loop to the coverage target on a sample module, as a repeatable test
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
+- The test uses the real toolbox on a sample project in tmp_path, with only the model scripted
+- It checks the final coverage figure
 - pytest passes on a fresh clone
+- The code is split into functions with clear names, and has no leftover debug prints

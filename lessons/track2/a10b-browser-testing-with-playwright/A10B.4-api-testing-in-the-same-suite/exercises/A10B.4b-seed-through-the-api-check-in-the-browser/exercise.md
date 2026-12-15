@@ -15,7 +15,7 @@ Seeding through the API keeps browser tests short and focused on what only a bro
 ## Checklist
 
 - Create three entries through the API and check that the page lists them in order
+- The expected list is built from the seeded data, not typed again
+- The browser test waits for the new entry on the page before asking the API
 - Then sign in the browser and check that the API returns the new entry
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

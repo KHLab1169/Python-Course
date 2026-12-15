@@ -15,7 +15,8 @@ Building the index and models once in Triage keeps requests fast, and the app fa
 ## Checklist
 
 - Expose triage as a CLI and a small FastAPI endpoint, tested with the test client
-- It runs from a fresh start without errors
+- The index and models are built once at startup, not on every request
+- Tests pass their own Triage into create_app, and check POST /triage and GET /health
+- pytest passes on a fresh clone
 - It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints
-- pytest passes on a fresh clone

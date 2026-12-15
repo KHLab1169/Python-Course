@@ -15,7 +15,6 @@ Catching the known error types in one place in main() turns stack traces into on
 ## Checklist
 
 - Test baseline, compare and signature checks using tmp_path, and run them in GitHub Actions
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
+- The exit codes are tested: 0 clean, 1 changes, 2 errors
+- An edited baseline and a missing key are tested, and each gives one line, not a traceback
 - pytest passes on a fresh clone

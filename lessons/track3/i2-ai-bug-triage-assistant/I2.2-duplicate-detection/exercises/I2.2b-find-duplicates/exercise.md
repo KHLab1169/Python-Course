@@ -15,7 +15,7 @@ Limiting the search to earlier reports matches how triage works on the day a bug
 ## Checklist
 
 - Return the top-k most similar earlier reports with similarity scores and a threshold for flagging
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
+- Only earlier reports are searched, and never the report itself
+- The threshold is chosen from the printed scores, with a note saying why
 - pytest passes on a fresh clone
+- The code is split into functions with clear names, and has no leftover debug prints

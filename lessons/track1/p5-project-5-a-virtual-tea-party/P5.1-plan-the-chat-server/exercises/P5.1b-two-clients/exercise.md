@@ -15,6 +15,5 @@ Quick Quinn connects second but is greeted first, because the server never waits
 ## Checklist
 
 - Connect from two terminals at once and confirm both are greeted
+- With the first client still waiting, the second is greeted
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints

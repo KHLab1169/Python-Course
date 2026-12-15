@@ -15,6 +15,7 @@ Returning two lists keeps the data in the shape matplotlib wants: one list for t
 ## Checklist
 
 - Write a function that reads a CSV of dates and values into two lists, skipping comment lines that start with #
-- It runs from a fresh start without errors
+- Rows that are empty or start with # are skipped
+- The values come back as floats, not strings
 - It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

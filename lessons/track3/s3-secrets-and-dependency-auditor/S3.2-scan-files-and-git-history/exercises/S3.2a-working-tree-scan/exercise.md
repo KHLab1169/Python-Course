@@ -15,7 +15,8 @@ Asking git for the file list means .gitignore, nested ignore files and global ex
 ## Checklist
 
 - Walk the repository, skip binary files and paths in .gitignore, and report file, line and rule for each finding with the secret masked
-- It runs from a fresh start without errors
+- Files ignored by git and binary files are skipped
+- The report shows file, line and rule with the secret masked, never in full
+- pytest passes on a fresh clone
 - It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints
-- pytest passes on a fresh clone

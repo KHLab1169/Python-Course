@@ -15,6 +15,7 @@ The loop keeps the window alive: each pass empties the queue of events, redraws 
 ## Checklist
 
 - Open a pygame window with a game loop that quits cleanly when the window is closed
+- Closing the window and pressing Escape both end the program cleanly
+- The loop runs at a fixed rate with clock.tick
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

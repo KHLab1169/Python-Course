@@ -15,6 +15,7 @@ Two passes keep each job simple: one finds out what exists, the other writes. Ov
 ## Checklist
 
 - Add a menu to every page linking to all pages in the site
+- Every page has a menu linking to all pages
+- The links are relative, so they work from pages in subfolders too
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

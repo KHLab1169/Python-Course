@@ -15,6 +15,7 @@ Masks (a[a > 0]) and np.where replace if-statements, and axis-aware reductions r
 ## Checklist
 
 - Rewrite three loops over lists as NumPy operations and time them
+- np.allclose (or ==) shows each NumPy version gives the same result as its loop
+- There are no Python loops left in the NumPy versions, and the speedups are measured
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

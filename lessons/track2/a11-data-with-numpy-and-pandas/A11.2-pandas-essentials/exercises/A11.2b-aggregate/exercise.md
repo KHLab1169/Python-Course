@@ -15,6 +15,7 @@ Merging attributes onto the fact table once, then asking every question of that 
 ## Checklist
 
 - Use groupby, merge and pivot_table to answer five business questions
+- Each of the five questions is written in words above the code that answers it
+- Merges use validate='many_to_one', so a duplicate key raises
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

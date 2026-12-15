@@ -15,7 +15,8 @@ If a board showed raw HTML from its users, anyone could post a script that runs 
 ## Checklist
 
 - Make sure HTML typed into a message is shown as text and never run, and test it
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
+- A test posts <script> in a message and finds it escaped on the page
+- The test uses a temporary database, and nothing in the templates uses |safe or Markup
 - pytest passes on a fresh clone
+- It runs from a fresh start without errors
+- The code is split into functions with clear names, and has no leftover debug prints

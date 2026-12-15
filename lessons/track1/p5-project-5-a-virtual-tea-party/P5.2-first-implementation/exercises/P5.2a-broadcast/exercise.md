@@ -15,6 +15,7 @@ One ChatServer object is shared by every connection, so they all see the same us
 ## Checklist
 
 - Keep track of connected users and send every line one user types to all the others, with the sender's name in front
+- Every line goes to all the other users with the sender's name in front, but not back to the sender
+- A user who leaves is removed, and the others keep chatting
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

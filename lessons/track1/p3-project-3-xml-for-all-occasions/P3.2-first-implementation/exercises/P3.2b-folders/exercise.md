@@ -15,6 +15,8 @@ The recursion follows the shape of the XML: each call handles one level, and nes
 ## Checklist
 
 - Create a real folder for each directory element and put its pages inside it
+- Each directory element becomes a folder, nested as deep as the XML
+- Running it twice doesn't fail on folders that already exist
 - It runs from a fresh start without errors
 - It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

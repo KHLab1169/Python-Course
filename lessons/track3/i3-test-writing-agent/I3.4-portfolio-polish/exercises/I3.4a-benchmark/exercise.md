@@ -15,7 +15,8 @@ Each case gets a fresh project so runs cannot affect each other, and the same ha
 ## Checklist
 
 - Run the agent on three sample modules and record coverage, mutation score, steps and cost in a table
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
+- Each module runs in its own fresh project
+- The table has coverage, mutation score, steps and cost for each module
 - pytest passes on a fresh clone
+- It runs from a fresh start without errors
+- The code is split into functions with clear names, and has no leftover debug prints

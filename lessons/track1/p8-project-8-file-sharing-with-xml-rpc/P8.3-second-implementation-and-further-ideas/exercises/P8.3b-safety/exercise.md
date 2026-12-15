@@ -15,6 +15,7 @@ Without the folder check, anyone on the network could ask your peer for any file
 ## Checklist
 
 - Stop peers from asking for files outside the shared folder, and limit how far a query can travel between peers
+- ../ names are refused both in query (reading) and in fetch (writing)
+- A query gives up after a fixed number of hops, with its own fault code
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

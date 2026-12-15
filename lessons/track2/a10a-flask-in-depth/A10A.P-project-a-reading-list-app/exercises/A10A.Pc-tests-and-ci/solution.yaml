@@ -12,8 +12,11 @@ jobs:
       matrix:
         python-version: ["3.12", "3.13"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      # Use the newest major versions. A team that wants a change to an action to be its own
+      # reviewed change pins the full commit SHA instead, with the version in a comment:
+      #   uses: actions/checkout@<40-character SHA> # v7.0.1
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip

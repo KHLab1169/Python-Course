@@ -15,6 +15,7 @@ Overriding collect() in a subclass adds filtering and sorting without touching t
 ## Checklist
 
 - Keep only headlines containing chosen keywords, and sort items by date
+- Keywords match regardless of capitals, and the filter is in one place so every destination gets the same list
+- Items are newest first, and items without a date come last instead of crashing the sort
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

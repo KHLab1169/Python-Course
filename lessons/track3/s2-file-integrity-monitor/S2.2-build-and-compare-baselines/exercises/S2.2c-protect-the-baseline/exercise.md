@@ -15,7 +15,7 @@ An attacker who changes a protected file could also edit the baseline to hide it
 ## Checklist
 
 - Sign the baseline with HMAC using a key from an environment variable, and refuse to compare against a baseline whose signature does not match
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
+- The signature is compared with hmac.compare_digest, and the key is never written to the baseline
+- Editing one character of the baseline makes the check refuse to run
 - pytest passes on a fresh clone
+- The code is split into functions with clear names, and has no leftover debug prints

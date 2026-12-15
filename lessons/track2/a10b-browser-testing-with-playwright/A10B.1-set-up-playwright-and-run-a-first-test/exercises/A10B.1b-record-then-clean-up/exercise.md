@@ -15,7 +15,6 @@ Codegen is a fast way to find locators, and it suggests the role and label locat
 ## Checklist
 
 - Run the guestbook, record yourself signing it once with playwright codegen
+- The recorded clicks before each fill() are gone
 - Turn the recording into a clean test: a relative address, no extra clicks, and an expect() that checks the new entry
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

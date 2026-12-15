@@ -15,7 +15,8 @@ This builds on I1.1a, I1.1b, I1.2a and I1.2b. Treating the bot as a plain functi
 ## Checklist
 
 - Run every case through the system under test and the scorers, and print a results table with per-case and overall scores
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
+- The system under test is a plain function, so another bot can be plugged in
+- The table shows each case and the overall averages
 - pytest passes on a fresh clone
+- It runs from a fresh start without errors
+- The code is split into functions with clear names, and has no leftover debug prints

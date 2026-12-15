@@ -15,6 +15,7 @@ finally runs however the loop ends, which is exactly when 'has left' should be a
 ## Checklist
 
 - Announce when someone joins or leaves the chat
+- Everyone else sees a join message when someone arrives
+- The leave message is sent from a finally block, also when a connection drops suddenly
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

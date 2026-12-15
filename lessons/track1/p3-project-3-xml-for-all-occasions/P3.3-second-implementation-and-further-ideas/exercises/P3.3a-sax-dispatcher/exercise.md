@@ -15,6 +15,8 @@ The dispatcher turns 'which tag is this?' into 'which method do I call?', so add
 ## Checklist
 
 - Rewrite the generator with xml.sax and a handler class that calls start_page, end_page and so on based on the tag name
+- Tags without a start_ or end_ method go to the default methods instead of crashing
+- The folder stack puts each page in the right folder, and the output matches the ElementTree version
 - It runs from a fresh start without errors
 - It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

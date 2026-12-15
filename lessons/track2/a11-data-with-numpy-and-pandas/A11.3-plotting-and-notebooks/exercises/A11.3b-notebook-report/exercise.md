@@ -15,6 +15,6 @@ The percent format gives you notebook cells and a plain text file in one, so the
 ## Checklist
 
 - Turn the analysis into a notebook that runs top to bottom and reads as a story
-- It runs from a fresh start without errors
+- Restart and run all goes from top to bottom without errors
+- It opens with the question and ends with a conclusion that answers it
 - It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints

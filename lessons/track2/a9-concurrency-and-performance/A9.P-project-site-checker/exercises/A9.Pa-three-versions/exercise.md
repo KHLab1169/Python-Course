@@ -15,6 +15,7 @@ A shared interface lets the benchmark swap versions freely and assert that all t
 ## Checklist
 
 - Build the same URL checker sequentially, with threads and with asyncio
+- All three versions take the same list and return (url, outcome, seconds) in input order
+- Timeouts and errors are outcomes, not crashes
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

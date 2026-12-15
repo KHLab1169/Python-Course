@@ -15,6 +15,6 @@ The fix is to stop Any at the boundary: typing the parsed JSON as object forces 
 ## Checklist
 
 - Run mypy --strict on a project and fix every error without Any or # type: ignore
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
+- mypy --strict reports nothing, with no Any and no # type: ignore
+- JSON from json.load is checked with isinstance before use, and Optional values are narrowed
 - The code is split into functions with clear names, and has no leftover debug prints

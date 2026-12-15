@@ -15,7 +15,6 @@ The src layout stops tests from accidentally importing files from the project ro
 ## Checklist
 
 - Create the repo with src/intrusion_watch, tests, a sample_logs folder with an SSH auth log and an nginx access log, a pyproject.toml with a console command, and one passing test
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
+- intrusion-watch runs as a command after an editable install
+- The sample logs contain only documentation addresses and made-up users
 - pytest passes on a fresh clone

@@ -15,7 +15,8 @@ Two threads read the same value, both add one, and both write it back: one incre
 ## Checklist
 
 - Make a counter race with threads, show wrong totals
+- Without the lock the total comes out wrong; with it, the total is right every run
+- The lock covers the whole read and write, through a with block
 - Fix it with a Lock
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

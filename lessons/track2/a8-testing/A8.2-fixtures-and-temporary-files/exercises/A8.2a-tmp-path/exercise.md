@@ -15,6 +15,6 @@ Every test gets a fresh tmp_path folder that pytest creates and later cleans up,
 ## Checklist
 
 - Test your file tools with tmp_path and never touch real files
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
+- Every test works inside tmp_path; no real file is read or written
+- An empty file and a missing file are tested too
 - The code is split into functions with clear names, and has no leftover debug prints

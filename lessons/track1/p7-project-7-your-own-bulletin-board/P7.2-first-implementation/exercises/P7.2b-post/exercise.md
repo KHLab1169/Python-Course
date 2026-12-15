@@ -15,6 +15,8 @@ Placeholders keep whatever people type from being treated as SQL, so a subject l
 ## Checklist
 
 - A form to post a new message or a reply, saved with a placeholder query
+- The insert uses ? placeholders, so a subject with quotes or SQL is stored as plain text
+- After posting it redirects, and a reply keeps its reply_to through a hidden field
 - It runs from a fresh start without errors
 - It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

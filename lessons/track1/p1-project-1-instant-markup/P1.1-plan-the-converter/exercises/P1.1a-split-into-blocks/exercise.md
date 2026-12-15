@@ -15,6 +15,8 @@ The generator remembers where it was between yields, so it can work through a hu
 ## Checklist
 
 - Write a generator that reads a text file and yields blocks of lines separated by blank lines
+- Several blank lines in a row don't produce empty blocks
+- The last block is yielded even when the file doesn't end with a blank line
 - It runs from a fresh start without errors
 - It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

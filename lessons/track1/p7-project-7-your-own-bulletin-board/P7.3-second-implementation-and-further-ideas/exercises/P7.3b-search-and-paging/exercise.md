@@ -15,6 +15,8 @@ LIMIT and OFFSET make the database return only the rows for one page, so the pag
 ## Checklist
 
 - Add a search box and show 10 threads per page
+- Ten threads per page, and a page number below 1 or not a number goes to page 1
+- The search goes in as a placeholder, so % or a quote can't break the query
 - It runs from a fresh start without errors
 - It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

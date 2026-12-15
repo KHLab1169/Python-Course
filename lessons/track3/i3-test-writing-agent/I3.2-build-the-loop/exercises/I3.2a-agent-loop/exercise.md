@@ -15,7 +15,7 @@ The Protocol keeps provider details in one adapter, so the loop and every test r
 ## Checklist
 
 - Implement the loop with message history, a maximum number of steps and a token budget, using the provider interface
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
+- The loop stops at the step limit and at the token budget, and says which
+- A ScriptedModel test drives the loop with no API key
 - pytest passes on a fresh clone
+- The code is split into functions with clear names, and has no leftover debug prints

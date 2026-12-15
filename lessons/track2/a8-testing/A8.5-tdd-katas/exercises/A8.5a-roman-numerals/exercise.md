@@ -15,6 +15,6 @@ The pair table turns conversion into a greedy loop: take the largest value that 
 ## Checklist
 
 - Tests first, converting in both directions
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
+- to_roman and from_roman are tested for 1, 4, 9, 14, 40, 90, 400, 1994 and 3999
+- from_roman rejects invalid numerals, such as IIII or IC
 - The code is split into functions with clear names, and has no leftover debug prints

@@ -12,8 +12,17 @@ def test_the_rest_is_sorted():
     lists = [v for k, v in ns.items() if not k.startswith('__') and isinstance(v, list) and v and all(isinstance(x, str) for x in v)]
     assert lists, 'Keep the shopping items in a list'
     assert any(len(l) >= 2 and l == sorted(l) for l in lists), 'After sort(), the remaining list should be in alphabetical order'
-    import re
-    assert re.search(r'\.sort\(|\bsorted\(', code), 'Sort the rest with .sort() (the items left may already look sorted, but the task asks you to sort them)'
+    # Look for a real call, not text in a comment, and not a sorted(...) whose result is thrown away.
+    import ast
+    tree = ast.parse(code)
+    thrown_away = {id(n.value) for n in ast.walk(tree) if isinstance(n, ast.Expr)}
+    sorts = [
+        n for n in ast.walk(tree)
+        if isinstance(n, ast.Call)
+        and ((isinstance(n.func, ast.Attribute) and n.func.attr == 'sort')
+             or (isinstance(n.func, ast.Name) and n.func.id == 'sorted' and id(n) not in thrown_away))
+    ]
+    assert sorts, 'Sort the rest with .sort() (the items left may already look sorted, but the task asks you to sort them). sorted() on its own line makes a new list and throws it away'
 
 
 @case('Prints the list')

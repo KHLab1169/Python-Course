@@ -15,6 +15,7 @@ asyncio handles many clients in a single thread: every await is a point where Py
 ## Checklist
 
 - Write the same echo server with asyncio.start_server
+- The callback stops when readline() returns an empty line, and awaits writer.drain() after each write
+- Nothing in the handler blocks, such as time.sleep(): two clients are served at once
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

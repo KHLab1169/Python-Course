@@ -15,6 +15,8 @@ get_json separates transient failures (retry with exponential backoff) from perm
 ## Checklist
 
 - Call a public JSON API with timeouts, status checks, retries with backoff and pagination
+- Only connection errors, timeouts, 429 and 5xx are retried, with growing waits; a 404 fails at once
+- Pagination stops at the last page, and every request has a timeout
 - It runs from a fresh start without errors
 - It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

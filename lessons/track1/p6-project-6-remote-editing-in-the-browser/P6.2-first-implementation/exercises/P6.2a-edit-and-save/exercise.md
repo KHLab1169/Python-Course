@@ -15,6 +15,8 @@ The hidden field carries the file name from the edit page to the save route, bec
 ## Checklist
 
 - Add a save route that writes the textarea back to the file and confirms it
+- The edit form carries the file name in a hidden input and posts to /save
+- After saving, the edit page shows the new text and a Saved message
 - It runs from a fresh start without errors
 - It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints
