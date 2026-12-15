@@ -3,6 +3,25 @@
    redraws one lesson. Part of the app's shared scope: course.json sets the order. */
 /* ================= editor + feedback in each exercise ================= */
 var RUNOUT = {}; // eid -> {out, err, tests, ta, busy}
+/* A failed test's detail lines. The grader's raw comparison ("Check failed: len(...) >= 2 (left
+   side was 0, right side 2)") reads like code, so it goes behind a toggle; the rest, such as
+   "Your output:", stays visible. */
+function testDetail(d) {
+  var raw = d.filter(function (l) {
+      return l.indexOf("Check failed:") === 0;
+    }),
+    plain = d.filter(function (l) {
+      return l.indexOf("Check failed:") !== 0;
+    });
+  return (
+    (plain.length ? '<pre class="tdet">' + esc(plain.join("\n")) + "</pre>" : "") +
+    (raw.length
+      ? '<details class="tdet-raw"><summary>The check that failed</summary><pre class="tdet">' +
+        esc(raw.join("\n")) +
+        "</pre></details>"
+      : "")
+  );
+}
 function editorBlock(i, e) {
   var c = exerciseContent(i.id, e.id) || {},
     spec = GRADE[e.id],
@@ -136,12 +155,7 @@ function editorBlock(i, e) {
             "</b>" +
             (x.ok
               ? ""
-              : "<pre>" +
-                esc(x.msg) +
-                "</pre>" +
-                (x.detail && x.detail.length
-                  ? '<pre class="tdet">' + esc(x.detail.join("\n")) + "</pre>"
-                  : "")) +
+              : "<pre>" + esc(x.msg) + "</pre>" + (x.detail && x.detail.length ? testDetail(x.detail) : "")) +
             "</div></li>"
           );
         })
