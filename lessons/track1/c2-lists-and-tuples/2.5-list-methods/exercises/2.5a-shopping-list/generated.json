@@ -1,0 +1,4 @@
+{
+  "bug": "shopping = []                    # start with an empty list\nshopping.append(\"milk\")          # append adds to the end\nshopping.append(\"bread\")\nshopping.append(\"eggs\")\nshopping.insert(0, \"coffee\")     # insert at position 0, the front\nprint(\"List:\", shopping)\n\nshopping.remove(\"bread\")         # remove the first item equal to \"bread\"\nlast = shopping.pop()            # pop removes the last item and gives it back\nprint(\"Popped:\", last)\n\nsorted(shopping)                 # looks like sorting, but the new list is thrown away\nprint(\"Sorted:\", shopping)\n",
+  "bugLine": 12
+}
