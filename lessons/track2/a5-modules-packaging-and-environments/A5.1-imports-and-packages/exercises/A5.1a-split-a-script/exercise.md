@@ -15,6 +15,7 @@ Each module has one responsibility and no module imports the package's __init__,
 ## Checklist
 
 - Turn a 300-line script into a package of three modules whose __init__.py exposes a clean API
+- Each of the three modules has one job, and siblings are imported with relative imports
+- __init__.py exposes the public names in __all__, and no module imports the package's __init__
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

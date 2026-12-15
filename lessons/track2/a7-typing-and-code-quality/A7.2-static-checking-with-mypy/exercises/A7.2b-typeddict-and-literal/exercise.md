@@ -15,6 +15,6 @@ TypedDict keeps the data a plain dict at runtime, which is what json.loads gives
 ## Checklist
 
 - Model a JSON payload with TypedDict and restrict a mode argument with Literal
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
+- The TypedDict lists every key, with NotRequired for optional ones
+- mypy rejects a mode outside the Literal values
 - The code is split into functions with clear names, and has no leftover debug prints

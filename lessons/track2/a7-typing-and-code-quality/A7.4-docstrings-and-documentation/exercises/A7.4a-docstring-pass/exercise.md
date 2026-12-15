@@ -15,6 +15,6 @@ The Args and Returns sections describe the contract, and the Examples make it ex
 ## Checklist
 
 - Write Google or NumPy style docstrings for public functions, each with a doctest
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
+- Every public function has the same docstring sections: Args, Returns, Raises and Examples
+- python -m doctest file.py -v passes, including an example of an error
 - The code is split into functions with clear names, and has no leftover debug prints

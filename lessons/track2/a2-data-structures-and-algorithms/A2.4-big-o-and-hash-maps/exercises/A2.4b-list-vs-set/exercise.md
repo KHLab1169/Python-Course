@@ -15,7 +15,8 @@ A list membership test scans items one by one, so its time grows with n. A set h
 ## Checklist
 
 - Time membership tests at 10, 10,000 and 1,000,000 elements for a list and a set
+- The target is the last element, the worst case for a list
+- The times are per lookup (divided by the number of repetitions), in aligned columns
 - Tabulate the results
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

@@ -15,6 +15,6 @@ Each test checks one behaviour and is named for it, so a failure tells you what 
 ## Checklist
 
 - Write 8 tests for a Stack class covering empty, overflow and ordering
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
+- Each of the 8 tests checks one behaviour and is named as a sentence
+- Failures use their own exceptions (StackEmpty, StackFull) in pytest.raises, and a refused push leaves the length unchanged
 - The code is split into functions with clear names, and has no leftover debug prints

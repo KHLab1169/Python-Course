@@ -15,7 +15,8 @@ TaskGroup ties the tasks together: the block waits for all of them, and if one f
 ## Checklist
 
 - Build with asyncio.Queue and TaskGroup
+- Each consumer stops at its sentinel, and a full queue makes the producer wait
+- Cancelling the program stops every task, with no warnings about tasks that never finished
 - Shut down cleanly on cancellation
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints
