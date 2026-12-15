@@ -34,7 +34,11 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
 
-server = ThreadingHTTPServer(("127.0.0.1", int(sys.argv[1])), Handler)
+class Server(ThreadingHTTPServer):
+    daemon_threads = False  # the default, True, would cut off requests still running when we exit
+
+
+server = Server(("127.0.0.1", int(sys.argv[1])), Handler)
 
 
 def on_sigterm(signum, frame):
@@ -42,13 +46,14 @@ def on_sigterm(signum, frame):
 
     def finish():
         time.sleep(DRAIN)  # keep answering while the endpoints update
-        server.shutdown()  # then stop; requests in flight are finished first
+        server.shutdown()  # then stop taking new requests
 
     threading.Thread(target=finish).start()
 
 
 signal.signal(signal.SIGTERM, on_sigterm)
 server.serve_forever()
+server.server_close()  # waits for the requests in flight to finish
 print("server: drained and stopped", flush=True)
 # --- watch.py ---
 import signal

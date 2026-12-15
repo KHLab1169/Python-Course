@@ -26,7 +26,7 @@ A15.4 and A10.5 packaged an app as a Docker image and ran one container. In prod
 
 ## Common mistakes
 
-**Selector and labels that don't match.** The Deployment refuses to start; or the Service has no endpoints and every request fails. `kubectl get endpoints greeter` shows which Pod addresses a Service found.
+**Selector and labels that don't match.** The Deployment refuses to start; or the Service has no endpoints and every request fails. `kubectl get endpointslices -l kubernetes.io/service-name=greeter` shows which Pod addresses a Service found. (The older `kubectl get endpoints greeter` still works, but prints a deprecation warning since Kubernetes 1.33: EndpointSlices replace Endpoints.)
 
 **Using `latest` as the image tag.** Different Pods may pull different images, and nothing records what ran. Tag every build.
 

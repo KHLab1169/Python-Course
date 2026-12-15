@@ -2,7 +2,7 @@
 
 Build the worked example's app into an image tagged greeter:1.0 (a Dockerfile in the style of A10.5, running gunicorn on port 8000 as a non-root user) and run it on a kind cluster: a Deployment with two replicas and a Service named greeter on port 80. Check with kubectl that both Pods are running and that the Service lists both addresses as endpoints, then reach it through a port-forward.
 
-Then break it on purpose: change the Service's selector to app: greeter-web and apply it. Write down what kubectl get endpoints greeter, a new port-forward, and a request from inside the cluster show, and fix it. Finally, scale to four replicas with one change to the YAML.
+Then break it on purpose: change the Service's selector to app: greeter-web and apply it. Write down what kubectl get endpointslices -l kubernetes.io/service-name=greeter, a new port-forward, and a request from inside the cluster show, and fix it. Finally, scale to four replicas with one change to the YAML.
 
 Hand in the Dockerfile, the YAML, and your notes on what each command showed.
 
