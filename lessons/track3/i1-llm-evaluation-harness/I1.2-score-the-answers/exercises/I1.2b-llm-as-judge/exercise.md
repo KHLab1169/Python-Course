@@ -15,7 +15,7 @@ This builds on I1.1b. An LLM judge can grade things string matching cannot, such
 ## Checklist
 
 - Ask a model to grade correctness and grounding against a rubric, return JSON validated with Pydantic, and retry on malformed output
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
+- The rubric says what a 5, a 3 and a 1 look like, and the JSON is validated with range limits
+- A malformed reply is retried with the error in the prompt, then given up on after a fixed number of tries
 - pytest passes on a fresh clone
+- The code is split into functions with clear names, and has no leftover debug prints

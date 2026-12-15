@@ -15,7 +15,7 @@ This builds on I1.2c. A report people actually open is what turns evaluation num
 ## Checklist
 
 - Generate an HTML report showing scores, the worst cases and diffs against the baseline
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
+- The report is one file with inline CSS, showing the change against the baseline in the summary
+- Text from the model is escaped, so HTML in an answer can't break the page
 - pytest passes on a fresh clone
+- The code is split into functions with clear names, and has no leftover debug prints

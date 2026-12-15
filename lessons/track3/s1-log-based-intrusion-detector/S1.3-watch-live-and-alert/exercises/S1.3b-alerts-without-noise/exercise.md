@@ -15,8 +15,8 @@ Using the alert's own timestamp for the cooldown makes the behaviour identical f
 ## Checklist
 
 - Send alerts to the console and to a webhook URL (Slack or Discord style JSON)
+- The cooldown uses the alert's own time, so replayed logs behave like live ones
+- A webhook that is down doesn't stop the watcher
 - Suppress duplicates for the same IP and rule within a cooldown period, and never alert on allowlisted addresses
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
 - pytest passes on a fresh clone
+- The code is split into functions with clear names, and has no leftover debug prints

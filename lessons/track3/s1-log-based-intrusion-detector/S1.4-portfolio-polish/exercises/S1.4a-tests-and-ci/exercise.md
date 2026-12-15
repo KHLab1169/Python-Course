@@ -15,7 +15,6 @@ Replaying a generated attack into real sample files tests the parser, rules, rep
 ## Checklist
 
 - Write pytest tests using the sample logs and a GitHub Actions workflow that runs ruff, mypy and pytest
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
+- The threshold is tested on both sides: 4 failures aren't flagged, 5 are
+- The workflow fails when ruff, mypy or pytest fails
 - pytest passes on a fresh clone

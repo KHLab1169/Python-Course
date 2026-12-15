@@ -15,7 +15,7 @@ Coverage says a line ran; mutation testing says the tests would notice if that l
 ## Checklist
 
 - Write a small mutation tester that flips operators in the module and checks the generated tests fail
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
+- Each mutant changes exactly one operator, and the report lists the survivors with their lines
+- The original module is restored afterwards
 - pytest passes on a fresh clone
+- The code is split into functions with clear names, and has no leftover debug prints

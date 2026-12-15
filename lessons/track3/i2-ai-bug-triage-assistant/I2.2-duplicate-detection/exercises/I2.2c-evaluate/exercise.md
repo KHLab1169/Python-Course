@@ -15,6 +15,6 @@ Recall at 5 answers the practical question: if a triager looks at five suggestio
 ## Checklist
 
 - Measure recall at 5 on issues labelled as duplicates and compare the two backends
+- Recall at 5 and mean reciprocal rank are printed for both backends on the same reports
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

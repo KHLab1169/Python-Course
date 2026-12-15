@@ -15,7 +15,8 @@ Separating summarize() from format_table() keeps the logic testable without capt
 ## Checklist
 
 - Add intrusion-watch report LOGFILE that prints flagged addresses ranked by number of alerts, with first and last seen times
-- It runs from a fresh start without errors
+- Addresses are sorted by alerts, then by IP, so the order is stable
+- The exit code is 1 when anything was flagged, and 0 otherwise
+- pytest passes on a fresh clone
 - It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints
-- pytest passes on a fresh clone

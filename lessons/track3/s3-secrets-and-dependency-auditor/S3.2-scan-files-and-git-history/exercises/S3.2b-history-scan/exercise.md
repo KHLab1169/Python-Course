@@ -15,7 +15,7 @@ This builds on S3.2a (rules.py, scan.py and the test fixture). Deleting a secret
 ## Checklist
 
 - Scan every commit's diff with git log -p and report the commit, file and line where a secret was introduced
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
+- Each finding names the commit that introduced the secret, its file and its line
+- A secret that was later deleted is still found
 - pytest passes on a fresh clone
+- The code is split into functions with clear names, and has no leftover debug prints

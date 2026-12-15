@@ -15,7 +15,7 @@ Models under pressure to raise coverage will happily write tests that call code 
 ## Checklist
 
 - Use ast to reject tests with no assertions, tests that only assert True, and duplicate test names
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
+- Tests with no assertion, an assertion on a constant, and duplicate names are each refused with a reason
+- Source that doesn't parse gives the line number instead of a crash
 - pytest passes on a fresh clone
+- The code is split into functions with clear names, and has no leftover debug prints

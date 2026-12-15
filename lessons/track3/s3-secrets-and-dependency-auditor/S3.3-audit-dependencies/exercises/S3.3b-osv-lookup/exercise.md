@@ -15,8 +15,8 @@ This builds on S3.3a. One batch request covers every dependency, and details are
 ## Checklist
 
 - Query the OSV batch API, cache responses, and report each vulnerable package with its advisory and the first fixed version
+- One batch request covers every package, and advisory details are cached
+- Each finding shows the advisory and the first fixed version, or says there's no fix yet
 - Test against a saved response
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
 - pytest passes on a fresh clone
+- The code is split into functions with clear names, and has no leftover debug prints
