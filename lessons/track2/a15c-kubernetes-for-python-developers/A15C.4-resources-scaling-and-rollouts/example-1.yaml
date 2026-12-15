@@ -3,7 +3,8 @@ kind: Deployment
 metadata:
   name: greeter
 spec:
-  replicas: 3
+  # No replicas: the autoscaler below sets the number. A fixed number here would be put back on
+  # every kubectl apply, undoing the autoscaler's choice until it catches up.
   strategy:
     type: RollingUpdate
     rollingUpdate:

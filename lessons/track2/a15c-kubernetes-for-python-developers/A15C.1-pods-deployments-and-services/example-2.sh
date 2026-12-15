@@ -4,7 +4,7 @@ docker build -t greeter:1.0 .
 kind load docker-image greeter:1.0 --name course
 kubectl apply -f greeter.yaml
 kubectl get pods -o wide              # three greeter-... Pods, Running
-kubectl get endpoints greeter         # the three Pod addresses behind the Service
+kubectl get endpointslices -l kubernetes.io/service-name=greeter   # the three Pod addresses behind the Service
 kubectl port-forward service/greeter 8080:80 &   # picks one Pod and connects to it directly
 sleep 2
 curl -s localhost:8080/; echo                    # one reply, always from that same Pod
