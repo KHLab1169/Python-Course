@@ -15,6 +15,6 @@ Writing the prediction down first is what makes this a test of the rubric rather
 ## Checklist
 
 - Apply it to three scripts you wrote earlier and measure
+- Each script's prediction is written down before it's measured
+- Each prediction is compared with the measurement, saying where the rubric was right and where not
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints

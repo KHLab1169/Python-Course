@@ -15,6 +15,7 @@ pip reads [project.scripts] and writes a small mytool launcher into the environm
 ## Checklist
 
 - Package your argparse tool so that running mytool --help works after pip install -e
+- pyproject.toml uses the src layout and a [project.scripts] entry
+- After pip install -e ., mytool --help works from any folder, and a code change shows without reinstalling
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

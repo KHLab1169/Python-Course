@@ -15,7 +15,8 @@ Each part now has one reason to change: formatters change when output formats do
 ## Checklist
 
 - Refactor a deep inheritance tree into small objects that hold each other
+- Formatting and sending are separate small objects, and Report receives one of each in __init__
+- Adding a new format or destination needs one new class, not one per combination
 - Write one paragraph on why
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

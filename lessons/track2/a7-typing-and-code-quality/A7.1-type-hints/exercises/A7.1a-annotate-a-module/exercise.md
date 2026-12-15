@@ -15,6 +15,6 @@ Every public signature now states what goes in and comes out, so mypy can check 
 ## Checklist
 
 - Annotate every function in the library project with precise types
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
+- Every function and method has parameter and return types, with -> None where nothing is returned
+- mypy --strict reports nothing, with no Any and no # type: ignore
 - The code is split into functions with clear names, and has no leftover debug prints
