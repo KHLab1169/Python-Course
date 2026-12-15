@@ -15,6 +15,7 @@ Checking get_pressed every frame gives smooth movement for as long as a key is h
 ## Checklist
 
 - Draw a square that moves left and right with the arrow keys
+- Holding an arrow key moves the square smoothly
+- The square can't leave the screen
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

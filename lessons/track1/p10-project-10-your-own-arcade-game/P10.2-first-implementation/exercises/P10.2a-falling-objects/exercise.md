@@ -15,6 +15,7 @@ Splitting the work into spawn_rock, update_rocks and move_player keeps the main 
 ## Checklist
 
 - Make objects fall from random positions and end the game when one hits the player
+- Rocks that leave the screen are removed from the list
+- Touching a rock ends the game
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

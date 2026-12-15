@@ -15,6 +15,7 @@ Grouping by reply_to turns the table into a lookup: given any message id, childr
 ## Checklist
 
 - Print the messages in the terminal with replies indented under their parents
+- Replies are indented under their parents, and replies to replies one level further
+- The rows are read once and grouped by reply_to, not queried again for each message
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

@@ -15,6 +15,6 @@ The proxy turns proxy.add(2, 3) into a small XML message sent over HTTP, and the
 ## Checklist
 
 - Expose an add(a, b) function with SimpleXMLRPCServer and call it from a client
+- The client gets 5 for add(2, 3) from the running server
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

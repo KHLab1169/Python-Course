@@ -15,6 +15,7 @@ build_threads makes one pass to index every message by id and a second to attach
 ## Checklist
 
 - Flask pages for the threaded list and for viewing one message
+- The list shows every thread with its replies nested under them
+- A message id that doesn't exist gives a 404
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

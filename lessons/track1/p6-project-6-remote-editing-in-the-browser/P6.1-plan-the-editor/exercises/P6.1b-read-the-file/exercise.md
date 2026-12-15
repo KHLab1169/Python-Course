@@ -15,6 +15,8 @@ render_template_string replaces {{ text }} with the file's content and escapes c
 ## Checklist
 
 - When the form is submitted, show the file's content in a textarea
+- The file is read from inside the files folder, and a name that doesn't exist gives an empty textarea
+- The content goes through a template, so a file containing HTML shows as text
 - It runs from a fresh start without errors
 - It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

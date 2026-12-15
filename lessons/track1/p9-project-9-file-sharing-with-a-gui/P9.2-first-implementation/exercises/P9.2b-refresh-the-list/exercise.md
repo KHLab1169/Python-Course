@@ -15,6 +15,7 @@ Reading the folder each time keeps the list honest: it shows what you really hav
 ## Checklist
 
 - Show the files in the local shared folder in the listbox and refresh it after a fetch
+- The list shows the files really in the folder, sorted, when the window opens
+- After a successful fetch the list is rebuilt from the folder
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints
