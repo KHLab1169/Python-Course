@@ -45,4 +45,4 @@ def save_file():
     return render_template_string(EDIT, filename=filename, text=text, saved=True)
 
 if __name__ == "__main__":
-    app.run()
+    app.run(debug=True)
