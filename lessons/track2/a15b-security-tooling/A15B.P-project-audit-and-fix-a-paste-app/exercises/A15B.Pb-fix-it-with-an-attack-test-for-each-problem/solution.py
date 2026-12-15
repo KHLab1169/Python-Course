@@ -7,7 +7,11 @@ import sqlite3
 from flask import Flask, abort, redirect, render_template_string, request
 
 app = Flask(__name__)
-app.secret_key = os.environ.get("PASTE_SECRET_KEY") or secrets.token_hex(32)  # never a constant in the code
+# Required, so no default: a random fallback would log everyone out on each restart, and with several
+# workers each would have its own key, so a session would only work on the worker that made it.
+app.secret_key = os.environ.get("PASTE_SECRET_KEY")
+if not app.secret_key:
+    raise RuntimeError("Set PASTE_SECRET_KEY to a long random value, for example from secrets.token_hex(32)")
 app.config["DATABASE"] = "pastes.db"
 
 PAGE = "<h1>{{ title }}</h1><pre>{{ body }}</pre>"
@@ -70,7 +74,9 @@ def delete(paste_id):
     owner = request.cookies.get("owner", "")
     with db() as conn:
         row = conn.execute("SELECT owner FROM pastes WHERE id = ?", (paste_id,)).fetchone()
-        if row is None or not secrets.compare_digest(row["owner"], owner):
+        # Compare bytes: compare_digest raises TypeError for a str that isn't plain ASCII, which a
+        # visitor can put in their own cookie.
+        if row is None or not secrets.compare_digest(row["owner"].encode(), owner.encode()):
             abort(404)
         conn.execute("DELETE FROM pastes WHERE id = ?", (paste_id,))
     return redirect("/")
@@ -97,7 +103,8 @@ import sys
 
 import pytest
 
-import paste
+os.environ.setdefault("PASTE_SECRET_KEY", "testing-only")  # paste refuses to start without one
+import paste  # noqa: E402
 
 
 @pytest.fixture
@@ -217,6 +224,19 @@ def test_the_secret_key_comes_from_the_environment():
     out = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True, cwd=folder)
     assert out.stdout.strip() == "from-the-environment"
     assert "paste-secret" not in open(paste.__file__).read()
+
+
+def test_it_refuses_to_start_without_a_secret_key():
+    env = {k: v for k, v in os.environ.items() if k != "PASTE_SECRET_KEY"}
+    folder = os.path.dirname(paste.__file__)
+    out = subprocess.run([sys.executable, "-c", "import paste"], env=env, capture_output=True, text=True, cwd=folder)
+    assert out.returncode != 0 and "PASTE_SECRET_KEY" in out.stderr
+
+
+def test_a_strange_owner_cookie_is_a_404_not_an_error(client):
+    address = post(client).headers["Location"]
+    client.set_cookie("owner", "ówner")
+    assert client.post(address + "/delete").status_code == 404
 
 
 def test_debug_is_off():
