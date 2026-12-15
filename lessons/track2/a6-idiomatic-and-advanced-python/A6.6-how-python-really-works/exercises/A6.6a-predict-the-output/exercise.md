@@ -14,7 +14,6 @@ Most surprises come from one of three things: two names for one mutable object, 
 
 ## Checklist
 
-- Predict
+- Predict, then run, ten snippets on aliasing, default arguments, is vs == and late-binding closures
 - Each prediction is written down before running the snippet
 - Each surprise is explained in one line: aliasing, a default made once, or a closure reading its variable later
-- Run, ten snippets on aliasing, default arguments, is vs == and late-binding closures
