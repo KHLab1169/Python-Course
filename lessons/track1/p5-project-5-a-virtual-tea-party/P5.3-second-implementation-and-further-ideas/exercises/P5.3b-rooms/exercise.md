@@ -15,6 +15,7 @@ Rooms are just a label on each user; nothing new has to be created when someone 
 ## Checklist
 
 - Add /join room so users see only messages from people in the same room
+- Users only see messages from people in the same room
+- /join tells the old room the user left and the new room they arrived
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

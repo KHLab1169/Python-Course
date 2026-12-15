@@ -15,6 +15,7 @@ ThreadingTCPServer starts a new thread for every connection, so each client's ha
 ## Checklist
 
 - Rewrite the echo server with socketserver and ThreadingTCPServer, and connect two clients at once
+- The handler subclasses StreamRequestHandler and echoes each line in handle()
+- Two clients connected at the same time both get their lines echoed, neither waiting for the other
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

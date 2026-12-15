@@ -15,6 +15,8 @@ The function returns a plain list of titles, which keeps the downloading and the
 ## Checklist
 
 - Download one RSS feed and print its ten newest headlines
+- The download has a timeout and a User-Agent header
+- At most ten headlines are printed, newest first
 - It runs from a fresh start without errors
 - It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

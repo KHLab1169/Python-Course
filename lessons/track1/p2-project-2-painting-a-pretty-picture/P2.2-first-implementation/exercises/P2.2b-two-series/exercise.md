@@ -15,6 +15,7 @@ The average smooths out day-to-day noise so the trend is easier to see. Plotting
 ## Checklist
 
 - Add a second series to the same chart, such as a 7-day average
+- The 7-day average starts on day seven and is plotted against dates[6:]
+- The legend names both series
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints
