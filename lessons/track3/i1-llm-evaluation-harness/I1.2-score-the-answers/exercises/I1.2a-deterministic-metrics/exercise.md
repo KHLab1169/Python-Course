@@ -15,7 +15,7 @@ Deterministic metrics are fast, free and never disagree with themselves, so they
 ## Checklist
 
 - Score key-fact recall, citation of the right source, refusal correctness and answer length
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
+- Comparison ignores case, extra spaces and curly apostrophes
+- Each metric is tested on a perfect, a partial and a wrong answer
 - pytest passes on a fresh clone
+- The code is split into functions with clear names, and has no leftover debug prints

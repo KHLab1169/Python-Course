@@ -15,7 +15,7 @@ Working in a copy means a generated test that deletes files or edits the module 
 ## Checklist
 
 - Run pytest with coverage in a temporary copy of the project with a timeout, and return structured results
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
+- Tests run in a temporary copy, so a generated test can't change the real files
+- A test that loops forever is stopped by the timeout and reported
 - pytest passes on a fresh clone
+- The code is split into functions with clear names, and has no leftover debug prints

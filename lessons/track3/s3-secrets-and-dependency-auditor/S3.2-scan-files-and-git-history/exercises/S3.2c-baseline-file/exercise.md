@@ -15,7 +15,7 @@ This builds on S3.2a. Baselines let a team adopt the scanner on an old repositor
 ## Checklist
 
 - Support a baseline file of accepted findings so the tool reports only new ones
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
+- The baseline stores hashes, never the secrets themselves
+- A finding stays silenced when lines are added above it
 - pytest passes on a fresh clone
+- The code is split into functions with clear names, and has no leftover debug prints

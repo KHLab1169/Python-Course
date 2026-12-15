@@ -15,7 +15,8 @@ Most real requirement files contain more than name==version lines, so the parser
 ## Checklist
 
 - Read pinned packages from requirements.txt and pyproject.toml
-- It runs from a fresh start without errors
+- Comments, options, extras and environment markers are handled, and names are normalised
+- Entries without an exact version are listed as skipped, not dropped silently
+- pytest passes on a fresh clone
 - It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints
-- pytest passes on a fresh clone

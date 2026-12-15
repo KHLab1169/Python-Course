@@ -15,7 +15,7 @@ The generator yields only complete lines and decides what to do only when it rea
 ## Checklist
 
 - Write a follower that yields new lines as they are written, like tail -F, and keeps working when the file is rotated or truncated
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
+- Only complete lines are yielded, even when a line is written in two parts
+- Tests cover rotation and truncation
 - pytest passes on a fresh clone
+- The code is split into functions with clear names, and has no leftover debug prints

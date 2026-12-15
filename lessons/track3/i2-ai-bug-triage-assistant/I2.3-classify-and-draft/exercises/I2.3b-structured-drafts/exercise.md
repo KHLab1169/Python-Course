@@ -15,7 +15,7 @@ Validation turns model output into a typed object or a clear error, and feeding 
 ## Checklist
 
 - Ask an LLM for title, steps, expected and actual results as JSON validated with Pydantic, with a fallback when validation fails
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
+- A FakeLLM test covers a good reply, a bad reply fixed on retry, and the fallback
+- The fallback is marked as one, so it isn't mistaken for a model answer
 - pytest passes on a fresh clone
+- The code is split into functions with clear names, and has no leftover debug prints

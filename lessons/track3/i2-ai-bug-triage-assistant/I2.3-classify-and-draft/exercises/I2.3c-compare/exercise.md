@@ -15,7 +15,6 @@ Running both approaches on the same test reports is the only fair comparison, an
 ## Checklist
 
 - Compare the classifier with zero-shot LLM labelling on the test set and write up the trade-offs
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
+- Both methods run on exactly the same test reports
+- The write-up covers accuracy, cost in LLM calls and invalid replies, and recommends one
 - pytest passes on a fresh clone

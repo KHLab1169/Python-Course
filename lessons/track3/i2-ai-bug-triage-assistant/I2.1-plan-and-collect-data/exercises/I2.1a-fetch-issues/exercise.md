@@ -15,7 +15,8 @@ Paging follows the server's Link header rather than guessing page numbers, and p
 ## Checklist
 
 - Write a script that downloads closed issues with labels from a public GitHub repository, with paging and a saved sample for offline work
-- It runs from a fresh start without errors
+- Paging follows the Link header, and pull requests are left out
+- With no network it reads the saved sample, and the token comes only from the environment
+- pytest passes on a fresh clone
 - It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints
-- pytest passes on a fresh clone

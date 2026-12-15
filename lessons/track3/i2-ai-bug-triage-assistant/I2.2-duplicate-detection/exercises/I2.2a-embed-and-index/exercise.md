@@ -15,6 +15,6 @@ The Protocol means the index never knows which backend it has, so switching from
 ## Checklist
 
 - Build TF-IDF vectors as a baseline, with an optional sentence-transformers backend behind the same interface
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
+- Both backends return unit-length rows from the same Embedder Protocol
+- Without sentence-transformers installed, the TF-IDF backend still works
 - The code is split into functions with clear names, and has no leftover debug prints

@@ -15,6 +15,5 @@ Raw entropy overlaps: a long sentence-like string can score higher than a random
 ## Checklist
 
 - Write a Shannon entropy function and find a threshold that separates random tokens from ordinary words in a sample file
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
+- The threshold is chosen from printed scores of words and tokens, with a note on what it misses
 - The code is split into functions with clear names, and has no leftover debug prints

@@ -15,7 +15,7 @@ Taking the attribute list from the policy means a web folder can ignore permissi
 ## Checklist
 
 - Compare a new scan with the baseline and report added, removed and modified files, saying which attribute changed
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
+- Only the attributes the policy lists for that folder are compared
+- Each change says what changed, such as the mode or the content
 - pytest passes on a fresh clone
+- The code is split into functions with clear names, and has no leftover debug prints

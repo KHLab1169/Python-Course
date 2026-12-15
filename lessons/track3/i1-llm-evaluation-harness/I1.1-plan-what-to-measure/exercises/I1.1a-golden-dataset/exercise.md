@@ -15,7 +15,6 @@ A golden dataset is the evaluation equivalent of a test plan: each case states t
 ## Checklist
 
 - Write a JSONL file of 15 test cases for a small document set: question, expected key facts, source document, and whether the bot should refuse
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
+- Each answerable case has its key facts and the one document that holds them
+- Some cases should be refused, because the documents don't contain the answer
 - pytest passes on a fresh clone

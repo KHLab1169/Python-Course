@@ -15,7 +15,8 @@ TF-IDF plus logistic regression is cheap, explainable and often hard to beat on 
 ## Checklist
 
 - Train a logistic regression on labels for component and severity and report precision, recall and a confusion matrix
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
+- The vectoriser and classifiers are fitted on the training split only
+- Precision, recall and a confusion matrix are shown for component and severity
 - pytest passes on a fresh clone
+- It runs from a fresh start without errors
+- The code is split into functions with clear names, and has no leftover debug prints

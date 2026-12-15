@@ -15,7 +15,7 @@ The schema list is what the model sees, and the dispatcher enforces it, because 
 ## Checklist
 
 - Define read_file, write_test, run_tests and get_coverage as tool schemas with a dispatcher that validates arguments
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
+- Missing, extra and wrongly typed arguments, and an unknown tool, each return an error the model can read
+- The dispatcher, not the schema alone, enforces the rules
 - pytest passes on a fresh clone
+- The code is split into functions with clear names, and has no leftover debug prints
