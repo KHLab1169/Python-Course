@@ -22,8 +22,11 @@ def test_text_that_is_not_a_number():
     # WRAP ends each input() prompt with a line break, so the last line is the message itself,
     # not "Second number: <message>": otherwise the two prompts alone would make the lines differ.
     WRAP = 'import builtins as _bi\n_real_input = _bi.input\ndef input(prompt=\'\'):\n    return _real_input(str(prompt) + \'\\n\' if prompt else \'\')\n'
-    z = rerun('10\n0\n', source=WRAP + code)
-    t = rerun('ten\n4\n', source=WRAP + code)
+    # from __future__ imports must stay at the very top, so they go before WRAP.
+    future = ''.join(l for l in code.splitlines(True) if l.startswith('from __future__'))
+    src = future + WRAP + ''.join(l for l in code.splitlines(True) if not l.startswith('from __future__'))
+    z = rerun('10\n0\n', source=src)
+    t = rerun('ten\n4\n', source=src)
     mine = [l for l in t.splitlines() if l.strip()][-1:]
     zero = [l for l in z.splitlines() if l.strip()][-1:]
     assert mine and mine != zero, 'Typing text should show a different message from dividing by zero'
