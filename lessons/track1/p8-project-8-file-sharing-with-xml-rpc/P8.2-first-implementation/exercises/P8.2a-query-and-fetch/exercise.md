@@ -14,9 +14,8 @@ Every peer runs the same code: it answers queries from others and asks others wh
 
 ## Checklist
 
-- Write a Node class with query(name) and fetch(name) methods, served over XML-RPC, that looks locally first and
+- Write a Node class with query(name) and fetch(name) methods, served over XML-RPC, that looks locally first and then asks known peers
 - query passes its own URL along in history, so two peers that know each other don't loop
 - fetch refuses a call without the right secret
-- Asks known peers
 - It runs from a fresh start without errors
 - The code is split into functions with clear names, and has no leftover debug prints
