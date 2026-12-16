@@ -2,6 +2,8 @@
 
 Make the log analyzer an installable package with a console command.
 
+Call the command logtool, put the parsing and summarising in parser.py and the command line in cli.py. Log lines look like this: 2026-10-31 12:00:05 ERROR db: timeout
+
 ## Hints
 
 - Move the analyzer from 3.P into src/logtool/ and split it: parsing and summarising in parser.py, argparse in cli.py.

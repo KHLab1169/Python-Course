@@ -2,6 +2,8 @@
 
 Create a circular import on purpose, read the error and fix it in two different ways.
 
+Keep the three versions in folders called broken, fix1 and fix2. Each has its own modules and a main.py that you run from inside the folder.
+
 ## Hints
 
 - Make module A import a name from B at the top, and B import a name from A at the top. Then import A.

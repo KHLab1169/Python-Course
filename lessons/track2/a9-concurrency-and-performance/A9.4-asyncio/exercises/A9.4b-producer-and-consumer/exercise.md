@@ -2,6 +2,8 @@
 
 Build with asyncio.Queue and TaskGroup. Shut down cleanly on cancellation.
 
+Write it as async def pipeline(n_items, n_consumers=3): the producer makes n_items items, the consumers process them, and it returns a list with one entry for each processed item. Use asyncio.sleep in place of real work.
+
 ## Hints
 
 - asyncio.Queue(maxsize=...) connects the two sides: the producer awaits put, consumers await get. A maximum size makes a fast producer wait for slow consumers.

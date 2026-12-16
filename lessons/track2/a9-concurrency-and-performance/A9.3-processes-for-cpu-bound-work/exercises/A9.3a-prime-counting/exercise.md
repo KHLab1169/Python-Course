@@ -2,6 +2,8 @@
 
 Count primes under 2 million sequentially and with ProcessPoolExecutor. Tabulate speedup by worker count.
 
+Count with a function count_range((lo, hi)), which returns how many primes there are from lo up to, but not including, hi. Start the processes under if __name__ == "__main__".
+
 ## Hints
 
 - Write count_range((lo, hi)) that counts primes in a range, and check it sequentially first. That number is your reference answer.

@@ -2,6 +2,8 @@
 
 Tests first, converting in both directions.
 
+Write to_roman(n) for the numbers 1 to 3999, and from_roman(text), which raises ValueError for an invalid numeral such as IIII or IC.
+
 ## Hints
 
 - Start with the smallest case, to_roman(1) == "I", and make it pass in the simplest way. Then add 3, then 4. Each new test forces one change.

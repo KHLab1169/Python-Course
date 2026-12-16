@@ -2,6 +2,8 @@
 
 TDD the full ten-pin scoring and commit after every cycle.
 
+Write it as score(rolls), where rolls is the list of pins knocked down by each roll of a complete game, in order.
+
 ## Hints
 
 - Represent the game as a flat list of rolls and score it frame by frame. Start with the gutter game (all zeros) and all ones.

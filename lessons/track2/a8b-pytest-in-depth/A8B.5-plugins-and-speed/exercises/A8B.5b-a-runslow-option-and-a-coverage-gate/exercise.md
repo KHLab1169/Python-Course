@@ -6,6 +6,8 @@ Write a package shapes/ with area functions for a circle, a rectangle and a tria
 
 Add a conftest.py plugin that skips tests marked slow unless --runslow is given, and configure pytest-cov in pyproject.toml so every run measures branch coverage of shapes, lists the missing lines and fails below 95%. Use the missing-lines report to find what your tests never tried.
 
+Call the functions circle(radius), rectangle(width, height) and triangle(a, b, c), so that from shapes import circle works.
+
 ## Hints
 
 - pytest_addoption adds --runslow; pytest_collection_modifyitems adds a skip mark to items whose keywords include slow; pytest_configure registers the marker.
