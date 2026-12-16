@@ -77,6 +77,10 @@
    "comp",
    "join"
   ],
+  "A1.Pc": [
+   "comp",
+   "join"
+  ],
   "A12.5a": [
    "nestedif"
   ],

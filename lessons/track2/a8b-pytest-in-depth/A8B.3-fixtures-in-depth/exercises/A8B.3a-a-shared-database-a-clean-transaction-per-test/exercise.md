@@ -4,6 +4,8 @@ A library app keeps books in SQLite: add_book(db, title, copies), lend(db, title
 
 Write a session-scoped fixture that creates the database file (under tmp_path_factory) with its schema and a few books, and a function-scoped db fixture that starts a transaction and rolls it back after the test. Write at least four tests, including two that change the same book, and show they pass in any order.
 
+Put the CREATE TABLE statement in a constant called SCHEMA, next to the three functions in library.py.
+
 ## Hints
 
 - sqlite3.connect(path, isolation_level=None) leaves transactions to you: run "BEGIN" in the db fixture, yield the connection, then "ROLLBACK".

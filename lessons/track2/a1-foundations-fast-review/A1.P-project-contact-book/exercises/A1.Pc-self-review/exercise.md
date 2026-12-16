@@ -2,6 +2,8 @@
 
 Split the code into functions under 20 lines each and give every function a docstring.
 
+Paste your contact book here to check the length of its functions and their docstrings.
+
 ## Hints
 
 - Look for functions that do more than one job, usually the menu, and pull each job into a named helper.

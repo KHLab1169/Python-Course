@@ -4,6 +4,8 @@ Write dedupe.py, a tool that reads a text file and prints its lines with duplica
 
 Give it a main(argv) that returns the exit code, and test every path: output, stderr, exit code and logs. Use tmp_path for files and monkeypatch.chdir so relative paths work.
 
+argv holds the arguments only, without the program name, so the __main__ block calls main(sys.argv[1:]).
+
 ## Hints
 
 - argparse calls sys.exit(2) on bad arguments: catch that with pytest.raises(SystemExit) and check exc.value.code, or parse argv yourself and return 2.

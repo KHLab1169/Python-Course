@@ -4,6 +4,8 @@ A notes app keeps notes in a store with add(text) (returns a new id), get(id) (t
 
 Then write one set of tests that runs against both, using a parametrized fixture: at least ids that are never reused after a delete, get of a missing id, and deleting twice. Give the fixture readable ids, so the report says [memory] and [sqlite].
 
+MemoryStore() takes no arguments, and SqliteStore(path) takes the path of its database file.
+
 ## Hints
 
 - @pytest.fixture(params=["memory", "sqlite"]) and request.param inside the fixture choose which store to build.

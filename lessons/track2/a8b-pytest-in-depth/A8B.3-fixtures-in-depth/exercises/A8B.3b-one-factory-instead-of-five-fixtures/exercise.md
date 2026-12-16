@@ -4,6 +4,8 @@ A team-chat app has User(name, email, admin=False, team=None) and a function can
 
 Write the code and replace the five fixtures with one factory fixture, make_user, in conftest.py, with sensible defaults so a test passes only what matters to it. Make the factory give every user a unique email unless told otherwise, and write at least five tests of can_invite with it.
 
+Put User and can_invite in chat.py.
+
 ## Hints
 
 - The fixture returns an inner function: def make(name=None, **changes). A counter inside the fixture gives each user a different default name and email.

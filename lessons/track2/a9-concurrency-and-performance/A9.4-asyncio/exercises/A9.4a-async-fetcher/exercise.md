@@ -2,6 +2,8 @@
 
 Fetch 30 URLs concurrently with httpx, a Semaphore limit and per-request timeouts.
 
+Write it as async def fetch_all(urls), which returns a list of (url, outcome) pairs in the order of urls, where the outcome says what happened in your own words, such as "200" or "timeout". Keep at most 5 requests open at once, and start the program under if __name__ == "__main__".
+
 ## Hints
 
 - Create one httpx.AsyncClient for all requests and gather one coroutine per URL. Without a limit, all 30 requests start at once.
