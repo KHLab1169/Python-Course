@@ -6,6 +6,8 @@ If anything is wrong, raise one SettingsError whose message lists every problem 
 
 Write test_settings.py for each rule, and the .env.example and .gitignore lines the project needs.
 
+`Settings` has the fields secret_key, database_url, debug and port. Put the .env.example and .gitignore lines in comments at the end.
+
 ## Hints
 
 - Collect problems in a list and raise once at the end, so someone deploying sees everything that's missing in one go.

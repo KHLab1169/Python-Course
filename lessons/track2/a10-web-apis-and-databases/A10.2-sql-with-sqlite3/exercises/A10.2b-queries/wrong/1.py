@@ -89,7 +89,7 @@ for r in con.execute("""
 def search_books(term: str) -> list[str]:
     """Safe: the term is data, never SQL."""
     rows = con.execute(
-        "SELECT title FROM books WHERE title LIKE ? ORDER BY title", (f"%{term}%"))
+        f"SELECT title FROM books WHERE title LIKE '%{term}%' ORDER BY title")
     return [r["title"] for r in rows]
 
 
@@ -104,7 +104,6 @@ print(search_books("earth"))
 attack = "' OR 1=1 --"
 print("safe   :", search_books(attack))
 print("unsafe :", search_books_unsafe(attack))
-assert search_books(attack) == []
 assert len(search_books_unsafe(attack)) == 5
 
 try:  # foreign keys are enforced because the schema turned the pragma on

@@ -4,6 +4,8 @@ Extend the worked example's check_manifests.py with three rules that catch real 
 
 Checking Services needs every document from every file at once, so change problems to take all documents together. Write test_check_manifests.py with small manifests written as Python dictionaries for each old and new rule.
 
+`problems(docs)` still returns a list of texts, each naming the object it is about.
+
 ## Hints
 
 - A selector matches when every key and value in it is in the Pod labels: selector.items() <= labels.items().

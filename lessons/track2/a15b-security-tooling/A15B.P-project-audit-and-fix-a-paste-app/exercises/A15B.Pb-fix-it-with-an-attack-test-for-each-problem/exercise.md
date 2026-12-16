@@ -4,6 +4,8 @@ Fix every problem in your triage report. Keep the app's behaviour for normal use
 
 At the end, Bandit with -ll -ii and Ruff's S rules should report nothing, and your attack tests should cover: template injection in a title, SQL injection in the title and the search, guessable ids and owner tokens, deleting someone else's paste, a malicious prefs cookie, an off-site next, the cookie flags, debug mode and the secret key.
 
+Start from the worked example's paste.py. Keep `app`, `init_db()` and the addresses, and read the secret key from the variable PASTE_SECRET_KEY.
+
 ## Hints
 
 - render_template_string("<h1>{{ title }}</h1><pre>{{ body }}</pre>", title=..., body=...) keeps the template constant.

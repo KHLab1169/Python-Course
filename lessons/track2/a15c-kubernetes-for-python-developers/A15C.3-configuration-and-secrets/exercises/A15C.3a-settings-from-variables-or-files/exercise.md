@@ -4,6 +4,8 @@ Write config.py with load_config(env) for the reading list app (A10A.P) on Kuber
 
 Return a dictionary ready for app.config. Write test_config.py with tmp_path files and plain dictionaries, and the Secret command and Deployment lines that provide SECRET_KEY as a file.
 
+The dictionary has the keys SECRET_KEY, SQLALCHEMY_DATABASE_URI and LOG_LEVEL. Put the Secret command and the Deployment lines in comments at the end.
+
 ## Hints
 
 - One helper, from_env_or_file(env, name), returns the value or None, and raises for both-set, an empty value, a missing file or an empty file.

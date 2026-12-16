@@ -2,6 +2,8 @@
 
 Write joins, GROUP BY with HAVING and a parametrized search. Show an injection attempt failing.
 
+Write the safe search as `search_books(term)`, which returns the list of matching titles.
+
 ## Hints
 
 - Load the schema with executescript, insert a few authors, books and orders with executemany, then write each query and print its rows.
