@@ -15,6 +15,6 @@ Parametrizing over the ALLOWED table means a new status automatically gets teste
 ## Checklist
 
 - Keep coverage and strict typing green as you go
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
+- Pure rules are unit-tested over every allowed and forbidden case, with a few API tests of whole flows
+- Coverage and mypy --strict stay green, checked on every change
 - The code is split into functions with clear names, and has no leftover debug prints

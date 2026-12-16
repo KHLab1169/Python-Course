@@ -15,6 +15,8 @@ findtext reads the text of a child element by path, so 'channel/title' reaches t
 ## Checklist
 
 - Parse a saved RSS file with ElementTree and print each item's title and link
+- Every item's title and link are printed
+- An item without a link prints a placeholder instead of crashing
 - It runs from a fresh start without errors
 - It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

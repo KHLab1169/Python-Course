@@ -1,7 +1,7 @@
-# Uses notes/ from lesson A10A.3. Replace models.py and api.py with these;
+# Uses notes/ from lesson A10A.3. Replace models.py, pages.py and api.py with these;
 # then: flask --app notes db migrate -m "add pinned", read the script, flask --app notes db upgrade.
 # --- notes/models.py ---
-from sqlalchemy import String, false
+from sqlalchemy import String, false, select
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .db import db
@@ -14,20 +14,38 @@ class Note(db.Model):
 
     def to_dict(self):
         return {"id": self.id, "text": self.text, "pinned": self.pinned}
-# --- notes/api.py ---
-from flask import Blueprint, request
-from sqlalchemy import select
+
+
+def listed_notes():
+    """The order notes are shown in, by the page and the API alike: pinned first, newest first."""
+    return select(Note).order_by(Note.pinned.desc(), Note.id.desc())
+# --- notes/pages.py ---
+from flask import Blueprint, render_template_string
 
 from .db import db
-from .models import Note
+from .models import listed_notes
+
+pages = Blueprint("pages", __name__)
+
+PAGE = """<h1>Notes</h1>
+<ul>{% for note in notes %}<li>{% if note.pinned %}📌 {% endif %}{{ note.text }}</li>{% endfor %}</ul>"""
+
+
+@pages.get("/")
+def index():
+    return render_template_string(PAGE, notes=db.session.scalars(listed_notes()).all())
+# --- notes/api.py ---
+from flask import Blueprint, request
+
+from .db import db
+from .models import Note, listed_notes
 
 api = Blueprint("api", __name__, url_prefix="/api")
 
 
 @api.get("/notes")
 def list_notes():
-    query = select(Note).order_by(Note.pinned.desc(), Note.id.desc())
-    return {"notes": [note.to_dict() for note in db.session.scalars(query)]}
+    return {"notes": [note.to_dict() for note in db.session.scalars(listed_notes())]}
 
 
 @api.get("/notes/<int:note_id>")
@@ -125,3 +143,11 @@ def test_pinned_first_then_newest_first(client):
     add(client, "new")
     add(client, "pinned new", pinned=True)
     assert texts(client) == [("pinned new", True), ("pinned old", True), ("new", False), ("old", False)]
+
+
+def test_the_page_uses_the_same_order(client):
+    add(client, "old")
+    add(client, "pinned", pinned=True)
+    add(client, "new")
+    page = client.get("/").text
+    assert page.index("pinned") < page.index("new") < page.index("old")

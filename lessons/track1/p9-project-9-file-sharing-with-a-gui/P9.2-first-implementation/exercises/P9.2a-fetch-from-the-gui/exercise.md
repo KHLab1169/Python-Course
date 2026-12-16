@@ -15,6 +15,8 @@ The window only collects input and shows results; all the file sharing still hap
 ## Checklist
 
 - Start the peer in a background thread and fetch the requested file when the button is clicked, showing errors in a message box
+- The peer runs in a background thread, and the window only collects input and shows results
+- A failed fetch shows a message box instead of a traceback, and closing the window stops the program
 - It runs from a fresh start without errors
 - It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

@@ -15,6 +15,6 @@ The profile shows nearly all the time inside list.count, called once per word, a
 ## Checklist
 
 - Profile a deliberately slow function with cProfile and make it 10 times faster
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
+- The profile output that showed the slow call is kept with the change
+- The fast version gives the same result and is at least 10 times faster, measured
 - The code is split into functions with clear names, and has no leftover debug prints

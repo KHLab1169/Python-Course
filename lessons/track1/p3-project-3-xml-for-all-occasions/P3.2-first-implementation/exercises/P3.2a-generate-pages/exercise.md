@@ -15,6 +15,8 @@ ET.tostring turns an element back into markup, including its children and the te
 ## Checklist
 
 - Write a program that creates an HTML file for each page element, with a header and footer around its content
+- Every page element gets its own .html file, named after its name attribute
+- Each file has the header, the page's own content and the footer, and opens in a browser
 - It runs from a fresh start without errors
 - It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

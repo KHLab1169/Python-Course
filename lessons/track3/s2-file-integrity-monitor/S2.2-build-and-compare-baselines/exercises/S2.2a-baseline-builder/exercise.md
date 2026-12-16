@@ -15,7 +15,7 @@ Sorted traversal and sorted JSON keys make the baseline deterministic, so diffs 
 ## Checklist
 
 - Walk the watched folders, hash each file with SHA-256 in chunks, record size, mode and modification time, and save the baseline as JSON
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
+- Files are hashed in chunks, and symlinks and ignored files are skipped
+- Two scans of an unchanged folder give identical JSON
 - pytest passes on a fresh clone
+- The code is split into functions with clear names, and has no leftover debug prints

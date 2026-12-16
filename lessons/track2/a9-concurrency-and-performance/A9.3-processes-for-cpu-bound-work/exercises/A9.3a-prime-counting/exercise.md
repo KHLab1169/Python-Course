@@ -15,7 +15,8 @@ Each process has its own GIL, so primes are tested on several cores at once. Spe
 ## Checklist
 
 - Count primes under 2 million sequentially and with ProcessPoolExecutor
+- The parallel count equals the sequential reference count
+- The range is split into many chunks, not one per worker, and runs from an if __name__ == '__main__' block
 - Tabulate speedup by worker count
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

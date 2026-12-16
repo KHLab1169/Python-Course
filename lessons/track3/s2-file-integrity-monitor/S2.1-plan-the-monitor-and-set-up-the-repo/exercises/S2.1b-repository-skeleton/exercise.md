@@ -15,7 +15,6 @@ The optional extra keeps the install light for people who only run scheduled che
 ## Checklist
 
 - Create the repo with a src layout, a console command, a sample folder to protect, and one passing test
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
+- The console command runs after an editable install, and works without watchdog
+- The sample folder includes a file the policy ignores
 - pytest passes on a fresh clone

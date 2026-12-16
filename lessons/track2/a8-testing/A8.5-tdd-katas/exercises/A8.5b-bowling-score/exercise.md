@@ -15,6 +15,6 @@ Looping over frames instead of rolls is the key: the bonus rolls in the tenth fr
 ## Checklist
 
 - TDD the full ten-pin scoring and commit after every cycle
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
+- The tests cover a gutter game, all ones, a spare, a strike and a perfect game of 300
+- The git log shows one commit per red-green-refactor cycle
 - The code is split into functions with clear names, and has no leftover debug prints

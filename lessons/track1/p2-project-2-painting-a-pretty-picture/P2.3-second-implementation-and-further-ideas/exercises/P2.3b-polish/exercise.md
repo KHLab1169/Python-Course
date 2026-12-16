@@ -15,6 +15,7 @@ One highlighted point with a short label tells the reader where to look first. T
 ## Checklist
 
 - Highlight the maximum point with an annotation and choose clear colours
+- The highest point is marked, and its label with an arrow doesn't cover the line or the title
+- The colours differ in lightness, so the chart still reads in black and white
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

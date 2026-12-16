@@ -15,6 +15,8 @@ iter() searches the whole tree, while looping over root only sees its direct chi
 ## Checklist
 
 - Use ElementTree to print every page's name and title
+- Pages inside directory elements are printed too
+- A page without a title attribute doesn't crash the program
 - It runs from a fresh start without errors
 - It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

@@ -15,6 +15,7 @@ The window stays responsive because the main thread never waits for the network:
 ## Checklist
 
 - Make long fetches run without freezing the window
+- The window can be moved and resized while a slow fetch runs
+- Only the main thread touches widgets: the worker hands its result back through a queue
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

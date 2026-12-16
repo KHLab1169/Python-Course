@@ -15,6 +15,8 @@ The program reads standard input, so the same script works on any text file thro
 ## Checklist
 
 - Write markup.py that reads a text file from standard input and prints an HTML page with an h1 title and p paragraphs
+- The first block is the <h1> title and every other block a <p>
+- Each block is escaped with html.escape before <em> is added, so a < in the text can't make a tag
 - It runs from a fresh start without errors
 - It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

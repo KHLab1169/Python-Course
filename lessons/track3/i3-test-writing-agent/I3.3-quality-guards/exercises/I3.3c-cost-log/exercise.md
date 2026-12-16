@@ -15,7 +15,7 @@ Token counts come from the provider's usage field on each reply, so the log is e
 ## Checklist
 
 - Log steps, tokens and estimated cost for each run
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
+- Token counts come from the provider's usage field
+- Prices are configurable, and the cost is labelled as an estimate
 - pytest passes on a fresh clone
+- The code is split into functions with clear names, and has no leftover debug prints

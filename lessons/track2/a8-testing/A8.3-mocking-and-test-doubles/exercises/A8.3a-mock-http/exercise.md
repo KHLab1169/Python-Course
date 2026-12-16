@@ -15,7 +15,7 @@ Patching replaces requests.get only for the duration of the test, so the suite n
 ## Checklist
 
 - Test a function that calls requests.get by patching it
+- The patch target is the name your module looks up, such as github.requests.get
+- The tests run with the network off
 - Assert on arguments and cover the timeout path
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

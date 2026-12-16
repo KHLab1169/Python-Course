@@ -15,7 +15,7 @@ Each rule encodes a documented format: prefix, alphabet and length, bounded by \
 ## Checklist
 
 - Write regular expressions for six credential formats and test each against clearly fake example values and against harmless look-alikes
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
+- Every rule has fake examples that match and look-alikes that don't
+- No example is a real-looking live key that a push scanner would block
 - pytest passes on a fresh clone
+- The code is split into functions with clear names, and has no leftover debug prints

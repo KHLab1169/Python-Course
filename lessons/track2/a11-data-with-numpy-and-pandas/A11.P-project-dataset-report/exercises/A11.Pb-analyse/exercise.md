@@ -15,6 +15,7 @@ Each question is a pure function from a clean DataFrame to a result, so it can b
 ## Checklist
 
 - Answer them with code that reruns from raw data to results
+- Deleting results/ and running main() again gives the same outputs
+- The raw data is never edited, and each cleaning rule prints how many rows it removed
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

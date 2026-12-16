@@ -15,6 +15,6 @@ from X import name needs name to exist right now, but in a cycle the other modul
 ## Checklist
 
 - Create a circular import on purpose, read the error and fix it in two different ways
+- The error message is copied and explained: which module was still half loaded
+- Two different fixes, such as moving the shared code to a third module and importing inside the function
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints

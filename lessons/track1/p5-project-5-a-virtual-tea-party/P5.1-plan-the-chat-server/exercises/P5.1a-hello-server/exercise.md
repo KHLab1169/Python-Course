@@ -15,6 +15,7 @@ Every connection gets its own run of handle, so the server code only has to thin
 ## Checklist
 
 - Write an asyncio server that asks each client for a name and greets them
+- Each client is asked for a name and greeted by it
+- The bytes from the network are decoded and stripped before use
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

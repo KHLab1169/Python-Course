@@ -15,6 +15,8 @@ Deriving speed and spawn rate from the score with small functions keeps the diff
 ## Checklist
 
 - Speed things up as the score rises and save the high score to a file
+- Rocks get faster and more frequent as the score rises, but never impossibly so
+- The high score survives a restart of the program, and a missing or damaged file starts it from 0
 - It runs from a fresh start without errors
 - It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

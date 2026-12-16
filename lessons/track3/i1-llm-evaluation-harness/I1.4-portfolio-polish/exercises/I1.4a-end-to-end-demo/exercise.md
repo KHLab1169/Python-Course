@@ -15,6 +15,7 @@ This builds on every earlier exercise. The scripted model is deterministic, so t
 ## Checklist
 
 - Build a tiny RAG bot (TF-IDF retrieval over a few documents) and evaluate it with your harness, including one deliberate regression the gate catches
+- Questions without a good match get no context, and the bot refuses
+- The deliberate regression makes the gate fail, and the fix makes it pass
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

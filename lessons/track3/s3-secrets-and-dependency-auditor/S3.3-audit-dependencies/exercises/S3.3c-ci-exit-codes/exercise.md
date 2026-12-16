@@ -15,7 +15,7 @@ This ties together every earlier piece (S3.2a to S3.3b). Bit-flag exit codes kee
 ## Checklist
 
 - Exit with different codes for secrets found, vulnerable dependencies found, and clean, so CI can fail the build
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
+- The exit code is 1 for secrets, 2 for dependencies, 3 for both and 0 for clean, each tested
+- The README shows the CI step that fails the build
 - pytest passes on a fresh clone
+- The code is split into functions with clear names, and has no leftover debug prints

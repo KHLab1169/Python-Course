@@ -15,6 +15,7 @@ A state variable lets one loop show three different screens without three separa
 ## Checklist
 
 - Add a start screen, a game over screen and a restart key, using a state variable or state classes
+- Space starts the game, R restarts after game over, and other keys do nothing
+- A restart resets the player, the rocks and the score
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

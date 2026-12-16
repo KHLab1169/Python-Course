@@ -15,6 +15,8 @@ parser.py has no argparse or printing, so it can be imported and tested on its o
 ## Checklist
 
 - Make the log analyzer an installable package with a console command
+- After pip install -e ., logtool runs as a command from any folder
+- parser.py has no argparse and no printing, so it can be imported and tested alone
 - It runs from a fresh start without errors
 - It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

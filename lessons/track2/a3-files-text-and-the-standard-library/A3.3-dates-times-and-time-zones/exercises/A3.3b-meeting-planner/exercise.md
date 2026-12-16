@@ -15,6 +15,7 @@ Attach the home zone first, then convert; never do offset arithmetic by hand. Be
 ## Checklist
 
 - Convert 9:00 in America/Toronto to Asia/Tokyo and Europe/Paris on dates either side of a daylight-saving change
+- The 9:00 time is made aware in America/Toronto first, then converted with astimezone, with no offsets typed by hand
+- The dates fall before 8 March, between 8 and 29 March, and after 29 March, and the Paris gap changes between them
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

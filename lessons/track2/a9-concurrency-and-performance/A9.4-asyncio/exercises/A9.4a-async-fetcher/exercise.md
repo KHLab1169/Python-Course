@@ -15,6 +15,7 @@ The semaphore lets 30 tasks exist but only 5 talk to the server at once; the tes
 ## Checklist
 
 - Fetch 30 URLs concurrently with httpx, a Semaphore limit and per-request timeouts
+- One AsyncClient is shared by all requests, and a Semaphore keeps at most 5 in flight
+- A slow or failing URL is reported on its own line and doesn't stop the others
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

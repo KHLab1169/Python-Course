@@ -15,7 +15,7 @@ Filtering to created, modified, deleted and moved events matters: without it, ha
 ## Checklist
 
 - Use watchdog to re-check files as soon as they change, with debouncing so a burst of writes gives one alert
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
+- The debouncer is tested with a fake clock, without sleeping
+- A burst of writes to one file gives one alert
 - pytest passes on a fresh clone
+- The code is split into functions with clear names, and has no leftover debug prints

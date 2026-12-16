@@ -15,7 +15,7 @@ This builds on I1.1b. Evaluation suites rerun the same prompts constantly, so ca
 ## Checklist
 
 - Cache model responses keyed by a hash of model, prompt and settings so reruns are fast and cheap
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
+- The key covers model, system, messages, max_tokens and temperature, so changing any of them misses the cache
+- A test counts calls to the wrapped client: the second identical call doesn't reach it
 - pytest passes on a fresh clone
+- The code is split into functions with clear names, and has no leftover debug prints

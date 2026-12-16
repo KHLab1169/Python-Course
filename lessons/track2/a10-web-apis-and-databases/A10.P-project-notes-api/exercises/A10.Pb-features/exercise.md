@@ -15,6 +15,8 @@ Building every query from the owner filter makes per-user scoping structural ins
 ## Checklist
 
 - Notes CRUD scoped per user, with search and pagination
+- Every query starts from the owner filter, and another user's note answers 404
+- Search and pagination work together, and the reply includes the total
 - It runs from a fresh start without errors
 - It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

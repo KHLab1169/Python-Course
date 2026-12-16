@@ -15,6 +15,7 @@ The ax methods label one chart at a time, which scales better than the plt short
 ## Checklist
 
 - Plot the CSV data as a line chart with a title, labelled axes and a legend, saved to PNG and PDF
+- The chart has a title, both axis labels and a legend
+- Both a .png and a .pdf file are written, and the dates are real datetime values on the x axis
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

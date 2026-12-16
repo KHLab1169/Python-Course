@@ -15,6 +15,6 @@ join wins because it measures the total length once and copies each piece once. 
 ## Checklist
 
 - Compare three ways to build a string from 100,000 pieces and explain the winner
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
+- An assert checks that all three functions build the same string
+- Each time is the minimum of several repeats, and the explanation says why join wins
 - The code is split into functions with clear names, and has no leftover debug prints

@@ -15,6 +15,7 @@ Making secret_key required means a misconfigured server fails at startup with a 
 ## Checklist
 
 - Read settings with pydantic-settings and keep secrets out of the repo
+- The app refuses to start without the secret, with a message naming it
+- Printing the settings shows the secret as asterisks, and .env is in .gitignore
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

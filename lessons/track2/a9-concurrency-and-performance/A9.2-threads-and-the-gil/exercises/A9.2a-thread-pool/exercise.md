@@ -15,7 +15,8 @@ Sleeping threads release the GIL, so 20 waits overlap and the total time approac
 ## Checklist
 
 - Run 20 simulated I/O calls (sleep 0.5 s) sequentially and with ThreadPoolExecutor
+- The threaded run returns the same results, in the same order, as the plain loop
+- Several worker counts are tried, and the times match the number of rounds
 - Report the speedup
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

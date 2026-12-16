@@ -28,4 +28,4 @@ def guestbook():
     return render_template_string(PAGE, names=names) # {{ name }} is escaped automatically
 
 if __name__ == "__main__":
-    app.run()
+    app.run(debug=True)

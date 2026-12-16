@@ -15,7 +15,7 @@ This builds on I1.2c. A regression gate turns evaluation from a one-off report i
 ## Checklist
 
 - Save run results, compare a new run with the baseline, and exit non-zero when any metric drops below its threshold
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
+- The comparison allows a small tolerance, and each drop beyond it is named in the output
+- The exit code is 1 on a regression and 0 otherwise, and tests check both
 - pytest passes on a fresh clone
+- The code is split into functions with clear names, and has no leftover debug prints

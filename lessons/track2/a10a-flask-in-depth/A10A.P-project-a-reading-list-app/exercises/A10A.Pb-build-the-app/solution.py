@@ -64,7 +64,7 @@ login_manager.login_view = "auth.login"
 csrf = CSRFProtect()
 # --- shelf/models.py ---
 from flask_login import UserMixin
-from sqlalchemy import ForeignKey, String
+from sqlalchemy import ForeignKey, Index, String, func
 from sqlalchemy.orm import Mapped, mapped_column
 from werkzeug.security import check_password_hash, generate_password_hash
 
@@ -81,6 +81,11 @@ class User(UserMixin, db.Model):
 
     def check_password(self, password):
         return check_password_hash(self.password_hash, password)
+
+
+# Unique ignoring capitals in the database too, not only in the register route: two sign-ups at the
+# same moment can't both pass the route's check and end up as "ada" and "Ada".
+Index("uq_user_username_lower", func.lower(User.username), unique=True)
 
 
 class Book(db.Model):
@@ -126,6 +131,7 @@ def same_book(a_title, a_author, b_title, b_author):
 from flask import Blueprint, redirect, render_template_string, request, url_for
 from flask_login import login_required, login_user, logout_user
 from sqlalchemy import func, select
+from sqlalchemy.exc import IntegrityError
 
 from .extensions import db
 from .models import User
@@ -171,7 +177,12 @@ def register():
         user = User(username=username)
         user.set_password(password)
         db.session.add(user)
-        db.session.commit()
+        try:
+            db.session.commit()
+        except IntegrityError:  # someone registered the name after the check above
+            db.session.rollback()
+            error = "That username is taken."
+            return render_template_string(FORM, title="Register", error=error, username=username), 400
         login_user(user)
         return redirect(url_for("books.index"))
     return render_template_string(FORM, title="Register", error=None, username="")
@@ -406,6 +417,19 @@ def test_taken_name_ignoring_capitals(client, login):
     login("ada")
     r = client.post("/register", data={"username": "Ada", "password": PASSWORD})
     assert r.status_code == 400 and "taken" in r.text
+
+
+def test_the_database_refuses_a_name_differing_only_in_capitals(app, login):
+    from sqlalchemy.exc import IntegrityError
+
+    from shelf.extensions import db
+    from shelf.models import User
+
+    login("ada")
+    with app.app_context():
+        db.session.add(User(username="ADA", password_hash="x"))
+        with pytest.raises(IntegrityError):
+            db.session.commit()
 
 
 def test_failed_login_gets_one_message(client, login):

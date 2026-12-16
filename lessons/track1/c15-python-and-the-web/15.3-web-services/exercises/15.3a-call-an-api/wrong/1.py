@@ -4,7 +4,7 @@ import requests
 URL = "https://jsonplaceholder.typicode.com/posts"
 
 try:
-    response = requests.get(URL)   # never wait forever
+    response = requests.get(URL)
     response.raise_for_status()                # turn 404 or 500 answers into an exception
 except requests.RequestException as error:
     print("Could not get the posts:", error)

@@ -18,7 +18,7 @@
     "id": "a15c-02",
     "type": "single",
     "pool": "quiz",
-    "prompt": "A Service exists, but every request through it fails, and kubectl get endpoints shows <none>. What's the likely cause?",
+    "prompt": "A Service exists, but every request through it fails, and its EndpointSlice lists no addresses. What's the likely cause?",
     "code": "",
     "options": [
       "Its selector doesn't match the Pods' labels.",

@@ -15,7 +15,7 @@ Hiding providers behind one Protocol is what makes the harness testable and chea
 ## Checklist
 
 - Define an LLMClient Protocol with a scripted FakeLLM for tests and an adapter for one real provider, chosen by an environment variable
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
+- FakeLLM covers a fixed script, a function of the prompt, and an error, with no network
+- Switching to the real provider takes one environment variable and no other code change
 - pytest passes on a fresh clone
+- The code is split into functions with clear names, and has no leftover debug prints

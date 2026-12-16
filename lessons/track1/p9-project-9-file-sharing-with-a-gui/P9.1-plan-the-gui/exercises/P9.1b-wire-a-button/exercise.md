@@ -15,6 +15,7 @@ The button stores your function and calls it on every click, which is how GUI pr
 ## Checklist
 
 - Make the button add the entry's text to the listbox
+- The button and the Enter key both add the text, and the entry is cleared afterwards
+- Blank text adds nothing
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

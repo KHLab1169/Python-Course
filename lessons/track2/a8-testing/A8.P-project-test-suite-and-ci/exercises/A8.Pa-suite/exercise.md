@@ -15,6 +15,6 @@ The suite tests behaviour through the public methods only, so you can refactor L
 ## Checklist
 
 - Tests for the library project including edge cases and failures
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
+- Each rule is tested on both sides of its limit
+- Dates are passed in, so no test depends on today's date
 - The code is split into functions with clear names, and has no leftover debug prints

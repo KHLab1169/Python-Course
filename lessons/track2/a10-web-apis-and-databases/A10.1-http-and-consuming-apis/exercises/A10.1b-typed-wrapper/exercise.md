@@ -15,6 +15,6 @@ Callers get Post objects with real attribute names and types instead of raw dict
 ## Checklist
 
 - Wrap the client in a class returning typed objects, with mock-based tests
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
+- The API's camelCase keys become snake_case attributes on a frozen dataclass
+- The client takes its session in the constructor, and the tests use a mock session with no network
 - The code is split into functions with clear names, and has no leftover debug prints

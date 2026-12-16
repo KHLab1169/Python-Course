@@ -15,6 +15,6 @@ Stack[T] is parametrised by its element type, so a Stack[int] rejects strings at
 ## Checklist
 
 - Write a typed Stack[T] and a TypeVar function that preserves input types
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
+- pop and peek on an empty Stack raise IndexError instead of returning None
+- mypy accepts a Stack[int] with ints and rejects a str, and the function returns the caller's own type
 - The code is split into functions with clear names, and has no leftover debug prints

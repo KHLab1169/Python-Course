@@ -15,6 +15,7 @@ The agent does not know what RSS is or what HTML is; it just moves items from so
 ## Checklist
 
 - Write an RSSSource class, two destinations (PlainDestination and HTMLDestination) and a NewsAgent that connects them
+- NewsAgent knows nothing about RSS or HTML: it only calls get_items() and receive_items()
+- HTMLDestination escapes titles, so a headline with < or & shows as text
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

@@ -15,6 +15,7 @@ Frozen dataclasses for books and members, a mutable Loan, and a TypedDict for th
 ## Checklist
 
 - The library project passes mypy --strict
+- mypy --strict library.py reports nothing, with no Any and no # type: ignore
+- The saved JSON is modelled with a TypedDict, so the save and load code is checked too
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

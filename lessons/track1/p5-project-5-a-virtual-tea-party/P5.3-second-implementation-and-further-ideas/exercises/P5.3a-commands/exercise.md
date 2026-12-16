@@ -15,6 +15,7 @@ A small User class holds the writer and the name together, so /nick only changes
 ## Checklist
 
 - Support /who to list users, /nick to change name and /quit to leave
+- /who, /nick and /quit work, and an unknown command gets a help line
+- After /nick, later messages show the new name
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

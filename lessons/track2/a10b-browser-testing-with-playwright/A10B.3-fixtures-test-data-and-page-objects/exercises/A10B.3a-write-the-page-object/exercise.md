@@ -15,8 +15,8 @@ The tests now read as a list of behaviours, with no HTML in them. Keep assertion
 ## Checklist
 
 - Extend GuestbookPage with locators for the Name and Message fields, the count and the error alert
+- Every locator is made once, in GuestbookPage.__init__
+- The page object has no assertions; the tests do all the checking
 - Add a guestbook_page fixture to conftest.py
 - Port your lesson 2 tests to it and add a missing-message test
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

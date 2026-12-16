@@ -15,6 +15,7 @@ Text in pygame is drawn as a picture: render makes an image of the words and bli
 ## Checklist
 
 - Count the objects dodged and show the score on screen
+- The score counts rocks that fall off the bottom, and shows on screen while playing
+- The font is created once, before the loop
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

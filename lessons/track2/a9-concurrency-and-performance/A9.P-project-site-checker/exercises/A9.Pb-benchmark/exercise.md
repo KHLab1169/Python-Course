@@ -15,6 +15,7 @@ Seeding the generator makes the run repeatable, and the equality check guarantee
 ## Checklist
 
 - Run each against 100 URLs and tabulate the results
+- The URL list is seeded, so every run and every version gets the same work
+- The outcomes are checked to be identical before any time is reported
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

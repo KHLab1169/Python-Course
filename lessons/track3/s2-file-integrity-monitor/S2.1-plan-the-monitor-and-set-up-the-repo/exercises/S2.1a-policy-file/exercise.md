@@ -15,7 +15,8 @@ Failing early with a specific message is the difference between a tool people tr
 ## Checklist
 
 - Design a TOML policy listing folders to watch, glob patterns to ignore, and which attributes to check for each folder
-- It runs from a fresh start without errors
+- Relative paths are resolved from the policy file's folder, not from where you run it
+- An unknown attribute or a missing folder gives an error naming the setting
+- pytest passes on a fresh clone
 - It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints
-- pytest passes on a fresh clone

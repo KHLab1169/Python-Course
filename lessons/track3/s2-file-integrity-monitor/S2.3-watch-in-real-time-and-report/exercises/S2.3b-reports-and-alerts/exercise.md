@@ -15,7 +15,7 @@ A Markdown report reads well in a terminal, on GitHub and in an email, with no e
 ## Checklist
 
 - Write a Markdown or HTML report of changes and send a webhook alert for changes in high-priority folders
-- It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
-- The code is split into functions with clear names, and has no leftover debug prints
+- Only changes in high-priority folders go to the webhook, at most ten per message
+- The report has a one-line summary and a row per change
 - pytest passes on a fresh clone
+- The code is split into functions with clear names, and has no leftover debug prints

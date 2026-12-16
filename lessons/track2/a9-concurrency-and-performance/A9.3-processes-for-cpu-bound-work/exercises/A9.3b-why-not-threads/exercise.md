@@ -15,6 +15,7 @@ Threads give no speedup and are often a little slower, because the GIL lets only
 ## Checklist
 
 - Run the same job in threads and explain the result using the GIL
+- Only the executor class changes between the two runs
+- The explanation says why threads don't speed up computation and processes do
 - It runs from a fresh start without errors
-- It handles awkward input (empty, wrong type, missing file) with a clear message instead of a crash
 - The code is split into functions with clear names, and has no leftover debug prints

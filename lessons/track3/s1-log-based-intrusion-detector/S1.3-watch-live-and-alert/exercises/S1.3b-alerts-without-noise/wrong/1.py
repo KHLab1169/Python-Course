@@ -45,7 +45,7 @@ class AlertSink:
         return any(address in net for net in self.allowlist)
 
     def handle(self, an_alert: Alert) -> bool:
-        """Send the an_alert unless it is allowlisted or a recent duplicate. Return True if sent."""
+        """Send the alert unless it is allowlisted or a recent duplicate. Return True if sent."""
         key = (an_alert.ip, an_alert.rule)
         last = self._last_sent.get(key)
         if self.is_allowlisted(an_alert.ip) or (last is not None and an_alert.time - last < self.cooldown):
@@ -106,7 +106,7 @@ def cmd_report(args: argparse.Namespace) -> int:
 
 
 def cmd_watch(args: argparse.Namespace) -> int:
-    """Follow a log file and an_alert as new lines arrive. Stop with Ctrl+C."""
+    """Follow a log file and alert as new lines arrive. Stop with Ctrl+C."""
     engine = RuleEngine(load_config(args.config))
     sink = AlertSink(
         webhook_url=args.webhook or os.environ.get("IWATCH_WEBHOOK"),
@@ -138,7 +138,7 @@ def main(argv: list[str] | None = None) -> int:
     rep.add_argument("logfiles", nargs="+", type=Path)
     rep.add_argument("--config", type=Path, help="TOML file with thresholds")
     rep.add_argument("--year", type=int, help="year for syslog timestamps (default: this year)")
-    watch = sub.add_parser("watch", help="follow a log file and an_alert as it grows")
+    watch = sub.add_parser("watch", help="follow a log file and alert as it grows")
     watch.add_argument("logfile", type=Path)
     watch.add_argument("--config", type=Path, help="TOML file with thresholds and allowlist")
     watch.add_argument("--webhook", help="Slack or Discord webhook URL (or set IWATCH_WEBHOOK)")
