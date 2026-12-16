@@ -2,6 +2,8 @@
 
 Exit with different codes for secrets found, vulnerable dependencies found, and clean, so CI can fail the build.
 
+Work the code out in `exit_code(findings, vulnerabilities)`, from the two lists of what was found: 0 for clean, 1 for secrets, 2 for vulnerable dependencies and 3 for both. Your main() returns its result.
+
 ## Hints
 
 - Use exit codes as bit flags: 1 for secrets, 2 for vulnerable dependencies, so 3 means both. CI can then fail on either, and a script can still tell which one happened.

@@ -2,6 +2,8 @@
 
 Design a TOML policy listing folders to watch, glob patterns to ignore, and which attributes to check for each folder.
 
+Give each folder a `[[watch]]` entry with path, priority ("high" or "normal"), checks and ignore; only path is required. The checks are sha256, size, mode, mtime and uid. Read the file with `load_policy(path)`, which returns an object whose rules have those same names, and raises `PolicyError` for a policy with a mistake. Relative paths start at the policy file's own folder.
+
 ## Hints
 
 - Model the file with two frozen dataclasses: one WatchRule per folder and a Policy holding the rules and the baseline path.

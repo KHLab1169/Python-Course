@@ -2,6 +2,8 @@
 
 Return the top-k most similar earlier reports with similarity scores and a threshold for flagging.
 
+Write `find_duplicates(index, record, k=5, threshold=0.25)`. It returns the list of candidates, each with a number and a score, and the flag. The index has a `search(text, k=5, before=None, exclude=None)`, which returns the k best hits, best first, each with a record and a score; before is a created_at and exclude a number.
+
 ## Hints
 
 - Search with the report's full text, only among reports created before it, and exclude the report itself.

@@ -75,7 +75,7 @@ from rag_bot import PROMPT_V1, PROMPT_V2, make_bot  # noqa: E402
 from evalbench.baseline import gate, save_run  # noqa: E402
 from evalbench.dataset import load_cases  # noqa: E402
 from evalbench.report import render_html  # noqa: E402
-from evalbench.runner import format_table, run_suite  # noqa: E402
+from evalbench.runner import format_table, run_suite, summarize  # noqa: E402
 
 cases = load_cases(ROOT / "data" / "golden.jsonl")
 out = ROOT / "runs"
@@ -87,7 +87,7 @@ base = save_run(v1, out / "baseline.json")
 
 v2 = run_suite(cases, make_bot(ROOT / "data" / "docs", PROMPT_V2))
 save_run(v2, out / "current.json")
-(out / "report.html").write_text(render_html(v2, base["summary"], "Prompt v2 vs v1"))
+(out / "report.html").write_text(render_html(summarize(v2), base["summary"], v2, "Prompt v2 vs v1"))
 
 print("\nPrompt v2 against the v1 baseline")
 code = gate(out / "current.json", out / "baseline.json")

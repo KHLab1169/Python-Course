@@ -2,6 +2,8 @@
 
 Parse coverage JSON and tell the model exactly which lines and branches are still missed.
 
+Name the function `missing_report(report, module_file, source)`: report is the parsed JSON, module_file a name such as pricing.py, and source the text of that module. It returns the text for the model.
+
 ## Hints
 
 - With --cov-branch, coverage's JSON report has missing_lines and missing_branches for each file. Find the entry whose path ends with your module's file name.

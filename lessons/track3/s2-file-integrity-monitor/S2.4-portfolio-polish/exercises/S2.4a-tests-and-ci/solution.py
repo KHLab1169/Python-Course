@@ -10,7 +10,7 @@ from integrity_guard import __version__
 from integrity_guard.baseline import scan
 from integrity_guard.compare import Change, checks_from_policy, compare
 from integrity_guard.policy import Policy, PolicyError, load_policy
-from integrity_guard.report import high_priority, render_markdown, send_webhook
+from integrity_guard.report import high_priority, render_report, send_webhook
 from integrity_guard.signing import BaselineTampered, MissingKey, get_key, load_signed_baseline, save_signed_baseline
 
 CLEAN, CHANGED, ERROR = 0, 1, 2
@@ -36,7 +36,7 @@ def cmd_check(policy: Policy, args: argparse.Namespace) -> int:
         print(change.describe())
     print(f"{len(changes)} change(s) in {len(baseline)} baseline files")
     if args.report:
-        args.report.write_text(render_markdown(changes), encoding="utf-8")
+        args.report.write_text(render_report(changes), encoding="utf-8")
     alert(policy, changes, args.webhook)
     return CHANGED if changes else CLEAN
 

@@ -2,6 +2,8 @@
 
 Log steps, tokens and estimated cost for each run.
 
+Write a class `RunLog(model, path=None, prices=None)`: path is the file for the JSON lines, and prices maps a model name to its dollars per million input and output tokens, such as {"my-model": (3.0, 15.0)}. Its `on_step(step, reply)` logs one step (a reply has tool_calls, input_tokens and output_tokens), and `cost()` returns the estimated dollars so far.
+
 ## Hints
 
 - Record one line per step: step number, tools called, input and output tokens, and seconds since the previous step.

@@ -2,6 +2,8 @@
 
 Read pinned packages from requirements.txt and pyproject.toml.
 
+Name the functions `parse_requirements(text)` and `parse_pyproject(text)`. Both return two lists: the pinned packages, as objects with name and version, and the names of the packages without an exact version. Names are in lower case, with a single hyphen for each run of hyphens, underscores and dots.
+
 ## Hints
 
 - A requirements file has comments, blank lines, options such as -r or --hash, environment markers after a semicolon, and extras in square brackets. Strip all of those before matching.

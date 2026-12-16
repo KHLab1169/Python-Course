@@ -2,6 +2,8 @@
 
 Support a baseline file of accepted findings so the tool reports only new ones.
 
+Name the functions `save_baseline(findings, path)`, `load_baseline(path)` and `new_findings(findings, accepted)`, where accepted is what load_baseline returned. A finding has file, line, rule and secret. An accepted finding stays accepted when it moves to another line, the file never holds the secret itself, and a missing baseline file accepts nothing.
+
 ## Hints
 
 - A baseline is a list of findings the team has reviewed and accepted (test fixtures, revoked keys). Store a hash of each finding, never the secret itself.
