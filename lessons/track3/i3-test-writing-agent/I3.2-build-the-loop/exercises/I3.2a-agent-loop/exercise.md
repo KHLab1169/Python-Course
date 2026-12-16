@@ -2,6 +2,8 @@
 
 Implement the loop with message history, a maximum number of steps and a token budget, using the provider interface.
 
+Write it as `TestAgent(model, toolbox, module, target, max_steps, token_budget)`. Its `run()` returns an object with steps and stop_reason: "model_done", "target_reached", "budget_exhausted" or "max_steps". The model has `chat(system, messages, tools)`, which returns a reply with text, tool_calls (each with id, name and args), input_tokens and output_tokens. The toolbox has schemas and `dispatch(name, args)`, which returns a dictionary; for run_tests it has passed, failed, errors, timed_out and coverage.
+
 ## Hints
 
 - Hide the provider behind a ChatModel Protocol with chat(system, messages, tools) returning a Reply that holds text, tool calls and token counts. A ScriptedModel that returns prepared replies makes the loop testable.

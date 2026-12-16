@@ -2,6 +2,8 @@
 
 Use watchdog to re-check files as soon as they change, with debouncing so a burst of writes gives one alert.
 
+Put the debouncing in a class `Debouncer(quiet=0.5, clock=time.monotonic)`. Its `add(path)` notes a change, and `due()` returns the paths that have been quiet for that many seconds, each of them once.
+
 ## Hints
 
 - Write the Debouncer as plain Python with an injectable clock, so you can test it with a fake clock instead of sleeping.

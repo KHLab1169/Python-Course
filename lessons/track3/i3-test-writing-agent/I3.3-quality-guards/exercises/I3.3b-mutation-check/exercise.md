@@ -2,6 +2,8 @@
 
 Write a small mutation tester that flips operators in the module and checks the generated tests fail.
 
+Make the mutants in `mutants(source)`. It returns a list of objects with a line (where the operator is in the original) and a source (the whole changed module).
+
 ## Hints
 
 - Walk the module's AST and collect every arithmetic operator, comparison and and/or you know how to swap, such as + to -, < to >=, == to !=.

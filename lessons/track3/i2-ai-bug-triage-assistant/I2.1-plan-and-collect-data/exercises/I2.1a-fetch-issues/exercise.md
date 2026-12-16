@@ -2,6 +2,8 @@
 
 Write a script that downloads closed issues with labels from a public GitHub repository, with paging and a saved sample for offline work.
 
+Do the downloading in `fetch_issues(repo, client, max_pages=10)`, where client is an httpx.Client. It returns the issues as GitHub sent them, without the pull requests.
+
 ## Hints
 
 - Use httpx.Client with the Accept: application/vnd.github+json header, and an Authorization header only when a GITHUB_TOKEN environment variable is set.

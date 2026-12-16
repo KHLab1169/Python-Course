@@ -2,6 +2,8 @@
 
 Query the OSV batch API, cache responses, and report each vulnerable package with its advisory and the first fixed version. Test against a saved response.
 
+Call the class `OSVClient(base_url, cache_path)` and make the requests with urllib.request. Its `check(deps)` returns a list of objects with package, id and fixed, which is None when there is no fix yet. Paste your deps.py from S3.3a too, with its Dependency(name, version).
+
 ## Hints
 
 - The OSV batch endpoint, POST /v1/querybatch, takes a list of {package: {name, ecosystem: 'PyPI'}, version} queries and returns, for each, the ids of matching vulnerabilities. Details such as the summary and fixed versions come from GET /v1/vulns/{id}.

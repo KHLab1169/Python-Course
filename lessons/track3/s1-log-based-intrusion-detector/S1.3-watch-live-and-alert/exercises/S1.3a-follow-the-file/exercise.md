@@ -2,6 +2,8 @@
 
 Write a follower that yields new lines as they are written, like tail -F, and keeps working when the file is rotated or truncated.
 
+Write it as a generator `follow(path, poll=0.5)` that looks at the file every poll seconds with `time.sleep` or the `wait` method of a threading.Event. It starts at the end of the file.
+
 ## Hints
 
 - Open the file, seek to the end, and call readline() in a loop; an empty string means there is nothing new yet.

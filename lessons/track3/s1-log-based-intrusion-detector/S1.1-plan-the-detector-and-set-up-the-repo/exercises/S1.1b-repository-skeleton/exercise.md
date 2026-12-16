@@ -2,6 +2,8 @@
 
 Create the repo with src/intrusion_watch, tests, a sample_logs folder with an SSH auth log and an nginx access log, a pyproject.toml with a console command, and one passing test.
 
+Use argparse for the command. Give each file its own section in your answer, including the sample files.
+
 ## Hints
 
 - Use the src layout: src/intrusion_watch/ for the package, tests/ beside it, and sample_logs/ for fixtures.

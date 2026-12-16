@@ -2,6 +2,8 @@
 
 Score key-fact recall, citation of the right source, refusal correctness and answer length.
 
+Name the functions `fact_recall(answer, facts)`, `refusal_correct(answer, should_refuse)`, `source_correct(cited, expected)` and `length_ok(answer, max_words)`. Each returns a number from 0 to 1.
+
 ## Hints
 
 - Normalise before comparing: casefold, collapse whitespace and turn curly apostrophes into straight ones, so 'Don’t' and "don't" match.

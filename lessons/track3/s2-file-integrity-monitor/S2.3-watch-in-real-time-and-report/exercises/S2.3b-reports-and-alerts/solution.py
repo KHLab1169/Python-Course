@@ -13,8 +13,8 @@ from integrity_guard.compare import Change
 from integrity_guard.policy import Policy
 
 
-def render_markdown(changes: list[Change], *, when: datetime | None = None,
-                    title: str = "Integrity report") -> str:
+def render_report(changes: list[Change], *, when: datetime | None = None,
+                  title: str = "Integrity report") -> str:
     """A Markdown report: summary line, then one table row per change."""
     when = when or datetime.now()
     lines = [f"# {title}", "", f"Checked {when:%Y-%m-%d %H:%M}.", ""]
@@ -64,17 +64,17 @@ from pathlib import Path
 
 from integrity_guard.compare import Change
 from integrity_guard.policy import load_policy
-from integrity_guard.report import high_priority, render_markdown, send_webhook
+from integrity_guard.report import high_priority, render_report, send_webhook
 
 CHANGES = [Change("/srv/etc/app.conf", "modified", ("mode",)), Change("/srv/www/new.html", "added")]
 
 
 def test_markdown_report() -> None:
-    text = render_markdown(CHANGES, when=datetime(2026, 11, 3, 21, 0))
+    text = render_report(CHANGES, when=datetime(2026, 11, 3, 21, 0))
     print(text)
     assert "1 added, 1 modified." in text
     assert "| modified | `/srv/etc/app.conf` | mode |" in text
-    assert "No changes detected." in render_markdown([])
+    assert "No changes detected." in render_report([])
 
 
 def test_high_priority_filter(tmp_path: Path) -> None:

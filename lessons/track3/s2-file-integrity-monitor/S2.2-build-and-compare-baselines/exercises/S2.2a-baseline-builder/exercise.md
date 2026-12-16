@@ -2,6 +2,8 @@
 
 Walk the watched folders, hash each file with SHA-256 in chunks, record size, mode and modification time, and save the baseline as JSON.
 
+Name the functions `hash_file(path)`, `record_for(path)` (an object with sha256, size, mode and mtime), `iter_files(folder, ignore)` (the files to record; ignore holds patterns such as *.swp or cache/*), `save_baseline(records, path)` and `load_baseline(path)`. The records are a dictionary from path to record.
+
 ## Hints
 
 - Read the file in 64 KiB chunks in a while loop with the walrus operator and feed each chunk to hashlib.sha256().

@@ -2,6 +2,8 @@
 
 Walk the repository, skip binary files and paths in .gitignore, and report file, line and rule for each finding with the secret masked.
 
+Scan one file with `scan_file(path, root)`. It returns a list of findings with file (the path from the root), line and rule; printing a finding shows the secret masked. Paste your rules.py from S3.1 too.
+
 ## Hints
 
 - Let git decide which files matter: git ls-files --cached --others --exclude-standard lists tracked and untracked files while honouring .gitignore. Fall back to Path.rglob when the folder is not a repository.

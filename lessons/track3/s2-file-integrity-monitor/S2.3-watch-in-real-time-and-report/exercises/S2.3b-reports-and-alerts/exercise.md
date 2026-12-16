@@ -2,6 +2,8 @@
 
 Write a Markdown or HTML report of changes and send a webhook alert for changes in high-priority folders.
 
+Name the functions `render_report(changes)`, which returns the text of the report, and `send_webhook(url, changes)`, which posts JSON with urllib.request and returns True, or False when it fails. Each change has a path, a kind and attributes.
+
 ## Hints
 
 - Build the Markdown report as a list of lines: title, timestamp, a one-line summary, then a table row per change.

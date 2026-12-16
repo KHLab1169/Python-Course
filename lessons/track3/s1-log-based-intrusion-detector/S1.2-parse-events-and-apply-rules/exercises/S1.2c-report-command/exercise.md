@@ -2,6 +2,8 @@
 
 Add intrusion-watch report LOGFILE that prints flagged addresses ranked by number of alerts, with first and last seen times.
 
+Do the counting in `summarize(alerts, events)`. Each alert has an ip and a rule, each event an ip and a time. It returns a list of objects with ip, alerts (how many), first_seen and last_seen, which are the times of the first and last event of that address.
+
 ## Hints
 
 - Group alerts by IP in a dictionary of small Offender objects, then make a second pass over the events to fill first and last seen.
