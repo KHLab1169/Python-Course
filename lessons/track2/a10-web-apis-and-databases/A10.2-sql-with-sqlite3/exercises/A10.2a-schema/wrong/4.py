@@ -1,3 +1,7 @@
+# --- schema.py ---
+import sqlite3
+
+SCHEMA = """
 PRAGMA foreign_keys = ON;
 
 CREATE TABLE authors (
@@ -24,7 +28,7 @@ CREATE TABLE orders (
 -- one row per book in an order; the price is copied at order time
 CREATE TABLE order_items (
     order_id         INTEGER NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
-    book_id          INTEGER NOT NULL REFERENCES books(id),
+    book_id          INTEGER NOT NULL,
     quantity         INTEGER NOT NULL CHECK (quantity > 0),
     unit_price_cents INTEGER NOT NULL CHECK (unit_price_cents >= 0),
     PRIMARY KEY (order_id, book_id)
@@ -35,3 +39,10 @@ CREATE INDEX idx_books_author     ON books(author_id);
 CREATE INDEX idx_books_title      ON books(title);
 CREATE INDEX idx_items_book       ON order_items(book_id);
 CREATE INDEX idx_orders_customer  ON orders(customer);
+"""
+
+if __name__ == "__main__":
+    con = sqlite3.connect(":memory:")
+    con.executescript(SCHEMA)
+    for (name,) in con.execute("SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name"):
+        print(name)

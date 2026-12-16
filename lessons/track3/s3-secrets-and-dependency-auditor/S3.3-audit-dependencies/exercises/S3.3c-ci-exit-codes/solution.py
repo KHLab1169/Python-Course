@@ -1,4 +1,3 @@
-
 # --- src/repo_auditor/cli.py ---
 """repo-auditor command line. Exit code: 0 clean, +1 secrets, +2 vulnerable deps."""
 import argparse
@@ -7,11 +6,16 @@ from pathlib import Path
 from repo_auditor.baseline import load_baseline, new_findings
 from repo_auditor.deps import find_dependencies
 from repo_auditor.history import scan_history
-from repo_auditor.osv import OSV_URL, OSVClient
+from repo_auditor.osv import OSV_URL, OSVClient, Vulnerability
 from repo_auditor.scan import Finding, scan_file, scan_tree
 
 EXIT_SECRETS = 1
 EXIT_DEPS = 2
+
+
+def exit_code(findings: list, vulnerabilities: list) -> int:
+    """0 when clean, plus 1 for secrets and 2 for vulnerable dependencies."""
+    return (EXIT_SECRETS if findings else 0) | (EXIT_DEPS if vulnerabilities else 0)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -33,22 +37,21 @@ def main(argv: list[str] | None = None) -> int:
             findings += scan_file(p)
     findings = new_findings(findings, load_baseline(args.baseline))
 
-    code = 0
     for f in findings:
         print(f"SECRET  {f}")
-    if findings:
-        code |= EXIT_SECRETS
 
+    vulnerabilities: list[Vulnerability] = []
     if args.deps:
         root = next((Path(p) for p in args.paths if Path(p).is_dir()), Path("."))
         pinned, unpinned = find_dependencies(root)
-        for v in OSVClient(args.osv_url).check(pinned):
+        vulnerabilities = OSVClient(args.osv_url).check(pinned)
+        for v in vulnerabilities:
             fix = f"upgrade to {v.fixed}" if v.fixed else "no fixed version yet"
             print(f"VULN    {v.package}=={v.version} {v.id}: {v.summary} ({fix})")
-            code |= EXIT_DEPS
         for name in unpinned:
             print(f"NOTE    {name} is not pinned, so it was not checked")
 
+    code = exit_code(findings, vulnerabilities)
     print("clean" if code == 0 else f"exit code {code}")
     return code
 

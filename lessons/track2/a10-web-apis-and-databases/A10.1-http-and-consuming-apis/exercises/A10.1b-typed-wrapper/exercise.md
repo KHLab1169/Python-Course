@@ -2,6 +2,8 @@
 
 Wrap the client in a class returning typed objects, with mock-based tests.
 
+Call the class `PlaceholderClient(session=...)`. Its `post(post_id)` returns a `Post` with the fields id, user_id, title and body, and `posts_by(user_id)` returns a list of them. A 404 or a server error raises an exception.
+
 ## Hints
 
 - Make a frozen dataclass for the resource with a from_json classmethod that maps the API's camelCase keys (userId) to Python names (user_id).

@@ -2,6 +2,8 @@
 
 Measure recall at 5 on issues labelled as duplicates and compare the two backends.
 
+Name the functions `ranks(index, records, k=10)`, with one rank (starting at 1) or None for every record that has a duplicate_of, and `summarise(ranks)`, which returns a dictionary with "recall@5" and "mrr". The index has a `search(text, k=5, before=None, exclude=None)`, which returns the k best hits, best first, each with a record and a score; before is a created_at and exclude a number.
+
 ## Hints
 
 - For every report that has duplicate_of, search its earlier reports and record the rank at which the true original appears, or no rank if it is missing.

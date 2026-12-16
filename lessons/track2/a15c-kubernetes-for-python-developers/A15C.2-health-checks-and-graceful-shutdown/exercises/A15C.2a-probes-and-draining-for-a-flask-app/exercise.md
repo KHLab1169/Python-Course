@@ -4,6 +4,8 @@ Write app.py, a Flask app with a create_app(check_database) factory, where check
 
 Write test_probes.py using the test client and fake check_database functions, and the probe section of the Deployment for it.
 
+Put the probe section in comments at the end.
+
 ## Hints
 
 - Keep the draining flag on the app (app.extensions["draining"] = False) so each test's app starts fresh.

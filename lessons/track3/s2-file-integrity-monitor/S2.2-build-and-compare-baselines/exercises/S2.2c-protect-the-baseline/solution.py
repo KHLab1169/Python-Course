@@ -40,21 +40,28 @@ def sign(data: dict[str, Any], key: bytes) -> str:
     return hmac.new(key, canonical(data), hashlib.sha256).hexdigest()
 
 
-def save_signed_baseline(records: dict[str, FileRecord], path: Path, key: bytes) -> None:
-    payload = records_to_dict(records)
-    doc = {"payload": payload, "signature": sign(payload, key)}
+def save_signed(data: dict[str, Any], path: Path, key: bytes) -> None:
+    doc = {"payload": data, "signature": sign(data, key)}
     path.write_text(json.dumps(doc, indent=2), encoding="utf-8")
 
 
-def load_signed_baseline(path: Path, key: bytes) -> dict[str, FileRecord]:
-    """Load the baseline, refusing it if the signature does not match."""
+def load_signed(path: Path, key: bytes) -> dict[str, Any]:
+    """Load the data, refusing it if the signature does not match."""
     doc = json.loads(path.read_text(encoding="utf-8"))
     payload = doc.get("payload")
     if not isinstance(payload, dict):
         raise BaselineTampered(f"{path} has no signed payload")
     if not hmac.compare_digest(sign(payload, key), str(doc.get("signature", ""))):
         raise BaselineTampered(f"signature check failed for {path}")
-    return records_from_dict(payload)
+    return payload
+
+
+def save_signed_baseline(records: dict[str, FileRecord], path: Path, key: bytes) -> None:
+    save_signed(records_to_dict(records), path, key)
+
+
+def load_signed_baseline(path: Path, key: bytes) -> dict[str, FileRecord]:
+    return records_from_dict(load_signed(path, key))
 
 # --- tests/test_signing.py ---
 import json

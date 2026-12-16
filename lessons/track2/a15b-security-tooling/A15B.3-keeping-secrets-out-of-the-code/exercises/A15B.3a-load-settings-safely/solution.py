@@ -115,11 +115,11 @@ def test_repr_hides_secrets():
 def test_repr_of_a_url_without_a_password():
     assert "sqlite:///app.db" in repr(load_settings({**GOOD, "DATABASE_URL": "sqlite:///app.db"}))
 
-# --- .env.example ---
-# Copy to .env (which git ignores) and fill in real values.
-SECRET_KEY=generate-with-python-c-import-secrets-print-secrets-token-hex-32
-DATABASE_URL=postgres://user:password@localhost:5432/app
-DEBUG=false
-PORT=8000
-# --- .gitignore ---
-.env
+# .env.example:
+#   Copy to .env (which git ignores) and fill in real values.
+#   SECRET_KEY=generate-with-python-c-import-secrets-print-secrets-token-hex-32
+#   DATABASE_URL=postgres://user:password@localhost:5432/app
+#   DEBUG=false
+#   PORT=8000
+# .gitignore:
+#   .env

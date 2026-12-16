@@ -2,6 +2,8 @@
 
 Call a public JSON API with timeouts, status checks, retries with backoff and pagination.
 
+Write `get_json(session, url, params=None)`, which fetches one address through a requests session and raises an error when it has to give up, and `fetch_all(session, path, page_size=20)`, which gives every item from all pages. Wait between tries with `time.sleep`.
+
 ## Hints
 
 - Split the job in two: one function that fetches a single URL reliably (timeouts, status checks, retries), and a generator that asks for page after page.

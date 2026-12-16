@@ -2,6 +2,8 @@
 
 Use ast to reject tests with no assertions, tests that only assert True, and duplicate test names.
 
+Name the function `check_test_source(source)`. It returns a list of problems, each naming the test it is about; an empty list means the tests may be written.
+
 ## Hints
 
 - Parse the source with ast.parse and report a syntax error with its line number instead of crashing.

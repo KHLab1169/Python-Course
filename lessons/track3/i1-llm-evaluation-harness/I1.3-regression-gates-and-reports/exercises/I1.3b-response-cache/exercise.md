@@ -2,6 +2,8 @@
 
 Cache model responses keyed by a hash of model, prompt and settings so reruns are fast and cheap.
 
+Call the wrapper `CachedLLM(inner, cache_dir)`. Like every client it has a `model` and a `complete(messages, *, system="", max_tokens=512, temperature=0.0)` that returns the reply text.
+
 ## Hints
 
 - Write a wrapper class that has the same complete method as every other client, so it can wrap the real model, the fake or even another wrapper.

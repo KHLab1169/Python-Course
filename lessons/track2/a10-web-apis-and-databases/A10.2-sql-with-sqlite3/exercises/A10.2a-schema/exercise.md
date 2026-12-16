@@ -2,6 +2,8 @@
 
 Design tables for a bookshop (authors, books, orders) with keys and indexes.
 
+Write the SQL for SQLite in a string called `SCHEMA` in schema.py.
+
 ## Hints
 
 - List the nouns (author, book, order) and the relationships. A book has one author; an order has many books and a book is in many orders, so that many-to-many needs a fourth table.

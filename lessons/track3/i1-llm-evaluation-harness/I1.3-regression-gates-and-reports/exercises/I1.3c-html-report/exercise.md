@@ -2,6 +2,8 @@
 
 Generate an HTML report showing scores, the worst cases and diffs against the baseline.
 
+Build the page in `render_html(summary, baseline, results)`. The summary and the baseline map each metric to its mean score, and the baseline is None the first time. Each result has case_id, question, answer, scores (a dictionary from metric to score) and note. It returns the page as one text.
+
 ## Hints
 
 - Build the page as one string with inline CSS, so the report is a single file you can upload as a CI artifact or open from a pull request.

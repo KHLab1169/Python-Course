@@ -4,6 +4,8 @@ Write smoke.py URL: a script that checks a deployed reading list app does its ma
 
 Write test_smoke.py that runs it against a small fake app started on a free port in a thread (the standard library's http.server is enough): one that works, one whose health check never becomes ok, and one where the book never appears.
 
+The form at / posts to /books with the fields title, author, status (to-read, reading or done) and rating. A username is 3 to 20 letters or digits and a password at least 12 characters.
+
 ## Hints
 
 - urllib.request with an HTTPCookieProcessor keeps the login cookie between requests, like a browser.

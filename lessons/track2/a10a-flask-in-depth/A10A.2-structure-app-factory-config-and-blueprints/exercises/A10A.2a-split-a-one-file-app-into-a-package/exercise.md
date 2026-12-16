@@ -4,6 +4,8 @@ Example 2 is a working one-file bookmarks app. Turn it into a package called boo
 
 Then write test_bookmarks.py: fixtures that build a fresh app with TestingConfig and a test client; tests for adding a bookmark, refusing a bad address with 400, the JSON list, and that two apps don't share bookmarks.
 
+Put test_bookmarks.py last.
+
 ## Hints
 
 - url_for("index") becomes url_for("pages.index") (or url_for(".index") inside the pages blueprint).

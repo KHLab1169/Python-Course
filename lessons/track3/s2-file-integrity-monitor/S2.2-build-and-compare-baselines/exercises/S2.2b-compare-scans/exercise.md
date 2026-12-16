@@ -2,6 +2,8 @@
 
 Compare a new scan with the baseline and report added, removed and modified files, saying which attribute changed.
 
+Write `compare(baseline, current, checks_for)`. Both scans are dictionaries from path to a record with sha256, size, mode, mtime and uid, and checks_for(path) gives the names of the attributes to compare for that path. It returns a list of objects with path, kind ("added", "removed" or "modified") and attributes (what changed).
+
 ## Hints
 
 - Walk the union of baseline and current paths in sorted order: missing on one side means added or removed.

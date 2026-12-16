@@ -1,9 +1,8 @@
-
 # --- src/evalbench/report.py ---
 """Self-contained HTML report: summary, diff against baseline, worst cases."""
 from html import escape
 
-from evalbench.runner import CaseResult, summarize
+from evalbench.runner import CaseResult
 
 CSS = ("body{font:14px system-ui;margin:2rem;max-width:960px}table{border-collapse:collapse;width:100%}"
        "td,th{border-bottom:1px solid #ddd;padding:6px;text-align:left}.up{color:#1d7448}.down{color:#b3261e}")
@@ -13,9 +12,8 @@ def _row(cells: list[str]) -> str:
     return "<tr>" + "".join(f"<td>{c}</td>" for c in cells) + "</tr>"
 
 
-def render_html(results: list[CaseResult], baseline_summary: dict[str, float] | None = None,
-                title: str = "Evaluation report", worst: int = 5) -> str:
-    summary = summarize(results)
+def render_html(summary: dict[str, float], baseline_summary: dict[str, float] | None,
+                results: list[CaseResult], title: str = "Evaluation report", worst: int = 5) -> str:
     rows = []
     for metric, value in summary.items():
         diff = ""
@@ -43,7 +41,7 @@ def render_html(results: list[CaseResult], baseline_summary: dict[str, float] | 
 from pathlib import Path
 
 from evalbench.report import render_html
-from evalbench.runner import CaseResult
+from evalbench.runner import CaseResult, summarize
 
 
 def test_report_has_diff_and_escapes_text(tmp_path: Path) -> None:
@@ -51,7 +49,7 @@ def test_report_has_diff_and_escapes_text(tmp_path: Path) -> None:
         CaseResult("ret-01", "Return window?", "30 days.", {"facts": 1.0, "source": 1.0}),
         CaseResult("ref-01", "CEO salary?", "<script>alert(1)</script>", {"facts": 1.0, "source": 0.0}),
     ]
-    html = render_html(results, baseline_summary={"facts": 1.0, "source": 1.0})
+    html = render_html(summarize(results), {"facts": 1.0, "source": 1.0}, results)
     (tmp_path / "report.html").write_text(html)
     assert '<span class="down">-0.500</span>' in html
     assert "<script>" not in html and "&lt;script&gt;" in html

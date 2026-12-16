@@ -2,6 +2,8 @@
 
 Create the repo with a src layout, a console command, a sample folder to protect, and one passing test.
 
+Use argparse for the command. Give each file its own section in your answer, including the sample files.
+
 ## Hints
 
 - Use the same src layout as the other projects, with the policy file and a small sample_protected folder at the root.

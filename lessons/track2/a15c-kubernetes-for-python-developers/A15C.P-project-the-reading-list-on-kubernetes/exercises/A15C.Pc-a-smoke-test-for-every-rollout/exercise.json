@@ -1,3 +1,5 @@
 {
-  "id": "A15C.Pc"
+  "id": "A15C.Pc",
+  "main": false,
+  "partial": true
 }

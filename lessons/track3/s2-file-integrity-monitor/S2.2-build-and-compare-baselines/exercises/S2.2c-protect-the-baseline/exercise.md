@@ -2,6 +2,8 @@
 
 Sign the baseline with HMAC using a key from an environment variable, and refuse to compare against a baseline whose signature does not match.
 
+Write `get_key()`, which reads INTEGRITY_GUARD_KEY and raises an error naming it when it is missing, `save_signed(data, path, key)` and `load_signed(path, key)`. The data is the baseline as a dictionary that JSON can hold, and key is bytes.
+
 ## Hints
 
 - Serialise the payload canonically (sorted keys, no extra spaces) so the same data always produces the same bytes.

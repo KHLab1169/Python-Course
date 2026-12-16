@@ -13,7 +13,7 @@ from fnmatch import fnmatch
 from pathlib import Path
 from typing import Any
 
-from integrity_guard.policy import Policy, WatchRule
+from integrity_guard.policy import Policy
 
 CHUNK = 1 << 16  # 64 KiB: memory use stays flat even for huge files
 
@@ -47,19 +47,19 @@ def is_ignored(relative: str, patterns: tuple[str, ...]) -> bool:
     return any(fnmatch(relative, p) or fnmatch(name, p) for p in patterns)
 
 
-def iter_files(rule: WatchRule) -> Iterator[Path]:
-    """Regular files under the rule's folder, sorted, without symlinks or ignored paths."""
-    if not rule.path.is_dir():
+def iter_files(folder: Path, ignore: tuple[str, ...] = ()) -> Iterator[Path]:
+    """Regular files under the folder, sorted, without symlinks or ignored paths."""
+    if not folder.is_dir():
         return
-    for path in sorted(rule.path.rglob("*")):
-        relative = path.relative_to(rule.path).as_posix()
-        if path.is_file() and not path.is_symlink() and not is_ignored(relative, rule.ignore):
+    for path in sorted(folder.rglob("*")):
+        relative = path.relative_to(folder).as_posix()
+        if path.is_file() and not path.is_symlink() and not is_ignored(relative, ignore):
             yield path
 
 
 def scan(policy: Policy) -> dict[str, FileRecord]:
     """Record every protected file. Keys are absolute paths."""
-    return {str(path): record_for(path) for rule in policy.rules for path in iter_files(rule)}
+    return {str(path): record_for(path) for rule in policy.rules for path in iter_files(rule.path, rule.ignore)}
 
 
 def records_to_dict(records: dict[str, FileRecord]) -> dict[str, Any]:

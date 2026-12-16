@@ -2,6 +2,8 @@
 
 Strip templates, code blocks and noise, keep title and body, and make a train and test split by date.
 
+Name the functions `clean_text(body)` and `split_by_date(records, test_fraction=0.25)`, which returns the training records and the test records. Each record has a created_at like 2026-03-01T10:00:00Z.
+
 ## Hints
 
 - Write one clean_text function that removes HTML comments, fenced code blocks and URLs with regular expressions, then collapses whitespace.
