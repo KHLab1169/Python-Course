@@ -18,6 +18,11 @@ No version has been tagged yet; this is everything up to the first release.
 - Offline packages built from `HEAD`, checked by unpacking and starting them, and attached to tagged
   GitHub releases (#36).
 - The header shows the number of exercises, filled in by the build (#39).
+- Tests for more of Tracks 2 and 3: 31 more Track 2 exercises and 28 more Track 3 exercises have
+  tests or basic checks. Basic checks cover the logic while a checklist covers the rest (#150, #151,
+  #152).
+- `docs/CHECKLIST-ONLY.md` lists the exercises of Tracks 2 and 3 that stay checklist-only, and why
+  (#153).
 
 ### Changed
 
@@ -25,6 +30,8 @@ No version has been tagged yet; this is everything up to the first release.
 - Importing a progress file checks every field and asks before it replaces your progress (#41).
 - "Stop the course" also stops servers started by an older version (#34).
 - The tools live in a package, run as modules, and follow the rules in CLAUDE.md (#1, #2, #68).
+- The lesson format and the practice tools handle partly tested Rust exercises too, so the shared files
+  stay the same in both courses (#148, #149).
 
 ### Fixed
 
