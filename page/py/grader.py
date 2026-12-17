@@ -32,6 +32,7 @@ import io
 import json
 import os
 import re
+import shutil
 import sys
 import tempfile
 import traceback
@@ -119,7 +120,10 @@ def _write_files(files):
 def _exec_program(code, stdin, argv, main):
     files, main_code, main_name = _split_files(code)
     _write_files(files)
-    module = types.ModuleType("__main__" if main else "solution")
+    name = "__main__" if main else "solution"
+    if not main and "solution.py" in files:  # another of the learner's files has that name
+        name = "program"
+    module = types.ModuleType(name)
     ns = module.__dict__
     ns.update({"__builtins__": builtins, "__file__": os.path.join(os.getcwd(), main_name)})
     saved_argv, saved_path = sys.argv, list(sys.path)
@@ -128,8 +132,8 @@ def _exec_program(code, stdin, argv, main):
     if os.getcwd() not in sys.path:
         sys.path.insert(0, os.getcwd())
     importlib.invalidate_caches()
-    if main:
-        sys.modules["__main__"] = module  # so doctest.testmod() and unittest.main() find the code
+    # So doctest.testmod(), unittest.main() and @dataclass find the code. _tidy() forgets it again.
+    sys.modules[name] = module
     try:
         # The learner's program (see "Why this file uses exec()" at the top).
         _, printed = _with_io(stdin, lambda: exec(compile(main_code, main_name, "exec"), ns))
@@ -375,7 +379,7 @@ def _detail(trace, case, printed):
 
 def _run_case(code, case, main):
     modules = _module_state()
-    start = os.getcwd()
+    start, path = os.getcwd(), list(sys.path)
     work = tempfile.mkdtemp(prefix="case_")
     os.chdir(work)
     printed = ""
@@ -447,11 +451,11 @@ def _run_case(code, case, main):
                 fn()
             except Exception:  # noqa: BLE001
                 pass
-        while work in sys.path:
-            sys.path.remove(work)
+        sys.path[:] = path
         _tidy(work)
         _restore_modules(modules)
         os.chdir(start)
+        shutil.rmtree(work, ignore_errors=True)
 
 
 def grade(code, spec_json):
