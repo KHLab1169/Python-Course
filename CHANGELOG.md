@@ -45,6 +45,8 @@ No version has been tagged yet; this is everything up to the first release.
   (#55).
 - A variable or function named like a built-in (`max`, `float`) no longer breaks the tests (#59).
 - What one answer changes in a module (`math.sqrt = ...`) no longer affects the next answer (#72).
+- A correct answer with a dataclass and `from __future__ import annotations` no longer crashes in the
+  grader, which also cleans up the folders and import paths of each test (#155).
 - 13.1b: an empty answer no longer passes (#56). Every starter and empty answer is now checked to fail
   (#57).
 - The practice data (Find the bug, Write the tests) is the same on every run (#63).

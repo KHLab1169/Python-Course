@@ -4,8 +4,10 @@ import contextlib
 import io
 import json
 import os
+import sys
 import tempfile
 import unittest
+import unittest.mock
 
 from tools import coursepage
 
@@ -21,6 +23,43 @@ def grade(code: str, *checks: str, main: bool = True) -> list[dict]:
             return json.loads(GRADER.grade(code, json.dumps(spec)))
         finally:
             os.chdir(start)
+
+
+class CleanRunTest(unittest.TestCase):
+    """Every case starts fresh, and the learner's program is a module like any other."""
+
+    DATACLASS = (
+        "from __future__ import annotations\n"
+        "from dataclasses import dataclass\n"
+        "@dataclass\nclass Point:\n    x: int\n    y: int = 0\n"
+    )
+
+    def test_dataclass_with_postponed_annotations(self):
+        for main in (True, False):
+            results = grade(self.DATACLASS, "assert Point(3) == Point(3, 0)", main=main)
+            self.assertTrue(all(r["ok"] for r in results), results)
+
+    def test_a_learners_own_solution_file_can_still_be_imported(self):
+        code = "# --- solution.py ---\ndef double(n):\n    return 2 * n\n\n"
+        code += "# --- test_solution.py ---\n" + self.DATACLASS + "from solution import double\n"
+        results = grade(
+            code, "assert double(4) == 8", "import solution\nassert solution.double(4) == 8", main=False
+        )
+        self.assertTrue(all(r["ok"] for r in results), results)
+
+    def test_nothing_is_left_behind(self):
+        path = list(sys.path)
+        with tempfile.TemporaryDirectory() as folder, unittest.mock.patch.object(tempfile, "tempdir", folder):
+            results = grade(
+                "open('notes.txt', 'w').close()\n",
+                "import os, sys\nsys.path.insert(0, os.path.abspath('src'))",
+                "import os\nassert os.listdir() == ['notes.txt']",
+                main=False,
+            )
+            self.assertEqual(os.listdir(folder), [])
+        self.assertTrue(all(r["ok"] for r in results), results)
+        self.assertEqual(sys.path, path)
+        self.assertNotIn("solution", sys.modules)
 
 
 class BuiltinNamesTest(unittest.TestCase):
