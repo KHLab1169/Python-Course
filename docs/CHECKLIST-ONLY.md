@@ -16,9 +16,9 @@ be judged by a program:
 
 | Exercise | Why |
 | --- | --- |
-| A2.4b, List vs set | a table of timings |
+| A2.4b, list vs set | a table of timings |
 | A4.3b, Composition rewrite | the learner's own design |
-| A9.1b, Timeit habits | timings, and an explanation |
+| A9.1b, timeit habits | timings, and an explanation |
 | A10B.Pb, Build the suite | the tests are the work, and they need Playwright |
 | A12.5a, Twenty problems | the learner picks the problems |
 
