@@ -2,6 +2,8 @@
 
 Write a typed Stack[T] and a TypeVar function that preserves input types.
 
+The class is `Stack`, with the methods `push(item)`, `pop()` and `peek()`.
+
 ## Hints
 
 - Declare the class as class Stack[T]: and store items in a list[T].

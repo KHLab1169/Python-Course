@@ -1,3 +1,4 @@
+
 # --- src/evalbench/baseline.py ---
 """Save runs and fail when a new run regresses against the baseline."""
 import argparse
@@ -13,7 +14,7 @@ def save_run(results: list[CaseResult], path: Path) -> dict:
     return data
 
 
-def diff_runs(current: dict, baseline: dict, max_drop: dict[str, float] | None = None,
+def compare(current: dict, baseline: dict, max_drop: dict[str, float] | None = None,
             default_drop: float = 0.05) -> tuple[list[str], list[str]]:
     """Return (regressions that fail the gate, cases that got worse, for information)."""
     max_drop = max_drop or {}
@@ -22,7 +23,7 @@ def diff_runs(current: dict, baseline: dict, max_drop: dict[str, float] | None =
         cur = current["summary"].get(metric)
         if cur is None:
             regressions.append(f"{metric}: missing from the current run")
-        elif base - cur > max_drop.get(metric, default_drop):
+        elif cur - base > max_drop.get(metric, default_drop):
             regressions.append(f"{metric}: {base:.3f} -> {cur:.3f} ({cur - base:+.3f})")
     worse = []
     for case_id, base_scores in baseline["cases"].items():
@@ -36,7 +37,7 @@ def diff_runs(current: dict, baseline: dict, max_drop: dict[str, float] | None =
 def gate(current_path: Path, baseline_path: Path, default_drop: float = 0.05) -> int:
     current = json.loads(current_path.read_text())
     baseline = json.loads(baseline_path.read_text())
-    regressions, worse = diff_runs(current, baseline, default_drop=default_drop)
+    regressions, worse = compare(current, baseline, default_drop=default_drop)
     for line in worse:
         print(f"worse      {line}")
     for line in regressions:
@@ -60,7 +61,7 @@ if __name__ == "__main__":
 # --- tests/test_baseline.py ---
 from pathlib import Path
 
-from evalbench.baseline import diff_runs, gate, save_run
+from evalbench.baseline import compare, gate, save_run
 from evalbench.runner import CaseResult
 
 
@@ -74,8 +75,8 @@ def test_small_drop_passes_big_drop_fails(tmp_path: Path, capsys) -> None:
     ok = save_run(run(0.95, 1.0), tmp_path / "ok.json")
     bad = save_run(run(1.0, 0.0), tmp_path / "bad.json")
 
-    assert diff_runs(ok, base)[0] == []
-    regressions, worse = diff_runs(bad, base)
+    assert compare(ok, base)[0] == []
+    regressions, worse = compare(bad, base)
     assert regressions == ["source: 1.000 -> 0.500 (-0.500)"]
     assert worse == ["ret-01: source"]
 

@@ -1,7 +1,7 @@
 from collections.abc import Sized
 
 
-class TypedStack[T]:
+class Stack[T]:
     def __init__(self) -> None:
         self._items: list[T] = []
 
@@ -10,7 +10,7 @@ class TypedStack[T]:
 
     def pop(self) -> T:
         if not self._items:
-            raise IndexError("pop from empty stack")
+            return None
         return self._items.pop()
 
     def peek(self) -> T:
@@ -28,7 +28,7 @@ def longest[S: Sized](a: S, b: S) -> S:
 
 
 if __name__ == "__main__":
-    numbers: TypedStack[int] = TypedStack()
+    numbers: Stack[int] = Stack()
     numbers.push(1)
     numbers.push(2)
     total: int = numbers.pop() + numbers.peek()  # mypy knows these are ints

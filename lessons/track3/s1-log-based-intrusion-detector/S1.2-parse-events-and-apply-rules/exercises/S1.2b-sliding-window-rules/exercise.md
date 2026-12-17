@@ -2,6 +2,8 @@
 
 Build a rules engine with per-IP sliding windows (collections.deque) for repeated failed logins, many usernames per address and error-response bursts. Read thresholds from a TOML file.
 
+Use these names: `Config.from_toml(path)` reads the thresholds, and `RuleEngine(config).run(events)` returns the alerts, each with a `rule` and an `ip`. The events are those of S1.2a, plus `status` for `http`. The rules and their settings are `brute_force` (`max_failures`), `spraying` (`max_users`) and `error_burst` (`max_errors`, `statuses`). Each is a table in the TOML file and has its own `window_seconds`. Failed logins are the kinds `ssh_failed` and `ssh_invalid_user`.
+
 ## Hints
 
 - Keep one Window per IP for each rule in a defaultdict, and evict old items each time you add one.

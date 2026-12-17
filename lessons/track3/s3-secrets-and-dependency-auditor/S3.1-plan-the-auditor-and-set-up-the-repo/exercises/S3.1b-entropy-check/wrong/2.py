@@ -23,9 +23,9 @@ def looks_random(s: str) -> bool:
         return False
     h = shannon_entropy(s)
     if HEX.fullmatch(s):
-        return h >= 4.3
+        return h >= 3.0          # hex can never go above 4 bits per char
     if B64ISH.fullmatch(s) and any(ch.isdigit() for ch in s) and any(ch.isalpha() for ch in s):
-        return h >= 4.3
+        return h >= 5.3
     return False                 # spaces, colons, dots: written by a person
 
 

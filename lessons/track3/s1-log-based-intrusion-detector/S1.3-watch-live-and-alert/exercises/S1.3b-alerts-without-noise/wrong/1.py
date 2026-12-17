@@ -44,24 +44,24 @@ class AlertSink:
             return False
         return any(address in net for net in self.allowlist)
 
-    def handle(self, an_alert: Alert) -> bool:
+    def handle(self, alert: Alert) -> bool:
         """Send the alert unless it is allowlisted or a recent duplicate. Return True if sent."""
-        key = (an_alert.ip, an_alert.rule)
+        key = (alert.ip, "any")
         last = self._last_sent.get(key)
-        if self.is_allowlisted(an_alert.ip) or (last is not None and an_alert.time - last < self.cooldown):
+        if self.is_allowlisted(alert.ip) or (last is not None and alert.time - last < self.cooldown):
             self.suppressed += 1
             return False
-        self._last_sent[key] = an_alert.time
-        text = f"[{an_alert.time:%Y-%m-%d %H:%M:%S}] {an_alert.rule} from {an_alert.ip}: {an_alert.detail}"
+        self._last_sent[key] = alert.time
+        text = f"[{alert.time:%Y-%m-%d %H:%M:%S}] {alert.rule} from {alert.ip}: {alert.detail}"
         print(text, file=self.out, flush=True)
         if self.webhook_url:
-            self._post(text, an_alert)
+            self._post(text, alert)
         self.sent += 1
         return True
 
-    def _post(self, text: str, an_alert: Alert) -> None:
+    def _post(self, text: str, alert: Alert) -> None:
         # "text" is what Slack reads, "content" is what Discord reads
-        body = json.dumps({"text": text, "content": text, "rule": an_alert.rule, "ip": an_alert.ip})
+        body = json.dumps({"text": text, "content": text, "rule": alert.rule, "ip": alert.ip})
         request = urllib.request.Request(
             self.webhook_url or "", data=body.encode(), method="POST",
             headers={"Content-Type": "application/json"},
@@ -118,8 +118,8 @@ def cmd_watch(args: argparse.Namespace) -> int:
         for line in follow(args.logfile, from_start=args.from_start):
             event = parse_line(line)
             if event is not None:
-                for an_alert in engine.process(event):
-                    sink.handle(an_alert)
+                for alert in engine.process(event):
+                    sink.handle(alert)
     except KeyboardInterrupt:
         pass
     print(f"\nStopped. {sink.sent} alerts sent, {sink.suppressed} suppressed.")
@@ -169,22 +169,22 @@ from intrusion_watch.rules import Alert
 T0 = datetime(2026, 11, 3, 21, 0, 0)
 
 
-def an_alert(seconds: int, rule: str = "brute_force", ip: str = "203.0.113.7") -> Alert:
+def alert(seconds: int, rule: str = "brute_force", ip: str = "203.0.113.7") -> Alert:
     return Alert(rule, ip, T0 + timedelta(seconds=seconds), "test")
 
 
 def test_cooldown_suppresses_duplicates() -> None:
     sink = AlertSink(cooldown_seconds=600, out=io.StringIO())
-    results = [sink.handle(an_alert(0)), sink.handle(an_alert(60)), sink.handle(an_alert(0, rule="spraying")),
-               sink.handle(an_alert(700))]
+    results = [sink.handle(alert(0)), sink.handle(alert(60)), sink.handle(alert(0, rule="spraying")),
+               sink.handle(alert(700))]
     assert results == [True, False, True, True]
     assert (sink.sent, sink.suppressed) == (3, 1)
 
 
 def test_allowlisted_addresses_are_ignored() -> None:
     sink = AlertSink(allowlist=["192.0.2.0/24"], out=io.StringIO())
-    assert sink.handle(an_alert(0, ip="192.0.2.10")) is False
-    assert sink.handle(an_alert(0, ip="203.0.113.7")) is True
+    assert sink.handle(alert(0, ip="192.0.2.10")) is False
+    assert sink.handle(alert(0, ip="203.0.113.7")) is True
 
 
 def test_webhook_receives_json() -> None:
@@ -203,7 +203,7 @@ def test_webhook_receives_json() -> None:
     server = HTTPServer(("127.0.0.1", 0), Handler)
     threading.Thread(target=server.handle_request, daemon=True).start()
     sink = AlertSink(webhook_url=f"http://127.0.0.1:{server.server_port}/hook", out=io.StringIO())
-    sink.handle(an_alert(0))
+    sink.handle(alert(0))
     server.server_close()
     assert received[0]["rule"] == "brute_force"
     assert "203.0.113.7" in received[0]["text"]
@@ -211,4 +211,4 @@ def test_webhook_receives_json() -> None:
 
 def test_dead_webhook_does_not_raise() -> None:
     sink = AlertSink(webhook_url="http://127.0.0.1:9/hook", timeout=0.5, out=io.StringIO())
-    assert sink.handle(an_alert(0)) is True
+    assert sink.handle(alert(0)) is True

@@ -7,12 +7,12 @@ print(1, a)                      # [1, 2, 3]  += on a list mutates in place
 # 2. Same code with a tuple
 t = (1, 2)
 u = t
-u += (3)
+u += (3,)
 print(2, t)                      # (1, 2)  tuples are immutable, u is rebound
 
 # 3. Mutable default argument
-def add(x, bucket=[]):
-    bucket.append(x)
+def add(x, bucket=None):
+    bucket = [*(bucket or []), x]
     return bucket
 add(1)
 print(3, add(2))                 # [1, 2]  the default list is shared

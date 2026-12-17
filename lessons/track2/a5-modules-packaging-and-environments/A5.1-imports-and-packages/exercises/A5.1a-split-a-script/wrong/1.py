@@ -1,10 +1,10 @@
 # --- textstats/__init__.py ---
 """textstats: word statistics for text files."""
-from analysis import summarize
-from loader import read_words
-from report import format_report
+from .analysis import summarize
+from .loader import read_words
+from .report import format_report
 
-__all__ = ["analyze_file", "format_report", "read_words", "summarize"]
+__all__ = ["analyze_file", "format_report", "read_words", "summarise"]
 
 
 def analyze_file(path, top=5):

@@ -9,6 +9,19 @@ other packages, network, threads, other processes, browser or Docker.
 Partly tested exercises (`"partial": true`) aren't listed: their logic is checked, and a checklist
 covers the rest.
 
+## Basic checks that stay small
+
+These partly tested exercises only check that the program runs, or that a name exists. The result can't
+be judged by a program:
+
+| Exercise | Why |
+| --- | --- |
+| A2.4b, List vs set | a table of timings |
+| A4.3b, Composition rewrite | the learner's own design |
+| A9.1b, Timeit habits | timings, and an explanation |
+| A10B.Pb, Build the suite | the tests are the work, and they need Playwright |
+| A12.5a, Twenty problems | the learner picks the problems |
+
 ## Track 1
 
 Of 318 exercises, 251 are fully tested, 46 are partly tested and 21 are checklist-only.

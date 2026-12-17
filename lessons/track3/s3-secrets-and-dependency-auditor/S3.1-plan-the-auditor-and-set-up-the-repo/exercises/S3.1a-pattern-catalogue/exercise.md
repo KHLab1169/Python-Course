@@ -2,6 +2,8 @@
 
 Write regular expressions for six credential formats and test each against clearly fake example values and against harmless look-alikes.
 
+Cover these six: AWS access key IDs (`AKIA...`), GitHub tokens (`ghp_...`), Slack tokens (`xoxb-...`), live Stripe keys (`sk_live_...`), private key blocks, and a password written in quotes in the code. Write `find(text)`, which returns a list of `(rule, matched value)` pairs.
+
 ## Hints
 
 - Start from the documented format of each credential: a fixed prefix, then a fixed length and alphabet. Wrap each pattern in \b so it cannot match inside a longer word.

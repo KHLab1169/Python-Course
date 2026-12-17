@@ -1,6 +1,6 @@
 from typing import Literal, NotRequired, TypedDict
 
-Mode = Literal["draft", "publish"]
+Mode = str
 
 
 class Author(TypedDict):
@@ -18,7 +18,7 @@ class Article(TypedDict):
 
 def render(article: Article, mode: Mode) -> str:
     banner = "[DRAFT] " if mode == "draft" else ""
-    summary = article["summary"]
+    summary = article.get("summary", article["body"][:20])
     tags = ", ".join(article["tags"]) or "none"
     author = article["author"]["name"]
     return f"{banner}{article['title']} by {author}: {summary} ({tags})"

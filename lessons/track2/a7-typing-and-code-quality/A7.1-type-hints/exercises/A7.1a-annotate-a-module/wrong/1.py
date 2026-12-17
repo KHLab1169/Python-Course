@@ -21,11 +21,11 @@ class Library:
     books: dict[str, Book] = field(default_factory=dict)
     loans: list[Loan] = field(default_factory=list)
 
-    def add(self, book: Book) -> None:
+    def add(self, book: Book):
         self.books[book.isbn] = book
 
     def checkout(self, isbn: str, member: str, today: date) -> Loan:
-        loan = Loan(isbn, member, today + 14)
+        loan = Loan(isbn, member, today + timedelta(days=14))
         self.loans.append(loan)
         return loan
 

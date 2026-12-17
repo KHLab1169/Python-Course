@@ -2,6 +2,8 @@
 
 Write a Shannon entropy function and find a threshold that separates random tokens from ordinary words in a sample file.
 
+Name the functions `shannon_entropy(text)`, in bits for each character, and `looks_random(text)`, which uses your threshold.
+
 ## Hints
 
 - Shannon entropy is the sum over each distinct character of -p * log2(p), where p is how often that character appears divided by the length. collections.Counter gives you the counts.

@@ -2,6 +2,8 @@
 
 Write 8 tests for a Stack class covering empty, overflow and ordering.
 
+Put the class in `stack.py`: `Stack(capacity=None)` with `push`, `pop`, `peek` and `len()`. It raises your own `StackEmpty` and `StackFull`.
+
 ## Hints
 
 - List the behaviours before writing code: a new stack is empty, popping or peeking an empty stack fails, items come out in reverse order, and a stack with a capacity refuses one push too many.

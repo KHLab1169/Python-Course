@@ -1,5 +1,5 @@
 # --- src/intrusion_watch/parser.py ---
-"""Turn SSH (syslog) and nginx access-log lines into LogEvent objects."""
+"""Turn SSH (syslog) and nginx access-log lines into Event objects."""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ NGINX = re.compile(
 
 
 @dataclass(frozen=True, slots=True)
-class LogEvent:
+class Event:
     """One thing that happened, from either log."""
 
     time: datetime  # naive local wall-clock time
@@ -34,8 +34,8 @@ class LogEvent:
     status: int | None = None
 
 
-def parse_line(line: str, year: int | None = None) -> LogEvent | None:
-    """Return an LogEvent for a recognised line, or None.
+def parse_line(line: str, year: int | None = None) -> Event | None:
+    """Return an Event for a recognised line, or None.
 
     Syslog timestamps have no year, so pass one (default: the current year).
     """
@@ -44,33 +44,33 @@ def parse_line(line: str, year: int | None = None) -> LogEvent | None:
         stamp = f"{year or datetime.now().year} {m['ts']}"
         when = datetime.strptime(stamp, "%Y %b %d %H:%M:%S")
         if m["failed"]:
-            return LogEvent(when, m["ip"], "ssh_failed", user=m["fuser"])
+            return Event(when, m["ip"], "ssh_failed", user=m["fuser"])
         if m["invalid"]:
-            return LogEvent(when, m["ip"], "ssh_invalid_user", user=m["iuser"])
-        return LogEvent(when, m["ip"], "ssh_accepted", user=m["auser"])
+            return Event(when, m["ip"], "ssh_invalid_user", user=m["iuser"])
+        return Event(when, m["ip"], "ssh_accepted", user=m["auser"])
     if m := NGINX.match(line):
         # Keep the server's wall-clock time so both logs compare the same way
         when = datetime.strptime(m["ts"], "%d/%b/%Y:%H:%M:%S %z").replace(tzinfo=None)
-        return LogEvent(when, m["ip"], "http", path=m["path"], status=int(m["status"]))
+        return Event(when, m["ip"], "http", path=m["path"], status=int(m["status"]))
     return None
 
 
-def parse_lines(lines: Iterable[str], year: int | None = None) -> tuple[list[LogEvent], int]:
+def parse_lines(lines: Iterable[str], year: int | None = None) -> tuple[list[Event], int]:
     """Parse many lines. Return the events and how many lines were skipped."""
-    events: list[LogEvent] = []
+    events: list[Event] = []
     skipped = 0
     for line in lines:
         if not line.strip():
             continue
         event = parse_line(line, year)
         if event is None:
-            skipped += 1
+            pass
         else:
             events.append(event)
     return events, skipped
 
 
-def parse_file(path: Path | str, year: int | None = None) -> tuple[list[LogEvent], int]:
+def parse_file(path: Path | str, year: int | None = None) -> tuple[list[Event], int]:
     """Parse a whole log file. Undecodable bytes are replaced, never fatal."""
     with open(path, encoding="utf-8", errors="replace") as handle:
         return parse_lines(handle, year)

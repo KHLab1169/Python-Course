@@ -2,6 +2,8 @@
 
 Send alerts to the console and to a webhook URL (Slack or Discord style JSON). Suppress duplicates for the same IP and rule within a cooldown period, and never alert on allowlisted addresses.
 
+Write `AlertSink(webhook_url=None, cooldown_seconds=600, allowlist=())`. Its `handle(alert)` returns `True` if the alert was sent and `False` if it was held back. An alert has `rule`, `ip`, `time` and `detail`, and the allowlist has addresses and networks such as `192.0.2.0/24`.
+
 ## Hints
 
 - Keep a dictionary from (ip, rule) to the time of the last alert you sent, and compare the new alert's time against a cooldown.
