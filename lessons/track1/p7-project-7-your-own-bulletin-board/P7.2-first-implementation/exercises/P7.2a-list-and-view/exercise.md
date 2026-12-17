@@ -2,6 +2,8 @@
 
 Flask pages for the threaded list and for viewing one message.
 
+The database is `board.db`. The list is at `/` and message 3 is at `/message/3`. Write `build_threads(rows)`, which returns the messages that start a thread. Each message is a dictionary with a list `replies`.
+
 ## Hints
 
 - Start from the thread-building idea in P7.1b, but build nested dictionaries with a replies list instead of printing.

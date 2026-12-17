@@ -2,6 +2,8 @@
 
 Download the CSV with urllib before plotting, keeping a local copy as a fallback.
 
+Write `fetch_csv(url, cache_path)`. It saves a good download in `cache_path` and returns that path. If the download fails, it returns the path of the old copy. Without an old copy it stops with `sys.exit` and a message.
+
 ## Hints
 
 - Write fetch_csv(url, cache_path). Try to download with urlopen and a timeout, and if it works, write the bytes to cache_path.

@@ -109,4 +109,4 @@ if __name__ == "__main__":
     out = Path("public")
     pages = collect_pages(ET.parse("website.xml").getroot(), out)
     parse("website.xml", NavSiteBuilder(out, pages))
-    print((out / "interests" / "music.html").read_text(encoding="utf-8"))
+    print(pages[-1][0].read_text(encoding="utf-8"))       # the last page, menu included

@@ -2,6 +2,8 @@
 
 Write a Node class with query(name) and fetch(name) methods, served over XML-RPC, that looks locally first and then asks known peers.
 
+Make a peer with `Node(url, folder, secret)`. It has the methods `hello(other_url)`, `query(name, history)`, where `history` is the list of URLs already asked, and `fetch(name, secret)`. Use a `Fault` for every refusal.
+
 ## Hints
 
 - Give the Node a URL, a folder, a secret and a set of known peer URLs. hello(url) just adds to that set.

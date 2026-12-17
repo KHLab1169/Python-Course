@@ -2,6 +2,8 @@
 
 Keep track of connected users and send every line one user types to all the others, with the sender's name in front.
 
+As in P5.1a, the first line someone types is their name. Every line after that is a message. The sender doesn't get a copy of their own line.
+
 ## Hints
 
 - Keep a dictionary in a ChatServer object that maps each writer to the user's name. Make handle a method so it can reach that dictionary through self.

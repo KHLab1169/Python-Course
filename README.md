@@ -16,7 +16,7 @@ Python curriculum style application for studying. Runs as a standalone app on my
 
 Includes worked examples, hints, solutions, an in-browser Python editor with autograded
 tests (Pyodide 314, which runs Python 3.14, and works offline), chapter quizzes, course exams, and PCEP / PCAP practice exams.
-Of 621 exercises, 338 are autograded and 97 have basic checks. The rest use a checklist; [docs/CHECKLIST-ONLY.md](docs/CHECKLIST-ONLY.md) says why, for Tracks 2 and 3.
+Of 621 exercises, 338 are autograded and 128 have basic checks. The rest use a checklist; [docs/CHECKLIST-ONLY.md](docs/CHECKLIST-ONLY.md) says why.
 
 ## Features
 

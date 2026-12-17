@@ -2,6 +2,8 @@
 
 Handle a feed that is down or not valid XML without crashing.
 
+Keep the function `headlines(url)` from P4.2a. For a feed that fails, it prints one line that names the feed and returns an empty list. Any other error still stops the program.
+
 ## Hints
 
 - Put the download and the parsing inside one try block, with separate except clauses for URLError, TimeoutError and ET.ParseError.

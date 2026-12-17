@@ -2,6 +2,8 @@
 
 Add a second series to the same chart, such as a 7-day average.
 
+Work the average out in a function `moving_average(values, n)`. It returns one average for each run of `n` values in a row, so `n - 1` items fewer than it was given.
+
 ## Hints
 
 - A 7-day average for day i is the mean of the values from i-6 to i. For the first six days there are not enough values yet, so start the average on day seven.

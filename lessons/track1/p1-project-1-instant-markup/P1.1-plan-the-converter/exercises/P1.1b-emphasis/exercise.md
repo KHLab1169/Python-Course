@@ -2,6 +2,8 @@
 
 Use re.sub to turn *word* into <em>word</em>.
 
+Call the function `emphasise(text)`. It returns the new text.
+
 ## Hints
 
 - In a regular expression, * has a special meaning, so write \* to match a real asterisk.

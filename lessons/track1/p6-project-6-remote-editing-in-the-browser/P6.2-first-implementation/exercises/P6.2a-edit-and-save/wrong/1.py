@@ -36,8 +36,8 @@ def edit():
     text = path.read_text(encoding="utf-8") if path.exists() else ""
     return render_template_string(EDIT, filename=filename, text=text, saved=False)
 
-@app.route("/save_file", methods=["POST"])
-def save_file():
+@app.route("/save", methods=["POST"])
+def save():
     filename = request.form["filename"]   # sent back by the hidden field
     # Browsers send line breaks as \r\n; store plain \n instead.
     text = request.form["text"].replace("\r\n", "\n")

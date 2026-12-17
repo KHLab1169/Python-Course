@@ -2,6 +2,8 @@
 
 Download one RSS feed and print its ten newest headlines.
 
+Write `headlines(url)`, which returns the titles as a list. Feeds have their newest item first.
+
 ## Hints
 
 - urlopen(url, timeout=10).read() gives you the feed as bytes, and ET.fromstring accepts bytes directly.

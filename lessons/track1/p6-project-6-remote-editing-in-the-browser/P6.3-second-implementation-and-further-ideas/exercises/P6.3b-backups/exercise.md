@@ -2,6 +2,8 @@
 
 Keep a timestamped backup each time a file is saved, and list the backups on the edit page.
 
+Keep the backups in the folder `backups`, with the file name in the name of the backup. The password check from P6.3a stays.
+
 ## Hints
 
 - Before writing the new text, copy the existing file (if there is one) into a backups folder with shutil.copy2.

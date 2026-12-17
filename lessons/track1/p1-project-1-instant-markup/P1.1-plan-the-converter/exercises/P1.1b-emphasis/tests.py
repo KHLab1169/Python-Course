@@ -7,11 +7,17 @@ code (see lessons/README.md). The functions are never called here."""
 from tools.lessons import case
 
 
-@case('Runs without errors')
-def test_runs_without_errors():
-    pass
+@case('One word')
+def test_one_word():
+    assert emphasise("This is *very* important.") == "This is <em>very</em> important."
 
 
-@case('Prints its results')
-def test_prints_its_results():
-    assert out.strip(), 'The program ran but printed nothing: print the results so you can see them'
+@case('Two words stay apart')
+def test_two_words_stay_apart():
+    got = emphasise("Both *this* and *that*.")
+    assert got == "Both <em>this</em> and <em>that</em>.", f"emphasise('Both *this* and *that*.') gave {got!r}: match as little as possible with .+?"
+
+
+@case('No asterisks')
+def test_no_asterisks():
+    assert emphasise("no stars here") == "no stars here"

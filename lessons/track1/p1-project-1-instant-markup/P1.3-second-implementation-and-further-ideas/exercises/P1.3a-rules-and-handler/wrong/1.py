@@ -150,9 +150,8 @@ class Parser:
                 if rule.matches(block, self) and rule.apply(block, self.handler):
                     break
             self.first = False
-        self.rules[0].apply("", self.handler)   # close a list left open at the end
         self.handler.end("document")
 
 
 if __name__ == "__main__":
-    Parser(HTMLHandler).parse(sys.stdin)
+    Parser(HTMLHandler()).parse(sys.stdin)

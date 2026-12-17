@@ -2,6 +2,8 @@
 
 Print the messages in the terminal with replies indented under their parents.
 
+Read the messages from `board.db`, the database of P7.1a, and print each subject on a line of its own.
+
 ## Hints
 
 - Read all rows once, then group them in a dictionary keyed by reply_to. Thread starters end up under the key None.

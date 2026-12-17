@@ -2,6 +2,8 @@
 
 Announce when someone joins or leaves the chat.
 
+Put the name of the person in both announcements.
+
 ## Hints
 
 - Send a join message to everyone else straight after you store the new user's name.

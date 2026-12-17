@@ -7,18 +7,20 @@ code (see lessons/README.md). The functions are never called here."""
 from tools.lessons import case
 
 
-@case('Defines NewsItem', static=True)
-def test_defines_newsitem():
-    import re
-    missing = [n for n in ['NewsItem'] if not re.search(r'^\s*(?:async\s+)?(?:def|class)\s+' + n + r'\b', code, re.M)]
-    assert not missing, 'Define ' + ', '.join(missing) + ' (the task names ' + ('it' if len(missing) == 1 else 'them') + ')'
+@case('Title, link and source')
+def test_title_link_and_source():
+    item = NewsItem("Snow tonight", "https://example.com/snow", "City")
+    assert (item.title, item.link, item.source) == ("Snow tonight", "https://example.com/snow", "City"), "NewsItem(title, link, source) should keep all three"
 
 
-@case('Runs without errors')
-def test_runs_without_errors():
-    pass
+@case('It prints readably')
+def test_it_prints_readably():
+    item = NewsItem("Snow tonight", "https://example.com/snow", "City")
+    assert "Snow tonight" in str(item), f"print(item) shows {str(item)!r}: write __str__"
+    assert "Snow tonight" in repr([item]), f"A list of items shows {[item]!r}: write __repr__"
 
 
-@case('Prints its results')
-def test_prints_its_results():
-    assert out.strip(), 'The program ran but printed nothing: print the results so you can see them'
+@case('Items are separate')
+def test_items_are_separate():
+    first, second = NewsItem("A", "a", "X"), NewsItem("B", "b", "Y")
+    assert (first.title, second.title) == ("A", "B"), "Each item should keep its own values: set them on self"

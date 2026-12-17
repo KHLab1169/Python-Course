@@ -24,8 +24,8 @@ def convert(file):
     """Return an HTML page built from the text in file."""
     body = []                                   # the HTML for each block
     title = None
-    for block in blocks:
-        text = emphasise(html.escape(block))   # escape first, then add our tags
+    for block in blocks(file):
+        text = html.escape(emphasise(block))   # escape first, then add our tags
         if title is None:                       # the first block is the title
             title = block
             body.append(f"<h1>{text}</h1>")

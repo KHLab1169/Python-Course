@@ -2,6 +2,8 @@
 
 Make a Flask route that shows a form with a file name field and a submit button.
 
+The form posts to `/edit`, and the field is called `filename`.
+
 ## Hints
 
 - Install Flask in a virtual environment with pip install flask, then start from the smallest app: Flask(__name__) and one function decorated with @app.route("/").

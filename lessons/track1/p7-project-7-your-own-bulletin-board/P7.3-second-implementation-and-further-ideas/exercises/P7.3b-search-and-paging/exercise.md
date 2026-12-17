@@ -2,6 +2,8 @@
 
 Add a search box and show 10 threads per page.
 
+The database is `board.db`. The list at `/` takes `?q=` for the search, which looks in the subject and the text, and `?page=`.
+
 ## Hints
 
 - Read ?q= and ?page= with request.args.get. For the page number use type=int and never let it go below 1.

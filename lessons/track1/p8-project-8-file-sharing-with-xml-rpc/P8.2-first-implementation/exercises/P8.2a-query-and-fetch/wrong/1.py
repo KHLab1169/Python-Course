@@ -11,7 +11,7 @@ NOT_FOUND = 1          # fault codes sent back to callers
 ACCESS_DENIED = 2
 
 
-class Peer:
+class Node:
     def __init__(self, url, folder, secret):
         self.url = url                  # how other peers reach this one
         self.folder = Path(folder)      # the folder this peer shares
@@ -43,8 +43,6 @@ class Peer:
     def _ask_others(self, name, history):
         # Methods starting with _ are not offered to other peers.
         for other in list(self.known):
-            if other in history:
-                continue                # already asked
             try:
                 return ServerProxy(other).query(name, history)
             except Fault:
@@ -58,7 +56,7 @@ def main():
     url, folder, secret = sys.argv[1:4]
     port = int(url.rsplit(":", 1)[1])
     server = SimpleXMLRPCServer(("localhost", port), logRequests=False)
-    server.register_instance(Peer(url, folder, secret))
+    server.register_instance(Node(url, folder, secret))
     print(f"Peer {url} is sharing the folder {folder}", flush=True)
     server.serve_forever()
 

@@ -2,6 +2,8 @@
 
 Write a NewsItem class with title, link and source attributes.
 
+Create one with `NewsItem(title, link, source)`.
+
 ## Hints
 
 - Give the class an __init__ that takes title, link and source and stores each one on self.

@@ -2,6 +2,8 @@
 
 Write an RSSSource class, two destinations (PlainDestination and HTMLDestination) and a NewsAgent that connects them.
 
+Use these names: `RSSSource(url, name)` with `get_items()`, which returns objects with `title` and `link`; `PlainDestination()` and `HTMLDestination(filename)` with `receive_items(items)`; and `NewsAgent()` with `add_source`, `add_destination` and `distribute()`.
+
 ## Hints
 
 - A source has one job: get_items() returns a list of NewsItem objects. A destination has one job: receive_items(items) does something with them.

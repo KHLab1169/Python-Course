@@ -21,8 +21,9 @@ No version has been tagged yet; this is everything up to the first release.
 - Tests for more of Tracks 2 and 3: 31 more Track 2 exercises and 28 more Track 3 exercises have
   tests or basic checks. Basic checks cover the logic while a checklist covers the rest (#150, #151,
   #152).
-- `docs/CHECKLIST-ONLY.md` lists the exercises of Tracks 2 and 3 that stay checklist-only, and why
-  (#153).
+- Basic checks for 31 more Track 1 exercises, and better ones for the 15 that only checked names or
+  that the program ran (#156).
+- `docs/CHECKLIST-ONLY.md` lists the exercises that stay checklist-only, and why (#153, #156).
 
 ### Changed
 

@@ -2,6 +2,8 @@
 
 Add /join room so users see only messages from people in the same room.
 
+Everyone starts in the same room, the lobby. `/join garden` tells the old room that the person left and the new room that they arrived.
+
 ## Hints
 
 - Give each User a room attribute that starts as 'lobby'.

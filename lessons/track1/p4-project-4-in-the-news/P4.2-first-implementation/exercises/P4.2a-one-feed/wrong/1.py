@@ -6,11 +6,11 @@ from urllib.request import Request, urlopen
 FEED_URL = "https://feeds.bbci.co.uk/news/rss.xml"
 
 
-def get_headlines(url, count=10):
+def headlines(url, count=10):
     request = Request(url, headers={"User-Agent": "beginner-news-reader"})
     with urlopen(request, timeout=10) as response:
         root = ET.fromstring(response.read())
-    return [item.findtext("title") for item in root.iter("item")][:count]
+    return [item.findtext("title") for item in root.iter("item")]
 
 
 if __name__ == "__main__":
@@ -18,7 +18,7 @@ if __name__ == "__main__":
     if "--demo" in sys.argv:              # use the local sample server instead
         import demo_server
         url = demo_server.start() + "tech.xml"
-    for number, title in enumerate(get_headlines(url), start=1):
+    for number, title in enumerate(headlines(url), start=1):
         print(f"{number:2}. {title}")
 
 # --- demo_server.py ---
