@@ -1,5 +1,5 @@
-# --- gb_page.py ---
-# gb_page.py: everything the tests know about the page's HTML lives here.
+# --- guestbook_page.py ---
+# guestbook_page.py: everything the tests know about the page's HTML lives here.
 from playwright.sync_api import Page
 
 
@@ -19,7 +19,6 @@ class GuestbookPage:
 
     def sign(self, name: str, message: str):
         self.name.fill(name)
-        self.message.fill(message)
         self.sign_button.click()
 
 # --- conftest.py ---
@@ -46,11 +45,11 @@ def empty_guestbook():
     guestbook.ENTRIES.clear()     # every test starts from an empty guestbook
 
 
-from gb_page import GuestbookPage
+from guestbook_page import GuestbookPage
 
 
 @pytest.fixture
-def gb_page(page):
+def guestbook_page(page):
     return GuestbookPage(page).open()      # each test gets an opened page object
 
 # --- test_with_page_object.py ---
@@ -58,18 +57,18 @@ def gb_page(page):
 from playwright.sync_api import expect
 
 
-def test_signing_adds_an_entry(gb_page):
-    gb_page.sign("Ada", "Lovely site")
-    expect(gb_page.entries).to_have_text(["Ada: Lovely site"])
-    expect(gb_page.count).to_have_text("1 entries")
+def test_signing_adds_an_entry(guestbook_page):
+    guestbook_page.sign("Ada", "Lovely site")
+    expect(guestbook_page.entries).to_have_text(["Ada: Lovely site"])
+    expect(guestbook_page.count).to_have_text("1 entries")
 
 
-def test_entries_keep_their_order(gb_page):
-    gb_page.sign("Ada", "First")
-    gb_page.sign("Grace", "Second")
-    expect(gb_page.entries).to_have_text(["Ada: First", "Grace: Second"])
+def test_entries_keep_their_order(guestbook_page):
+    guestbook_page.sign("Ada", "First")
+    guestbook_page.sign("Grace", "Second")
+    expect(guestbook_page.entries).to_have_text(["Ada: First", "Grace: Second"])
 
 
-def test_missing_message_shows_error(gb_page):
-    gb_page.sign("Ada", "")
-    expect(gb_page.error).to_have_text("Name and message are both required.")
+def test_missing_message_shows_error(guestbook_page):
+    guestbook_page.sign("Ada", "")
+    expect(guestbook_page.error).to_have_text("Name and message are both required.")

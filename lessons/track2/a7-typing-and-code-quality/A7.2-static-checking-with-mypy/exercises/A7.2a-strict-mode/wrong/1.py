@@ -24,7 +24,7 @@ class Config:
 
 
 def load_config(path: Path) -> Config:
-    raw: object = json.loads(path)
+    raw: object = json.loads(path.read_text())
     if not isinstance(raw, dict):
         raise ValueError("config must be a JSON object")
     host = raw.get("host", "localhost")
@@ -34,7 +34,7 @@ def load_config(path: Path) -> Config:
     return Config(host, port)
 
 
-def find_user(users: list[User], name: str) -> User | None:
+def find_user(users, name: str) -> User | None:
     for user in users:
         if user["name"] == name:
             return user

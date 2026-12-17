@@ -2,6 +2,8 @@
 
 Define read_file, write_test, run_tests and get_coverage as tool schemas with a dispatcher that validates arguments.
 
+Put the schemas in a list `TOOLS`, each with `name`, `description` and `input_schema`. Write `ToolBox(root, run_tests, get_coverage)`, where the last two are functions that return a dictionary. Its `dispatch(name, args)` returns the result: `read_file(path)` gives `{"content": ...}`, and `write_test(name, content)` writes in the folder `tests` and only accepts names like `test_calc.py`. Every problem, a path outside `root` included, comes back as `{"error": "..."}`.
+
 ## Hints
 
 - Describe each tool as a dict with name, description and input_schema (a JSON Schema object), the format the Anthropic and OpenAI tool APIs both understand.

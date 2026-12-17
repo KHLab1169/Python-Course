@@ -2,6 +2,8 @@
 
 When the form is submitted, show the file's content in a textarea.
 
+The form posts the field `filename` to `/edit`, and the files are in the folder `files`.
+
 ## Hints
 
 - Add a second route for /edit and allow POST with methods=["POST"]. The value typed in the form is in request.form["filename"].

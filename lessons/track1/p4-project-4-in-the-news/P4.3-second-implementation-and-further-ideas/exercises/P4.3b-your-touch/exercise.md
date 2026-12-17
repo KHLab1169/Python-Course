@@ -2,6 +2,8 @@
 
 Keep only headlines containing chosen keywords, and sort items by date.
 
+Save your P4.3a program as `news_agent.py` and write a class `FilteredNewsAgent(keywords)` based on its `NewsAgent`. The checks use the model answer of P4.3a, where an item's date text is in `item.date` and is `None` if the feed has none.
+
 ## Hints
 
 - Filter in one place, in the agent, so every destination gets the same list. Keep an item if any keyword appears in its lowercased title.

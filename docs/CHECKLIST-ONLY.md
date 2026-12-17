@@ -7,7 +7,90 @@ The grader runs the learner's code in the page, in Pyodide, with Python's standa
 other packages, network, threads, other processes, browser or Docker.
 
 Partly tested exercises (`"partial": true`) aren't listed: their logic is checked, and a checklist
-covers the rest. Track 1 isn't covered here.
+covers the rest.
+
+## Basic checks that stay small
+
+These partly tested exercises only check that the program runs, or that a name exists. The result can't
+be judged by a program:
+
+| Exercise | Why |
+| --- | --- |
+| A2.4b, list vs set | a table of timings |
+| A4.3b, Composition rewrite | the learner's own design |
+| A9.1b, timeit habits | timings, and an explanation |
+| A10B.Pb, Build the suite | the tests are the work, and they need Playwright |
+| A12.5a, Twenty problems | the learner picks the problems |
+
+## Track 1
+
+Of 318 exercises, 251 are fully tested, 46 are partly tested and 21 are checklist-only.
+
+### Testing
+
+| Exercise | Why it has no tests |
+| --- | --- |
+| 16.3a, Lint it | a linter on the learner's own programs |
+
+### Packaging your programs
+
+| Exercise | Why it has no tests |
+| --- | --- |
+| 18.1a, Package greetings | packaging and `pip` on the learner's machine |
+| 18.1b, A command | packaging and `pip` on the learner's machine |
+| 18.2a, Build a wheel | packaging and `pip` on the learner's machine |
+| 18.2b, Standalone program | PyInstaller on the learner's machine |
+
+### Project 2: Painting a pretty picture
+
+| Exercise | Why it has no tests |
+| --- | --- |
+| P2.1b, First plot | the result is a picture, made with Matplotlib |
+| P2.3b, Polish | the result is a picture, made with Matplotlib |
+
+### Project 3: XML for all occasions
+
+| Exercise | Why it has no tests |
+| --- | --- |
+| P3.1a, Write website.xml | an XML file, not a program; P3.1b reads it |
+
+### Project 5: A virtual tea party
+
+| Exercise | Why it has no tests |
+| --- | --- |
+| P5.1b, Two clients | two terminals connected at the same time; the server itself is tested in P5.1a |
+
+### Project 7: Your own bulletin board
+
+| Exercise | Why it has no tests |
+| --- | --- |
+| P7.3a, Escape output | the tests are the work, and they need Flask |
+
+### Project 8: File sharing with XML-RPC
+
+| Exercise | Why it has no tests |
+| --- | --- |
+| P8.2b, Two peers | two running servers; the peer itself is tested in P8.2a |
+
+### Project 9: File sharing with a GUI
+
+| Exercise | Why it has no tests |
+| --- | --- |
+| P9.1a, Window layout | a Tkinter window |
+| P9.1b, Wire a button | a Tkinter window |
+| P9.2a, Fetch from the GUI | a Tkinter window |
+| P9.2b, Refresh the list | a Tkinter window |
+| P9.3a, Status line | a Tkinter window |
+| P9.3b, Stay responsive | a Tkinter window |
+
+### Project 10: Your own arcade game
+
+| Exercise | Why it has no tests |
+| --- | --- |
+| P10.1a, Window and loop | a Pygame window |
+| P10.1b, Moving square | a Pygame window |
+| P10.2a, Falling objects | a Pygame window |
+| P10.2b, Score | a Pygame window |
 
 ## Track 2
 

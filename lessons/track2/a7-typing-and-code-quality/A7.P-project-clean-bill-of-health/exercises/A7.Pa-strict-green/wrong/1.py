@@ -77,12 +77,12 @@ class Library:
                 return late_days * FINE_PER_DAY_CENTS
         raise LoanError(f"{isbn} is not on loan")
 
-    def save(self, path: Path) -> None:
+    def save(self, path: Path):
         records: list[LoanRecord] = [
             {
                 "isbn": loan.isbn,
                 "member_id": loan.member_id,
-                "due": loan.due,
+                "due": loan.due.isoformat(),
                 "returned": loan.returned.isoformat() if loan.returned else None,
             }
             for loan in self.loans

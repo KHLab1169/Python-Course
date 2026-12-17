@@ -2,6 +2,8 @@
 
 Refuse file names that try to leave the allowed folder, such as ../secret.txt.
 
+Both `/edit` and `/save` answer such a name with status 400.
+
 ## Hints
 
 - A name like ../secret.txt climbs out of the files folder. Path.resolve() turns it into the real absolute path so you can check it.

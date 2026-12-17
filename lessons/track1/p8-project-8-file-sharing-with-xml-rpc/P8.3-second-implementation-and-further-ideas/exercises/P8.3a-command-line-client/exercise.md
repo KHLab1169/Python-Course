@@ -2,6 +2,8 @@
 
 Add an interactive client with fetch and exit commands that handles errors with clear messages.
 
+Start it as `python client.py URL FOLDER PEERS_FILE`, where the peers file has one URL on each line. Import `Node` from `node.py`, your P8.2a program. The checks use the model answer of P8.2a as `node.py`.
+
 ## Hints
 
 - Subclass cmd.Cmd. Every method named do_something becomes a command the user can type; whatever follows the command name arrives as the arg string.

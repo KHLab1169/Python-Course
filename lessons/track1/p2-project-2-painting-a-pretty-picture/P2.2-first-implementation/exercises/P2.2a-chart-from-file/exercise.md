@@ -2,6 +2,8 @@
 
 Plot the CSV data as a line chart with a title, labelled axes and a legend, saved to PNG and PDF.
 
+Name the functions `read_series(path)`, as in P2.1a, and `plot(path, out_name)`, which saves `out_name.png` and `out_name.pdf`. The page has no Matplotlib: the basic checks see which Matplotlib functions you call, and you judge the picture on your own computer.
+
 ## Hints
 
 - Reuse read_series from P2.1a, then convert the date strings to datetime objects so the x axis spaces them properly.

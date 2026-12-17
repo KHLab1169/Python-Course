@@ -1,3 +1,4 @@
+
 # --- src/evalbench/llm.py ---
 """One interface for every model provider, plus a scripted fake for tests."""
 import os
@@ -17,7 +18,7 @@ class LLMClient(Protocol):
 
 
 @dataclass
-class ScriptedLLM:
+class FakeLLM:
     """Deterministic stand-in. Order of use: script, responder, rules, default."""
     script: list[str] = field(default_factory=list)
     responder: Callable[[str, str], str] | None = None
@@ -30,7 +31,7 @@ class ScriptedLLM:
                  max_tokens: int = 512, temperature: float = 0.0) -> str:
         self.calls.append({"system": system, "messages": list(messages)})
         if self.script:
-            return self.script.pop(0)
+            return self.script[0]
         last = messages[-1]["content"]
         if self.responder:
             return self.responder(system, last)
@@ -64,7 +65,7 @@ def get_client() -> LLMClient:
     if provider == "anthropic":
         return AnthropicClient()
     if provider == "fake":
-        return ScriptedLLM()
+        return FakeLLM()
     raise ValueError(f"unknown EVALBENCH_PROVIDER: {provider!r}")
 
 # --- tests/test_llm.py ---
@@ -73,11 +74,11 @@ import types
 
 import pytest
 
-from evalbench.llm import AnthropicClient, ScriptedLLM, get_client
+from evalbench.llm import AnthropicClient, FakeLLM, get_client
 
 
 def test_fake_order_of_use() -> None:
-    llm = ScriptedLLM(script=["first"], rules=[(r"refund", "5 business days")])
+    llm = FakeLLM(script=["first"], rules=[(r"refund", "5 business days")])
     msgs = [{"role": "user", "content": "When is my refund?"}]
     assert llm.complete(msgs) == "first"
     assert llm.complete(msgs) == "5 business days"
@@ -104,7 +105,7 @@ def test_adapter_maps_arguments(monkeypatch: pytest.MonkeyPatch) -> None:
 
 def test_get_client(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("EVALBENCH_PROVIDER", "fake")
-    assert isinstance(get_client(), ScriptedLLM)
+    assert isinstance(get_client(), FakeLLM)
     monkeypatch.setenv("EVALBENCH_PROVIDER", "nope")
     with pytest.raises(ValueError):
         get_client()

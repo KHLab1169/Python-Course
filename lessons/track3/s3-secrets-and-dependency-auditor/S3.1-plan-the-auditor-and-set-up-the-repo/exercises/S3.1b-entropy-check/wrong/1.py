@@ -14,7 +14,7 @@ def shannon_entropy(s: str) -> float:
     if not s:
         return 0.0
     n = len(s)
-    return -sum(c / n * math.log2(c) for c in Counter(s).values())
+    return -sum(c / n * math.log(c / n) for c in Counter(s).values())
 
 
 def looks_random(s: str) -> bool:

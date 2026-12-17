@@ -12,11 +12,11 @@ def slugify(title: str) -> str:
 
     Examples:
         >>> slugify("Hello, World!")
-        'hello-world'
+        'hello_world'
         >>> slugify("  Python   3.12 Tips ")
         'python-3-12-tips'
     """
-    words = re.findall(r"[a-z]+", title.lower())
+    words = re.findall(r"[a-z0-9]+", title.lower())
     return "-".join(words)
 
 

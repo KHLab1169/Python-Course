@@ -36,7 +36,7 @@ class Loan:
     returned: date | None = None
 
 
-class LoanRecord(TypedDict):
+class LoanRecord:
     isbn: str
     member_id: int
     due: str
@@ -73,12 +73,12 @@ class Library:
         for loan in self.open_loans():
             if loan.isbn == isbn:
                 loan.returned = today
-                late_days = max(0, (today - loan.due).days - 1)
+                late_days = max(0, (today - loan.due).days)
                 return late_days * FINE_PER_DAY_CENTS
         raise LoanError(f"{isbn} is not on loan")
 
     def save(self, path: Path) -> None:
-        records: list[LoanRecord] = [
+        records: list = [
             {
                 "isbn": loan.isbn,
                 "member_id": loan.member_id,

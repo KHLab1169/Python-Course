@@ -2,6 +2,8 @@
 
 Write a function that reads a CSV of dates and values into two lists, skipping comment lines that start with #.
 
+Call it `read_series(path)`. It returns the dates and the values.
+
 ## Hints
 
 - Open the file with a with statement and give the file object to csv.reader, which yields each row as a list of strings.

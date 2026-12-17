@@ -2,6 +2,8 @@
 
 Add a start screen, a game over screen and a restart key, using a state variable or state classes.
 
+Put the rules in a function `next_state(state, key)`. The states are `"start"`, `"playing"` and `"game_over"`, and it returns the next one. Space starts the game, and R restarts it after a game over.
+
 ## Hints
 
 - Keep a variable state that is "start", "playing" or "game_over". The loop always runs, but what it updates and draws depends on the state.

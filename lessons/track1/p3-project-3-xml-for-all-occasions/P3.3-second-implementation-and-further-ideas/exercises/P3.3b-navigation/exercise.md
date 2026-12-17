@@ -2,6 +2,8 @@
 
 Add a menu to every page linking to all pages in the site.
 
+Start from your P3.2b or P3.3a program: it reads `website.xml` and writes the pages in the folder `public`. Use each page's title as the text of its link.
+
 ## Hints
 
 - You need the list of all pages before writing the first one, so read the file twice: a quick first pass collects (path, title) pairs, the second pass writes the pages.

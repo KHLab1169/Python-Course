@@ -2,6 +2,8 @@
 
 Write a second handler that outputs Markdown instead of HTML without changing the rules.
 
+Save your P1.3a program as `markup2.py` and import `Handler` and `Parser` from it. The checks use the model answer of P1.3a as `markup2.py`, with these handler methods: `start_` and `end_` for `document`, `title`, `heading`, `list`, `listitem` and `paragraph`, and `sub_emphasis(match)`.
+
 ## Hints
 
 - Write MarkdownHandler as a subclass of Handler, in a new file that imports Handler and Parser from your P1.3a program.

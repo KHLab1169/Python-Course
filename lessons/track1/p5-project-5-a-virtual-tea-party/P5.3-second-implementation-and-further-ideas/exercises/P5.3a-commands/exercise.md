@@ -2,6 +2,8 @@
 
 Support /who to list users, /nick to change name and /quit to leave.
 
+`/nick` refuses a name that someone else is using. A command that doesn't exist gets a help line, and nobody else sees it.
+
 ## Hints
 
 - A line that starts with / is a command, not a message. Strip the slash and split it with partition(' ') into the command name and its argument.

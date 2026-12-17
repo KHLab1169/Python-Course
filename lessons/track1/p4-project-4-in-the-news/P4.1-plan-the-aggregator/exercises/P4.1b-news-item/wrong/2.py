@@ -1,4 +1,4 @@
-class Newsitem:
+class NewsItem:
     """One headline, wherever it came from."""
 
     def __init__(self, title, link, source):
@@ -9,12 +9,10 @@ class Newsitem:
     def __str__(self):
         return f"[{self.source}] {self.title}"
 
-    def __repr__(self):
-        return f"Newsitem({self.title!r}, {self.link!r}, {self.source!r})"
 
 
 if __name__ == "__main__":
-    a = Newsitem("Snow expected this weekend", "https://example.com/snow", "City")
-    b = Newsitem("Python 3.15 beta", "https://example.com/py", "Tech")
+    a = NewsItem("Snow expected this weekend", "https://example.com/snow", "City")
+    b = NewsItem("Python 3.15 beta", "https://example.com/py", "Tech")
     print(a)
     print([a, b])

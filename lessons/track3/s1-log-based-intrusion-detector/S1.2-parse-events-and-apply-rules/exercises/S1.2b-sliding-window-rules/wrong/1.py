@@ -101,9 +101,9 @@ class RuleEngine:
         if ev.kind in FAILED_KINDS:
             fails = self._failures[ev.ip]
             fails.add(ev.time)
-            if len(fails) == c.max_failures:  # alert once, when the threshold is reached
+            if len(fails) >= c.max_failures:  # alert once, when the threshold is reached
                 alerts.append(Alert("brute_force", ev.ip, ev.time,
-                                    f"{len(fails)} failed_event logins in {c.failure_window}s"))
+                                    f"{len(fails)} failed logins in {c.failure_window}s"))
             users = self._users[ev.ip]
             before = users.distinct()
             users.add(ev.time, ev.user or "?")
@@ -133,21 +133,21 @@ ROOT = Path(__file__).parent.parent
 T0 = datetime(2026, 11, 3, 21, 0, 0)
 
 
-def failed_event(seconds: int, user: str = "root", ip: str = "203.0.113.7") -> Event:
+def failed(seconds: int, user: str = "root", ip: str = "203.0.113.7") -> Event:
     return Event(T0 + timedelta(seconds=seconds), ip, "ssh_failed", user=user)
 
 
 def test_brute_force_alerts_once_at_threshold() -> None:
-    alerts = RuleEngine().run([failed_event(s) for s in range(0, 30, 3)])
+    alerts = RuleEngine().run([failed(s) for s in range(0, 30, 3)])
     assert [a.rule for a in alerts] == ["brute_force"]
 
 
 def test_failures_outside_window_do_not_add_up() -> None:
-    assert RuleEngine().run([failed_event(s) for s in range(0, 500, 61)]) == []
+    assert RuleEngine().run([failed(s) for s in range(0, 500, 61)]) == []
 
 
 def test_spraying_counts_distinct_users() -> None:
-    events = [failed_event(i, user=u) for i, u in enumerate(["a", "b", "a", "c", "d"])]
+    events = [failed(i, user=u) for i, u in enumerate(["a", "b", "a", "c", "d"])]
     rules = [a.rule for a in RuleEngine(Config(max_failures=99)).run(events)]
     assert rules == ["spraying"]
 

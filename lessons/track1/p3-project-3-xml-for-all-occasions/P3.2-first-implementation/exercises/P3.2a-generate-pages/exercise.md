@@ -2,6 +2,8 @@
 
 Write a program that creates an HTML file for each page element, with a header and footer around its content.
 
+Read `website.xml` and write the files in the folder `public`, all next to each other.
+
 ## Hints
 
 - Loop over root.iter('page'). The page content is the page element's children; turn each child back into text with ET.tostring(child, encoding='unicode').

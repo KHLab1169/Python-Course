@@ -2,6 +2,8 @@
 
 Define an LLMClient Protocol with a scripted FakeLLM for tests and an adapter for one real provider, chosen by an environment variable.
 
+Every client has `complete(messages, *, system="", max_tokens=512, temperature=0.0)`, which returns the reply text. `FakeLLM(script=[...])` gives its replies in order, and `FakeLLM(responder=f)` answers with `f(system, last_message)`, which may raise an error. `get_client()` reads `EVALBENCH_PROVIDER`: `fake` gives a `FakeLLM`, and an unknown name raises `ValueError`.
+
 ## Hints
 
 - Define a Protocol with a model attribute and one complete(messages, *, system, max_tokens, temperature) method that returns text. Everything else in the harness talks only to this interface.

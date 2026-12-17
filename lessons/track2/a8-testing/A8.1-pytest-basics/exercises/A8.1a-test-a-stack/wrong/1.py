@@ -7,7 +7,7 @@ class StackFull(Exception):
     """Raised when pushing onto a stack that is at capacity."""
 
 
-class LifoStack:
+class Stack:
     def __init__(self, capacity=None):
         if capacity is not None and capacity < 1:
             raise ValueError("capacity must be at least 1")
@@ -16,7 +16,7 @@ class LifoStack:
 
     def push(self, item):
         if self.capacity is not None and len(self._items) >= self.capacity:
-            raise StackFull(f"stack is full ({self.capacity} items)")
+            self._items.pop(0)
         self._items.append(item)
 
     def pop(self):
@@ -39,48 +39,48 @@ class LifoStack:
 # --- test_stack.py ---
 import pytest
 
-from stack import LifoStack, StackEmpty, StackFull
+from stack import Stack, StackEmpty, StackFull
 
 
 def test_new_stack_is_empty():
-    s = LifoStack()
+    s = Stack()
     assert s.is_empty()
     assert len(s) == 0
 
 
 def test_pop_empty_raises():
     with pytest.raises(StackEmpty):
-        LifoStack().pop()
+        Stack().pop()
 
 
 def test_peek_empty_raises():
     with pytest.raises(StackEmpty):
-        LifoStack().peek()
+        Stack().peek()
 
 
 def test_push_then_pop_returns_same_item():
-    s = LifoStack()
+    s = Stack()
     s.push("a")
     assert s.pop() == "a"
     assert s.is_empty()
 
 
 def test_last_in_first_out_order():
-    s = LifoStack()
+    s = Stack()
     for item in [1, 2, 3]:
         s.push(item)
     assert [s.pop(), s.pop(), s.pop()] == [3, 2, 1]
 
 
 def test_peek_does_not_remove():
-    s = LifoStack()
+    s = Stack()
     s.push(42)
     assert s.peek() == 42
     assert len(s) == 1
 
 
 def test_push_beyond_capacity_raises():
-    s = LifoStack(capacity=2)
+    s = Stack(capacity=2)
     s.push(1)
     s.push(2)
     with pytest.raises(StackFull):
@@ -90,4 +90,4 @@ def test_push_beyond_capacity_raises():
 
 def test_invalid_capacity_rejected():
     with pytest.raises(ValueError):
-        LifoStack(capacity=0)
+        Stack(capacity=0)

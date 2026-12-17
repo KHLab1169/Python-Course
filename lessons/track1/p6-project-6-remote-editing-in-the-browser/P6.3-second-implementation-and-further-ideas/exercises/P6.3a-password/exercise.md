@@ -2,6 +2,8 @@
 
 Require a password before saving, checked against a stored hash rather than plain text.
 
+Read the hash from the environment variable `EDITOR_PASSWORD_HASH`. The form field is called `password`, and a wrong password gives status 403. If you keep several files in the box, put the app last.
+
 ## Hints
 
 - Never put the password itself in your code. Store a hash made with werkzeug.security.generate_password_hash, and check typed passwords with check_password_hash.

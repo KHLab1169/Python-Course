@@ -2,6 +2,8 @@
 
 Create the messages table (id, subject, sender, text, reply_to, created) in SQLite and insert three sample messages.
 
+Save the database in `board.db`.
+
 ## Hints
 
 - Each message needs an id, a subject, a sender, the text, a reply_to column holding the id of the message it answers (empty for a new thread), and a created time.

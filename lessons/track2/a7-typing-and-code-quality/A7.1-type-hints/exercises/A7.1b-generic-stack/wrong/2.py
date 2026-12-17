@@ -11,7 +11,7 @@ class Stack[T]:
     def pop(self) -> T:
         if not self._items:
             raise IndexError("pop from empty stack")
-        return self._items.pop()
+        return self._items.pop(0)
 
     def peek(self) -> T:
         if not self._items:
@@ -19,7 +19,7 @@ class Stack[T]:
         return self._items[-1]
 
     def __len__(self) -> int:
-        return self._items
+        return len(self._items)
 
 
 def longest[S: Sized](a: S, b: S) -> S:

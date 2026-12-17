@@ -2,6 +2,8 @@
 
 Rewrite the generator with xml.sax and a handler class that calls start_page, end_page and so on based on the tag name.
 
+Read `website.xml` and write the same files in the folder `public`, as in P3.2b.
+
 ## Hints
 
 - Make a Dispatcher class based on ContentHandler. In startElement, build a method name like 'start_' + name and look it up with getattr; if it is missing, call a default_start method instead. Do the same for endElement.

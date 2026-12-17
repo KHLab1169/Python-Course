@@ -2,6 +2,8 @@
 
 Use ElementTree to print every page's name and title.
 
+Read the file `website.xml` from P3.1a, and print one line for each page.
+
 ## Hints
 
 - ET.parse('website.xml') reads the file; .getroot() gives you the <website> element.

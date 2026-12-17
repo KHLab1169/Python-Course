@@ -48,7 +48,7 @@ class HTMLDestination:
         self.filename = filename
 
     def receive_items(self, items):
-        rows = [f'<li><a href="{html.escape(i.link or "#")}">{html.escape(i.title)}</a>'
+        rows = [f'<li><a href="{html.escape(i.link or "#")}">{i.title}</a>'
                 f" <small>{html.escape(i.source)}</small></li>" for i in items]
         page = ("<!DOCTYPE html><html><head><meta charset='utf-8'><title>Today's news</title>"
                 "</head><body><h1>Today's news</h1><ul>\n" + "\n".join(rows) + "\n</ul></body></html>")
@@ -57,7 +57,7 @@ class HTMLDestination:
         print(f"Wrote {len(items)} headlines to {self.filename}")
 
 
-class Agent:
+class NewsAgent:
     """Collects items from every source and gives them to every destination."""
 
     def __init__(self):
@@ -82,7 +82,7 @@ class Agent:
 
 
 if __name__ == "__main__":
-    agent = Agent()
+    agent = NewsAgent()
     if "--demo" in sys.argv:
         import demo_server
         base = demo_server.start()

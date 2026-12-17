@@ -2,6 +2,8 @@
 
 Save run results, compare a new run with the baseline, and exit non-zero when any metric drops below its threshold.
 
+The check is `gate(current_path, baseline_path)`. Both files are JSON like `{"summary": {"facts": 0.9}, "cases": {"ret-01": {"facts": 1.0}}}`. It allows a drop of 0.05, prints each metric that fell further or is missing, and returns the exit code: 1 or 0.
+
 ## Hints
 
 - Save each run as JSON with two parts: the summary averages and the per-case scores. The baseline is simply a saved run you have reviewed and committed.

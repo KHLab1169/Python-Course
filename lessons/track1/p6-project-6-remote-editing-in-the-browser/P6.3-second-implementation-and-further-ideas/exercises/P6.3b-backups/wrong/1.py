@@ -56,10 +56,10 @@ def list_backups(path):
 
 def make_backup(path):
     if path.exists():
-        stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+        stamp = datetime.now().strftime("%Y%m%d")
         shutil.copy2(path, BACKUPS / f"{backup_prefix(path)}.{stamp}.bak")
 
-def show_page(filename, path, text, message=""):
+def page(filename, path, text, message=""):
     return render_template_string(EDIT, filename=filename, text=text,
                                   message=message, backups=list_backups(path))
 
@@ -72,7 +72,7 @@ def edit():
     filename = request.form["filename"]
     path = safe_path(filename)
     text = path.read_text(encoding="utf-8") if path.exists() else ""
-    return show_page(filename, path, text)
+    return page(filename, path, text)
 
 @app.route("/save", methods=["POST"])
 def save():
@@ -80,11 +80,11 @@ def save():
     path = safe_path(filename)
     text = request.form["text"].replace("\r\n", "\n")
     if not check_password_hash(PASSWORD_HASH, request.form.get("password", "")):
-        return show_page(filename, path, text, "Wrong password. Nothing was saved."), 403
+        return page(filename, path, text, "Wrong password. Nothing was saved."), 403
     make_backup(path)                     # copy the old version first
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
-    return show_page(filename, path, text, "Saved.")
+    return page(filename, path, text, "Saved.")
 
 if __name__ == "__main__":
-    app.run()
+    app.run(debug=True)

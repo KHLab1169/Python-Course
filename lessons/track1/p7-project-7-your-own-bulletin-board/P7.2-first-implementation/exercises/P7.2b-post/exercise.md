@@ -2,6 +2,8 @@
 
 A form to post a new message or a reply, saved with a placeholder query.
 
+The database is `board.db`. The form is at `/post` and has the fields `subject`, `sender`, `text` and `reply_to`, which is empty for a new thread.
+
 ## Hints
 
 - One /post route can handle both the empty form (GET) and the submitted form (POST). Allow both with methods=["GET", "POST"] and check request.method.

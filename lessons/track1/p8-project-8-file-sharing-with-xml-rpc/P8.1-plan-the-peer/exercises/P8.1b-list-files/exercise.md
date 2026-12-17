@@ -2,6 +2,8 @@
 
 Expose a function that returns the file names in a shared folder.
 
+Call the function `list_files()` and share the folder `shared`.
+
 ## Hints
 
 - Pick one folder to share and make sure it exists with mkdir(exist_ok=True).

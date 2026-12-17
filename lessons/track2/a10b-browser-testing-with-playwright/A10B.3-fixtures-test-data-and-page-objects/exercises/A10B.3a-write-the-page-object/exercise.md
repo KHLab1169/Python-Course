@@ -2,6 +2,8 @@
 
 Extend GuestbookPage with locators for the Name and Message fields, the count and the error alert. Add a guestbook_page fixture to conftest.py, then port your lesson 2 tests to it and add a missing-message test.
 
+Keep the methods `open()` and `sign(name, message)` of `GuestbookPage(page)`.
+
 ## Hints
 
 - Create every locator once in __init__. Locators are lazy, so it is fine to make them before the page has even loaded.

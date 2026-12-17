@@ -5,10 +5,10 @@ PATTERNS: dict[str, re.Pattern[str]] = {
     "aws-access-key-id": re.compile(r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b"),
     "github-token": re.compile(r"\bgh[pousr]_[A-Za-z0-9]{36}\b"),
     "slack-token": re.compile(r"\bxox[baprs]-[A-Za-z0-9-]{10,72}\b"),
-    "stripe-secret-key": re.compile(r"\bsk_live_[A-Za-z0-9]{24,99}\b"),
+    "stripe-secret-key": re.compile(r"\bsk_\w+_[A-Za-z0-9]{24,99}\b"),
     "private-key-block": re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----"),
     "password-assignment": re.compile(
-        r"""(?i)\b(?:password|passwd|pwd|secret)\s*[:=]\s*["']([^"'\s]*)["']"""
+        r"""(?i)\b(?:password|passwd|pwd|secret)\s*[:=]\s*["']([^"'\s]{8,})["']"""
     ),
 }
 

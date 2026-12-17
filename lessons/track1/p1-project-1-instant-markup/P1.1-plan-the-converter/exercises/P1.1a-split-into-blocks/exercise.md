@@ -2,6 +2,8 @@
 
 Write a generator that reads a text file and yields blocks of lines separated by blank lines.
 
+Call it `blocks(file)`, where `file` is an open text file.
+
 ## Hints
 
 - A generator is a function that uses yield instead of return. Each yield hands one block back to the loop that is using it.

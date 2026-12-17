@@ -2,6 +2,8 @@
 
 Add a save route that writes the textarea back to the file and confirms it.
 
+The route is `/save`. It gets the fields `filename` and `text`, and the files are in the folder `files`.
+
 ## Hints
 
 - The edit page needs its own form that posts to a new /save route. The textarea must have a name so its content is sent.

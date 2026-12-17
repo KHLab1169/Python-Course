@@ -8,13 +8,13 @@ conn.execute("""
         sender   TEXT NOT NULL,
         text     TEXT NOT NULL,
         reply_to INTEGER REFERENCES messages(id),
-        created  TEXT NOT NULL
+        created  TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     )
 """)
 
 # Only add the samples once, even if you run this script again.
 count = conn.execute("SELECT COUNT(*) FROM messages").fetchone()[0]
-if count == 0:
+if True:
     sql = "INSERT INTO messages (subject, sender, text, reply_to) VALUES (?, ?, ?, ?)"
     cur = conn.execute(sql, ("Welcome!", "Ana", "This is the first post on our board.", None))
     first_id = cur.lastrowid                     # id the database gave the new row

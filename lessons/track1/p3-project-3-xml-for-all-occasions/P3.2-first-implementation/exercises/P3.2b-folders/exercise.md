@@ -2,6 +2,8 @@
 
 Create a real folder for each directory element and put its pages inside it.
 
+Read `website.xml` and start in the folder `public`.
+
 ## Hints
 
 - Write a recursive function build(element, folder). It looks at the element's direct children one by one.

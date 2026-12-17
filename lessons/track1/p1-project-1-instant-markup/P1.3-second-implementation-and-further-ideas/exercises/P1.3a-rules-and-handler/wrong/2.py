@@ -73,12 +73,15 @@ class ListItemRule(Rule):
         return block.startswith("- ")
 
     def apply(self, block, handler):
-        return super().apply(block[2:], handler)
+        return super().apply(block, handler)
 
 
 class ListRule(Rule):
     """Opens a list before the first item and closes it after the last one."""
     kind = "list"
+
+    def __init__(self):
+        self.inside = False
 
     def matches(self, block, parser):
         return True          # it must see every block to know when a list ends

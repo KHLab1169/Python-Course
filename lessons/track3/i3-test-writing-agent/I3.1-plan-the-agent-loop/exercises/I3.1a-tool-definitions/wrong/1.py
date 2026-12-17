@@ -39,7 +39,7 @@ def validate(name: str, args: Any) -> None:
     for key, value in args.items():
         spec = schema["properties"].get(key)
         if spec is None:
-            raise ToolError(f"unexpected argument {key!r}")
+            continue
         if not isinstance(value, TYPES[spec["type"]]):
             raise ToolError(f"{key!r} must be a {spec['type']}")
 
@@ -92,6 +92,7 @@ class ToolBox:
         """Validate and run one tool call. Problems come back as {'error': ...}."""
         self.calls.append(name)
         try:
+            validate(name, args)
             return getattr(self, name)(**args)
         except ToolError as err:
             return {"error": str(err)}

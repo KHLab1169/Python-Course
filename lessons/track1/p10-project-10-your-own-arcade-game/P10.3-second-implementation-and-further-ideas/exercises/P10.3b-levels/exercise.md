@@ -2,6 +2,8 @@
 
 Speed things up as the score rises and save the high score to a file.
 
+Use the functions `rock_speed(score)` in pixels per frame, `spawn_interval(score)` in frames between two rocks, `load_high_score(path)` and `save_high_score(score, path)`, where `path` is a `Path`.
+
 ## Hints
 
 - Work out the level from the score, for example 1 + score // 10, and make the rock speed and the time between rocks depend on the level.

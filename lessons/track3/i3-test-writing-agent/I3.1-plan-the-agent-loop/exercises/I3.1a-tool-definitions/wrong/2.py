@@ -58,8 +58,6 @@ class ToolBox:
 
     def _inside(self, rel: str) -> Path:
         path = (self.root / rel).resolve()
-        if not path.is_relative_to(self.root):
-            raise ToolError(f"{rel!r} is outside the project")
         return path
 
     def read_file(self, path: str) -> dict:
@@ -93,7 +91,7 @@ class ToolBox:
         self.calls.append(name)
         try:
             validate(name, args)
-            return getattr(self, name)(args)
+            return getattr(self, name)(**args)
         except ToolError as err:
             return {"error": str(err)}
 

@@ -2,6 +2,8 @@
 
 Stop peers from asking for files outside the shared folder, and limit how far a query can travel between peers.
 
+Keep the names from P8.2a: `Node(url, folder, secret)` with `hello(other_url)`, `query(name, history)` and `fetch(name, secret)`. Every refusal is a `Fault`.
+
 ## Hints
 
 - A name like ../secret.txt points outside the shared folder. Resolve the path and check is_relative_to before reading in query and before writing in fetch.

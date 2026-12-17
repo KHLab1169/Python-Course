@@ -17,10 +17,9 @@ count = conn.execute("SELECT COUNT(*) FROM messages").fetchone()[0]
 if count == 0:
     sql = "INSERT INTO messages (subject, sender, text, reply_to) VALUES (?, ?, ?, ?)"
     cur = conn.execute(sql, ("Welcome!", "Ana", "This is the first post on our board.", None))
-    first_id = conn.lastrowid                     # id the database gave the new row
+    first_id = cur.lastrowid                     # id the database gave the new row
     cur = conn.execute(sql, ("Re: Welcome!", "Ben", "Glad to be here.", first_id))
     conn.execute(sql, ("Re: Re: Welcome!", "Ana", "Make yourself at home.", cur.lastrowid))
-    conn.commit()                                # save the changes to the file
 
 for row in conn.execute("SELECT id, subject, sender, reply_to FROM messages"):
     print(row)
