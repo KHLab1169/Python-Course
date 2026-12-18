@@ -104,7 +104,7 @@ async function press(page, selector) {
 async function importFile(page, folder, backup) {
   const file = path.join(folder, "..", "import.json");
   fs.writeFileSync(file, JSON.stringify(backup));
-  await page.goto(`http://127.0.0.1:${port}/#grades`);
+  await page.goto(`http://127.0.0.1:${port}/#options`);
   await page.waitForTimeout(600);
   await page.setInputFiles("#imp", file);
   await page.waitForTimeout(600);
