@@ -6810,6 +6810,7 @@ html.focusing details.item.focused .ibody {
       <a href="#progress" data-tab="progress">Progress</a>
       <a href="#curriculum" data-tab="curriculum">Curriculum</a>
       <a href="#grades" data-tab="grades">Grades</a>
+      <a href="#options" data-tab="options">Options</a>
     </nav>
     <button type="button" class="eh-btn" aria-haspopup="dialog">Error help</button>
     <div class="navact">
@@ -21997,7 +21998,16 @@ function viewGrades() {
     '<h2 class="sect">Certification prep</h2><div class="grid2">' +
     certs +
     "</div>" +
-    '<p class="note" style="margin-top:16px">Grades here track your own progress. For a certification employers recognize, sit the real PCEP or PCAP exam from the Python Institute; the practice exams above follow its format.</p>' +
+    '<p class="note" style="margin-top:16px">Grades here track your own progress. For a certification employers recognize, sit the real PCEP or PCAP exam from the Python Institute; the practice exams above follow its format.</p>'
+  );
+}
+/* The Options view: back up or load your progress, start over, and (offline) the natural voice for
+   Listen, whose panel more.js adds before "Start over". Part of the app's shared scope: course.json
+   sets the order. */
+/* ================= Options view ================= */
+function viewOptions() {
+  return (
+    '<div class="intro"><div><h1>Options</h1><p class="muted">Back up your progress, load a backup, or start over. In the app on your computer, this is also where you get the natural voice for Listen.</p></div></div>' +
     '<section class="panel" style="margin-top:20px"><h2>Back up your progress</h2><p class="note" style="margin:6px 0 10px">Save a copy of your progress and code drafts as a file, or load one back in. Use it to move between the online page and the app on your computer.</p><div class="row"><button class="btn primary small" data-act="export">Export progress</button><button class="btn small" data-act="zipcode">Download my answers (.zip)</button><label class="btn small" style="display:inline-flex;align-items:center">Import progress<input type="file" id="imp" accept=".json,application/json" hidden></label></div><div id="importbox" class="resetbox" hidden><p class="imp-what"></p><div class="row"><button class="btn small" data-act="export">Download a backup first</button><button class="btn small resetgo" data-act="importgo">Replace my progress</button><button class="btn small" data-act="importcancel">Cancel</button></div></div></section>' +
     '<section class="panel" id="resetp" style="margin-top:20px"><h2>Start over</h2><p class="note" style="margin:6px 0 10px">Erase your progress and begin again at the first lesson. Your study schedule and display settings stay.</p><div class="row"><button class="btn small" data-act="resetask">Reset progress</button></div><div id="resetbox" class="resetbox" hidden><p><strong>This erases everything you have done in this course:</strong> lessons marked done, exercise results, notes, code drafts and the review schedule, on this device and wherever it is saved (your account online, or my-progress.json in the offline app). It can\'t be undone, except from a backup.</p><div class="row"><button class="btn small" data-act="export">Download a backup first</button><button class="btn small resetgo" data-act="resetgo">Erase my progress</button><button class="btn small" data-act="resetcancel">Cancel</button></div></div></section>'
   );
@@ -22761,7 +22771,7 @@ function currentView() {
     schedOpen = true;
     return "control";
   }
-  return h === "curriculum" || h === "grades" || h === "map" ? h : "control";
+  return h === "curriculum" || h === "grades" || h === "options" || h === "map" ? h : "control";
 }
 function render() {
   var v = currentView(),
@@ -22771,9 +22781,11 @@ function render() {
       ? viewCurriculum()
       : v === "grades"
         ? viewGrades()
-        : v === "map"
-          ? viewMap()
-          : viewControl();
+        : v === "options"
+          ? viewOptions()
+          : v === "map"
+            ? viewMap()
+            : viewControl();
   document.querySelectorAll("[data-tab]").forEach(function (a) {
     if (a.dataset.tab === v) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
@@ -27500,10 +27512,10 @@ var MORE_TRACER = document.getElementById("py-tracer").textContent;
     return LS.audio[k];
   }
 
-  // The "Natural voice" panel in the Grades view: get it, watch the download, or remove it.
+  // The "Natural voice" panel in the Options view: get it, watch the download, or remove it.
   function vpPanel() {
     var host = document.getElementById("vpanel");
-    if (!host && VP && typeof currentView === "function" && currentView() === "grades") {
+    if (!host && VP && typeof currentView === "function" && currentView() === "options") {
       var anchor = document.getElementById("resetp");
       if (!anchor) return;
       anchor.insertAdjacentHTML(
@@ -27765,7 +27777,7 @@ var MORE_TRACER = document.getElementById("py-tracer").textContent;
       speechSynthesis.cancel();
       if (VP && !VP.installed)
         return lsNotice(
-          'No speech voices found in this browser. Get the natural voice instead: in the Grades view, press "Get the natural voice" (one download, kept on this computer).',
+          'No speech voices found in this browser. Get the natural voice instead: in the Options view, press "Get the natural voice" (one download, kept on this computer).',
         );
       lsNotice(
         /Linux/.test(navigator.userAgent)
