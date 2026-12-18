@@ -69,7 +69,7 @@ const MALFORMED = {
   rev: [1],
   quiz: { c1: null },
 };
-const VIEWS = ["today", "plan", "curriculum", "map", "review", "progress", "grades", "control"];
+const VIEWS = ["today", "plan", "curriculum", "map", "review", "progress", "grades", "options", "control"];
 
 const problems = [];
 function check(ok, what) {
