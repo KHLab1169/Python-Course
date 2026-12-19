@@ -76,7 +76,7 @@ Of 621 exercises, 338 are autograded and 128 have basic checks. The rest use a c
 - **Reviews with tests**: a due review asks you to solve a past exercise again from the starter
   code; passing the tests completes it.
 - **Weekly report** on the Progress tab, **search** (Ctrl+K or /), **focus mode** in each lesson,
-  and **Grades → Download my answers (.zip)** to keep all your code as `.py` files.
+  and **Options → Download my answers (.zip)** to keep all your code as `.py` files.
 - Answers can hold several files, each after a marker line such as `# --- greetings.py ---`.
 - **Accessible**: checked with axe-core on every view in light and dark mode (contrast, headings,
   labels), and animations are reduced when your system asks for less motion.
@@ -105,7 +105,7 @@ Your browser opens at **http://127.0.0.1:8765**. Keep the small window open whil
 - Progress saves in your browser automatically, **and** in `my-progress.json` in this folder
   (the previous copy is kept as `my-progress.bak.json`). When the two differ, the newer one wins, so
   clearing browser data loses nothing, and copying the whole folder carries your progress to another machine.
-- **Grades → Back up your progress** exports or imports a progress file. Use it to move
+- **Options → Back up your progress** exports or imports a progress file. Use it to move
   between computers or browsers, or between this app and the online page.
 - If a `progress.json` export sits in this folder on first launch (no `my-progress.json` yet), the app loads it.
   The repo ignores that file, so your progress stays yours.
@@ -130,7 +130,7 @@ A local model's feedback is useful but less sharp than Claude's; the online cour
 
 Online, **Listen** reads with Claude's voice. Offline, it uses your browser's voices, which on Linux
 come from espeak-ng and sound robotic, or may be missing altogether. For a better one, open the
-**Grades** view and press **Get the natural voice**: the course downloads a natural voice once (about
+**Options** view and press **Get the natural voice**: the course downloads a natural voice once (about
 100 MB) and from then on reads with it, entirely on your computer, with nothing to install.
 
 - The voice is Kathleen, from the [Piper](https://github.com/OHF-Voice/piper1-gpl) project's voice
@@ -158,7 +158,7 @@ The page is built from the files in `page/` by one script, `tools/build.py`, usi
 | `page/template.html.j2` | The page skeleton: head, top bar, and where each part goes |
 | `page/course.json` | Settings: title, language, which animation files to load |
 | `page/css/*.css` | Styles, one file per area (theme, map, animations, display settings...) |
-| `page/js/app/*.js` | The app, one file per part, joined in the order `page/course.json` lists them (each file's first comment says what it holds): `core.js` (course data, helpers, saved progress), the views, study plan, runner, drafts, TA, quizzes, exercise editor, Grades, map, events, saving, code editor, search and exercise extras, `flashcards.js` (flashcards and mistakes), `deep-lessons.js` (expanded lesson text), `calm.js` (Today, Review, Progress, display menu), `pro.js` (idiom notes), `more.js` (write the tests, step through, listen, interview) |
+| `page/js/app/*.js` | The app, one file per part, joined in the order `page/course.json` lists them (each file's first comment says what it holds): `core.js` (course data, helpers, saved progress), the views, study plan, runner, drafts, TA, quizzes, exercise editor, Grades, Options (backup, reset), map, events, saving, code editor, search and exercise extras, `flashcards.js` (flashcards and mistakes), `deep-lessons.js` (expanded lesson text), `calm.js` (Today, Review, Progress, display menu), `pro.js` (idiom notes), `more.js` (write the tests, step through, listen, interview) |
 | `page/js/anim/*.js` | The animation player and the course's animations |
 | `page/data/*.json` | The course itself: `content.json` (lessons, examples, quizzes, exercises and their tests), `track1-3.json` (lesson lists), `derived.json` (worked out by `derive.py`) |
 | `page/py/*.py` | Python that runs in the browser: the autograder, the step-through tracer, the idiom checker |
