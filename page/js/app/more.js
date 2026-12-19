@@ -691,10 +691,10 @@ var MORE_TRACER = document.getElementById("py-tracer").textContent;
     return LS.audio[k];
   }
 
-  // The "Natural voice" panel in the Grades view: get it, watch the download, or remove it.
+  // The "Natural voice" panel in the Options view: get it, watch the download, or remove it.
   function vpPanel() {
     var host = document.getElementById("vpanel");
-    if (!host && VP && typeof currentView === "function" && currentView() === "grades") {
+    if (!host && VP && typeof currentView === "function" && currentView() === "options") {
       var anchor = document.getElementById("resetp");
       if (!anchor) return;
       anchor.insertAdjacentHTML(
@@ -956,7 +956,7 @@ var MORE_TRACER = document.getElementById("py-tracer").textContent;
       speechSynthesis.cancel();
       if (VP && !VP.installed)
         return lsNotice(
-          'No speech voices found in this browser. Get the natural voice instead: in the Grades view, press "Get the natural voice" (one download, kept on this computer).',
+          'No speech voices found in this browser. Get the natural voice instead: in the Options view, press "Get the natural voice" (one download, kept on this computer).',
         );
       lsNotice(
         /Linux/.test(navigator.userAgent)
