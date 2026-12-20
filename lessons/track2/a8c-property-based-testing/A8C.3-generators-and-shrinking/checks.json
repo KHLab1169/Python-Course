@@ -1,0 +1,28 @@
+{
+  "example": [
+    {
+      "kind": "concept",
+      "q": "Why does `integers` sometimes return exactly lo or hi?",
+      "options": [
+        "Boundary values find off-by-one bugs, and a uniform draw from a wide range almost never hits them.",
+        "It makes the generator faster.",
+        "randint can't return the boundaries.",
+        "It keeps the numbers small."
+      ],
+      "answer": 0,
+      "explain": "Biasing towards edges is one of the main things that makes generated tests better than uniform random ones."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "What does it mean that the shrunk list is locally minimal?",
+    "options": [
+      "Removing any element or moving any number one step towards zero makes the failure go away.",
+      "It is the shortest list that could ever fail.",
+      "It contains only zeros.",
+      "It is sorted."
+    ],
+    "answer": 0,
+    "explain": "The shrinker stops when no one-step simplification still fails; that is all 'minimal' promises."
+  }
+}

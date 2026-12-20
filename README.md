@@ -13,10 +13,13 @@ Python curriculum style application for studying. Runs as a standalone app on my
 - **PY207 Software engineering practice**: SQL joins and transactions, safe logins (password hashes,
   signed tokens), debugging and git bisect, configuration and Docker, pull requests and code review,
   and a system design primer
+- **A08C Property-based testing** (Track 2, after A08B): properties by hand with a seeded generator, the
+  common property patterns, composable generators and shrinking from scratch, Hypothesis (`@given`,
+  `assume`, `@example`), model-based testing of stateful code, and an interval-merging project
 
 Includes worked examples, hints, solutions, an in-browser Python editor with autograded
 tests (Pyodide 314, which runs Python 3.14, and works offline), chapter quizzes, course exams, and PCEP / PCAP practice exams.
-Of 621 exercises, 338 are autograded and 128 have basic checks. The rest use a checklist; [docs/CHECKLIST-ONLY.md](docs/CHECKLIST-ONLY.md) says why.
+Of 634 exercises, 349 are autograded and 129 have basic checks. The rest use a checklist; [docs/CHECKLIST-ONLY.md](docs/CHECKLIST-ONLY.md) says why.
 
 ## Features
 

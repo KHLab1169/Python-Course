@@ -1,0 +1,13 @@
+{
+  "id": "a8c",
+  "n": "A08C",
+  "title": "Property-based testing",
+  "goal": "Write tests that state what must always be true and let generated inputs find the bugs: properties by hand, the common property patterns, generators and shrinking from scratch, Hypothesis, and model-based testing of stateful code.",
+  "resources": [
+    ["Hypothesis documentation", "https://hypothesis.readthedocs.io/"],
+    ["What is property-based testing?", "https://hypothesis.works/articles/what-is-property-based-testing/"],
+    ["Strategies reference", "https://hypothesis.readthedocs.io/en/latest/reference/strategies.html"],
+    ["Stateful testing", "https://hypothesis.readthedocs.io/en/latest/stateful.html"]
+  ],
+  "lessons": ["A8C.1", "A8C.2", "A8C.3", "A8C.4", "A8C.5", "A8C.P"]
+}

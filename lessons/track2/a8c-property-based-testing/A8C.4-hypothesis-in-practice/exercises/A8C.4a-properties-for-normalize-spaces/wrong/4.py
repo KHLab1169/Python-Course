@@ -1,0 +1,21 @@
+from hypothesis import given, strategies as st
+
+
+def normalize_spaces(text):
+    """Collapse every run of whitespace to one space, and remove whitespace at both ends."""
+    return " ".join(text.split())
+
+
+MESSY = st.text(alphabet=" \t\nab", max_size=12)  # whitespace runs are what break it
+
+
+@given(MESSY)
+def test_no_whitespace_at_the_ends(text):
+    result = normalize_spaces(text)
+    assert result == result.strip()
+
+
+@given(MESSY)
+def test_idempotent(text):
+    once = normalize_spaces(text)
+    assert normalize_spaces(once) == once

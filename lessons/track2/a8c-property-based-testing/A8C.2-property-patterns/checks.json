@@ -1,0 +1,40 @@
+{
+  "example": [
+    {
+      "kind": "concept",
+      "q": "Which pattern does `round_trip_check` use?",
+      "options": [
+        "A round trip: decode(encode(x)) == x",
+        "An oracle",
+        "Idempotence",
+        "A metamorphic relation"
+      ],
+      "answer": 0,
+      "explain": "It encodes generated pairs and checks that decoding gives back exactly the same pairs."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "What makes `slow_unique_sums` a good oracle?",
+    "options": [
+      "It is short, obviously correct and built differently from the fast version.",
+      "It is faster.",
+      "It uses a set.",
+      "It is the same code as the fast version."
+    ],
+    "answer": 0,
+    "explain": "An oracle only has to be right, not fast; the less it shares with the code under test, the better."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why use a metamorphic property for search?",
+    "options": [
+      "The exact expected results are hard to state, but how they must change when a document is added is easy.",
+      "Search functions are always idempotent.",
+      "It avoids generating random input.",
+      "It checks the speed of the search."
+    ],
+    "answer": 0,
+    "explain": "Relating two runs sidesteps the need for an exact expected output."
+  }
+}

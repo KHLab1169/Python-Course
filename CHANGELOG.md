@@ -24,6 +24,10 @@ No version has been tagged yet; this is everything up to the first release.
 - Basic checks for 31 more Track 1 exercises, and better ones for 33 in all tracks that only checked
   names or that the program ran (#156).
 - `docs/CHECKLIST-ONLY.md` lists the exercises that stay checklist-only, and why (#153, #156).
+- A08C Property-based testing, a Track 2 module after A08B: six lessons and 13 exercises, 11 of them
+  autograded. In the editor, Hypothesis exercises run on a small built-in stand-in for Hypothesis
+  (given, assume, example, settings and the common strategies); the same tests run under real
+  Hypothesis on your computer.
 
 ### Changed
 

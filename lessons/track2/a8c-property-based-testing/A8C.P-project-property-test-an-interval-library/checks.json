@@ -1,0 +1,11 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "q": "Which point is covered by `[[1, 4]]` but not by `[[1, 2], [3, 4]]`?",
+      "options": ["`2.5`", "`3`", "`1.5`", "`4`"],
+      "answer": 0,
+      "explain": "Only the gap between 2 and 3 differs, and the half-step 2.5 sits in it."
+    }
+  ]
+}

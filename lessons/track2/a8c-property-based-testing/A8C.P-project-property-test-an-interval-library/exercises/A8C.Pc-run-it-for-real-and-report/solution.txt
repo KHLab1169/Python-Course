@@ -1,0 +1,19 @@
+BUGS.md (sample; your shrunk examples may differ slightly)
+
+| Bug | Shrunk example | Caught by |
+| --- | --- | --- |
+| doesn't sort first | two intervals given out of order, such as [[1, 1], [0, 1]] | test_same_coverage and test_sorted_and_separate |
+| touching left apart | two intervals that share an endpoint, such as [[0, 0], [0, 1]] | test_sorted_and_separate: neighbours touch |
+| contained interval cut short | intervals=[[0, 2], [1, 1]] | test_same_coverage: 1.5 and 2 are no longer covered |
+| [[0, 0]] for an empty list | intervals=[] | test_same_coverage: 0 is covered by the output only |
+| sorts the argument in place | intervals=[[0, 1], [0, 0]] | test_input_is_unchanged |
+
+tests/conftest.py
+
+    import os
+    from hypothesis import settings
+
+    settings.register_profile("ci", max_examples=1000, deadline=None)
+    settings.load_profile(os.getenv("HYPOTHESIS_PROFILE", "default"))
+
+.github/workflows/test.yml runs: pip install -e . hypothesis pytest, then HYPOTHESIS_PROFILE=ci pytest -q

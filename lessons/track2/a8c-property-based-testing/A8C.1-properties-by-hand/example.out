@@ -1,0 +1,2 @@
+dedupe: no counterexample
+dedupe_with_set: order not kept: [0, 2, 3, 4] for [3, 0, 2, 4, 3, 3]
