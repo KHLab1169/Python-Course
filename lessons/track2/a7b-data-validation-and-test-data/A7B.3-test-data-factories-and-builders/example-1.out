@@ -1,0 +1,2 @@
+Order(customer='ana', items=(('A-1', 2),))
+Order(customer='ana', items=(('A-1', 2), ('B-2', 1)))

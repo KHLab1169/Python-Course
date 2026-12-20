@@ -1,0 +1,2 @@
+items[1].sku: must be text
+items[2].quantity: must be a whole number of at least 1
