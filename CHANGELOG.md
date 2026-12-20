@@ -33,7 +33,7 @@ No version has been tagged yet; this is everything up to the first release.
 - The tools live in a package, run as modules, and follow the rules in CLAUDE.md (#1, #2, #68).
 - The lesson format and the practice tools handle partly tested Rust exercises too, so the shared files
   stay the same in both courses (#148, #149).
-- Backup, Start over and the natural voice moved from Grades to a new Options tab.
+- Backup, Start over and the natural voice moved from Grades to a new Options tab, shown as a gear icon.
 
 ### Fixed
 

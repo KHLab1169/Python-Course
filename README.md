@@ -76,7 +76,7 @@ Of 621 exercises, 338 are autograded and 128 have basic checks. The rest use a c
 - **Reviews with tests**: a due review asks you to solve a past exercise again from the starter
   code; passing the tests completes it.
 - **Weekly report** on the Progress tab, **search** (Ctrl+K or /), **focus mode** in each lesson,
-  and **Options → Download my answers (.zip)** to keep all your code as `.py` files.
+  and **Options** (the gear at the end of the tabs) **→ Download my answers (.zip)** to keep all your code as `.py` files.
 - Answers can hold several files, each after a marker line such as `# --- greetings.py ---`.
 - **Accessible**: checked with axe-core on every view in light and dark mode (contrast, headings,
   labels), and animations are reduced when your system asks for less motion.
@@ -130,7 +130,7 @@ A local model's feedback is useful but less sharp than Claude's; the online cour
 
 Online, **Listen** reads with Claude's voice. Offline, it uses your browser's voices, which on Linux
 come from espeak-ng and sound robotic, or may be missing altogether. For a better one, open the
-**Options** view and press **Get the natural voice**: the course downloads a natural voice once (about
+**Options** view (the gear at the end of the tabs) and press **Get the natural voice**: the course downloads a natural voice once (about
 100 MB) and from then on reads with it, entirely on your computer, with nothing to install.
 
 - The voice is Kathleen, from the [Piper](https://github.com/OHF-Voice/piper1-gpl) project's voice
