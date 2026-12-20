@@ -1,0 +1,34 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "q": "How many pages are fetched?",
+      "options": ["1", "2", "3", "4"],
+      "answer": 1,
+      "explain": "Five items need the three from page 1 and two from page 2. The generator is lazy, so page 3 is never fetched."
+    }
+  ],
+  "example-1": {
+    "kind": "predict",
+    "q": "Is `close cache` printed, even though the block raised?",
+    "options": [
+      "Yes, before `error: query failed`",
+      "No, the error skips the cleanup",
+      "Yes, after `error: query failed`"
+    ],
+    "answer": 0,
+    "explain": "The yield is inside try/finally, so the cleanup runs as the error leaves the async with block, before the outer except handles it."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "How does an async iterator tell `async for` that it has run out?",
+    "options": [
+      "`__anext__` raises StopAsyncIteration.",
+      "`__anext__` returns None.",
+      "`__aiter__` returns an empty list.",
+      "It raises StopIteration."
+    ],
+    "answer": 0,
+    "explain": "StopAsyncIteration is the async version of StopIteration; returning None would just give a None item."
+  }
+}

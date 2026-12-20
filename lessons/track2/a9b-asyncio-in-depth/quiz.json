@@ -1,0 +1,152 @@
+[
+  {
+    "id": "a9b-01",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does `asyncio.create_task(work())` do?",
+    "code": "",
+    "options": [
+      "Schedules work() to start on the loop's next turn and returns a Task straight away",
+      "Runs work() to the end before returning",
+      "Starts work() in a new thread",
+      "Nothing until the Task is awaited"
+    ],
+    "answer": [0],
+    "explain": "The task starts when the current code next awaits something unfinished; awaiting the task is only needed for its result."
+  },
+  {
+    "id": "a9b-02",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Why should you keep a reference to a task you create with create_task?",
+    "code": "",
+    "options": [
+      "The event loop holds tasks weakly, so an unreferenced task can be garbage collected before it finishes",
+      "Tasks without a reference run twice",
+      "create_task returns None otherwise",
+      "It makes the task run faster"
+    ],
+    "answer": [0],
+    "explain": "Store tasks in a set (removing them when done) or let a TaskGroup own them."
+  },
+  {
+    "id": "a9b-03",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "A coroutine catches asyncio.CancelledError to close a file. What should it do next?",
+    "code": "",
+    "options": [
+      "Re-raise it, so the cancellation completes",
+      "Return None so the task ends quietly",
+      "Retry the operation",
+      "Nothing: catching it is enough"
+    ],
+    "answer": [0],
+    "explain": "Swallowing CancelledError leaves a task that can't be stopped and breaks timeouts and TaskGroups."
+  },
+  {
+    "id": "a9b-04",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Where must `except TimeoutError` go when you use `async with asyncio.timeout(2):`?",
+    "code": "",
+    "options": [
+      "Outside the async with block",
+      "Inside the async with block",
+      "In a finally clause",
+      "It doesn't matter"
+    ],
+    "answer": [0],
+    "explain": "The block is cancelled; the cancellation becomes TimeoutError only as it leaves the block."
+  },
+  {
+    "id": "a9b-05",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "One task in a TaskGroup raises ValueError. What happens?",
+    "code": "",
+    "options": [
+      "The other tasks are cancelled, and an ExceptionGroup containing the ValueError is raised",
+      "The ValueError is raised at once and the other tasks keep running",
+      "The error is ignored and the others finish",
+      "The task is retried"
+    ],
+    "answer": [0],
+    "explain": "Handle it with except* ValueError, or let it propagate."
+  },
+  {
+    "id": "a9b-06",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Which tool limits how many requests *start per second*, rather than how many run at once?",
+    "code": "",
+    "options": [
+      "A rate limiter based on start times in a window",
+      "asyncio.Semaphore",
+      "asyncio.Lock",
+      "asyncio.Queue without a maxsize"
+    ],
+    "answer": [0],
+    "explain": "A semaphore caps concurrency; fast requests under a semaphore can still add up to a very high rate."
+  },
+  {
+    "id": "a9b-07",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Can asyncio code have a race condition, given it runs in one thread?",
+    "code": "",
+    "options": [
+      "Yes: another task can run at any await between a check and the action that depends on it",
+      "No: one thread means no races",
+      "Only when threads are also used",
+      "Only on Windows"
+    ],
+    "answer": [0],
+    "explain": "Use an asyncio.Lock to make check-await-act one step."
+  },
+  {
+    "id": "a9b-08",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Your async program has to call a blocking library function. What is the usual fix?",
+    "code": "",
+    "options": [
+      "await asyncio.to_thread(func, *args)",
+      "Put the call inside an async def",
+      "Call asyncio.run(func()) inside the coroutine",
+      "Wrap it in asyncio.shield"
+    ],
+    "answer": [0],
+    "explain": "The thread waits; the loop keeps serving other tasks. CPU-heavy work goes to a process pool instead."
+  },
+  {
+    "id": "a9b-09",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "How do you test a retry-with-backoff function without waiting for real seconds?",
+    "code": "",
+    "options": [
+      "Give it a sleep parameter and pass a fake that records the delays",
+      "Set the delays to zero in production",
+      "Run the tests in a thread",
+      "Use time.sleep instead of asyncio.sleep"
+    ],
+    "answer": [0],
+    "explain": "Injected sleeps and clocks make time-based code fast and exact to test."
+  },
+  {
+    "id": "a9b-10",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "An async generator is consumed with `async for`, and the loop breaks early. When does the generator's finally block run?",
+    "code": "",
+    "options": [
+      "Only when it is garbage collected, unless you wrap it in contextlib.aclosing",
+      "Immediately, always",
+      "Never",
+      "When the event loop closes, always"
+    ],
+    "answer": [0],
+    "explain": "aclosing closes the generator as soon as the async with block ends."
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "mutants": [
+    "import asyncio\n\n\nasync def load_all(paths, read):\n    return [read(path) for path in paths]\n",
+    "import asyncio\n\n\nasync def load_all(paths, read):\n    return [await asyncio.to_thread(read, path) for path in paths]\n",
+    "import asyncio\n\n\nasync def load_all(paths, read):\n    return list(await asyncio.gather(*(asyncio.to_thread(str, read(path)) for path in paths)))\n"
+  ]
+}

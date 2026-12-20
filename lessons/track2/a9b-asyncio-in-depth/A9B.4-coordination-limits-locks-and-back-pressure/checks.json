@@ -1,0 +1,30 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "q": "What does the line `without a lock:` show?",
+      "options": ["`[True, True] balance -60`", "`[True, False] balance 20`", "`[False, False] balance 100`"],
+      "answer": 0,
+      "explain": "Both checks ran before either update, so both withdrawals went through and the balance went negative."
+    }
+  ],
+  "example-1": {
+    "kind": "predict",
+    "q": "What is the peak number of requests in flight?",
+    "options": ["1", "2", "5"],
+    "answer": 1,
+    "explain": "The Semaphore(2) lets only two workers into the request section at a time."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why does the producer stop getting further ahead after two items?",
+    "options": [
+      "The queue's maxsize is 2, so put waits until the consumer takes an item.",
+      "The producer sleeps between items.",
+      "asyncio only allows two tasks.",
+      "The consumer cancels the producer."
+    ],
+    "answer": 0,
+    "explain": "A bounded queue is back-pressure: a full queue makes put wait, so the producer can't outrun the consumer."
+  }
+}

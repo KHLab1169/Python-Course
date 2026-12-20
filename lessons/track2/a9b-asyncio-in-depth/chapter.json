@@ -1,0 +1,17 @@
+{
+  "id": "a9b",
+  "n": "A09B",
+  "title": "asyncio in depth",
+  "goal": "Know what the event loop does with your coroutines, so you can cancel them cleanly, stream with async iterators, limit load, keep blocking calls off the loop, and test async code without waiting for real time.",
+  "resources": [
+    ["Coroutines and tasks", "https://docs.python.org/3/library/asyncio-task.html"],
+    ["Synchronization primitives", "https://docs.python.org/3/library/asyncio-sync.html"],
+    ["Queues", "https://docs.python.org/3/library/asyncio-queue.html"],
+    ["Developing with asyncio", "https://docs.python.org/3/library/asyncio-dev.html"],
+    [
+      "contextlib.asynccontextmanager",
+      "https://docs.python.org/3/library/contextlib.html#contextlib.asynccontextmanager"
+    ]
+  ],
+  "lessons": ["A9B.1", "A9B.2", "A9B.3", "A9B.4", "A9B.5", "A9B.P"]
+}

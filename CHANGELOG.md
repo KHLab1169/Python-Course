@@ -30,6 +30,8 @@ No version has been tagged yet; this is everything up to the first release.
 - A07B Data validation and test data, a Track 2 module after A07: five lessons and 11 exercises, 9
   of them autograded. Pydantic is taught in the lessons and run on your computer; the autograded
   exercises use dataclasses and the standard library.
+- A09B asyncio in depth, a Track 2 module after A09: six lessons and 13 exercises, 12 of them autograded
+  on a virtual clock, so async tests take no real time.
 
 ### Changed
 

@@ -1,0 +1,16 @@
+{
+  "example": [
+    {
+      "kind": "concept",
+      "q": "Why does the crawler take `fetch` as a parameter instead of calling httpx itself?",
+      "options": [
+        "So tests can pass in a fake site and check the crawler quickly and exactly, without a network.",
+        "Because httpx doesn't work with asyncio.",
+        "To make the crawler faster in production.",
+        "Because a TaskGroup requires it."
+      ],
+      "answer": 0,
+      "explain": "Injecting the dependency is what makes the concurrency limit, the duplicates and the error handling testable in milliseconds."
+    }
+  ]
+}
