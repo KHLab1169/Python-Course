@@ -1,0 +1,4 @@
+Reading(sensor='roof', celsius=21.5)
+refused: sensor: must not be empty
+refused: celsius: must be between -90 and 60, got 400.0
+can't change a frozen reading

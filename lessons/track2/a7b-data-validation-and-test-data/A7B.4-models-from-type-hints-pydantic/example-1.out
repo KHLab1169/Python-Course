@@ -1,0 +1,4 @@
+{'customer': 'ana', 'email': 'ana@example.com', 'items': [{'sku': 'A-1', 'quantity': 2}]}
+email -> Value error, must contain @
+items.0.sku -> String should have at least 1 character
+items.0.quantity -> Input should be greater than or equal to 1

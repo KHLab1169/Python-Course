@@ -13,13 +13,16 @@ Python curriculum style application for studying. Runs as a standalone app on my
 - **PY207 Software engineering practice**: SQL joins and transactions, safe logins (password hashes,
   signed tokens), debugging and git bisect, configuration and Docker, pull requests and code review,
   and a system design primer
+- **A07B Data validation and test data** (Track 2, after A07): validating dataclasses, parsing raw
+  input into typed objects with paths in errors, test factories and builders, a parser driven by
+  type hints, Pydantic models, and a CSV contact importer project
 - **A09B asyncio in depth** (Track 2, after A09): how the event loop schedules tasks, cancellation and
   cleanup, async iterators and context managers, locks, rate limits and back-pressure, blocking calls,
   testing async code with injected sleeps, and a polite crawler project
 
 Includes worked examples, hints, solutions, an in-browser Python editor with autograded
 tests (Pyodide 314, which runs Python 3.14, and works offline), chapter quizzes, course exams, and PCEP / PCAP practice exams.
-Of 634 exercises, 350 are autograded and 128 have basic checks. The rest use a checklist; [docs/CHECKLIST-ONLY.md](docs/CHECKLIST-ONLY.md) says why.
+Of 645 exercises, 359 are autograded and 129 have basic checks. The rest use a checklist; [docs/CHECKLIST-ONLY.md](docs/CHECKLIST-ONLY.md) says why.
 
 ## Features
 

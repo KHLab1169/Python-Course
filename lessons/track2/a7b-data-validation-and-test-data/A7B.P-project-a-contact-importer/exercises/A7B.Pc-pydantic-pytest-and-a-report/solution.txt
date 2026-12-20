@@ -1,0 +1,51 @@
+contacts/model.py (sample)
+
+    from pydantic import BaseModel, field_validator
+
+    class ContactRow(BaseModel):
+        name: str
+        email: str
+        phone: str = ""
+
+        @field_validator("name", "email", "phone", mode="before")
+        @classmethod
+        def strip(cls, value):
+            return (value or "").strip()
+
+        @field_validator("name")
+        @classmethod
+        def name_present(cls, value):
+            if not value:
+                raise ValueError("must not be empty")
+            return value
+
+        @field_validator("email")
+        @classmethod
+        def email_valid(cls, value):
+            value = value.lower()
+            local, at, domain = value.partition("@")
+            if not local or not at or "." not in domain or "@" in domain or " " in value:
+                raise ValueError(f"not a valid address: {value!r}")
+            return value
+
+        @field_validator("phone")
+        @classmethod
+        def phone_digits(cls, value):
+            digits = "".join(ch for ch in value if ch.isdigit())
+            if value and (not 7 <= len(digits) <= 15 or any(ch.isalpha() for ch in value)):
+                raise ValueError(f"must have 7 to 15 digits: {value!r}")
+            return digits
+
+In import_contacts, for each row:
+
+    try:
+        parsed = ContactRow.model_validate(row)
+    except ValidationError as error:
+        errors += [f"row {n}: {e['loc'][0]}: {e['msg'].removeprefix('Value error, ')}" for e in error.errors()]
+        continue
+
+tests/test_import.py uses make_row and to_csv for every case, for example:
+
+    def test_duplicate_points_to_first_row():
+        _, errors = import_contacts(to_csv([make_row(email="a@b.co"), make_row(email=" A@B.co")]))
+        assert errors == ["row 3: email: duplicate of row 2"]
