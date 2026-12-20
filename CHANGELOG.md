@@ -24,6 +24,8 @@ No version has been tagged yet; this is everything up to the first release.
 - Basic checks for 31 more Track 1 exercises, and better ones for 33 in all tracks that only checked
   names or that the program ran (#156).
 - `docs/CHECKLIST-ONLY.md` lists the exercises that stay checklist-only, and why (#153, #156).
+- A09B asyncio in depth, a Track 2 module after A09: six lessons and 13 exercises, 12 of them autograded
+  on a virtual clock, so async tests take no real time.
 
 ### Changed
 

@@ -1,0 +1,2 @@
+without a lock: [True, True] balance -60
+with a lock:    [True, False] balance 20

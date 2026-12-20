@@ -1,0 +1,6 @@
+open db
+using <db>
+close db
+open cache
+close cache
+error: query failed
