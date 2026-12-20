@@ -1,0 +1,7 @@
+{
+  "mutants": [
+    "import asyncio\nimport contextlib\n\n\n@contextlib.asynccontextmanager\nasync def borrowed(pool):\n    conn = await pool.acquire()\n    yield conn\n    await pool.release(conn)\n",
+    "import asyncio\nimport contextlib\n\n\n@contextlib.asynccontextmanager\nasync def borrowed(pool):\n    conn = await pool.acquire()\n    try:\n        yield conn\n    except Exception:\n        pass\n    finally:\n        await pool.release(conn)\n",
+    "import asyncio\nimport contextlib\n\n\n@contextlib.asynccontextmanager\nasync def borrowed(pool):\n    yield await pool.acquire()\n"
+  ]
+}
