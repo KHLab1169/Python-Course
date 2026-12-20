@@ -1,0 +1,30 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "q": "About how long does the `in_thread` version take?",
+      "options": ["0.1 s", "0.3 s", "0.0 s"],
+      "answer": 0,
+      "explain": "Each read waits in its own thread, so the three overlap and take about as long as one."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "What does `fetch.assert_awaited_once_with(url)` check?",
+    "options": [
+      "That the mock coroutine was awaited exactly once, with that URL.",
+      "That the real network call succeeded.",
+      "That fetch returned a dictionary.",
+      "That the test ran on a new event loop."
+    ],
+    "answer": 0,
+    "explain": "AsyncMock records every await and its arguments, so the test checks the call without any network."
+  },
+  "example-2": {
+    "kind": "predict",
+    "q": "What delays does the fake sleep record?",
+    "options": ["`[1, 2, 4]`", "`[1, 1, 1]`", "`[2, 4, 8]`", "`[1, 2, 4, 8]`"],
+    "answer": 0,
+    "explain": "check is False three times, so poll sleeps three times, doubling from 1: 1, 2 and 4 seconds."
+  }
+}

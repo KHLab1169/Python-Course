@@ -1,0 +1,13 @@
+{
+  "id": "a7b",
+  "n": "A07B",
+  "title": "Data validation and test data",
+  "goal": "Turn untrusted input into trustworthy, typed objects at the edge of your program, report every problem clearly, and build valid test data with factories and builders instead of copy-pasted dictionaries.",
+  "resources": [
+    ["dataclasses", "https://docs.python.org/3/library/dataclasses.html"],
+    ["Parse, don't validate", "https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/"],
+    ["Pydantic documentation", "https://docs.pydantic.dev/"],
+    ["factory_boy", "https://factoryboy.readthedocs.io/"]
+  ],
+  "lessons": ["A7B.1", "A7B.2", "A7B.3", "A7B.4", "A7B.P"]
+}

@@ -1,0 +1,2 @@
+Settings(workers=8, timeout=30.0, verbose=True)
+refused: timout: unknown key; workers: not a valid int: 'eight'

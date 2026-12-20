@@ -1,0 +1,16 @@
+{
+  "example": [
+    {
+      "kind": "concept",
+      "q": "Why did the joined version read the name as just `Lima`?",
+      "options": [
+        "The comma inside the name split it into two columns, because nothing quoted it.",
+        "DictReader only reads the first word of each field.",
+        "Names can't contain spaces in CSV.",
+        "The header was wrong."
+      ],
+      "answer": 0,
+      "explain": "csv.DictWriter puts quotes around fields that contain commas, quotes or newlines."
+    }
+  ]
+}

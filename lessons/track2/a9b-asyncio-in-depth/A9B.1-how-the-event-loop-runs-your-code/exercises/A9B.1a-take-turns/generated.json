@@ -1,0 +1,9 @@
+{
+  "bug": "import asyncio\n\n\nasync def take_turns(names, steps):\n    \"\"\"Run one task per name; each records \"name:step\" for every step, giving the others a turn in between.\"\"\"\n    log = []\n\n    async def runner(name):\n        for step in range(steps):\n            log.append(f\"{name}:{step}\")\n\n    async with asyncio.TaskGroup() as tg:\n        for name in names:\n            tg.create_task(runner(name))\n    return log\n\n\nif __name__ == \"__main__\":\n    print(asyncio.run(take_turns([\"a\", \"b\", \"c\"], 2)))\n",
+  "bugLine": 11,
+  "mutants": [
+    "import asyncio\n\n\nasync def take_turns(names, steps):\n    \"\"\"Run one task per name; each records \"name:step\" for every step, giving the others a turn in between.\"\"\"\n    log = []\n\n    async def runner(name):\n        for step in range(steps):\n            log.append(f\"{name}:{step}\")\n\n    async with asyncio.TaskGroup() as tg:\n        for name in names:\n            tg.create_task(runner(name))\n    return log\n\n\nif __name__ == \"__main__\":\n    print(asyncio.run(take_turns([\"a\", \"b\", \"c\"], 2)))\n",
+    "import asyncio\n\n\nasync def take_turns(names, steps):\n    log = []\n\n    async def runner(name):\n        for step in range(steps):\n            log.append(f\"{name}:{step}\")\n            await asyncio.sleep(0)\n\n    for name in names:\n        await runner(name)\n    return log\n",
+    "import asyncio\n\nlog = []\n\n\nasync def take_turns(names, steps):\n    async def runner(name):\n        for step in range(steps):\n            log.append(f\"{name}:{step}\")\n            await asyncio.sleep(0)\n\n    async with asyncio.TaskGroup() as tg:\n        for name in names:\n            tg.create_task(runner(name))\n    return log\n"
+  ]
+}

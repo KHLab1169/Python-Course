@@ -1,0 +1,9 @@
+{
+  "bug": "import asyncio\n\n\nasync def with_deadline(make_call, seconds, fallback):\n    \"\"\"Await make_call(); if it takes longer than seconds, cancel it and return fallback instead.\"\"\"\n    try:\n        async with asyncio.timeout(seconds):\n            return await make_call()\n    except TimeoutError:\n        return not fallback\n\n\nasync def main():\n    async def quick():\n        await asyncio.sleep(0.01)\n        return \"fresh\"\n\n    async def slow():\n        await asyncio.sleep(5)\n        return \"fresh\"\n\n    print(await with_deadline(quick, 1, \"cached\"))\n    print(await with_deadline(slow, 0.1, \"cached\"))\n\n\nif __name__ == \"__main__\":\n    asyncio.run(main())\n",
+  "bugLine": 10,
+  "mutants": [
+    "import asyncio\n\n\nasync def with_deadline(make_call, seconds, fallback):\n    return await make_call()\n",
+    "import asyncio\n\n\nasync def with_deadline(make_call, seconds, fallback):\n    try:\n        async with asyncio.timeout(seconds):\n            return await make_call()\n    except (TimeoutError, asyncio.CancelledError):\n        return fallback\n",
+    "import asyncio\n\n\nasync def with_deadline(make_call, seconds, fallback):\n    try:\n        async with asyncio.timeout(seconds):\n            return await make_call()\n    except Exception:\n        return fallback\n"
+  ]
+}

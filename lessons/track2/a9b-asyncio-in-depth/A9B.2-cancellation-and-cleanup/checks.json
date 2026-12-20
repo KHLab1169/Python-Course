@@ -1,0 +1,39 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "q": "Which line comes out last?",
+      "options": [
+        "`closing the connection`",
+        "`cancelled while waiting`",
+        "`main: the task was cancelled: True`",
+        "`downloading...`"
+      ],
+      "answer": 2,
+      "explain": "The task runs its except and finally blocks first; main only sees the cancellation when it awaits the finished task."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "Why is `except TimeoutError` outside the `async with asyncio.timeout(...)` block?",
+    "options": [
+      "Inside the block the code is cancelled; the TimeoutError only appears when the cancellation reaches the block's edge.",
+      "Python doesn't allow except inside async with.",
+      "TimeoutError is raised before the block starts.",
+      "It is only a style rule."
+    ],
+    "answer": 0,
+    "explain": "The timeout cancels the block and converts the CancelledError into TimeoutError as it leaves, so only code outside the block can catch it."
+  },
+  "example-2": {
+    "kind": "predict",
+    "q": "Does `saved order 42` get printed?",
+    "options": [
+      "Yes, after `stopped waiting; the save goes on`",
+      "No, the timeout cancelled the save",
+      "Yes, before the timeout message"
+    ],
+    "answer": 0,
+    "explain": "shield protects the inner task: the caller's wait is cancelled at 0.05 s, the save finishes at 0.1 s, and the final await waits for it."
+  }
+}

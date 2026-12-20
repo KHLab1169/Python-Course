@@ -1,0 +1,8 @@
+main: tasks created
+A: started
+B: started
+A: finished
+B: finished
+C: started
+C: finished
+main: done True True
