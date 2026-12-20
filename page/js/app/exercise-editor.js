@@ -479,6 +479,7 @@ async function doRun(eid, mode) {
               countActivity(1);
             }
             toast("All tests passed. Exercise ticked off.");
+            xrPassed(eid);
             if (REVIEW[eid])
               setTimeout(function () {
                 finishReview(eid);
