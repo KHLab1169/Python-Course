@@ -1,0 +1,23 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "q": "What is the id of the user made by `make_user(role='admin')`?",
+      "options": ["`2`", "`1`", "`0`", "It is random"],
+      "answer": 0,
+      "explain": "The counter gave 1 to the first user and 2 to the second."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "Why does `first` still have one item after `with_item('B-2')`?",
+    "options": [
+      "build() copied the list into a new tuple, so `first` doesn't share the builder's list.",
+      "with_item creates a new builder.",
+      "Frozen dataclasses copy their arguments.",
+      "It doesn't: both have two items."
+    ],
+    "answer": 0,
+    "explain": "Copying in build() keeps built objects independent of later changes to the builder."
+  }
+}

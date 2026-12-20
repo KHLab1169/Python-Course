@@ -1,0 +1,137 @@
+[
+  {
+    "id": "a7b-01",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Where should untrusted input be validated?",
+    "code": "",
+    "options": [
+      "Once, where it enters the program, turning it into a type the rest of the code can trust",
+      "In every function that uses it",
+      "Only in the database",
+      "Nowhere: Python's types check it automatically"
+    ],
+    "answer": [0],
+    "explain": "Validating at the boundary avoids duplicated, inconsistent checks deeper in the code."
+  },
+  {
+    "id": "a7b-02",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "print(isinstance(True, int))",
+    "options": ["True", "False", "It raises TypeError"],
+    "answer": [0],
+    "explain": "bool is a subclass of int, so whole-number checks must exclude bool explicitly."
+  },
+  {
+    "id": "a7b-03",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Why use re.fullmatch rather than re.match to validate a code like ABC-1234?",
+    "code": "",
+    "options": [
+      "fullmatch requires the whole string to match; match accepts anything after a matching start",
+      "match is slower",
+      "fullmatch ignores case",
+      "match only works on bytes"
+    ],
+    "answer": [0],
+    "explain": "re.match('[A-Z]{3}-\\d{4}', 'ABC-1234xyz') succeeds."
+  },
+  {
+    "id": "a7b-04",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What does this print?",
+    "code": "print(bool(\"false\"))",
+    "options": ["True", "False", "It raises ValueError"],
+    "answer": [0],
+    "explain": "Any non-empty string is truthy; parse booleans from an explicit set of spellings."
+  },
+  {
+    "id": "a7b-05",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Why should a config parser reject unknown keys?",
+    "code": "",
+    "options": [
+      "A typo such as 'prot' would otherwise be ignored, and the setting would silently keep its default",
+      "Unknown keys use too much memory",
+      "Dataclasses can't hold extra keys",
+      "It makes parsing faster"
+    ],
+    "answer": [0],
+    "explain": "Rejecting unknown keys turns silent misconfiguration into a visible error."
+  },
+  {
+    "id": "a7b-06",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Which error message is most useful for a nested order?",
+    "code": "",
+    "options": [
+      "items[3].quantity: must be at least 1",
+      "quantity: must be at least 1",
+      "invalid order",
+      "ValueError"
+    ],
+    "answer": [0],
+    "explain": "A path points straight at the bad value."
+  },
+  {
+    "id": "a7b-07",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Why should a test factory refuse unknown overrides like make_user(rol='admin')?",
+    "code": "",
+    "options": [
+      "Otherwise the typo does nothing, and the test can pass for the wrong reason",
+      "Python requires it",
+      "It makes the factory faster",
+      "So ids stay unique"
+    ],
+    "answer": [0],
+    "explain": "A silently ignored override is a test that doesn't test what it says."
+  },
+  {
+    "id": "a7b-08",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Why does a builder's build() copy its list of items into a tuple?",
+    "code": "",
+    "options": [
+      "So objects already built don't change when more items are added to the builder",
+      "Tuples are required by dataclasses",
+      "To sort the items",
+      "To validate the items"
+    ],
+    "answer": [0],
+    "explain": "Copying keeps each built object independent of the builder's later state."
+  },
+  {
+    "id": "a7b-09",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What do typing.get_origin and typing.get_args return for list[int]?",
+    "code": "",
+    "options": ["list and (int,)", "int and (list,)", "list[int] and ()", "None and (int,)"],
+    "answer": [0],
+    "explain": "The origin is the container; the args are its type arguments."
+  },
+  {
+    "id": "a7b-10",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "By default, what does Pydantic do with the string '8080' for a field typed int?",
+    "code": "",
+    "options": [
+      "Converts it to 8080 (lax mode); strict mode would refuse it",
+      "Always refuses it",
+      "Keeps it as a string",
+      "Converts it to 8080.0"
+    ],
+    "answer": [0],
+    "explain": "Lax coercion suits text-only sources such as environment variables; choose strict mode where it would hide bugs."
+  }
+]
