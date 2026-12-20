@@ -1,0 +1,9 @@
+{
+  "bug": "import asyncio\n\n\nasync def all_items(fetch_page):\n    \"\"\"Yield every item from pages 1, 2, 3, ... and stop at the first empty page. Fetch lazily.\"\"\"\n    number = 2\n    while True:\n        page = await fetch_page(number)\n        if not page:\n            return\n        for item in page:\n            yield item\n        number += 1\n\n\nasync def main():\n    pages = {1: [\"a\", \"b\"], 2: [\"c\"]}\n\n    async def fetch_page(number):\n        await asyncio.sleep(0.01)\n        return pages.get(number, [])\n\n    print([item async for item in all_items(fetch_page)])\n\n\nif __name__ == \"__main__\":\n    asyncio.run(main())\n",
+  "bugLine": 6,
+  "mutants": [
+    "import asyncio\n\n\nasync def all_items(fetch_page):\n    everything = []\n    number = 1\n    while page := await fetch_page(number):\n        everything.extend(page)\n        number += 1\n    for item in everything:\n        yield item\n",
+    "import asyncio\n\n\nasync def all_items(fetch_page):\n    \"\"\"Yield every item from pages 1, 2, 3, ... and stop at the first empty page. Fetch lazily.\"\"\"\n    number = 2\n    while True:\n        page = await fetch_page(number)\n        if not page:\n            return\n        for item in page:\n            yield item\n        number += 1\n\n\nasync def main():\n    pages = {1: [\"a\", \"b\"], 2: [\"c\"]}\n\n    async def fetch_page(number):\n        await asyncio.sleep(0.01)\n        return pages.get(number, [])\n\n    print([item async for item in all_items(fetch_page)])\n\n\nif __name__ == \"__main__\":\n    asyncio.run(main())\n",
+    "import asyncio\n\n\nasync def all_items(fetch_page):\n    for number in range(1, 4):\n        for item in await fetch_page(number):\n            yield item\n"
+  ]
+}

@@ -10,6 +10,9 @@ No version has been tagged yet; this is everything up to the first release.
 
 ### Added
 
+- Exercise reviews: an autograded exercise that was hard the first time (a hint, the model answer, or
+  three failed runs) comes back on the Review tab after 2, 6, 14 and 35 days, to redo from the starter
+  code. Any finished autograded exercise can be added by hand. Older progress files load unchanged.
 - Listen reads lessons aloud, with a natural voice that the offline app downloads on request and
   checks against pinned fingerprints (#26, #27, #29, #31, #67).
 - Reset progress, with a backup offer and a confirmation step (#28).
@@ -27,6 +30,8 @@ No version has been tagged yet; this is everything up to the first release.
 - A07B Data validation and test data, a Track 2 module after A07: five lessons and 11 exercises, 9
   of them autograded. Pydantic is taught in the lessons and run on your computer; the autograded
   exercises use dataclasses and the standard library.
+- A09B asyncio in depth, a Track 2 module after A09: six lessons and 13 exercises, 12 of them autograded
+  on a virtual clock, so async tests take no real time.
 - A08C Property-based testing, a Track 2 module after A08B: six lessons and 13 exercises, 11 of them
   autograded. In the editor, Hypothesis exercises run on a small built-in stand-in for Hypothesis
   (given, assume, example, settings and the common strategies); the same tests run under real

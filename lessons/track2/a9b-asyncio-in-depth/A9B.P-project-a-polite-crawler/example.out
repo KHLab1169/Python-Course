@@ -1,0 +1,3 @@
+['/about', '/blog']
+error: no such page: /broken
+requests: ['/', '/broken']

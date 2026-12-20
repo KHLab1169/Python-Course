@@ -1,0 +1,7 @@
+{
+  "mutants": [
+    "import asyncio\n\n\nasync def all_or_nothing(jobs):\n    return await asyncio.gather(*(job() for job in jobs))\n",
+    "import asyncio\n\n\nasync def all_or_nothing(jobs):\n    return [await job() for job in jobs]\n",
+    "import asyncio\n\n\nasync def all_or_nothing(jobs):\n    return await asyncio.gather(*(job() for job in jobs), return_exceptions=True)\n"
+  ]
+}

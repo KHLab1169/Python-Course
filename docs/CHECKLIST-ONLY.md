@@ -96,7 +96,7 @@ Of 318 exercises, 251 are fully tested, 46 are partly tested and 21 are checklis
 
 ## Track 2
 
-Of 269 exercises, 107 are fully tested, 48 are partly tested and 114 are checklist-only.
+Of 282 exercises, 119 are fully tested, 48 are partly tested and 115 are checklist-only.
 
 ### Data structures and algorithms
 
@@ -183,6 +183,12 @@ Of 269 exercises, 107 are fully tested, 48 are partly tested and 114 are checkli
 | A9.Pa, Three versions | needs threads or processes |
 | A9.Pb, Benchmark | timings on the learner's machine |
 | A9.Pc, Write-up | a written plan or answer |
+
+### asyncio in depth
+
+| Exercise | Why it has no tests |
+| --- | --- |
+| A9B.Pc, Make it real and polite | a real HTTP client and a site to crawl |
 
 ### Web, APIs and databases
 
