@@ -1,0 +1,4 @@
+sku       origin: none (a plain type)  args: ()
+quantity  origin: none (a plain type)  args: ()
+tags      origin: list                 args: ('str',)
+note      origin: a union              args: ('str', 'NoneType')

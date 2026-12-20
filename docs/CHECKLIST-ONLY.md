@@ -20,6 +20,7 @@ be judged by a program:
 | A4.3b, Composition rewrite | the learner's own design |
 | A9.1b, timeit habits | timings, and an explanation |
 | A10B.Pb, Build the suite | the tests are the work, and they need Playwright |
+| A7B.4b, The order model in Pydantic | Pydantic models, which run on the learner's computer |
 | A12.5a, Twenty problems | the learner picks the problems |
 
 ## Track 1
@@ -94,7 +95,7 @@ Of 318 exercises, 251 are fully tested, 46 are partly tested and 21 are checklis
 
 ## Track 2
 
-Of 245 exercises, 87 are fully tested, 46 are partly tested and 112 are checklist-only.
+Of 256 exercises, 96 are fully tested, 47 are partly tested and 113 are checklist-only.
 
 ### Data structures and algorithms
 
@@ -129,6 +130,12 @@ Of 245 exercises, 87 are fully tested, 46 are partly tested and 112 are checklis
 | A7.4b, README quickstart | a written plan or answer |
 | A7.Pb, Lint clean | Ruff, mypy or pre-commit on the learner's own project |
 | A7.Pc, Hooked up | Ruff, mypy or pre-commit on the learner's own project |
+
+### Data validation and test data
+
+| Exercise | Why it has no tests |
+| --- | --- |
+| A7B.Pc, Pydantic, pytest and a report | Pydantic, pytest and Hypothesis on the learner's computer |
 
 ### Testing
 

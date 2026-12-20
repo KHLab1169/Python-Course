@@ -1,0 +1,23 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "q": "What does `typing.get_args(list[str])` return?",
+      "options": ["`(str,)`", "`list`", "`str`", "`()`"],
+      "answer": 0,
+      "explain": "get_origin gives the container (list); get_args gives the tuple of type arguments."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "Why did `\"quantity\": \"2\"` succeed in the first call?",
+    "options": [
+      "Pydantic's default lax mode converts the string '2' into the int 2.",
+      "Field(ge=1) accepts strings.",
+      "Pydantic ignores the types of nested models.",
+      "The field_validator converted it."
+    ],
+    "answer": 0,
+    "explain": "Lax coercion suits text-only sources; strict mode would refuse it."
+  }
+}

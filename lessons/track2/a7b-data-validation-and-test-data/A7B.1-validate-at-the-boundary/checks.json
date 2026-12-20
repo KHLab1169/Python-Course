@@ -1,0 +1,35 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "q": "What does `Reading('roof', 400.0)` print?",
+      "options": [
+        "`refused: celsius: must be between -90 and 60, got 400.0`",
+        "`Reading(sensor='roof', celsius=400.0)`",
+        "`refused: sensor: must not be empty`",
+        "Nothing: it raises an unhandled error"
+      ],
+      "answer": 0,
+      "explain": "__post_init__ checks the range and raises ValueError, which the loop catches and prints."
+    }
+  ],
+  "example-1": {
+    "kind": "predict",
+    "q": "What does `isinstance(True, int)` give?",
+    "options": ["`True`", "`False`", "It raises TypeError"],
+    "answer": 0,
+    "explain": "bool is a subclass of int, so a whole-number check must exclude bool explicitly."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why collect every error instead of raising at the first one?",
+    "options": [
+      "A person fixing a form sees all the problems at once, instead of one per attempt.",
+      "It makes the code faster.",
+      "Python can only raise one exception per function.",
+      "It hides the errors from the user."
+    ],
+    "answer": 0,
+    "explain": "Failing fast suits internal invariants; people deserve the whole list."
+  }
+}
