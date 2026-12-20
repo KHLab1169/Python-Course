@@ -1,0 +1,4 @@
+isinstance(True, int): True
+whole number check: False
+re.match:     True
+re.fullmatch: False
