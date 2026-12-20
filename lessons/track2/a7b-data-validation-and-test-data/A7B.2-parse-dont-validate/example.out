@@ -1,0 +1,4 @@
+'true'   bool() says True   the parser says True
+'false'  bool() says True   the parser says False
+'0'      bool() says True   the parser says False
+'maybe'  bool() says True   the parser says error (not a yes/no value: 'maybe')

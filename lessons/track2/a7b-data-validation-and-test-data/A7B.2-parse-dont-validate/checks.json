@@ -1,0 +1,35 @@
+{
+  "example": [
+    {
+      "kind": "predict",
+      "q": "What does `bool('false')` give?",
+      "options": ["`True`", "`False`", "It raises ValueError"],
+      "answer": 0,
+      "explain": "bool() of any non-empty string is True; only an explicit parser can read 'false' as False."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "Why does the parser report `timout` instead of ignoring it?",
+    "options": [
+      "Ignoring unknown keys would hide the typo, and the timeout would silently stay at its default.",
+      "Unknown keys crash dataclasses.",
+      "It is required by frozen dataclasses.",
+      "To make the error message longer."
+    ],
+    "answer": 0,
+    "explain": "Rejecting unknown keys turns silent misconfiguration into a visible error."
+  },
+  "example-2": {
+    "kind": "predict",
+    "q": "Which message is printed for the third item?",
+    "options": [
+      "`items[2].quantity: must be a whole number of at least 1`",
+      "`items[3].quantity: must be a whole number of at least 1`",
+      "`quantity: must be a whole number of at least 1`",
+      "Nothing: the third item is valid"
+    ],
+    "answer": 0,
+    "explain": "enumerate counts from 0, and the path prefix carries the index into every message."
+  }
+}

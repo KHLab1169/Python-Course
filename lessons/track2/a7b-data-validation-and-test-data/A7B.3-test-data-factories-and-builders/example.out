@@ -1,0 +1,3 @@
+User(id=1, name='user1', email='user1@example.com', age=30, role='member')
+User(id=2, name='user2', email='user2@example.com', age=30, role='admin')
+refused: make_user() got unknown fields: ['rol']
