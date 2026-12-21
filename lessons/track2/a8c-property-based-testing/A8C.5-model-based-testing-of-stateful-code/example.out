@@ -1,0 +1,1 @@
+run 3: put('a', 6) -> delete('c') -> delete('a') -> delete('b') -> get('a') gave 6, the model says None

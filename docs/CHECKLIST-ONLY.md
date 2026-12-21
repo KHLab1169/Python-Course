@@ -21,6 +21,7 @@ be judged by a program:
 | A9.1b, timeit habits | timings, and an explanation |
 | A10B.Pb, Build the suite | the tests are the work, and they need Playwright |
 | A7B.4b, The order model in Pydantic | Pydantic models, which run on the learner's computer |
+| A8C.5b, The same check as a state machine | a Hypothesis state machine, which runs under real Hypothesis on the learner's computer |
 | A12.5a, Twenty problems | the learner picks the problems |
 
 ## Track 1
@@ -95,7 +96,7 @@ Of 318 exercises, 251 are fully tested, 46 are partly tested and 21 are checklis
 
 ## Track 2
 
-Of 269 exercises, 108 are fully tested, 47 are partly tested and 114 are checklist-only.
+Of 282 exercises, 119 are fully tested, 48 are partly tested and 115 are checklist-only.
 
 ### Data structures and algorithms
 
@@ -162,6 +163,12 @@ Of 269 exercises, 108 are fully tested, 47 are partly tested and 114 are checkli
 | A8B.Pa, Audit and plan | a written plan or answer |
 | A8B.Pb, Restructure the suite | runs a test suite in parallel, in random order or many times |
 | A8B.Pc, CI with tiers | a CI workflow or its settings |
+
+### Property-based testing
+
+| Exercise | Why it has no tests |
+| --- | --- |
+| A8C.Pc, Run it for real and report | real Hypothesis, pytest and a CI workflow on the learner's computer |
 
 ### Concurrency and performance
 

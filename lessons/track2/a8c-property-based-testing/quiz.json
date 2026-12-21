@@ -1,0 +1,147 @@
+[
+  {
+    "id": "a8c-01",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What is a counterexample in property-based testing?",
+    "code": "",
+    "options": [
+      "An input for which the property is false",
+      "An example test written by hand",
+      "A strategy that generates no values",
+      "A test that always passes"
+    ],
+    "answer": [0],
+    "explain": "One counterexample is enough to show the code (or the property) is wrong."
+  },
+  {
+    "id": "a8c-02",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Why seed the random generator in a hand-rolled property check?",
+    "code": "",
+    "options": [
+      "So a failing run can be reproduced exactly",
+      "So more bugs are found",
+      "Because random.Random requires a seed",
+      "To make the check faster"
+    ],
+    "answer": [0],
+    "explain": "The same seed draws the same inputs, so a failure comes back every time you run it."
+  },
+  {
+    "id": "a8c-03",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Which pair of properties together describes a correct sort?",
+    "code": "",
+    "options": [
+      "The output is in order, and has the same items with the same counts as the input",
+      "The output is in order, and has the same length",
+      "The output has the same set of items, and the same length",
+      "Sorting twice gives the same result"
+    ],
+    "answer": [0],
+    "explain": "In order alone allows dropping items; same items alone allows any order; the others miss duplicates or order."
+  },
+  {
+    "id": "a8c-04",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "decode(encode(x)) == x is an example of which property pattern?",
+    "code": "",
+    "options": ["A round trip", "An oracle", "Idempotence", "A metamorphic relation"],
+    "answer": [0],
+    "explain": "Round trips pair a function with its inverse."
+  },
+  {
+    "id": "a8c-05",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What makes a good oracle for testing a fast function?",
+    "code": "",
+    "options": [
+      "A slow, obviously correct version built differently",
+      "The fast function itself, called twice",
+      "A hand-written list of expected outputs",
+      "A version that shares the fast function's helpers"
+    ],
+    "answer": [0],
+    "explain": "The less the oracle shares with the code under test, the less likely it is to share its bugs."
+  },
+  {
+    "id": "a8c-06",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Why should a generator for integers sometimes return exactly the minimum or maximum?",
+    "code": "",
+    "options": [
+      "Boundaries are where off-by-one bugs are, and uniform draws from a wide range almost never hit them",
+      "It keeps numbers small",
+      "Hypothesis requires it",
+      "To make shrinking faster"
+    ],
+    "answer": [0],
+    "explain": "Edge bias is a big part of why generated tests find bugs that random ones miss."
+  },
+  {
+    "id": "a8c-07",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "What must a shrinker check before accepting a simpler candidate?",
+    "code": "",
+    "options": [
+      "That the candidate still fails",
+      "That it is shorter",
+      "That it is sorted",
+      "That it passes"
+    ],
+    "answer": [0],
+    "explain": "Otherwise the 'minimal example' might not fail at all."
+  },
+  {
+    "id": "a8c-08",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "A bug report names one specific input that random generation is unlikely to hit. How do you make your Hypothesis test always try it?",
+    "code": "",
+    "options": [
+      "Add @example(that_input)",
+      "Increase max_examples",
+      "Use assume(that_input)",
+      "Delete the .hypothesis folder"
+    ],
+    "answer": [0],
+    "explain": "Explicit examples run every time, before the generated ones."
+  },
+  {
+    "id": "a8c-09",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "Why is st.lists(st.integers(), unique=True) better than assume(len(set(xs)) == len(xs))?",
+    "code": "",
+    "options": [
+      "It generates only valid inputs, instead of throwing most of them away",
+      "assume doesn't work with lists",
+      "unique=True makes the lists sorted",
+      "There is no difference"
+    ],
+    "answer": [0],
+    "explain": "Shape inputs in the strategy; use assume for what can't be expressed there."
+  },
+  {
+    "id": "a8c-10",
+    "type": "single",
+    "pool": "quiz",
+    "prompt": "In model-based testing of a key-value store, why draw keys from a small set?",
+    "code": "",
+    "options": [
+      "So operations hit the same keys again: overwrites, deletes of existing keys and gets after deletes",
+      "Because stores only hold a few keys",
+      "To keep the model small",
+      "So the test runs faster"
+    ],
+    "answer": [0],
+    "explain": "Stateful bugs need repeated keys; with a huge key space, sequences almost never revisit one."
+  }
+]

@@ -1,0 +1,5 @@
+Hypothesis found a failing sequence, shrunk to:
+state.totals_agree()
+state.add(amount=3)
+state.totals_agree()
+state.teardown()

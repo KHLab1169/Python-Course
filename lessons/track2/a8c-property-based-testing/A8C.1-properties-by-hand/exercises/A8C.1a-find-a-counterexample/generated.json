@@ -1,0 +1,9 @@
+{
+  "bug": "import random\n\n\ndef find_counterexample(prop, gen, runs=200, seed=0):\n    \"\"\"Draw up to `runs` inputs with gen(rng) from random.Random(seed); return the first input for\n    which prop(input) is False, or None if every one passed.\"\"\"\n    rng = random.Random(seed)\n    for _ in range(runs - 1):\n        value = gen(rng)\n        if not prop(value):\n            return value\n    return None\n\n\ndef reversed_twice_is_original(xs):\n    return list(reversed(list(reversed(xs)))) == xs\n\n\ndef small_lists(rng):\n    return [rng.randint(-3, 3) for _ in range(rng.randint(0, 6))]\n\n\nif __name__ == \"__main__\":\n    print(find_counterexample(reversed_twice_is_original, small_lists))\n    print(find_counterexample(lambda xs: sum(xs) < 8, small_lists))\n",
+  "bugLine": 8,
+  "mutants": [
+    "import random\n\n\ndef find_counterexample(prop, gen, runs=200, seed=0):\n    for _ in range(runs):\n        value = gen(random.Random(seed))\n        if not prop(value):\n            return value\n    return None\n",
+    "import random\n\n\ndef find_counterexample(prop, gen, runs=200, seed=0):\n    rng = random.Random()\n    for _ in range(runs):\n        value = gen(rng)\n        if not prop(value):\n            return value\n    return None\n",
+    "import random\n\n\ndef find_counterexample(prop, gen, runs=200, seed=0):\n    rng = random.Random(seed)\n    found = None\n    for _ in range(runs):\n        value = gen(rng)\n        if not prop(value):\n            found = value\n    return found\n"
+  ]
+}

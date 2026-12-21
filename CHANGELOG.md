@@ -34,6 +34,10 @@ No version has been tagged yet; this is everything up to the first release.
   exercises use dataclasses and the standard library.
 - A09B asyncio in depth, a Track 2 module after A09: six lessons and 13 exercises, 12 of them autograded
   on a virtual clock, so async tests take no real time.
+- A08C Property-based testing, a Track 2 module after A08B: six lessons and 13 exercises, 11 of them
+  autograded. In the editor, Hypothesis exercises run on a small built-in stand-in for Hypothesis
+  (given, assume, example, settings and the common strategies); the same tests run under real
+  Hypothesis on your computer.
 
 ### Changed
 

@@ -9,6 +9,7 @@
     "lessons/track2/a7b-data-validation-and-test-data",
  "lessons/track2/a8-testing",
   "lessons/track2/a8b-pytest-in-depth",
+ "lessons/track2/a8c-property-based-testing",
  "lessons/track2/a9-concurrency-and-performance",
  "lessons/track2/a9b-asyncio-in-depth",
  "lessons/track2/a10-web-apis-and-databases",

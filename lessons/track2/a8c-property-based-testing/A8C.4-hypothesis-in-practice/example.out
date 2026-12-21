@@ -1,0 +1,2 @@
+Hypothesis found a counterexample: ZeroDivisionError
+the input it reports, after shrinking: []

@@ -1,0 +1,28 @@
+{
+  "example": [
+    {
+      "kind": "concept",
+      "q": "Why does the test draw keys only from 'a', 'b' and 'c'?",
+      "options": [
+        "So operations keep hitting the same keys, which is what reaches the put, delete, get pattern.",
+        "Because the store only accepts three keys.",
+        "To make the test run faster.",
+        "Single letters are easier to print."
+      ],
+      "answer": 0,
+      "explain": "With many possible keys, a get would almost never follow a delete of the same key."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "What does Hypothesis shrink when a state machine fails?",
+    "options": [
+      "The sequence of steps, down to the shortest one that still fails.",
+      "Only the integer arguments.",
+      "The size of the Tally class.",
+      "Nothing: state machines don't shrink."
+    ],
+    "answer": 0,
+    "explain": "It removes and simplifies steps, so the report is a minimal reproduction."
+  }
+}

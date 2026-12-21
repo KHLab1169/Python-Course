@@ -1,0 +1,2 @@
+naive: counterexample [('a&?', '+&/'), ('é=', '&'), ('b', '?é')] came back as [('a',), ('?', '+'), ('/',), ('é', '='), ('',), ('b', '?é')]
+standard library: no counterexample

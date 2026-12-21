@@ -1,0 +1,40 @@
+{
+  "example": [
+    {
+      "kind": "concept",
+      "q": "Why does `dedupe_with_set` fail the check?",
+      "options": [
+        "A set doesn't keep the original order, so the order property fails.",
+        "It leaves duplicates in the list.",
+        "It loses some of the items.",
+        "It crashes on an empty list."
+      ],
+      "answer": 0,
+      "explain": "It removes duplicates and keeps every distinct item, so only the order property catches it."
+    }
+  ],
+  "example-1": {
+    "kind": "concept",
+    "q": "What does this example show about properties?",
+    "options": [
+      "A single property can be satisfied by a wrong function; several together pin the behaviour down.",
+      "Sortedness is the most important property of a sort.",
+      "Random inputs can't find bugs in sorting.",
+      "Counter is faster than sorted."
+    ],
+    "answer": 0,
+    "explain": "An empty list is always sorted; only comparing the items catches the bug."
+  },
+  "example-2": {
+    "kind": "concept",
+    "q": "Why did the small range find the bug when the wide range didn't?",
+    "options": [
+      "The bug needs a repeated value, and numbers from a small range repeat often.",
+      "Small numbers are faster to generate.",
+      "The wide range had too few tries.",
+      "The seed was different."
+    ],
+    "answer": 0,
+    "explain": "Random draws from a billion values almost never collide; generators must be shaped to reach the bug."
+  }
+}

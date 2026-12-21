@@ -1,0 +1,23 @@
+{
+  "example": [
+    {
+      "kind": "concept",
+      "q": "Why is the empty list the counterexample Hypothesis reports?",
+      "options": [
+        "Hypothesis tries simple inputs early and shrinks failures, so the report is the simplest input that breaks mean.",
+        "Hypothesis only generates empty lists.",
+        "It is the only list of integers.",
+        "The test asked for empty lists."
+      ],
+      "answer": 0,
+      "explain": "Simple-first generation and shrinking point straight at the edge case: mean has no answer for an empty list."
+    }
+  ],
+  "example-1": {
+    "kind": "predict",
+    "q": "Which example does the test try first?",
+    "options": ["`(0, 1)`, the pinned @example", "A random pair", "`(0, 0)`", "The largest values"],
+    "answer": 0,
+    "explain": "Explicit examples always run before the generated ones."
+  }
+}
