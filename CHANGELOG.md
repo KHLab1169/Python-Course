@@ -13,6 +13,8 @@ move "Unreleased" items under a new version. Numbers are pull requests in this r
 - A course without exams can now be completed: its grade is exercises 60% and quizzes 40%.
 - Eight Track 2 modules that counted toward no course now do, in two new courses: PY208 *Testing in Depth*
   and PY209 *Async, Web, Security and Kubernetes*. They are rated Advanced instead of Beginner.
+- Module quiz questions you miss come back as flashcards on the Review tab, from the next day, and are
+  listed in the mistakes notebook until you get them right twice. Exam questions don't, so exams stay a test.
 
 ### Fixed
 
