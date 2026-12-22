@@ -2,7 +2,16 @@
    sends it code and waits for the answer; pyReset() starts it again. Part of the app's shared
    scope: course.json sets the order. */
 /* ================= Python runner (Pyodide in a worker) ================= */
-var PY_RUNNER = { w: null, ready: null, seq: 0, pending: {}, failed: false, status: "" };
+var PY_RUNNER = {
+  w: null,
+  ready: null,
+  seq: 0,
+  pending: {},
+  failed: false,
+  status: "",
+  loaded: false,
+  needed: false,
+};
 /* RUNTIME:BEGIN */
 function pyInPage() {
   var base = new URL("pyodide/", document.baseURI).href;
@@ -55,10 +64,35 @@ function pyInPage() {
       });
   });
 }
+// Start Python for code that is about to run.
 function pyStart() {
+  PY_RUNNER.needed = true;
+  return pyLoad();
+}
+// Start it early, once the learner goes to an editor, so the first Run doesn't wait for it. Only from the
+// course's own server: online this would download 14 MB before anyone asked for it. If it doesn't work
+// out, nothing is shown and nothing changes; the first Run then starts Python the usual way.
+var pyWarmed = false;
+function pyWarmUp() {
+  if (pyWarmed || !DISK || PY_RUNNER.ready) return;
+  pyWarmed = true;
+  // pyReset() forgets the failed start, so that the first Run tries again.
+  pyLoad().catch(function () {
+    if (!PY_RUNNER.needed) pyReset();
+  });
+}
+document.addEventListener("focusin", function (e) {
+  if (
+    e.target.matches &&
+    e.target.matches('.try-ed, .code-ed[data-lang="python"], .code-ed[data-lang="pycon"]')
+  )
+    pyWarmUp();
+});
+function pyLoad() {
   if (PY_RUNNER.ready) return PY_RUNNER.ready;
   if (PY_RUNNER.pageFw) {
     PY_RUNNER.w = PY_RUNNER.pageFw;
+    PY_RUNNER.loaded = true;
     PY_RUNNER.ready = Promise.resolve(PY_RUNNER.pageFw);
     return PY_RUNNER.ready;
   } // keep the in-page runtime once loaded
@@ -67,6 +101,12 @@ function pyStart() {
     function viaPage(why) {
       if (settled) return;
       settled = true;
+      if (!PY_RUNNER.needed) {
+        // Only warming up: loading Python in the page would make it freeze for a moment, so leave that
+        // for when the learner runs something.
+        rej(new Error(why));
+        return;
+      }
       try {
         PY_RUNNER.w && PY_RUNNER.w.terminate();
       } catch (e) {}
@@ -77,6 +117,7 @@ function pyStart() {
         function (fw) {
           PY_RUNNER.w = fw;
           PY_RUNNER.pageFw = fw;
+          PY_RUNNER.loaded = true;
           fw.onmessage = function (ev) {
             var m = ev.data || {},
               p = PY_RUNNER.pending[m.id];
@@ -106,7 +147,7 @@ function pyStart() {
     }
     PY_RUNNER.w = w;
     var guard = setTimeout(function () {
-      PY_RUNNER.failed = true;
+      if (PY_RUNNER.needed) PY_RUNNER.failed = true;
       rej(new Error("Python took too long to load"));
     }, 120000);
     w.onmessage = function (ev) {
@@ -116,6 +157,7 @@ function pyStart() {
         if (!settled) {
           settled = true;
           PY_RUNNER.status = "worker";
+          PY_RUNNER.loaded = true;
           res(w);
         }
         return;
@@ -145,6 +187,7 @@ function pyReset() {
     PY_RUNNER.w && PY_RUNNER.w.terminate();
   } catch (e) {}
   PY_RUNNER.w = null;
+  PY_RUNNER.loaded = false;
   PY_RUNNER.ready = null;
   PY_RUNNER.failed = false;
 }
