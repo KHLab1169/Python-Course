@@ -13,6 +13,8 @@ move "Unreleased" items under a new version. Numbers are pull requests in this r
   twice, or typing in one before stopping it, no longer loses your earlier answer.
 - Fixing a planted bug no longer ticks off the exercise, and practising with one no longer counts as
   failed attempts. In Find the bug and Interview, only this run's tests count, not your best earlier score.
+- The first Run or Submit no longer waits for Python to load: in the offline app, Python starts when you
+  click into an editor.
 - Progress tab: today's box under *This week* lines up with the other days.
 - The release steps say which page goes online (`build/page.html`, not the offline `index.html`), and
   `tools.build` prints it.
