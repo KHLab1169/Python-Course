@@ -6,6 +6,14 @@ move "Unreleased" items under a new version. Numbers are pull requests in this r
 
 ## Unreleased
 
+### Changed
+
+- Today, the map and the weekly report count exercises that are due for review, not only lessons.
+- *Edit schedule* and the weekly report's *reviews due* button open the right page.
+- A course without exams can now be completed: its grade is exercises 60% and quizzes 40%.
+- Eight Track 2 modules that counted toward no course now do, in two new courses: PY208 *Testing in Depth*
+  and PY209 *Async, Web, Security and Kubernetes*. They are rated Advanced instead of Beginner.
+
 ### Fixed
 
 - Progress tab: today's box under *This week* lines up with the other days.
