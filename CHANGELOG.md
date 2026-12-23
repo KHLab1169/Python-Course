@@ -8,6 +8,8 @@ move "Unreleased" items under a new version. Numbers are pull requests in this r
 
 ### Changed
 
+- After three submits in a row that don't pass, the next hint is offered right under the result, and once
+  the hints run out, the shape of the answer. Hints still don't change your grade.
 - Today, the map and the weekly report count exercises that are due for review, not only lessons.
 - *Edit schedule* and the weekly report's *reviews due* button open the right page.
 - A course without exams can now be completed: its grade is exercises 60% and quizzes 40%.
