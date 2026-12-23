@@ -311,14 +311,11 @@ function refreshItem(lid) {
   });
   if (body && it) {
     var y = window.scrollY,
-      focusId = document.activeElement && document.activeElement.id;
-    body.innerHTML = itemBody(it);
+      place = focusPlace(body);
+    redrawBody(body, itemBody(it));
     highlight(body.closest("details") || body);
     window.scrollTo(0, y);
-    if (focusId) {
-      var f = document.getElementById(focusId);
-      if (f) f.focus();
-    }
+    restoreFocus(body, place);
     var m = TRACK1_MODULES.find(function (x) {
       return x.items.indexOf(it) >= 0;
     });
@@ -412,7 +409,7 @@ async function doRun(eid, mode) {
   editorSave(eid, code);
   var working = mode === "check" ? "Checking..." : "Running...";
   // PY.status is set once Python has loaded in this page, so a restart after a time-out isn't a download.
-  r.busy = PY_RUNNER.w
+  r.busy = PY_RUNNER.loaded
     ? working
     : PY_RUNNER.status
       ? "Starting Python again..."
@@ -422,7 +419,7 @@ async function doRun(eid, mode) {
     r.err = "";
   }
   refreshItem(info.it.id);
-  if (!PY_RUNNER.w)
+  if (!PY_RUNNER.loaded)
     pyStart().then(
       function () {
         if (r.busy && r.busy !== working) {
