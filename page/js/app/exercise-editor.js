@@ -170,6 +170,7 @@ function editorBlock(i, e) {
       esc(r.err) +
       "</pre></div>";
   }
+  out += hintOffer(e);
   if (r.ta) {
     var t = r.ta,
       rb = t.rubric || {};
