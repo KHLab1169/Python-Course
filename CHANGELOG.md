@@ -27,6 +27,7 @@ move "Unreleased" items under a new version. Numbers are pull requests in this r
   failed attempts. In Find the bug and Interview, only this run's tests count, not your best earlier score.
 - The first Run or Submit no longer waits for Python to load: in the offline app, Python starts when you
   click into an editor.
+- Importing progress is faster: all your code is saved in one go, not again for every exercise.
 - Progress tab: today's box under *This week* lines up with the other days.
 - After an update, the browser shows the new course right away instead of an old copy it had kept.
 - Submitting, opening a hint and the like no longer reset the editor: your cursor and undo history stay,
