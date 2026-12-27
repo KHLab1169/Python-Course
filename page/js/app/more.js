@@ -10,17 +10,9 @@ var MORE_TRACER = document.getElementById("py-tracer").textContent;
     d.innerHTML = html.trim();
     return d.firstChild;
   }
-  function setCode(eid, code) {
-    var ta = document.getElementById("ed-" + eid);
-    if (!ta) return;
-    ta.value = code;
-    CODE[eid] = code;
-    if (typeof codeSave === "function") codeSave(eid, code);
-    ta.dispatchEvent(new Event("input", { bubbles: true }));
-  }
   function codeOf(eid) {
     var ta = document.getElementById("ed-" + eid);
-    return ta ? ta.value : CODE[eid] || "";
+    return ta ? ta.value : editorCode(eid) || "";
   }
   var POS = null;
   function lpos(id) {
@@ -41,8 +33,6 @@ var MORE_TRACER = document.getElementById("py-tracer").textContent;
   }
 
   /* ------------------------------------------------------------------ Write the tests */
-  var WT = {},
-    WPREV = {};
   function canWT(eid) {
     var g = GRADE[eid],
       i = exInfo(eid);
@@ -96,14 +86,15 @@ var MORE_TRACER = document.getElementById("py-tracer").textContent;
       b.type = "button";
       b.className = "linkbtn wt-btn";
       b.dataset.id = eid;
-      b.dataset.act = WT[eid] ? "wtoff" : "wton";
-      b.textContent = WT[eid]
-        ? "Back to my code"
-        : PROGRESS.wt && PROGRESS.wt[eid]
-          ? "Write the tests ✓"
-          : "Write the tests";
+      b.dataset.act = practiceMode(eid) === "tests" ? "wtoff" : "wton";
+      b.textContent =
+        practiceMode(eid) === "tests"
+          ? "Back to my code"
+          : PROGRESS.wt && PROGRESS.wt[eid]
+            ? "Write the tests ✓"
+            : "Write the tests";
       head.appendChild(b);
-      if (WT[eid]) {
+      if (practiceMode(eid) === "tests") {
         box.classList.add("wt-mode");
         if (!box.querySelector(".wt-note")) box.insertBefore(wtNote(eid), head.nextSibling);
       }
@@ -294,29 +285,13 @@ var MORE_TRACER = document.getElementById("py-tracer").textContent;
       var b = e.target.closest && e.target.closest('[data-act^="wt"]');
       if (!b) return;
       var eid = b.dataset.id,
-        a = b.dataset.act,
-        box = b.closest(".ed") || document.querySelector('.ed[data-ed="' + eid + '"]');
+        a = b.dataset.act;
       if (a === "wton") {
-        WPREV[eid] = codeOf(eid);
-        WT[eid] = 1;
-        PROGRESS.wtc = PROGRESS.wtc || {};
-        setCode(eid, PROGRESS.wtc[eid] || template(eid));
-        box.classList.add("wt-mode");
-        if (!box.querySelector(".wt-note"))
-          box.insertBefore(wtNote(eid), box.querySelector(".ed-h").nextSibling);
-        b.dataset.act = "wtoff";
-        b.textContent = "Back to my code";
+        startPractice(eid, "tests", (PROGRESS.wtc && PROGRESS.wtc[eid]) || template(eid));
+        redrawPractice(eid, ".wt-btn");
       } else if (a === "wtoff") {
-        PROGRESS.wtc = PROGRESS.wtc || {};
-        PROGRESS.wtc[eid] = codeOf(eid);
-        save();
-        delete WT[eid];
-        setCode(eid, WPREV[eid] != null ? WPREV[eid] : GRADE[eid].starter || "");
-        box.classList.remove("wt-mode");
-        var n = box.querySelector(".wt-note");
-        if (n) n.remove();
-        b.dataset.act = "wton";
-        b.textContent = PROGRESS.wt && PROGRESS.wt[eid] ? "Write the tests ✓" : "Write the tests";
+        endPractice(eid);
+        redrawPractice(eid, ".wt-btn");
       } else if (a === "wtcheck") {
         var t = codeOf(eid);
         PROGRESS.wtc = PROGRESS.wtc || {};
@@ -1136,13 +1111,10 @@ var MORE_TRACER = document.getElementById("py-tracer").textContent;
       i: 0,
       start: Date.now(),
       end: Date.now() + IV_MIN * 60000,
-      prev: {},
-      had: {},
       solved: {},
     };
     pick.forEach(function (p) {
-      IV.prev[p.e.id] = CODE[p.e.id] != null ? CODE[p.e.id] : null;
-      IV.had[p.e.id] = !!PROGRESS.ex[p.e.id];
+      startPractice(p.e.id, "interview", (GRADE[p.e.id] && GRADE[p.e.id].starter) || "");
     });
     document.documentElement.classList.add("interviewing");
     ivBar();
@@ -1189,11 +1161,6 @@ var MORE_TRACER = document.getElementById("py-tracer").textContent;
       eid = p.e.id;
     openItem(p.it.id);
     setTimeout(function () {
-      if (!IV.touched) IV.touched = {};
-      if (!IV.touched[eid]) {
-        IV.touched[eid] = 1;
-        setCode(eid, (GRADE[eid] && GRADE[eid].starter) || "");
-      }
       var x = document.querySelector('input[data-act="ex"][data-id="' + eid + '"]');
       document.querySelectorAll(".iv-lesson").forEach(function (z) {
         z.classList.remove("iv-lesson");
@@ -1224,8 +1191,7 @@ var MORE_TRACER = document.getElementById("py-tracer").textContent;
         var eid = p.e.id,
           ok = !!IV.solved[eid];
         if (ok) n++;
-        if (!(ok && !IV.had[eid]))
-          setCode(eid, IV.prev[eid] != null ? IV.prev[eid] : (GRADE[eid] && GRADE[eid].starter) || "");
+        endPractice(eid);
         return (
           '<li class="' +
           (ok ? "ok" : "bad") +
@@ -1277,12 +1243,16 @@ var MORE_TRACER = document.getElementById("py-tracer").textContent;
       var p = _ivRun.apply(this, arguments);
       if (IV && mode === "check")
         Promise.resolve(p).then(function () {
-          var a = PROGRESS.auto && PROGRESS.auto[eid];
+          // This run's tests, not PROGRESS.auto: that keeps the best score from before the interview.
+          var run = RUNOUT[eid];
           if (
             IV &&
-            a &&
-            a.t &&
-            a.p === a.t &&
+            run &&
+            run.tests &&
+            run.tests.length &&
+            run.tests.every(function (t) {
+              return t.ok;
+            }) &&
             IV.list.some(function (x) {
               return x.e.id === eid;
             }) &&

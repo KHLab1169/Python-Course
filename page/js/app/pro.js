@@ -48,7 +48,7 @@
   }
   function proCode(eid) {
     var ta = document.getElementById("ed-" + eid);
-    return ta ? ta.value : CODE[eid] || "";
+    return ta ? ta.value : editorCode(eid) || "";
   }
   function proShow(eid, notes) {
     var r = RUNOUT[eid];
