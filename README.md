@@ -59,7 +59,7 @@ Of 658 exercises, 370 are autograded and 130 have basic checks. The rest use a c
 - **Weekly goal and activity heatmap** on the Map: set how many lessons a week you aim for (+/-),
   see this week's days, and 26 weeks of activity with your streak.
 - **Flashcards** on the Review tab: the quick checks of finished lessons come back on a spaced
-  schedule (1, 3, 7, 14, 30 and 60 days); a wrong answer starts the card again tomorrow.
+  schedule (1, 3, 7, 14, 30 and 60 days); a wrong answer starts the card again tomorrow. Module quiz questions you miss join them.
 - **Mistakes notebook** on the Review tab: exercises you haven't passed yet (with the failing test)
   and quick checks you got wrong, each with a link back to the lesson.
 - **Try it**: every Python worked example has a fold-out box to run it in the page and change it.

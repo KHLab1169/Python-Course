@@ -87,6 +87,58 @@ function check(ok, what) {
       !(await page.$eval(item, (d) => /Stopped after 20 seconds/.test(d.innerText))),
       "the old message is gone",
     );
+
+    // Python starts when the learner goes to an editor, so the first Submit doesn't wait for it.
+    const early = async (brokenWorker) => {
+      const other = await (await browser.newContext()).newPage();
+      other.on("pageerror", (e) => errors.push(e.message));
+      if (brokenWorker) await other.addInitScript(brokenWorker);
+      await other.goto(`http://127.0.0.1:${port}/#curriculum`);
+      await other.waitForTimeout(1500);
+      await other.evaluate((lid) => {
+        const d = document.querySelector('details.item[data-item="' + lid + '"]');
+        for (let x = d; x; x = x.parentElement) if (x.tagName === "DETAILS") x.open = true;
+      }, lid);
+      await other.waitForTimeout(500);
+      const before = other.workers().length;
+      await other.fill(`[id="ed-${eid}"]`, solution);
+      await other.waitForTimeout(4000);
+      const after = other.workers().length;
+      const quiet = !/running inside the page/.test(await other.evaluate(() => document.body.innerText));
+      await other.click(`[data-act="check"][data-id="${eid}"]`);
+      const label = await other.$eval(item, (d) => (d.querySelector(".ed-act .note") || {}).innerText || "");
+      const passed = await other.waitForSelector(`${item} .tests.allok`, { timeout: 60000 }).then(
+        () => true,
+        () => false,
+      );
+      return { before, after, quiet, label, passed };
+    };
+    // A browser that refuses background workers, and one whose worker stops with an error.
+    const refused = () => {
+      window.Worker = function () {
+        throw new Error("refused");
+      };
+    };
+    const failing = () => {
+      const Real = window.Worker;
+      window.Worker = function (url, options) {
+        return new Real("no-such-worker.js", options);
+      };
+    };
+    const [warm, ...broken] = await Promise.all([early(), early(refused), early(failing)]);
+    check(warm.before === 0 && warm.after === 1, "going to an editor starts Python");
+    check(
+      !/Loading/.test(warm.label) && warm.passed,
+      `the first Submit then doesn't load it (${warm.label})`,
+    );
+    check(
+      broken.every((b) => b.quiet),
+      "if Python can't start in the background, nothing is shown until it is needed",
+    );
+    check(
+      broken.every((b) => b.passed),
+      `and Submit still works, with Python in the page (${broken.map((b) => b.passed)})`,
+    );
     check(errors.length === 0, `no page errors (${errors.slice(0, 2)})`);
   } finally {
     await browser.close();

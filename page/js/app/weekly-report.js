@@ -75,7 +75,7 @@ function weeklyReport() {
         : "<small>same as last week</small>";
   }
   var rate = w.first ? Math.round((w.firstOk / w.first) * 100) + "%" : "\u2014";
-  var due = dueReviews().length;
+  var due = dueReviews().length + xrDue().length;
   var hard = w.hard
     .map(function (h) {
       var info = exInfo(h.id);

@@ -30,7 +30,7 @@ function editorBlock(i, e) {
   var canRun = isPy && !PY_RUNNER.failed;
   if (!canRun && !taAvailable()) return "";
   var r = RUNOUT[e.id] || {},
-    val = CODE[e.id] != null ? CODE[e.id] : (spec && spec.starter) || "";
+    val = editorCode(e.id) != null ? editorCode(e.id) : (spec && spec.starter) || "";
   var ph = isPy
     ? "Write your Python here. Ctrl+Enter runs it."
     : "Paste your work here (README, YAML, commands, written answer) for TA feedback.";
@@ -170,6 +170,7 @@ function editorBlock(i, e) {
       esc(r.err) +
       "</pre></div>";
   }
+  out += hintOffer(e);
   if (r.ta) {
     var t = r.ta,
       rb = t.rubric || {};
@@ -311,14 +312,11 @@ function refreshItem(lid) {
   });
   if (body && it) {
     var y = window.scrollY,
-      focusId = document.activeElement && document.activeElement.id;
-    body.innerHTML = itemBody(it);
+      place = focusPlace(body);
+    redrawBody(body, itemBody(it));
     highlight(body.closest("details") || body);
     window.scrollTo(0, y);
-    if (focusId) {
-      var f = document.getElementById(focusId);
-      if (f) f.focus();
-    }
+    restoreFocus(body, place);
     var m = TRACK1_MODULES.find(function (x) {
       return x.items.indexOf(it) >= 0;
     });
@@ -389,7 +387,7 @@ async function answerConsole(eid, value) {
   refreshItem(info.it.id);
   var ta = document.getElementById("ed-" + eid);
   try {
-    await consoleRun(eid, ta ? ta.value : CODE[eid] || "");
+    await consoleRun(eid, ta ? ta.value : editorCode(eid) || "");
   } catch (e) {
     r.con.err = "Python couldn't start in this view.";
     r.con.waiting = false;
@@ -406,12 +404,13 @@ async function doRun(eid, mode) {
   var info = exInfo(eid);
   if (!info) return;
   var ta = document.getElementById("ed-" + eid),
-    code = ta ? ta.value : CODE[eid] || "";
+    code = ta ? ta.value : editorCode(eid) || "";
   var r = (RUNOUT[eid] = RUNOUT[eid] || {});
-  codeSave(eid, code);
+  var practising = practiceMode(eid);
+  editorSave(eid, code);
   var working = mode === "check" ? "Checking..." : "Running...";
   // PY.status is set once Python has loaded in this page, so a restart after a time-out isn't a download.
-  r.busy = PY_RUNNER.w
+  r.busy = PY_RUNNER.loaded
     ? working
     : PY_RUNNER.status
       ? "Starting Python again..."
@@ -421,7 +420,7 @@ async function doRun(eid, mode) {
     r.err = "";
   }
   refreshItem(info.it.id);
-  if (!PY_RUNNER.w)
+  if (!PY_RUNNER.loaded)
     pyStart().then(
       function () {
         if (r.busy && r.busy !== working) {
@@ -461,8 +460,10 @@ async function doRun(eid, mode) {
         var pass = r.tests.filter(function (x) {
           return x.ok;
         }).length;
-        logAttempt(eid, r.tests);
-        if (spec.partial) {
+        if (!practising || practising === "interview") logAttempt(eid, r.tests);
+        if (practising === "bug" || practising === "tests") {
+          practiceSubmitted(eid, practising, pass === r.tests.length);
+        } else if (spec.partial) {
           toast(
             pass === r.tests.length
               ? "Basic checks passed. Finish with the checklist."
@@ -474,6 +475,8 @@ async function doRun(eid, mode) {
           var prev = PROGRESS.auto[eid];
           PROGRESS.auto[eid] = { p: Math.max(pass, prev ? prev.p : 0), t: r.tests.length, at: today() };
           if (pass === r.tests.length) {
+            // A first solution in an interview is the learner's answer from now on.
+            if (practising === "interview" && (!PROGRESS.ex[eid] || REVIEW[eid])) codeSave(eid, code);
             if (!PROGRESS.ex[eid]) {
               PROGRESS.ex[eid] = today();
               countActivity(1);
@@ -516,12 +519,12 @@ async function doReview(eid) {
   var info = exInfo(eid);
   if (!info || !SAMPLE) return;
   var ta = document.getElementById("ed-" + eid),
-    code = (ta ? ta.value : CODE[eid] || "").trim();
+    code = (ta ? ta.value : editorCode(eid) || "").trim();
   if (!code) {
     toast("Write or paste your answer first.");
     return;
   }
-  codeSave(eid, code);
+  editorSave(eid, code);
   var r = (RUNOUT[eid] = RUNOUT[eid] || {});
   var tests = r.tests
     ? r.tests.filter(function (x) {
