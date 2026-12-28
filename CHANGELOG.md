@@ -20,6 +20,8 @@ move "Unreleased" items under a new version. Numbers are pull requests in this r
 
 ### Fixed
 
+- In focus mode, a lesson you mark complete stays open, so its *Next lesson* button is there to go on with.
+  It used to close and leave an almost empty page.
 - Your own code is safe while you practise. Find the bug, Write the tests and Interview no longer save
   their code over your answer, so it is still there after a reload, and starting an exercise review
   twice, or typing in one before stopping it, no longer loses your earlier answer.
