@@ -4,7 +4,7 @@ Test a whole Flask app quickly and thoroughly: fixtures built on the app factory
 
 ## Idea
 
-Flask's **test client** sends requests straight into the app, with no server and no browser, so hundreds of tests run in seconds. The client keeps cookies between requests like a browser does, which means a client that has logged in stays logged in. A10B and A10C tested apps through a real browser; most of an app's behaviour is cheaper to test here, and the browser tests are kept for what only a browser shows.
+Flask's **test client** sends requests straight into the app, with no server and no browser, so hundreds of tests run in seconds. The client keeps cookies between requests like a browser does, which means a client that has logged in stays logged in. A10B and A10C will test apps through a real browser; most of an app's behaviour is cheaper to test here, and the browser tests are kept for what only a browser shows.
 
 **Fixtures built on the factory.** An `app` fixture calls `create_app(TestingConfig)` and creates the tables in its in-memory database; a `client` fixture asks for `app`. Every test gets a new app and an empty database, so tests can run in any order and in parallel (A8B.5). Put these fixtures in `conftest.py`, where every test file finds them.
 
