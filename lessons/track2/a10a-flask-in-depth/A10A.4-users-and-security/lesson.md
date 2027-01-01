@@ -4,7 +4,7 @@ Add accounts to a Flask app: hash passwords, keep the login in a signed session 
 
 ## Idea
 
-A15.2 explained how logins work in general. This lesson builds one in Flask, with the libraries most Flask apps use.
+A login checks a password against a stored hash, then remembers the user between requests. This lesson builds one in Flask, with the libraries most Flask apps use; A15.2 later looks at how logins work in general.
 
 **Passwords are stored as slow hashes.** `generate_password_hash(password)` from Werkzeug (installed with Flask) returns a salted, deliberately slow hash (scrypt by default); `check_password_hash(stored, attempt)` checks an attempt. The password itself is never stored or logged. Give the same message, "Wrong username or password.", for an unknown user and a wrong password, so the login form doesn't tell anyone which usernames exist.
 
